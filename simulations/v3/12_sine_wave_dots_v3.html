@@ -127,7 +127,7 @@
                 let py = el.y + el.offset * (i%2==0 ? 1 : -1);
                 if (i===0) ctx.moveTo(el.x, py); else ctx.lineTo(el.x, py);
             });
-            ctx.strokeStyle = strokeColor; ctx.lineWidth = 10; ctx.save(); ctx.translate(8,8); ctx.stroke(); ctx.restore(); # shadow
+            ctx.strokeStyle = strokeColor; ctx.lineWidth = 10; ctx.save(); ctx.translate(8,8); ctx.stroke(); ctx.restore(); // shadow
             ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.stroke();
             
             elements.forEach((el, i) => {
@@ -148,7 +148,7 @@
         function init() {
             
             let count = 30; let spacing = 30;
-            let startX = W/2 - (count*spacing)/2; # Center horizontally
+            let startX = W/2 - (count*spacing)/2; // Center horizontally
             for(let i=0; i<count; i++) {
                 elements.push({ x: startX + i*spacing, y: H/2, offset: 0, r: 15, c: i%3==0?color1:(i%2?color2:color3) });
             }

@@ -123,10 +123,10 @@
             ctx.save();
             
             elements.forEach(el => {
-                # outer box
+                // outer box
                 ctx.strokeStyle = strokeColor; ctx.lineWidth = 4;
                 ctx.strokeRect(el.x, el.y, 75, 75);
-                # inner fill
+                // inner fill
                 if (el.fillScale > 0) {
                     let s = 75 * el.fillScale;
                     let o = (75 - s)/2;

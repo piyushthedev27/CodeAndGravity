@@ -144,15 +144,15 @@
             
             let size = 150;
             let startX = W/2 - size*1.5;
-            let startY = H/2 - size*1.5; # Centered
-            # Target grid
+            let startY = H/2 - size*1.5; // Centered
+            // Target grid
             let targets = [];
             for(let r=0; r<3; r++) {
                 for(let c=0; c<3; c++) {
                     targets.push({x: startX + c*size, y: startY + r*size});
                 }
             }
-            # Scrambled start
+            // Scrambled start
             for(let i=0; i<9; i++) {
                 elements.push({ 
                     x: Math.random()*W*0.6 + 100, 

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Concentric Polygons v3</title>
+    <title>Ball Percussion v3</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -42,9 +42,9 @@
         ctx.scale(DPR, DPR);
 
         let elements = [];
-        const color1 = "#00B8A9";
-        const color2 = "#F8F3D4";
-        const color3 = "#F6416C";
+        const color1 = "#FC3A52";
+        const color2 = "#08D9D6";
+        const color3 = "#F9B208";
         const bgColor = "#F4F4EC";
         const strokeColor = "#282A3A";
 
@@ -92,7 +92,7 @@
             ctx.textBaseline = "middle";
             ctx.lineJoin = "round";
             
-            let text = "Concentric Polygons".toUpperCase();
+            let text = "Ball Percussion".toUpperCase();
             let textY = 120;
             
             // Hard pixel shadow (thick and slightly offset)
@@ -122,21 +122,19 @@
             drawRetroBg();
             ctx.save();
             
-            ctx.translate(W/2, H/2); # Perfectly centered
-            [...elements].reverse().forEach(el => {
-                ctx.save();
-                ctx.rotate(el.rotation);
-                ctx.beginPath();
-                for(let s=0; s<=el.sides; s++) {
-                    let a = s * (Math.PI*2)/el.sides;
-                    let px = Math.cos(a)*el.radius; let py = Math.sin(a)*el.radius;
-                    if(s===0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            elements.forEach(el => {
+                // Pad
+                let padW = 70; let padH = 20;
+                drawFlatRect(el.x - padW/2, el.y, padW, padH, el.active > 0.5 ? '#fff' : strokeColor);
+                
+                // Ball
+                drawFlatCircle(el.x, el.ballY, 30, el.c);
+                
+                // Connecting line if active
+                if(el.active > 0.1) {
+                    ctx.beginPath(); ctx.moveTo(el.x, el.y); ctx.lineTo(el.x, el.ballY);
+                    ctx.strokeStyle = el.c; ctx.lineWidth = 4 * el.active; ctx.stroke();
                 }
-                ctx.fillStyle = strokeColor;
-                ctx.save(); ctx.translate(10, 10); ctx.fill(); ctx.restore(); # shadow
-                ctx.fillStyle = el.c; ctx.fill();
-                ctx.strokeStyle = strokeColor; ctx.lineWidth = 6; ctx.stroke();
-                ctx.restore();
             });
         
             ctx.restore();
@@ -151,19 +149,32 @@
 
         function init() {
             
-            for(let i=0; i<12; i++) {
-                elements.push({ radius: 80 + i*60, rotation: 0, scale: 1, sides: 3 + i%4, c: i%2===0?color1:color3 });
+            let count = 10;
+            let gap = 90;
+            let startX = W/2 - (count-1)*gap/2;
+            for(let i=0; i<count; i++) {
+                elements.push({ 
+                    x: startX + i*gap, y: H/2 + 200, 
+                    ballY: H/2 - 400, active: 0, 
+                    c: i%3==0?color1:(i%3==1?color2:color3) 
+                });
             }
             anime({
-                targets: elements, rotation: Math.PI*2, delay: anime.stagger(150),
-                easing: 'easeInOutQuad', duration: 2500, loop: true, direction: 'alternate'
+                targets: elements,
+                ballY: H/2 + 200,
+                active: [0, 1, 0],
+                delay: anime.stagger(150),
+                easing: 'easeInOutSine',
+                duration: 600,
+                loop: true,
+                direction: 'alternate'
             });
         
             requestAnimationFrame(loop);
         }
 
         init();
-        if (window.HUD) window.HUD.init('03', 'Concentric Polygons');
+        if (window.HUD) window.HUD.init('01', 'Ball Percussion');
         if (window.initRecordingStudio) window.initRecordingStudio(canvas);
     </script>
 </body>

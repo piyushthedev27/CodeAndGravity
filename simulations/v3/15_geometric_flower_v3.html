@@ -122,13 +122,13 @@
             drawRetroBg();
             ctx.save();
             
-            ctx.translate(W/2, H/2); # Centered exactly
+            ctx.translate(W/2, H/2); // Centered exactly
             elements.forEach(el => {
                 if(el.scale > 0.01) {
                     ctx.save();
                     ctx.rotate(el.a);
                     ctx.translate(el.r, 0);
-                    ctx.rotate(el.a * el.scale); # spin while growing
+                    ctx.rotate(el.a * el.scale); // spin while growing
                     let size = 100 * el.scale;
                     drawFlatRect(-size/2, -size/2, size, size, el.c);
                     ctx.restore();

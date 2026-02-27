@@ -153,28 +153,45 @@ html_template = """<!DOCTYPE html>
 
 simulations = [
     {
-        "num": "01", "file": "01_sync_pendulum_v3.html", "title": "Synchronized Pendulums",
-        "c1": "#FC3A52", "c2": "#08D9D6", "c3": "#F9B208", # Original Primary Palette
+        "num": "01", "file": "01_ball_percussion_v3.html", "title": "Ball Percussion",
+        "c1": "#FC3A52", "c2": "#08D9D6", "c3": "#F9B208", 
         "setup": """
-            let cx = W/2; let cy = H/2 - 200; # Center pivot higher up so pendulums swing through center
-            for(let i=0; i<15; i++) {
-                elements.push({ angle: Math.PI/2, length: 250 + i*40, r: 24, c: i%3===0?color1:(i%3===1?color2:color3) });
+            let count = 10;
+            let gap = 90;
+            let startX = W/2 - (count-1)*gap/2;
+            for(let i=0; i<count; i++) {
+                elements.push({ 
+                    x: startX + i*gap, y: H/2 + 200, 
+                    ballY: H/2 - 400, active: 0, 
+                    c: i%3==0?color1:(i%3==1?color2:color3) 
+                });
             }
             anime({
-                targets: elements, angle: -Math.PI/2, direction: 'alternate', loop: true,
-                easing: 'easeInOutSine', duration: (el, i) => 1800 + i*60
+                targets: elements,
+                ballY: H/2 + 200,
+                active: [0, 1, 0],
+                delay: anime.stagger(150),
+                easing: 'easeInOutSine',
+                duration: 600,
+                loop: true,
+                direction: 'alternate'
             });
         """,
         "draw": """
-            let cx = W/2; let cy = H/2 - 300;
             elements.forEach(el => {
-                let px = cx + Math.sin(el.angle) * el.length;
-                let py = cy + Math.cos(el.angle) * el.length;
-                ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py);
-                ctx.strokeStyle = strokeColor; ctx.lineWidth = 6; ctx.stroke();
-                drawFlatCircle(px, py, el.r, el.c);
+                // Pad
+                let padW = 70; let padH = 20;
+                drawFlatRect(el.x - padW/2, el.y, padW, padH, el.active > 0.5 ? '#fff' : strokeColor);
+                
+                // Ball
+                drawFlatCircle(el.x, el.ballY, 30, el.c);
+                
+                // Connecting line if active
+                if(el.active > 0.1) {
+                    ctx.beginPath(); ctx.moveTo(el.x, el.y); ctx.lineTo(el.x, el.ballY);
+                    ctx.strokeStyle = el.c; ctx.lineWidth = 4 * el.active; ctx.stroke();
+                }
             });
-            drawFlatCircle(cx, cy, 20, strokeColor);
         """
     },
     {
@@ -182,8 +199,8 @@ simulations = [
         "c1": "#E84545", "c2": "#903749", "c3": "#2B2E4A", # Crimson / Deep Purple
         "setup": """
             let cols = 10, rows = 14;
-            let startX = W/2 - (cols*80)/2; # perfectly centered horizontally
-            let startY = H/2 - (rows*80)/2; # perfectly centered vertically
+            let startX = W/2 - (cols*80)/2; // perfectly centered horizontally
+            let startY = H/2 - (rows*80)/2; // perfectly centered vertically
             for(let r=0; r<rows; r++){
                 for(let c=0; c<cols; c++){
                     elements.push({ x: startX + c*80, y: -200 - Math.random()*500, targetY: startY + r*80, scale: 1, c: (r+c)%3===0?color1:((r+c)%3===1?color2:color3) });
@@ -206,33 +223,41 @@ simulations = [
         """
     },
     {
-        "num": "03", "file": "03_concentric_polygons_v3.html", "title": "Concentric Polygons",
-        "c1": "#00B8A9", "c2": "#F8F3D4", "c3": "#F6416C", # Watermelon
+        "num": "03", "file": "03_marble_infinity_v3.html", "title": "Marble Infinity",
+        "c1": "#00B8A9", "c2": "#F8F3D4", "c3": "#F6416C", 
         "setup": """
-            for(let i=0; i<12; i++) {
-                elements.push({ radius: 80 + i*60, rotation: 0, scale: 1, sides: 3 + i%4, c: i%2===0?color1:color3 });
+            let count = 20;
+            for(let i=0; i<count; i++) {
+                elements.push({ t: i/count, r: 35, c: i%2?color1:color3 });
             }
             anime({
-                targets: elements, rotation: Math.PI*2, delay: anime.stagger(150),
-                easing: 'easeInOutQuad', duration: 2500, loop: true, direction: 'alternate'
+                targets: elements,
+                t: '+=1',
+                easing: 'linear',
+                duration: 4000,
+                loop: true
             });
         """,
         "draw": """
-            ctx.translate(W/2, H/2); # Perfectly centered
-            [...elements].reverse().forEach(el => {
-                ctx.save();
-                ctx.rotate(el.rotation);
-                ctx.beginPath();
-                for(let s=0; s<=el.sides; s++) {
-                    let a = s * (Math.PI*2)/el.sides;
-                    let px = Math.cos(a)*el.radius; let py = Math.sin(a)*el.radius;
-                    if(s===0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-                }
-                ctx.fillStyle = strokeColor;
-                ctx.save(); ctx.translate(10, 10); ctx.fill(); ctx.restore(); # shadow
-                ctx.fillStyle = el.c; ctx.fill();
-                ctx.strokeStyle = strokeColor; ctx.lineWidth = 6; ctx.stroke();
-                ctx.restore();
+            ctx.translate(W/2, H/2);
+            // Draw track
+            ctx.beginPath();
+            for(let i=0; i<=100; i++) {
+                let a = i/100 * Math.PI * 2;
+                let scale = 400;
+                let x = Math.sin(a) * scale;
+                let y = Math.sin(a) * Math.cos(a) * scale * 0.8;
+                if(i==0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+            }
+            ctx.strokeStyle = strokeColor; ctx.lineWidth = 100; ctx.lineCap = 'round'; ctx.stroke();
+            ctx.strokeStyle = color2; ctx.lineWidth = 80; ctx.stroke();
+            
+            elements.forEach(el => {
+                let a = el.t * Math.PI * 2;
+                let scale = 400;
+                let x = Math.sin(a) * scale;
+                let y = Math.sin(a) * Math.cos(a) * scale * 0.8;
+                drawFlatCircle(x, y, el.r, el.c);
             });
         """
     },
@@ -242,7 +267,7 @@ simulations = [
         "setup": """
             let pyRows = 12;
             let totalH = pyRows*60;
-            let startY = H/2 + totalH/2; # Ground perfectly below center
+            let startY = H/2 + totalH/2; // Ground perfectly below center
             for(let r=0; r<pyRows; r++){
                 let count = pyRows - r;
                 let startX = W/2 - (count*70)/2 + 35;
@@ -296,76 +321,76 @@ simulations = [
         """
     },
     {
-        "num": "06", "file": "06_radar_sweep_v3.html", "title": "Radar Sweep",
-        "c1": "#3F72AF", "c2": "#112D4E", "c3": "#DBE2EF", # Cool Blue
+        "num": "06", "file": "06_ripple_pulse_v3.html", "title": "Ripple Pulse",
+        "c1": "#3F72AF", "c2": "#112D4E", "c3": "#DBE2EF", 
         "setup": """
-            elements.push({ angle: 0 }); # radar line
-            let rings = 6;
-            for(let i=1; i<=rings; i++) {
-                elements.push({ type: 'ring', r: i*130, dots: [] });
-                let dotCount = i*4;
+            let rings = 8;
+            for(let i=0; i<rings; i++) {
+                let radius = 150 + i*140;
+                let dotCount = 8 + i*6;
                 for(let d=0; d<dotCount; d++) {
-                    elements[i].dots.push({ a: d*(Math.PI*2)/dotCount, active: 0 });
+                    elements.push({ 
+                        a: d*Math.PI*2/dotCount, 
+                        r: radius, 
+                        scale: 1, 
+                        c: i%2?color1:color3,
+                        dist: i
+                    });
                 }
             }
-            anime({ targets: elements[0], angle: Math.PI*2, easing: 'linear', duration: 3000, loop: true });
-        """,
-        "draw": """
-            let radarAngle = elements[0].angle;
-            let cx = W/2, cy = H/2; # Centered exactly
-            
-            # Rings
-            for(let i=1; i<elements.length; i++) {
-                let r = elements[i].r;
-                ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2);
-                ctx.strokeStyle = strokeColor; ctx.lineWidth = 4; ctx.stroke();
-                
-                elements[i].dots.forEach(dot => {
-                    # check if radar passed dot
-                    let diff = (radarAngle - dot.a + Math.PI*2) % (Math.PI*2);
-                    let active = diff < 0.5 ? 1 - (diff/0.5) : 0;
-                    
-                    let px = cx + Math.cos(dot.a)*r; let py = cy + Math.sin(dot.a)*r;
-                    let rad = 10 + active*15;
-                    drawFlatCircle(px, py, rad, active > 0 ? color1 : color3);
-                });
-            }
-            
-            # Radar hand
-            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(radarAngle)*800, cy + Math.sin(radarAngle)*800);
-            ctx.strokeStyle = color1; ctx.lineWidth = 8; ctx.stroke();
-            drawFlatCircle(cx, cy, 25, strokeColor);
-        """
-    },
-    {
-        "num": "07", "file": "07_domino_cascade_v3.html", "title": "Domino Cascade",
-        "c1": "#FF6F3C", "c2": "#FFC93C", "c3": "#155263", # Spice
-        "setup": """
-            let count = 40;
-            # Place in a spiral
-            for(let i=0; i<count; i++) {
-                let t = i * 0.4;
-                let r = 50 + i * 15;
-                let px = W/2 + Math.cos(t)*r;
-                let py = H/2 + Math.sin(t)*r; # Centered exactly
-                elements.push({ x: px, y: py, rot: t, tilt: 0, c: i%2?color1:color2 });
-            }
             anime({
-                targets: elements, tilt: Math.PI/2.5, delay: anime.stagger(100),
-                easing: 'easeOutBounce', duration: 1500, loop: true, endDelay: 2000
+                targets: elements,
+                scale: [1, 1.8, 1],
+                delay: (el) => el.dist * 200,
+                easing: 'easeInOutSine',
+                duration: 1200,
+                loop: true
             });
         """,
         "draw": """
+            ctx.translate(W/2, H/2);
+            drawFlatCircle(0, 0, 80, color2);
             elements.forEach(el => {
-                ctx.save();
-                ctx.translate(el.x, el.y);
-                ctx.rotate(el.rot + Math.PI/2);
+                let px = Math.cos(el.a) * el.r;
+                let py = Math.sin(el.a) * el.r;
+                drawFlatCircle(px, py, 25 * el.scale, el.c);
+            });
+        """
+    },
+    {
+        "num": "07", "file": "07_magnetic_orbit_v3.html", "title": "Magnetic Orbit",
+        "c1": "#FF6F3C", "c2": "#FFC93C", "c3": "#155263", 
+        "setup": """
+            let count = 40;
+            for(let i=0; i<count; i++) {
+                elements.push({ 
+                    angle: Math.random()*Math.PI*2, 
+                    radius: 200 + Math.random()*600, 
+                    c: i%3==0?color1:(i%2?color2:color3) 
+                });
+            }
+            anime({
+                targets: elements,
+                angle: (el) => el.angle + Math.PI*2,
+                radius: [
+                    {value: 100, duration: 2000, easing: 'easeInOutQuad'},
+                    {value: 800, duration: 2000, easing: 'easeInOutQuad'}
+                ],
+                easing: 'linear',
+                duration: 4000,
+                loop: true
+            });
+        """,
+        "draw": """
+            ctx.translate(W/2, H/2);
+            drawFlatCircle(0, 0, 60, strokeColor);
+            elements.forEach(el => {
+                let px = Math.cos(el.angle) * el.radius;
+                let py = Math.sin(el.angle) * el.radius;
+                drawFlatCircle(px, py, 25, el.c);
                 
-                ctx.rotate(-el.tilt);
-                
-                let dw = 20, dh = 80;
-                drawFlatRect(-dw/2, -dh, dw, dh, el.c);
-                ctx.restore();
+                ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(px,py);
+                ctx.strokeStyle = el.c + "33"; ctx.lineWidth = 2; ctx.stroke();
             });
         """
     },
@@ -382,20 +407,20 @@ simulations = [
             });
         """,
         "draw": """
-            ctx.translate(W/2, H/2); # Centered exactly
+            ctx.translate(W/2, H/2); // Centered exactly
             elements.forEach(el => {
                 ctx.save();
                 ctx.rotate(el.rotZ);
                 
-                # Draw thick ellipse
+                // Draw thick ellipse
                 ctx.beginPath();
                 ctx.ellipse(0, 0, el.rx, el.ry, 0, 0, Math.PI*2);
                 ctx.lineWidth = 20; ctx.strokeStyle = strokeColor;
-                ctx.translate(8,8); ctx.stroke(); # shadow
+                ctx.translate(8,8); ctx.stroke(); // shadow
                 ctx.translate(-8,-8);
                 ctx.strokeStyle = el.c; ctx.stroke();
                 
-                # Thick border over the stroke
+                // Thick border over the stroke
                 ctx.lineWidth = 4; ctx.strokeStyle = strokeColor;
                 ctx.beginPath(); ctx.ellipse(0, 0, el.rx + 10, el.ry + 10, 0, 0, Math.PI*2); ctx.stroke();
                 ctx.beginPath(); ctx.ellipse(0, 0, Math.abs(el.rx - 10), Math.abs(el.ry - 10), 0, 0, Math.PI*2); ctx.stroke();
@@ -422,10 +447,10 @@ simulations = [
         """,
         "draw": """
             elements.forEach(el => {
-                # outer box
+                // outer box
                 ctx.strokeStyle = strokeColor; ctx.lineWidth = 4;
                 ctx.strokeRect(el.x, el.y, 75, 75);
-                # inner fill
+                // inner fill
                 if (el.fillScale > 0) {
                     let s = 75 * el.fillScale;
                     let o = (75 - s)/2;
@@ -442,15 +467,15 @@ simulations = [
         "setup": """
             let size = 150;
             let startX = W/2 - size*1.5;
-            let startY = H/2 - size*1.5; # Centered
-            # Target grid
+            let startY = H/2 - size*1.5; // Centered
+            // Target grid
             let targets = [];
             for(let r=0; r<3; r++) {
                 for(let c=0; c<3; c++) {
                     targets.push({x: startX + c*size, y: startY + r*size});
                 }
             }
-            # Scrambled start
+            // Scrambled start
             for(let i=0; i<9; i++) {
                 elements.push({ 
                     x: Math.random()*W*0.6 + 100, 
@@ -480,12 +505,12 @@ simulations = [
         "c1": "#6A2C70", "c2": "#B83B5E", "c3": "#F08A5D", # Sunset / Purple
         "setup": """
             let count = 12; let barW = 60; 
-            let startX = W/2 - ((count * (barW+15)) - 15) / 2; # Centered exactly
+            let startX = W/2 - ((count * (barW+15)) - 15) / 2; // Centered exactly
             for(let i=0; i<count; i++) {
                 let h = 100 + Math.random()*400;
                 elements.push({ id: i, startX: startX + i*(barW+15), x: startX + i*(barW+15), h: h, targetX: 0, c: i%2?color1:color3 });
             }
-            # Sort elements by height to find targets
+            // Sort elements by height to find targets
             let sorted = [...elements].sort((a,b) => a.h - b.h);
             sorted.forEach((el, index) => {
                 elements.find(e => e.id === el.id).targetX = startX + index*(barW+15);
@@ -497,11 +522,11 @@ simulations = [
             });
         """,
         "draw": """
-            let baseY = H/2 + 300; # Still keep on lower half for physics grounded feel
+            let baseY = H/2 + 300; // Still keep on lower half for physics grounded feel
             elements.forEach(el => {
                 drawFlatRect(el.x, baseY - el.h, 60, el.h, el.c);
             });
-            # draw base line centered
+            // draw base line centered
             ctx.fillStyle = strokeColor; ctx.fillRect(W/2 - 400, baseY+8, 800, 20);
         """
     },
@@ -510,7 +535,7 @@ simulations = [
         "c1": "#3F72AF", "c2": "#112D4E", "c3": "#DBE2EF", # Cool Blue
         "setup": """
             let count = 30; let spacing = 30;
-            let startX = W/2 - (count*spacing)/2; # Center horizontally
+            let startX = W/2 - (count*spacing)/2; // Center horizontally
             for(let i=0; i<count; i++) {
                 elements.push({ x: startX + i*spacing, y: H/2, offset: 0, r: 15, c: i%3==0?color1:(i%2?color2:color3) });
             }
@@ -525,7 +550,7 @@ simulations = [
                 let py = el.y + el.offset * (i%2==0 ? 1 : -1);
                 if (i===0) ctx.moveTo(el.x, py); else ctx.lineTo(el.x, py);
             });
-            ctx.strokeStyle = strokeColor; ctx.lineWidth = 10; ctx.save(); ctx.translate(8,8); ctx.stroke(); ctx.restore(); # shadow
+            ctx.strokeStyle = strokeColor; ctx.lineWidth = 10; ctx.save(); ctx.translate(8,8); ctx.stroke(); ctx.restore(); // shadow
             ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.stroke();
             
             elements.forEach((el, i) => {
@@ -548,7 +573,7 @@ simulations = [
             });
         """,
         "draw": """
-            let cx = W/2, cy = H/2; # Centered
+            let cx = W/2, cy = H/2; // Centered
             elements.forEach(el => {
                 if (el.scale > 0.01) {
                     let t = el.i * 0.4;
@@ -561,23 +586,44 @@ simulations = [
         """
     },
     {
-        "num": "14", "file": "14_cascading_stairs_v3.html", "title": "Cascading Stairs",
-        "c1": "#393E46", "c2": "#00ADB5", "c3": "#EEEEEE", # Teal / Dark Gray
+        "num": "14", "file": "14_stair_bounce_v3.html", "title": "Stair Bounce",
+        "c1": "#393E46", "c2": "#00ADB5", "c3": "#EEEEEE", 
         "setup": """
-            let steps = 10; let w = 70;
-            let startX = W/2 - (steps*w)/2; # Horizontal center
-            let startY = H/2 + 200;
-            for(let i=0; i<steps; i++) {
-                elements.push({ x: startX + i*w, y: startY, targetY: startY - i*60, w: w, c: i%2?color1:color2 });
+            let stepCount = 12;
+            for(let i=0; i<stepCount; i++) {
+                elements.push({ 
+                    step: i, 
+                    ballY: 0, 
+                    ballX: 0,
+                    bounce: 0
+                });
             }
             anime({
-                targets: elements, y: el => el.targetY, delay: anime.stagger(150),
-                easing: 'spring(1, 80, 10, 0)', loop: true, direction: 'alternate', endDelay: 2000
+                targets: elements,
+                bounce: 1,
+                delay: anime.stagger(200),
+                easing: 'easeInOutSine',
+                duration: 800,
+                loop: true,
+                direction: 'alternate'
             });
         """,
         "draw": """
+            let stepW = 100; let stepH = 100;
+            let startX = W/2 - 500;
+            let startY = H/2 + 400;
+            
+            for(let i=0; i<12; i++) {
+                let x = startX + i*stepW;
+                let y = startY - i*stepH;
+                drawFlatRect(x, y, stepW, H-y, i%2?color1:color2);
+            }
+            
             elements.forEach(el => {
-                drawFlatRect(el.x, el.y, el.w, H - el.y, el.c);
+                let i = el.step;
+                let x = startX + i*stepW + stepW/2;
+                let y = startY - i*stepH - 40 - (el.bounce * 150);
+                drawFlatCircle(x, y, 30, color3);
             });
         """
     },
@@ -595,13 +641,13 @@ simulations = [
             });
         """,
         "draw": """
-            ctx.translate(W/2, H/2); # Centered exactly
+            ctx.translate(W/2, H/2); // Centered exactly
             elements.forEach(el => {
                 if(el.scale > 0.01) {
                     ctx.save();
                     ctx.rotate(el.a);
                     ctx.translate(el.r, 0);
-                    ctx.rotate(el.a * el.scale); # spin while growing
+                    ctx.rotate(el.a * el.scale); // spin while growing
                     let size = 100 * el.scale;
                     drawFlatRect(-size/2, -size/2, size, size, el.c);
                     ctx.restore();

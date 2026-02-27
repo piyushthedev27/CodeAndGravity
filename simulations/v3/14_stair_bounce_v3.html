@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Radar Sweep v3</title>
+    <title>Stair Bounce v3</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -42,9 +42,9 @@
         ctx.scale(DPR, DPR);
 
         let elements = [];
-        const color1 = "#3F72AF";
-        const color2 = "#112D4E";
-        const color3 = "#DBE2EF";
+        const color1 = "#393E46";
+        const color2 = "#00ADB5";
+        const color3 = "#EEEEEE";
         const bgColor = "#F4F4EC";
         const strokeColor = "#282A3A";
 
@@ -92,7 +92,7 @@
             ctx.textBaseline = "middle";
             ctx.lineJoin = "round";
             
-            let text = "Radar Sweep".toUpperCase();
+            let text = "Stair Bounce".toUpperCase();
             let textY = 120;
             
             // Hard pixel shadow (thick and slightly offset)
@@ -122,30 +122,22 @@
             drawRetroBg();
             ctx.save();
             
-            let radarAngle = elements[0].angle;
-            let cx = W/2, cy = H/2; # Centered exactly
+            let stepW = 100; let stepH = 100;
+            let startX = W/2 - 500;
+            let startY = H/2 + 400;
             
-            # Rings
-            for(let i=1; i<elements.length; i++) {
-                let r = elements[i].r;
-                ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2);
-                ctx.strokeStyle = strokeColor; ctx.lineWidth = 4; ctx.stroke();
-                
-                elements[i].dots.forEach(dot => {
-                    # check if radar passed dot
-                    let diff = (radarAngle - dot.a + Math.PI*2) % (Math.PI*2);
-                    let active = diff < 0.5 ? 1 - (diff/0.5) : 0;
-                    
-                    let px = cx + Math.cos(dot.a)*r; let py = cy + Math.sin(dot.a)*r;
-                    let rad = 10 + active*15;
-                    drawFlatCircle(px, py, rad, active > 0 ? color1 : color3);
-                });
+            for(let i=0; i<12; i++) {
+                let x = startX + i*stepW;
+                let y = startY - i*stepH;
+                drawFlatRect(x, y, stepW, H-y, i%2?color1:color2);
             }
             
-            # Radar hand
-            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(radarAngle)*800, cy + Math.sin(radarAngle)*800);
-            ctx.strokeStyle = color1; ctx.lineWidth = 8; ctx.stroke();
-            drawFlatCircle(cx, cy, 25, strokeColor);
+            elements.forEach(el => {
+                let i = el.step;
+                let x = startX + i*stepW + stepW/2;
+                let y = startY - i*stepH - 40 - (el.bounce * 150);
+                drawFlatCircle(x, y, 30, color3);
+            });
         
             ctx.restore();
             
@@ -159,22 +151,30 @@
 
         function init() {
             
-            elements.push({ angle: 0 }); # radar line
-            let rings = 6;
-            for(let i=1; i<=rings; i++) {
-                elements.push({ type: 'ring', r: i*130, dots: [] });
-                let dotCount = i*4;
-                for(let d=0; d<dotCount; d++) {
-                    elements[i].dots.push({ a: d*(Math.PI*2)/dotCount, active: 0 });
-                }
+            let stepCount = 12;
+            for(let i=0; i<stepCount; i++) {
+                elements.push({ 
+                    step: i, 
+                    ballY: 0, 
+                    ballX: 0,
+                    bounce: 0
+                });
             }
-            anime({ targets: elements[0], angle: Math.PI*2, easing: 'linear', duration: 3000, loop: true });
+            anime({
+                targets: elements,
+                bounce: 1,
+                delay: anime.stagger(200),
+                easing: 'easeInOutSine',
+                duration: 800,
+                loop: true,
+                direction: 'alternate'
+            });
         
             requestAnimationFrame(loop);
         }
 
         init();
-        if (window.HUD) window.HUD.init('06', 'Radar Sweep');
+        if (window.HUD) window.HUD.init('14', 'Stair Bounce');
         if (window.initRecordingStudio) window.initRecordingStudio(canvas);
     </script>
 </body>

@@ -122,11 +122,11 @@
             drawRetroBg();
             ctx.save();
             
-            let baseY = H/2 + 300; # Still keep on lower half for physics grounded feel
+            let baseY = H/2 + 300; // Still keep on lower half for physics grounded feel
             elements.forEach(el => {
                 drawFlatRect(el.x, baseY - el.h, 60, el.h, el.c);
             });
-            # draw base line centered
+            // draw base line centered
             ctx.fillStyle = strokeColor; ctx.fillRect(W/2 - 400, baseY+8, 800, 20);
         
             ctx.restore();
@@ -142,12 +142,12 @@
         function init() {
             
             let count = 12; let barW = 60; 
-            let startX = W/2 - ((count * (barW+15)) - 15) / 2; # Centered exactly
+            let startX = W/2 - ((count * (barW+15)) - 15) / 2; // Centered exactly
             for(let i=0; i<count; i++) {
                 let h = 100 + Math.random()*400;
                 elements.push({ id: i, startX: startX + i*(barW+15), x: startX + i*(barW+15), h: h, targetX: 0, c: i%2?color1:color3 });
             }
-            # Sort elements by height to find targets
+            // Sort elements by height to find targets
             let sorted = [...elements].sort((a,b) => a.h - b.h);
             sorted.forEach((el, index) => {
                 elements.find(e => e.id === el.id).targetX = startX + index*(barW+15);

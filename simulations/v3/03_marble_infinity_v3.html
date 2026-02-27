@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Synchronized Pendulums v3</title>
+    <title>Marble Infinity v3</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -42,9 +42,9 @@
         ctx.scale(DPR, DPR);
 
         let elements = [];
-        const color1 = "#FC3A52";
-        const color2 = "#08D9D6";
-        const color3 = "#F9B208";
+        const color1 = "#00B8A9";
+        const color2 = "#F8F3D4";
+        const color3 = "#F6416C";
         const bgColor = "#F4F4EC";
         const strokeColor = "#282A3A";
 
@@ -92,7 +92,7 @@
             ctx.textBaseline = "middle";
             ctx.lineJoin = "round";
             
-            let text = "Synchronized Pendulums".toUpperCase();
+            let text = "Marble Infinity".toUpperCase();
             let textY = 120;
             
             // Hard pixel shadow (thick and slightly offset)
@@ -122,15 +122,26 @@
             drawRetroBg();
             ctx.save();
             
-            let cx = W/2; let cy = H/2 - 300;
+            ctx.translate(W/2, H/2);
+            // Draw track
+            ctx.beginPath();
+            for(let i=0; i<=100; i++) {
+                let a = i/100 * Math.PI * 2;
+                let scale = 400;
+                let x = Math.sin(a) * scale;
+                let y = Math.sin(a) * Math.cos(a) * scale * 0.8;
+                if(i==0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+            }
+            ctx.strokeStyle = strokeColor; ctx.lineWidth = 100; ctx.lineCap = 'round'; ctx.stroke();
+            ctx.strokeStyle = color2; ctx.lineWidth = 80; ctx.stroke();
+            
             elements.forEach(el => {
-                let px = cx + Math.sin(el.angle) * el.length;
-                let py = cy + Math.cos(el.angle) * el.length;
-                ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py);
-                ctx.strokeStyle = strokeColor; ctx.lineWidth = 6; ctx.stroke();
-                drawFlatCircle(px, py, el.r, el.c);
+                let a = el.t * Math.PI * 2;
+                let scale = 400;
+                let x = Math.sin(a) * scale;
+                let y = Math.sin(a) * Math.cos(a) * scale * 0.8;
+                drawFlatCircle(x, y, el.r, el.c);
             });
-            drawFlatCircle(cx, cy, 20, strokeColor);
         
             ctx.restore();
             
@@ -144,20 +155,23 @@
 
         function init() {
             
-            let cx = W/2; let cy = H/2 - 200; # Center pivot higher up so pendulums swing through center
-            for(let i=0; i<15; i++) {
-                elements.push({ angle: Math.PI/2, length: 250 + i*40, r: 24, c: i%3===0?color1:(i%3===1?color2:color3) });
+            let count = 20;
+            for(let i=0; i<count; i++) {
+                elements.push({ t: i/count, r: 35, c: i%2?color1:color3 });
             }
             anime({
-                targets: elements, angle: -Math.PI/2, direction: 'alternate', loop: true,
-                easing: 'easeInOutSine', duration: (el, i) => 1800 + i*60
+                targets: elements,
+                t: '+=1',
+                easing: 'linear',
+                duration: 4000,
+                loop: true
             });
         
             requestAnimationFrame(loop);
         }
 
         init();
-        if (window.HUD) window.HUD.init('01', 'Synchronized Pendulums');
+        if (window.HUD) window.HUD.init('03', 'Marble Infinity');
         if (window.initRecordingStudio) window.initRecordingStudio(canvas);
     </script>
 </body>

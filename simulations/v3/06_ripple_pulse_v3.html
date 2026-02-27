@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cascading Stairs v3</title>
+    <title>Ripple Pulse v3</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -42,9 +42,9 @@
         ctx.scale(DPR, DPR);
 
         let elements = [];
-        const color1 = "#393E46";
-        const color2 = "#00ADB5";
-        const color3 = "#EEEEEE";
+        const color1 = "#3F72AF";
+        const color2 = "#112D4E";
+        const color3 = "#DBE2EF";
         const bgColor = "#F4F4EC";
         const strokeColor = "#282A3A";
 
@@ -92,7 +92,7 @@
             ctx.textBaseline = "middle";
             ctx.lineJoin = "round";
             
-            let text = "Cascading Stairs".toUpperCase();
+            let text = "Ripple Pulse".toUpperCase();
             let textY = 120;
             
             // Hard pixel shadow (thick and slightly offset)
@@ -122,8 +122,12 @@
             drawRetroBg();
             ctx.save();
             
+            ctx.translate(W/2, H/2);
+            drawFlatCircle(0, 0, 80, color2);
             elements.forEach(el => {
-                drawFlatRect(el.x, el.y, el.w, H - el.y, el.c);
+                let px = Math.cos(el.a) * el.r;
+                let py = Math.sin(el.a) * el.r;
+                drawFlatCircle(px, py, 25 * el.scale, el.c);
             });
         
             ctx.restore();
@@ -138,22 +142,34 @@
 
         function init() {
             
-            let steps = 10; let w = 70;
-            let startX = W/2 - (steps*w)/2; # Horizontal center
-            let startY = H/2 + 200;
-            for(let i=0; i<steps; i++) {
-                elements.push({ x: startX + i*w, y: startY, targetY: startY - i*60, w: w, c: i%2?color1:color2 });
+            let rings = 8;
+            for(let i=0; i<rings; i++) {
+                let radius = 150 + i*140;
+                let dotCount = 8 + i*6;
+                for(let d=0; d<dotCount; d++) {
+                    elements.push({ 
+                        a: d*Math.PI*2/dotCount, 
+                        r: radius, 
+                        scale: 1, 
+                        c: i%2?color1:color3,
+                        dist: i
+                    });
+                }
             }
             anime({
-                targets: elements, y: el => el.targetY, delay: anime.stagger(150),
-                easing: 'spring(1, 80, 10, 0)', loop: true, direction: 'alternate', endDelay: 2000
+                targets: elements,
+                scale: [1, 1.8, 1],
+                delay: (el) => el.dist * 200,
+                easing: 'easeInOutSine',
+                duration: 1200,
+                loop: true
             });
         
             requestAnimationFrame(loop);
         }
 
         init();
-        if (window.HUD) window.HUD.init('14', 'Cascading Stairs');
+        if (window.HUD) window.HUD.init('06', 'Ripple Pulse');
         if (window.initRecordingStudio) window.initRecordingStudio(canvas);
     </script>
 </body>
