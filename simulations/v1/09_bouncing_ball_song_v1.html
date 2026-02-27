@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bouncing Ball Rhythm</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="c"></canvas>
+    <script src="../ambient.js"></script>
+    <script src="../bg.js"></script>
+    <script>
+        // ═══════════════════════════════════════════════════════════════
+        //  09 — BOUNCING BALL RHYTHM
+        //  1080 × 1920 | 60 FPS | Musical Sync
+        // ═══════════════════════════════════════════════════════════════
+        const W = 1080, H = 1920;
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        canvas.width = W * DPR; canvas.height = H * DPR;
+        canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+        ctx.scale(DPR, DPR);
+
+        // Music Data (Frequencies for a simple catchy melody - e.g. Coffin Dance or similar)
+        const MELODY = [
+            261.63, 261.63, 523.25, 440.00, 392.00, 349.23, 311.13, 293.66,
+            261.63, 261.63, 523.25, 440.00, 392.00, 349.23, 311.13, 293.66,
+            349.23, 349.23, 349.23, 349.23, 329.63, 329.63, 329.63, 329.63,
+            293.66, 293.66, 293.66, 293.66, 261.63, 261.63, 261.63, 261.63
+        ];
+        let noteIndex = 0;
+
+        const ball = {
+            x: W / 2, y: H / 2,
+            vx: 8, vy: 5,
+            radius: 20,
+            color: '#00e8ff'
+        };
+
+        const bars = [
+            { id: 'left', x: 60, y: 0, w: 20, h: H, hit: 0 },
+            { id: 'right', x: W - 80, y: 0, w: 20, h: H, hit: 0 },
+            { id: 'top', x: 0, y: 60, w: W, h: 20, hit: 0 },
+            { id: 'bottom', x: 0, y: H - 80, w: W, h: 20, hit: 0 }
+        ];
+
+        let ripples = [];
+
+        function playNote(freq) {
+            const actx = window.getAudioCtx && window.getAudioCtx();
+            if (!actx) return;
+            try {
+                const o = actx.ctx.createOscillator();
+                const g = actx.ctx.createGain();
+                o.connect(g);
+                g.connect(actx.destination);
+                o.type = 'square';
+                o.frequency.setValueAtTime(freq, actx.ctx.currentTime);
+                g.gain.setValueAtTime(0.4, actx.ctx.currentTime);
+                g.gain.exponentialRampToValueAtTime(0.0001, actx.ctx.currentTime + 0.18);
+                o.start();
+                o.stop(actx.ctx.currentTime + 0.22);
+            } catch (e) { }
+        }
+
+        function createRipple(x, y, color) {
+            ripples.push({ x, y, r: 0, a: 1, color });
+        }
+
+        function update() {
+            ball.x += ball.vx;
+            ball.y += ball.vy;
+
+            // Bounce & Sound
+            if (ball.x - ball.radius < 80) {
+                ball.x = 80 + ball.radius; ball.vx *= -1.02;
+                onHit(bars[0]);
+            }
+            if (ball.x + ball.radius > W - 80) {
+                ball.x = W - 80 - ball.radius; ball.vx *= -1.02;
+                onHit(bars[1]);
+            }
+            if (ball.y - ball.radius < 80) {
+                ball.y = 80 + ball.radius; ball.vy *= -1.02;
+                onHit(bars[2]);
+            }
+            if (ball.y + ball.radius > H - 80) {
+                ball.y = H - 80 - ball.radius; ball.vy *= -1.02;
+                onHit(bars[3]);
+            }
+
+            // Cap speed
+            const speed = Math.sqrt(ball.vx ** 2 + ball.vy ** 2);
+            if (speed > 40) {
+                ball.vx *= 0.95;
+                ball.vy *= 0.95;
+            }
+            if (speed < 10) {
+                ball.vx *= 1.1;
+                ball.vy *= 1.1;
+            }
+
+            function onHit(bar) {
+                bar.hit = 1;
+                const freq = MELODY[noteIndex];
+                playNote(freq);
+                createRipple(ball.x, ball.y, ball.color);
+                noteIndex = (noteIndex + 1) % MELODY.length;
+                ball.color = `hsl(${(noteIndex * 20) % 360}, 100%, 60%)`;
+            }
+
+            bars.forEach(b => b.hit *= 0.9);
+            ripples.forEach(r => { r.r += 10; r.a *= 0.95; });
+            ripples = ripples.filter(r => r.a > 0.01);
+        }
+
+        function render() {
+            ctx.clearRect(0, 0, W, H);
+
+            if (window.Backgrounds && window.Backgrounds.neon_rhythm) {
+                window.Backgrounds.neon_rhythm.draw(ctx, W, H, performance.now());
+            } else {
+                ctx.fillStyle = '#05020a'; ctx.fillRect(0, 0, W, H);
+            }
+
+            // Draw Ripples
+            ripples.forEach(r => {
+                ctx.beginPath();
+                ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
+                ctx.strokeStyle = r.color;
+                ctx.globalAlpha = r.a;
+                ctx.lineWidth = 4;
+                ctx.stroke();
+            });
+            ctx.globalAlpha = 1;
+
+            // Draw Bars
+            bars.forEach(b => {
+                ctx.fillStyle = b.hit > 0.1 ? `rgba(255,255,255,${b.hit})` : 'rgba(255,255,255,0.05)';
+                ctx.fillRect(b.x, b.y, b.w, b.h);
+                if (b.hit > 0.1) {
+                    ctx.shadowBlur = 30 * b.hit;
+                    ctx.shadowColor = ball.color;
+                    ctx.strokeStyle = ball.color;
+                    ctx.lineWidth = 4 * b.hit;
+                    ctx.strokeRect(b.x, b.y, b.w, b.h);
+                    ctx.shadowBlur = 0;
+                }
+            });
+
+            // Draw Ball
+            ctx.beginPath();
+            ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+            ctx.fillStyle = ball.color;
+            ctx.shadowBlur = 40;
+            ctx.shadowColor = ball.color;
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            // Title
+            ctx.textAlign = 'center';
+            ctx.font = 'bold 70px monospace';
+            ctx.fillStyle = '#fff';
+            ctx.shadowColor = '#8200ff';
+            ctx.shadowBlur = 20;
+            ctx.fillText("NEON RHYTHM BOUNCE", W / 2, H * 0.92);
+        }
+
+        function loop() {
+            update();
+            render();
+            requestAnimationFrame(loop);
+        }
+        loop();
+
+        if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+    </script>
+</body>
+
+</html>

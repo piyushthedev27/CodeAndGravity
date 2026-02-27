@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluid Abyss</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="c"></canvas>
+    <script src="../ambient.js"></script>
+    <script src="../bg.js"></script>
+    <script>
+        // ═══════════════════════════════════════════════════════════════
+        //  11 — FLUID ABYSS
+        //  1080 × 1920 | 60 FPS | Particle-Based Liquid
+        // ═══════════════════════════════════════════════════════════════
+        const W = 1080, H = 1920;
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d', { alpha: false });
+        canvas.width = W * DPR; canvas.height = H * DPR;
+        canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+        ctx.scale(DPR, DPR);
+
+        // Physics Constants
+        const GRAVITY = 0.15; // Slightly reduced for smoother flow
+        const PARTICLE_COUNT = 50;
+        const SMOOTHING_RADIUS = 40;
+        const TARGET_DENSITY = 0.02;
+        const PRESSURE_MULTIPLIER = 120;
+        const VISCOSITY = 0.15; // Slightly increased for a more "watery" feel
+        const DAMPING = 0.6;   // Increased damping to prevent explosive bouncing
+
+        // Spatial Grid
+        const gridCellsX = Math.ceil(W / SMOOTHING_RADIUS);
+        const gridCellsY = Math.ceil(H / SMOOTHING_RADIUS);
+        let grid = [];
+
+        class Particle {
+            constructor(x, y) {
+                this.x = x; this.y = y;
+                this.vx = (Math.random() - 0.5) * 5;
+                this.vy = (Math.random() - 0.5) * 5;
+                this.density = 0;
+                this.pressure = 0;
+            }
+        }
+
+        const particles = [];
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+            particles.push(new Particle(200 + Math.random() * (W - 400), 200 + Math.random() * 800));
+        }
+
+        function update() {
+            // Reset grid
+            grid = Array.from({ length: gridCellsX * gridCellsY }, () => []);
+            particles.forEach(p => {
+                const gx = Math.max(0, Math.min(gridCellsX - 1, Math.floor(p.x / SMOOTHING_RADIUS)));
+                const gy = Math.max(0, Math.min(gridCellsY - 1, Math.floor(p.y / SMOOTHING_RADIUS)));
+                grid[gy * gridCellsX + gx].push(p);
+            });
+
+            // Density Pass
+            particles.forEach(p => {
+                p.density = 0;
+                const gx = Math.floor(p.x / SMOOTHING_RADIUS);
+                const gy = Math.floor(p.y / SMOOTHING_RADIUS);
+
+                for (let ox = -1; ox <= 1; ox++) {
+                    for (let oy = -1; oy <= 1; oy++) {
+                        const nx = gx + ox; const ny = gy + oy;
+                        if (nx < 0 || nx >= gridCellsX || ny < 0 || ny >= gridCellsY) continue;
+                        const cell = grid[ny * gridCellsX + nx];
+                        cell.forEach(other => {
+                            const dx = other.x - p.x; const dy = other.y - p.y;
+                            const d2 = dx * dx + dy * dy;
+                            if (d2 < SMOOTHING_RADIUS * SMOOTHING_RADIUS) {
+                                const dist = Math.sqrt(d2);
+                                const v = Math.pow(1 - dist / SMOOTHING_RADIUS, 2);
+                                p.density += v;
+                            }
+                        });
+                    }
+                }
+                p.pressure = (p.density - TARGET_DENSITY) * PRESSURE_MULTIPLIER;
+            });
+
+            // Force Pass
+            particles.forEach(p => {
+                let fx = 0, fy = GRAVITY;
+                const gx = Math.floor(p.x / SMOOTHING_RADIUS);
+                const gy = Math.floor(p.y / SMOOTHING_RADIUS);
+
+                for (let ox = -1; ox <= 1; ox++) {
+                    for (let oy = -1; oy <= 1; oy++) {
+                        const nx = gx + ox; const ny = gy + oy;
+                        if (nx < 0 || nx >= gridCellsX || ny < 0 || ny >= gridCellsY) continue;
+                        const cell = grid[ny * gridCellsX + nx];
+                        cell.forEach(other => {
+                            if (p === other) return;
+                            const dx = other.x - p.x; const dy = other.y - p.y;
+                            const d2 = dx * dx + dy * dy;
+                            if (d2 < SMOOTHING_RADIUS * SMOOTHING_RADIUS && d2 > 0.01) {
+                                const dist = Math.sqrt(d2);
+                                const dirX = dx / dist; const dirY = dy / dist;
+                                const slope = 1 - dist / SMOOTHING_RADIUS;
+
+                                // Pressure force
+                                const sharedPressure = (p.pressure + other.pressure) / 2;
+                                fx -= sharedPressure * slope * dirX;
+                                fy -= sharedPressure * slope * dirY;
+
+                                // Viscosity force
+                                fx += VISCOSITY * (other.vx - p.vx) * slope;
+                                fy += VISCOSITY * (other.vy - p.vy) * slope;
+                            }
+                        });
+                    }
+                }
+
+                p.vx += fx; p.vy += fy;
+                p.x += p.vx; p.y += p.vy;
+
+                // Boundary Collisions
+                const b = 100; // wall bounce padding
+                if (p.x < b) { p.x = b; p.vx *= -DAMPING; }
+                if (p.x > W - b) { p.x = W - b; p.vx *= -DAMPING; }
+                if (p.y < b) { p.y = b; p.vy *= -DAMPING; }
+                if (p.y > H - b) { p.y = H - b; p.vy *= -DAMPING; }
+
+                // Energy kick
+                if (window.enforceMinSpeed) window.enforceMinSpeed(p, 0.5);
+            });
+        }
+
+        function render() {
+            if (window.Backgrounds && window.Backgrounds.underwater_abyss) {
+                window.Backgrounds.underwater_abyss.draw(ctx, W, H, performance.now());
+            } else {
+                ctx.fillStyle = '#000810'; ctx.fillRect(0, 0, W, H);
+            }
+
+            // Draw "Metaballs" — Blurred circles that merge
+            ctx.filter = 'blur(15px)';
+            ctx.fillStyle = '#00e8ff';
+            particles.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 25, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            ctx.filter = 'none';
+
+            // High-contrast overlay to tighten the blurred edges into "liquid" surfaces
+            // For a browser-efficient metaball, we could use globalCompositeOperation
+            // but for simplicity and 1080p performance, blur alone with some layering works.
+
+            // Title
+            ctx.textAlign = 'center';
+            ctx.font = 'bold 70px monospace';
+            ctx.fillStyle = '#fff';
+            ctx.shadowColor = '#00e8ff';
+            ctx.shadowBlur = 20;
+            ctx.fillText(" UNDERWATER ABYSS ", W / 2, H * 0.92);
+            ctx.shadowBlur = 0;
+        }
+
+        function loop() {
+            update();
+            render();
+            requestAnimationFrame(loop);
+        }
+        loop();
+
+        if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+
+        // Add underwater wash sound
+        let wash;
+        document.addEventListener('pointerdown', () => {
+            if (!wash && window.createAmbientWash) {
+                wash = window.createAmbientWash(300);
+                wash.start(0.25);
+            }
+        }, { once: true });
+    </script>
+</body>
+
+</html>

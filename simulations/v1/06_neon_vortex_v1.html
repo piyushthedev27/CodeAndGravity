@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Vortex</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="c"></canvas>
+    <script src="../ambient.js"></script>
+    <script src="../bg.js"></script>
+    <script>
+        // ═══════════════════════════════════════════════════════════════
+        //  06 — NEON VORTEX  (spiraling balls)
+        //  1080 × 1920 | 60 FPS | Auto-Loop
+        // ═══════════════════════════════════════════════════════════════
+        const W = 1080, H = 1920;
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        canvas.width = W * DPR; canvas.height = H * DPR;
+        canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+        ctx.scale(DPR, DPR);
+        const CX = W / 2, CY = H / 2;
+
+        const NUM_BALLS = 45;
+        const CORE_R = 40;
+
+        function playPing(hue) {
+            const actx = window.getAudioCtx && window.getAudioCtx();
+            if (!actx) return;
+            try {
+                const o = actx.ctx.createOscillator(), g = actx.ctx.createGain();
+                o.connect(g); g.connect(actx.destination);
+                o.type = 'sine';
+                o.frequency.setValueAtTime(600 + (hue / 360) * 600, actx.ctx.currentTime);
+                g.gain.setValueAtTime(0.18, actx.ctx.currentTime);
+                g.gain.exponentialRampToValueAtTime(0.0001, actx.ctx.currentTime + 0.15);
+                o.start(); o.stop(actx.ctx.currentTime + 0.18);
+            } catch (e) { }
+        }
+
+        function hsl(h, s, l, a = 1) { return `hsla(${h % 360},${s}%,${l}%,${a})`; }
+
+        function makeBall(i) {
+            const angle = (i / NUM_BALLS) * Math.PI * 2;
+            const r = 250 + Math.random() * 350;
+            const hue = (i / NUM_BALLS) * 360;
+            const speed = 2.5 + Math.random() * 1.5;
+            return {
+                x: CX + Math.cos(angle) * r,
+                y: CY + Math.sin(angle) * r,
+                vx: 0, vy: 0,
+                hue, r: 18 + Math.random() * 14,
+                speed,
+                orbitAngle: angle,
+                trail: []
+            };
+        }
+
+        let balls = [], vortexAngle = 0, phase = 'SPIN', phaseTimer = 0, burstTimer = 0;
+
+        function resetSim() {
+            balls = Array.from({ length: NUM_BALLS }, (_, i) => makeBall(i));
+            phase = 'SPIN'; phaseTimer = 0; vortexAngle = 0;
+        }
+        resetSim();
+
+        function update() {
+            phaseTimer++;
+            vortexAngle += 0.025;
+
+            for (const b of balls) {
+                // Spiral vortex force: pull toward rotating target on shrinking orbit
+                const targetDist = Math.max(CORE_R + 10, 380 - phaseTimer * 0.5);
+                const targetAngle = b.orbitAngle + vortexAngle * 0.6;
+                const tx = CX + Math.cos(targetAngle) * targetDist;
+                const ty = CY + Math.sin(targetAngle) * targetDist;
+
+                const ax = (tx - b.x) * 0.04;
+                const ay = (ty - b.y) * 0.04;
+                b.vx += ax; b.vy += ay;
+                b.vx *= 0.92; b.vy *= 0.92;
+                b.x += b.vx; b.y += b.vy;
+                b.orbitAngle += 0.018;
+
+                b.trail.push({ x: b.x, y: b.y });
+                if (b.trail.length > 22) b.trail.shift();
+
+                // If ball reaches core — burst outward
+                const dx = b.x - CX, dy = b.y - CY;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < CORE_R + b.r) {
+                    const angle = Math.atan2(dy, dx);
+                    b.x = CX + Math.cos(angle) * (CORE_R + b.r + 5);
+                    b.y = CY + Math.sin(angle) * (CORE_R + b.r + 5);
+                    const burstSpd = 18 + Math.random() * 10;
+                    b.vx = Math.cos(angle) * burstSpd;
+                    b.vy = Math.sin(angle) * burstSpd;
+                    b.orbitAngle = angle;
+                    b.trail = [];
+                    playPing(b.hue);
+                }
+
+                // Keep within canvas
+                if (b.x < -150 || b.x > W + 150 || b.y < -150 || b.y > H + 150) {
+                    const ri = Math.floor(Math.random() * NUM_BALLS);
+                    Object.assign(b, makeBall(ri));
+                    b.hue = (b.hue + 30) % 360;
+                    b.trail = [];
+                }
+            }
+
+            if (phaseTimer > 500) resetSim();
+        }
+
+        function render() {
+            ctx.clearRect(0, 0, W, H);
+            if (window.Backgrounds && window.Backgrounds.aurora) {
+                window.Backgrounds.aurora.draw(ctx, W, H, performance.now());
+            } else {
+                ctx.fillStyle = '#03040c'; ctx.fillRect(0, 0, W, H);
+            }
+
+            // Vortex glow center
+            const vg = ctx.createRadialGradient(CX, CY, 0, CX, CY, 200);
+            vg.addColorStop(0, `hsla(${(vortexAngle * 60) % 360}, 100%, 70%, 0.5)`);
+            vg.addColorStop(0.4, `hsla(${(vortexAngle * 60 + 120) % 360}, 100%, 50%, 0.15)`);
+            vg.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.beginPath(); ctx.arc(CX, CY, 200, 0, Math.PI * 2);
+            ctx.fillStyle = vg; ctx.fill();
+
+            // Core ring
+            ctx.save();
+            ctx.strokeStyle = `hsl(${(vortexAngle * 60) % 360}, 100%, 70%)`;
+            ctx.lineWidth = 4; ctx.shadowBlur = 30;
+            ctx.shadowColor = ctx.strokeStyle;
+            ctx.beginPath(); ctx.arc(CX, CY, CORE_R, 0, Math.PI * 2); ctx.stroke();
+            ctx.restore();
+
+            for (const b of balls) {
+                // Trail
+                for (let i = 1; i < b.trail.length; i++) {
+                    const alpha = (i / b.trail.length) * 0.55;
+                    const size = b.r * (i / b.trail.length) * 0.6;
+                    ctx.beginPath();
+                    ctx.arc(b.trail[i].x, b.trail[i].y, Math.max(1, size), 0, Math.PI * 2);
+                    ctx.fillStyle = hsl(b.hue, 100, 65, alpha);
+                    ctx.fill();
+                }
+                // Ball glow
+                ctx.save();
+                const glow = ctx.createRadialGradient(b.x, b.y, b.r * 0.1, b.x, b.y, b.r * 2.5);
+                glow.addColorStop(0, hsl(b.hue, 100, 75, 0.7));
+                glow.addColorStop(1, hsl(b.hue, 100, 50, 0));
+                ctx.beginPath(); ctx.arc(b.x, b.y, b.r * 2.5, 0, Math.PI * 2);
+                ctx.fillStyle = glow; ctx.fill(); ctx.restore();
+                // Ball body
+                ctx.save();
+                const body = ctx.createRadialGradient(b.x - b.r * 0.3, b.y - b.r * 0.3, b.r * 0.05, b.x, b.y, b.r);
+                body.addColorStop(0, hsl(b.hue, 50, 95));
+                body.addColorStop(0.4, hsl(b.hue, 100, 65));
+                body.addColorStop(1, hsl(b.hue, 100, 28));
+                ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                ctx.fillStyle = body; ctx.shadowColor = hsl(b.hue, 100, 60); ctx.shadowBlur = 18;
+                ctx.fill(); ctx.restore();
+            }
+
+            ctx.save(); ctx.textAlign = 'center';
+            ctx.font = 'bold 62px monospace'; ctx.fillStyle = '#cceeff';
+            ctx.shadowColor = '#00f5ff'; ctx.shadowBlur = 40;
+            ctx.fillText('NEON VORTEX', CX, H * 0.91);
+            ctx.font = 'bold 38px monospace'; ctx.fillStyle = 'rgba(180,220,255,0.55)';
+            ctx.fillText('Spiraling Into Infinity ♾️', CX, H * 0.95);
+            ctx.restore();
+        }
+
+        function loop() { update(); render(); requestAnimationFrame(loop); }
+        requestAnimationFrame(loop);
+
+        document.addEventListener('click', () => { if (window.startAmbient) window.startAmbient(); }, { once: true });
+        if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+    </script>
+</body>
+
+</html>

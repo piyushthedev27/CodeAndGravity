@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rainbow Cascade</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="c"></canvas>
+    <script src="../ambient.js"></script>
+    <script src="../bg.js"></script>
+    <script>
+        // ═══════════════════════════════════════════════════════════════
+        //  08 — RAINBOW CASCADE  (balls bouncing down zigzag shelves)
+        //  1080 × 1920 | 60 FPS | Auto-Loop
+        // ═══════════════════════════════════════════════════════════════
+        const W = 1080, H = 1920;
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        canvas.width = W * DPR; canvas.height = H * DPR;
+        canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+        ctx.scale(DPR, DPR);
+        const CX = W / 2, CY = H / 2;
+
+        const GRAVITY = 0.45;
+        const RESTITUTION = 0.65;
+        const BALL_R = 22;
+        const POOL_Y = H - 180;
+        const POOL_H = 140;
+
+        // Zigzag shelves — alternating left-heavy and right-heavy platforms
+        const SHELVES = [];
+        const SHELF_ROWS = 9;
+        for (let i = 0; i < SHELF_ROWS; i++) {
+            const y = 280 + i * 160;
+            const leftSide = i % 2 === 0;
+            const x1 = leftSide ? 60 : W * 0.45;
+            const x2 = leftSide ? W * 0.55 : W - 60;
+            SHELVES.push({ x1, y, x2, tilt: leftSide ? 0.06 : -0.06 });
+        }
+
+        function playBounce(freq) {
+            const actx = window.getAudioCtx && window.getAudioCtx();
+            if (!actx) return;
+            try {
+                const o = actx.ctx.createOscillator(), g = actx.ctx.createGain();
+                o.connect(g); g.connect(actx.destination);
+                o.type = 'sine'; o.frequency.value = freq;
+                g.gain.setValueAtTime(0.2, actx.ctx.currentTime);
+                g.gain.exponentialRampToValueAtTime(0.0001, actx.ctx.currentTime + 0.12);
+                o.start(); o.stop(actx.ctx.currentTime + 0.15);
+            } catch (e) { }
+        }
+
+        function hsl(h, s, l, a = 1) { return `hsla(${h % 360},${s}%,${l}%,${a})`; }
+
+        let balls = [], hueOffset = 0, phaseTimer = 0, phase = 'FILL';
+        let spawnTimer = 0;
+
+        function spawnBall() {
+            const hue = (hueOffset + balls.length * 13) % 360;
+            hueOffset++;
+            return {
+                x: W * 0.3 + Math.random() * W * 0.4,
+                y: -BALL_R - Math.random() * 200,
+                vx: (Math.random() - 0.5) * 4,
+                vy: 2 + Math.random() * 3,
+                hue, r: BALL_R,
+                trail: [],
+                inPool: false
+            };
+        }
+
+        function resetSim() {
+            balls = [];
+            hueOffset = Math.random() * 360;
+            phaseTimer = 0;
+            phase = 'FILL';
+        }
+        resetSim();
+
+        function shelfCollision(b, shelf) {
+            const { x1, y, x2, tilt } = shelf;
+            const nx = -(Math.sin(tilt));
+            const ny = -(Math.cos(tilt));  // normal pointing up
+
+            // Shelf line: parametric
+            const lx = x2 - x1, ly = (x2 - x1) * Math.tan(tilt);
+            const len = Math.sqrt(lx * lx + ly * ly);
+            const lnx = lx / len, lny = ly / len;
+
+            // Closest point on shelf to ball
+            const bx = b.x - x1, by = b.y - y;
+            let t = (bx * lnx + by * lny) / len;
+            t = Math.max(0, Math.min(1, t));
+            const cx = x1 + t * lx;
+            const cy = y + t * ly;
+
+            const dx = b.x - cx, dy = b.y - cy;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < b.r && dy < 0 && b.vy > 0) {
+                // Push out
+                b.y = cy - b.r;
+                // Reflect velocity
+                const dot = b.vx * nx + b.vy * ny;
+                b.vx -= 2 * dot * nx * RESTITUTION;
+                b.vy -= 2 * dot * ny * RESTITUTION;
+                // Add shelf-direction push
+                const speed = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
+                b.vx += lnx * speed * 0.3;
+                b.vx *= 0.95;
+                playBounce(200 + b.hue);
+                return true;
+            }
+            return false;
+        }
+
+        function update() {
+            phaseTimer++;
+            spawnTimer++;
+
+            // Spawn balls during FILL phase
+            if (phase === 'FILL' && spawnTimer % 18 === 0 && balls.length < 40) {
+                balls.push(spawnBall());
+            }
+
+            for (let i = balls.length - 1; i >= 0; i--) {
+                const b = balls[i];
+                if (b.inPool) continue;
+
+                b.vy += GRAVITY;
+                b.vx *= 0.998;
+                b.x += b.vx; b.y += b.vy;
+
+                // Wall bounce
+                if (b.x - b.r < 0) { b.x = b.r; b.vx = Math.abs(b.vx) * RESTITUTION; playBounce(300); }
+                if (b.x + b.r > W) { b.x = W - b.r; b.vx = -Math.abs(b.vx) * RESTITUTION; playBounce(300); }
+
+                // Shelf collisions
+                for (const s of SHELVES) shelfCollision(b, s);
+
+                // Pool collection
+                if (b.y + b.r > POOL_Y) {
+                    b.y = POOL_Y - b.r;
+                    b.vy = 0; b.vx *= 0.5;
+                    if (Math.abs(b.vy) < 1) b.inPool = true;
+                }
+
+                b.trail.push({ x: b.x, y: b.y });
+                if (b.trail.length > 14) b.trail.shift();
+            }
+
+            const poolBalls = balls.filter(b => b.inPool);
+            if (phase === 'FILL' && poolBalls.length >= 25) {
+                phase = 'SHOW'; phaseTimer = 0;
+            }
+            if (phase === 'SHOW' && phaseTimer > 180) {
+                phase = 'BURST'; phaseTimer = 0;
+                // Launch all pool balls upward
+                for (const b of balls) {
+                    if (b.inPool) {
+                        b.inPool = false;
+                        b.vy = -(18 + Math.random() * 14);
+                        b.vx = (Math.random() - 0.5) * 16;
+                    }
+                }
+            }
+            if (phase === 'BURST' && phaseTimer > 220) resetSim();
+        }
+
+        function drawShelf(s) {
+            const lx = s.x2 - s.x1, ly = lx * Math.tan(s.tilt);
+            ctx.save();
+            ctx.strokeStyle = '#00e8ff'; ctx.lineWidth = 8;
+            ctx.shadowColor = '#00e8ff'; ctx.shadowBlur = 20;
+            ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(s.x1, s.y); ctx.lineTo(s.x2, s.y + ly); ctx.stroke();
+            ctx.restore();
+        }
+
+        function render() {
+            ctx.clearRect(0, 0, W, H);
+            if (window.Backgrounds && window.Backgrounds.deep_space) {
+                window.Backgrounds.deep_space.draw(ctx, W, H, performance.now());
+            } else {
+                ctx.fillStyle = '#02030a'; ctx.fillRect(0, 0, W, H);
+            }
+
+            // Pool
+            ctx.save();
+            const pg = ctx.createLinearGradient(0, POOL_Y, 0, POOL_Y + POOL_H);
+            pg.addColorStop(0, 'rgba(0, 200, 255, 0.15)');
+            pg.addColorStop(1, 'rgba(0, 100, 200, 0.05)');
+            ctx.fillStyle = pg;
+            ctx.fillRect(0, POOL_Y, W, POOL_H);
+            ctx.strokeStyle = '#00e8ff'; ctx.lineWidth = 4;
+            ctx.shadowColor = '#00e8ff'; ctx.shadowBlur = 24;
+            ctx.beginPath(); ctx.moveTo(0, POOL_Y); ctx.lineTo(W, POOL_Y); ctx.stroke();
+            ctx.restore();
+
+            for (const s of SHELVES) drawShelf(s);
+
+            for (const b of balls) {
+                for (let i = 1; i < b.trail.length; i++) {
+                    ctx.beginPath();
+                    ctx.arc(b.trail[i].x, b.trail[i].y, Math.max(1, b.r * (i / b.trail.length) * 0.55), 0, Math.PI * 2);
+                    ctx.fillStyle = hsl(b.hue, 100, 65, (i / b.trail.length) * 0.45);
+                    ctx.fill();
+                }
+                ctx.save();
+                const glow = ctx.createRadialGradient(b.x, b.y, b.r * 0.1, b.x, b.y, b.r * 2.2);
+                glow.addColorStop(0, hsl(b.hue, 100, 70, 0.6));
+                glow.addColorStop(1, hsl(b.hue, 100, 50, 0));
+                ctx.beginPath(); ctx.arc(b.x, b.y, b.r * 2.2, 0, Math.PI * 2);
+                ctx.fillStyle = glow; ctx.fill(); ctx.restore();
+                ctx.save();
+                const body = ctx.createRadialGradient(b.x - b.r * 0.3, b.y - b.r * 0.3, b.r * 0.05, b.x, b.y, b.r);
+                body.addColorStop(0, hsl(b.hue, 50, 95));
+                body.addColorStop(0.4, hsl(b.hue, 100, 65));
+                body.addColorStop(1, hsl(b.hue, 100, 28));
+                ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                ctx.fillStyle = body; ctx.shadowColor = hsl(b.hue, 100, 60); ctx.shadowBlur = 18;
+                ctx.fill(); ctx.restore();
+            }
+
+            ctx.save(); ctx.textAlign = 'center';
+            ctx.font = 'bold 62px monospace'; ctx.fillStyle = '#cceeff';
+            ctx.shadowColor = '#00f5ff'; ctx.shadowBlur = 40;
+            ctx.fillText('RAINBOW CASCADE', CX, H * 0.91);
+            ctx.font = 'bold 38px monospace'; ctx.fillStyle = 'rgba(180,220,255,0.55)';
+            ctx.fillText('Falling Into Color 🌈', CX, H * 0.95);
+            ctx.restore();
+        }
+
+        function loop() { update(); render(); requestAnimationFrame(loop); }
+        requestAnimationFrame(loop);
+
+        document.addEventListener('click', () => { if (window.startAmbient) window.startAmbient(); }, { once: true });
+        if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring Galaxy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="c"></canvas>
+    <script src="../ambient.js"></script>
+    <script src="../bg.js"></script>
+    <script>
+        // ═══════════════════════════════════════════════════════════════
+        //  07 — SPRING GALAXY  (elastic orbital balls)
+        //  1080 × 1920 | 60 FPS | Auto-Loop
+        // ═══════════════════════════════════════════════════════════════
+        const W = 1080, H = 1920;
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        canvas.width = W * DPR; canvas.height = H * DPR;
+        canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+        ctx.scale(DPR, DPR);
+        const CX = W / 2, CY = H / 2;
+
+        const RINGS = [
+            { n: 6, r: 160, k: 0.025, hue: 10 },
+            { n: 10, r: 310, k: 0.022, hue: 80 },
+            { n: 14, r: 460, k: 0.018, hue: 180 },
+            { n: 18, r: 600, k: 0.015, hue: 260 },
+        ];
+        const GRAVITY = 0.09;
+        const DAMPING = 0.985;
+
+        function playSpring(hue) {
+            const actx = window.getAudioCtx && window.getAudioCtx();
+            if (!actx) return;
+            try {
+                const o = actx.ctx.createOscillator(), g = actx.ctx.createGain();
+                o.connect(g); g.connect(actx.destination);
+                o.type = 'triangle';
+                o.frequency.setValueAtTime(200 + (hue / 360) * 500, actx.ctx.currentTime);
+                g.gain.setValueAtTime(0.12, actx.ctx.currentTime);
+                g.gain.exponentialRampToValueAtTime(0.0001, actx.ctx.currentTime + 0.2);
+                o.start(); o.stop(actx.ctx.currentTime + 0.22);
+            } catch (e) { }
+        }
+
+        function hsl(h, s, l, a = 1) { return `hsla(${h % 360},${s}%,${l}%,${a})`; }
+
+        let balls = [], phaseTimer = 0, phase = 'RUN', waveT = 0;
+
+        function makeBalls() {
+            balls = [];
+            for (const ring of RINGS) {
+                for (let i = 0; i < ring.n; i++) {
+                    const angle = (i / ring.n) * Math.PI * 2;
+                    const hue = ring.hue + (i / ring.n) * 40;
+                    balls.push({
+                        x: CX + Math.cos(angle) * ring.r,
+                        y: CY + Math.sin(angle) * ring.r,
+                        vx: 0, vy: 0,
+                        restX: CX + Math.cos(angle) * ring.r,
+                        restY: CY + Math.sin(angle) * ring.r,
+                        k: ring.k,
+                        hue, r: 24 - RINGS.indexOf(ring) * 3,
+                        ring: RINGS.indexOf(ring),
+                        idx: i,
+                        n: ring.n,
+                        trail: [],
+                        phase: (i / ring.n) * Math.PI * 2,
+                    });
+                }
+            }
+        }
+        makeBalls();
+
+        let perturbTimer = 0;
+
+        function update() {
+            phaseTimer++; waveT += 0.02; perturbTimer++;
+
+            // Every 120 frames, send a wave pulse through each ring
+            if (perturbTimer % 120 === 0) {
+                const ringIdx = Math.floor(perturbTimer / 120) % RINGS.length;
+                for (const b of balls) {
+                    if (b.ring === ringIdx) {
+                        const angle = Math.atan2(b.y - CY, b.x - CX);
+                        b.vx += Math.cos(angle) * (Math.random() > 0.5 ? 18 : -18);
+                        b.vy += Math.sin(angle) * (Math.random() > 0.5 ? 18 : -18);
+                        playSpring(b.hue);
+                    }
+                }
+            }
+
+            for (const b of balls) {
+                // Spring back toward rest position
+                const dRX = b.restX - b.x, dRY = b.restY - b.y;
+                b.vx += dRX * b.k;
+                b.vy += dRY * b.k;
+
+                // Neighbour spring connection
+                const ringBalls = balls.filter(o => o.ring === b.ring);
+                const nextB = ringBalls[(b.idx + 1) % b.n];
+                const prevB = ringBalls[(b.idx - 1 + b.n) % b.n];
+                for (const nb of [nextB, prevB]) {
+                    if (!nb) continue;
+                    const ddx = nb.x - b.x, ddy = nb.y - b.y;
+                    const dd = Math.sqrt(ddx * ddx + ddy * ddy) || 1;
+                    const rest = RINGS[b.ring].r * 2 * Math.sin(Math.PI / b.n);
+                    const stretch = dd - rest;
+                    b.vx += (ddx / dd) * stretch * 0.006;
+                    b.vy += (ddy / dd) * stretch * 0.006;
+                }
+
+                // Gentle wave perturbation
+                b.vx += Math.cos(waveT + b.phase) * 0.04;
+                b.vy += Math.sin(waveT + b.phase * 1.3) * 0.04;
+
+                b.vx *= DAMPING; b.vy *= DAMPING;
+                b.x += b.vx; b.y += b.vy;
+
+                b.trail.push({ x: b.x, y: b.y });
+                if (b.trail.length > 16) b.trail.shift();
+            }
+
+            if (phaseTimer > 600) { phase = 'FADE'; }
+            if (phase === 'FADE' && phaseTimer > 660) {
+                makeBalls(); phaseTimer = 0; perturbTimer = 0; phase = 'RUN';
+                // Shift all hues
+                for (const b of balls) b.hue = (b.hue + 60) % 360;
+            }
+        }
+
+        function render() {
+            ctx.clearRect(0, 0, W, H);
+            if (window.Backgrounds && window.Backgrounds.deep_space) {
+                window.Backgrounds.deep_space.draw(ctx, W, H, performance.now());
+            } else {
+                ctx.fillStyle = '#02030a'; ctx.fillRect(0, 0, W, H);
+            }
+
+            const fa = phase === 'FADE' ? Math.max(0, 1 - (phaseTimer - 600) / 60) : 1;
+            ctx.save(); ctx.globalAlpha = fa;
+
+            // Draw spring lines between neighbors
+            for (const b of balls) {
+                const ringBalls = balls.filter(o => o.ring === b.ring);
+                const nextB = ringBalls[(b.idx + 1) % b.n];
+                if (!nextB) continue;
+                ctx.save();
+                ctx.strokeStyle = hsl(b.hue, 100, 65, 0.18);
+                ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(nextB.x, nextB.y);
+                ctx.stroke(); ctx.restore();
+            }
+
+            // Center glow
+            const cg = ctx.createRadialGradient(CX, CY, 5, CX, CY, 120);
+            cg.addColorStop(0, `hsla(${(waveT * 30) % 360}, 100%, 80%, 0.9)`);
+            cg.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.beginPath(); ctx.arc(CX, CY, 120, 0, Math.PI * 2);
+            ctx.fillStyle = cg; ctx.fill();
+            ctx.beginPath(); ctx.arc(CX, CY, 18, 0, Math.PI * 2);
+            ctx.fillStyle = `hsl(${(waveT * 30) % 360}, 100%, 90%)`; ctx.fill();
+
+            for (const b of balls) {
+                // Trail
+                for (let i = 1; i < b.trail.length; i++) {
+                    ctx.beginPath();
+                    ctx.arc(b.trail[i].x, b.trail[i].y, Math.max(1, b.r * (i / b.trail.length) * 0.5), 0, Math.PI * 2);
+                    ctx.fillStyle = hsl(b.hue, 100, 65, (i / b.trail.length) * 0.4);
+                    ctx.fill();
+                }
+                // Glow
+                ctx.save();
+                const glow = ctx.createRadialGradient(b.x, b.y, b.r * 0.1, b.x, b.y, b.r * 2.2);
+                glow.addColorStop(0, hsl(b.hue, 100, 75, 0.7));
+                glow.addColorStop(1, hsl(b.hue, 100, 50, 0));
+                ctx.beginPath(); ctx.arc(b.x, b.y, b.r * 2.2, 0, Math.PI * 2);
+                ctx.fillStyle = glow; ctx.fill(); ctx.restore();
+                // Body
+                ctx.save();
+                const body = ctx.createRadialGradient(b.x - b.r * 0.3, b.y - b.r * 0.3, b.r * 0.05, b.x, b.y, b.r);
+                body.addColorStop(0, hsl(b.hue, 50, 95));
+                body.addColorStop(0.4, hsl(b.hue, 100, 65));
+                body.addColorStop(1, hsl(b.hue, 100, 28));
+                ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                ctx.fillStyle = body; ctx.shadowColor = hsl(b.hue, 100, 60); ctx.shadowBlur = 16;
+                ctx.fill(); ctx.restore();
+            }
+
+            ctx.save(); ctx.textAlign = 'center';
+            ctx.font = 'bold 62px monospace'; ctx.fillStyle = '#cceeff';
+            ctx.shadowColor = '#00f5ff'; ctx.shadowBlur = 40;
+            ctx.fillText('SPRING GALAXY', CX, H * 0.91);
+            ctx.font = 'bold 38px monospace'; ctx.fillStyle = 'rgba(180,220,255,0.55)';
+            ctx.fillText('Orbital Resonance 🌐', CX, H * 0.95);
+            ctx.restore(); ctx.restore();
+        }
+
+        function loop() { update(); render(); requestAnimationFrame(loop); }
+        requestAnimationFrame(loop);
+
+        document.addEventListener('click', () => { if (window.startAmbient) window.startAmbient(); }, { once: true });
+        if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+    </script>
+</body>
+
+</html>

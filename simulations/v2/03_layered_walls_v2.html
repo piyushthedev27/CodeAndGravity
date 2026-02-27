@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layered Walls v2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="c"></canvas>
+    <script src="../ambient.js"></script>
+    <script src="../bg.js"></script>
+    <script src="../hud.js"></script>
+    <script>
+        // 03 — LAYERED WALLS BREAK  v2 — MOLTEN IRON
+        const W = 1080, H = 1920, DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        canvas.width = W * DPR; canvas.height = H * DPR;
+        canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+        ctx.scale(DPR, DPR);
+        const CX = W / 2, CY = H / 2;
+
+        const SIM_DURATION = 60, GRAVITY = 0.35, RESTITUTION = 0.88, MIN_SPEED = 9, BALL_R = 42;
+        const NUM_WALLS = 10, WALL_GAP = 36, WALL_HP = 3;
+
+        let ball, walls, embers, frameCount, simDone, startTime, heatPulse;
+
+        function makeEmbers(n = 60) {
+            const arr = [];
+            for (let i = 0; i < n; i++) arr.push({
+                x: Math.random() * W, y: H * 0.5 + Math.random() * H * 0.5,
+                vx: (Math.random() - 0.5) * 1.5, vy: -(0.5 + Math.random() * 2),
+                r: 1 + Math.random() * 3, life: Math.random(), hue: 10 + Math.random() * 30
+            });
+            return arr;
+        }
+
+        function buildWalls() {
+            const ws = [];
+            const totalH = NUM_WALLS * 45;
+            const startY = CY - totalH / 2 + 150;
+            for (let i = 0; i < NUM_WALLS; i++) ws.push({
+                y: startY + i * 45, gapX: 40 + Math.random() * (W - 160), gapW: 90,
+                hp: WALL_HP, maxHp: WALL_HP, broken: false, shakeT: 0, crackAlpha: 0
+            });
+            return ws;
+        }
+
+        function resetSim() {
+            simDone = false; startTime = performance.now(); frameCount = 0; heatPulse = 0;
+            embers = makeEmbers(60); walls = buildWalls();
+            ball = { x: CX, y: 150, vx: (Math.random() - 0.5) * 12, vy: 6, heat: 0 };
+        }
+        resetSim();
+
+        function playImpact(intensity) {
+            const ac = window.getAudioCtx && window.getAudioCtx();
+            if (!ac) return;
+            try {
+                const o = ac.ctx.createOscillator(), g = ac.ctx.createGain();
+                o.connect(g); g.connect(ac.destination);
+                o.type = 'sawtooth'; o.frequency.value = 60 + intensity * 80;
+                g.gain.setValueAtTime(0.4, ac.ctx.currentTime);
+                g.gain.exponentialRampToValueAtTime(0.001, ac.ctx.currentTime + 0.2);
+                o.start(); o.stop(ac.ctx.currentTime + 0.22);
+            } catch (e) { }
+        }
+
+        function drawMoltenBall(x, y, r, heat) {
+            ctx.save();
+            const glow = ctx.createRadialGradient(x, y, r * 0.3, x, y, r * (1.8 + heat));
+            glow.addColorStop(0, `hsla(${30 - heat * 20},100%,60%,${0.4 + heat * 0.3})`);
+            glow.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.beginPath(); ctx.arc(x, y, r * (1.8 + heat), 0, Math.PI * 2);
+            ctx.fillStyle = glow; ctx.fill();
+
+            const body = ctx.createRadialGradient(x - r * 0.2, y - r * 0.2, r * 0.05, x, y, r);
+            body.addColorStop(0, `hsl(${20 + heat * 15},40%,25%)`);
+            body.addColorStop(1, '#0a0603');
+            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+            ctx.fillStyle = body; ctx.fill();
+
+            for (let i = 0; i < 6; i++) {
+                const a = (i / 6) * Math.PI * 2 + heatPulse * 0.01;
+                ctx.strokeStyle = `hsl(25,100%,${50 + heat * 40}%)`;
+                ctx.lineWidth = 2 + heat * 3;
+                ctx.beginPath(); ctx.moveTo(x, y);
+                ctx.lineTo(x + Math.cos(a) * r * 0.8, y + Math.sin(a) * r * 0.8);
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        function update() {
+            frameCount++; heatPulse++;
+            const elapsed = (performance.now() - startTime) / 1000;
+            if (simDone) return;
+            ball.vy += GRAVITY; ball.x += ball.vx; ball.y += ball.vy;
+            window.enforceMinSpeed(ball, MIN_SPEED);
+
+            for (const w of walls) {
+                if (w.broken) continue;
+                if (Math.abs(ball.y - w.y) < BALL_R + 5) {
+                    if (ball.x < w.gapX || ball.x > w.gapX + w.gapW) {
+                        w.hp--; w.shakeT = 6; w.crackAlpha = 1;
+                        ball.vy = -Math.abs(ball.vy) * RESTITUTION;
+                        ball.heat = Math.min(1, ball.heat + 0.15);
+                        playImpact(w.hp / w.maxHp);
+                        if (w.hp <= 0) w.broken = true;
+                    }
+                }
+            }
+            if (ball.x < BALL_R || ball.x > W - BALL_R) ball.vx *= -1;
+            if (ball.y < BALL_R || ball.y > H - BALL_R) ball.vy *= -1;
+
+            // Recorder controls stop
+        }
+
+        function render() {
+            const elapsed = (performance.now() - startTime) / 1000;
+            ctx.fillStyle = '#050200'; ctx.fillRect(0, 0, W, H);
+            for (const e of embers) {
+                e.y += e.vy; if (e.y < 0) e.y = H;
+                ctx.fillStyle = `hsla(${e.hue},100%,60%,${e.life})`;
+                ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2); ctx.fill();
+            }
+            for (const w of walls) {
+                if (w.broken) continue;
+                ctx.fillStyle = `hsl(20,60%,${15 + (w.hp / WALL_HP) * 20}%)`;
+                ctx.fillRect(0, w.y - 4, w.gapX, 8);
+                ctx.fillRect(w.gapX + w.gapW, w.y - 4, W - w.gapX - w.gapW, 8);
+            }
+            drawMoltenBall(ball.x, ball.y, BALL_R, ball.heat);
+
+            if (window.hudDraw) window.hudDraw(ctx, W, H);
+        }
+
+        function loop() { update(); render(); requestAnimationFrame(loop); }
+        loop();
+        if (window.HUD) window.HUD.init('03', 'Layered Walls');
+        if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+    </script>
+</body>
+
+</html>

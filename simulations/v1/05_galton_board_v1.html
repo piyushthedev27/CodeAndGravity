@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galton Board Chaos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="c"></canvas>
+    <script src="../ambient.js"></script>
+    <script src="../bg.js"></script>
+    <script>
+        // ═══════════════════════════════════════════════════════════════
+        //  05 — GALTON BOARD (PEG BOARD)
+        //  1080 × 1920 | 60 FPS | Statistical Distribution
+        // ═══════════════════════════════════════════════════════════════
+        const W = 1080, H = 1920;
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d', { alpha: false });
+        canvas.width = W * DPR; canvas.height = H * DPR;
+        canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+        ctx.scale(DPR, DPR);
+
+        // Physics Constants
+        const GRAVITY = 0.25;
+        const FRICTION = 0.99;
+        const BOUNCE = 0.7;
+        const BALL_RADIUS = 10;
+        const PEG_RADIUS = 6;
+        const ROWS = 16;
+        const PEG_SPACING_X = 60;
+        const PEG_SPACING_Y = 70;
+        const BUCKET_COUNT = ROWS + 1;
+
+        class Ball {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = W / 2 + (Math.random() - 0.5) * 5;
+                this.y = 50;
+                this.vx = (Math.random() - 0.5) * 2;
+                this.vy = 0;
+                this.active = true;
+                this.color = `hsl(${180 + Math.random() * 60}, 100%, 65%)`;
+            }
+            update() {
+                if (!this.active) return;
+                this.vy += GRAVITY;
+                this.vx *= FRICTION;
+                this.vy *= FRICTION;
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // Peg Collisions
+                pegs.forEach(peg => {
+                    const dx = this.x - peg.x;
+                    const dy = this.y - peg.y;
+                    const distSq = dx * dx + dy * dy;
+                    const minDist = BALL_RADIUS + PEG_RADIUS;
+                    if (distSq < minDist * minDist) {
+                        const dist = Math.sqrt(distSq);
+                        const nx = dx / dist;
+                        const ny = dy / dist;
+
+                        // Move ball out of peg
+                        this.x = peg.x + nx * minDist;
+                        this.y = peg.y + ny * minDist;
+
+                        // Reflect velocity
+                        const dot = this.vx * nx + this.vy * ny;
+                        this.vx = (this.vx - 2 * dot * nx) * BOUNCE;
+                        this.vy = (this.vy - 2 * dot * ny) * BOUNCE;
+
+                        // Peg tick sound
+                        if (window.getAudioCtx) {
+                            const actx = window.getAudioCtx();
+                            const o = actx.ctx.createOscillator(), g = actx.ctx.createGain();
+                            o.connect(g); g.connect(actx.destination);
+                            o.type = 'triangle';
+                            o.frequency.setValueAtTime(800 + Math.random() * 400, actx.ctx.currentTime);
+                            g.gain.setValueAtTime(0.15, actx.ctx.currentTime);
+                            g.gain.exponentialRampToValueAtTime(0.0001, actx.ctx.currentTime + 0.04);
+                            o.start(); o.stop(actx.ctx.currentTime + 0.05);
+                        }
+
+                        // Add slight randomness to break symmetry
+                        this.vx += (Math.random() - 0.5) * 0.5;
+                    }
+                });
+
+                // Bottom Collisions / Buckets
+                if (this.y > H - 350) {
+                    const bucketWidth = (W - 200) / BUCKET_COUNT;
+                    const bucketIdx = Math.floor((this.x - 100) / bucketWidth);
+                    if (bucketIdx >= 0 && bucketIdx < BUCKET_COUNT) {
+                        buckets[bucketIdx]++;
+                        this.active = false;
+                        setTimeout(() => this.reset(), 500);
+                    } else if (this.y > H) {
+                        this.reset();
+                    }
+                }
+
+                // Side walls
+                if (this.x < 50 || this.x > W - 50) {
+                    this.vx *= -BOUNCE;
+                    this.x = this.x < 50 ? 51 : W - 51;
+                }
+            }
+            draw() {
+                if (!this.active) return;
+                ctx.fillStyle = this.color;
+                ctx.shadowColor = this.color;
+                ctx.shadowBlur = 15;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, BALL_RADIUS, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+        }
+
+        const balls = Array.from({ length: 15 }, () => new Ball());
+        const pegs = [];
+        const buckets = new Array(BUCKET_COUNT).fill(0);
+
+        // Generate triangular peg grid
+        for (let r = 0; r < ROWS; r++) {
+            const rowY = 300 + r * PEG_SPACING_Y;
+            const rowWidth = r * PEG_SPACING_X;
+            const startX = (W - rowWidth) / 2;
+            for (let c = 0; c <= r; c++) {
+                pegs.push({ x: startX + c * PEG_SPACING_X, y: rowY });
+            }
+        }
+
+        function update() {
+            balls.forEach(b => b.update());
+        }
+
+        function render() {
+            if (window.Backgrounds && window.Backgrounds.chaos_cloud) {
+                window.Backgrounds.chaos_cloud.draw(ctx, W, H, performance.now());
+            } else {
+                ctx.fillStyle = '#05060f';
+                ctx.fillRect(0, 0, W, H);
+            }
+
+            // Draw Pegs
+            ctx.fillStyle = '#1e2235';
+            pegs.forEach(peg => {
+                ctx.beginPath();
+                ctx.arc(peg.x, peg.y, PEG_RADIUS, 0, Math.PI * 2);
+                ctx.fill();
+                // Little glow for pegs
+                ctx.strokeStyle = 'rgba(0, 232, 255, 0.2)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+            });
+
+            // Draw Buckets (Bell Curve)
+            const bucketWidth = (W - 200) / BUCKET_COUNT;
+            const maxCount = Math.max(...buckets, 1);
+            buckets.forEach((count, i) => {
+                const x = 100 + i * bucketWidth;
+                const h = (count / maxCount) * 300;
+
+                ctx.fillStyle = `hsla(${200 + (i / BUCKET_COUNT) * 60}, 100%, 50%, 0.3)`;
+                ctx.fillRect(x + 2, H - 50 - h, bucketWidth - 4, h);
+
+                ctx.strokeStyle = `hsla(${200 + (i / BUCKET_COUNT) * 60}, 100%, 60%, 0.8)`;
+                ctx.lineWidth = 2;
+                ctx.strokeRect(x + 2, H - 50 - h, bucketWidth - 4, h);
+            });
+
+            balls.forEach(b => b.draw());
+
+            // UI
+            ctx.textAlign = 'center';
+            ctx.font = 'bold 70px monospace';
+            ctx.fillStyle = '#fff';
+            ctx.shadowColor = '#00e8ff';
+            ctx.shadowBlur = 20;
+            ctx.fillText(" GALTON BOARD ", W / 2, H * 0.95);
+            ctx.shadowBlur = 0;
+
+            ctx.font = '30px monospace';
+            ctx.fillStyle = 'rgba(255,255,255,0.5)';
+            ctx.fillText("RANDOMNESS → ORDER", W / 2, 150);
+        }
+
+        function loop() {
+            update();
+            render();
+            requestAnimationFrame(loop);
+        }
+        loop();
+
+        if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+    </script>
+</body>
+
+</html>
