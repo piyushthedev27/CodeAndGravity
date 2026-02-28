@@ -1,397 +1,162 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pinball Machine</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background: #F0F4FF;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100vw;
-            height: 100vh;
-            overflow: hidden;
-            font-family: 'Courier New', Courier, monospace;
-        }
-
-        canvas {
-            display: block;
-            max-width: 100vw;
-            max-height: 100vh;
-            object-fit: contain;
-            transition: transform 0.4s ease;
-        }
-
-        body.rotated canvas {
-            transform: rotate(90deg);
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #F0F4FF; display: flex; justify-content: center; align-items: center; width: 100vw; height: 100vh; overflow: hidden; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+        canvas { display: block; max-width: 100vw; max-height: 100vh; object-fit: contain; }
+        body.rotated canvas { transform: rotate(90deg); }
     </style>
 </head>
-
 <body>
     <canvas id="c"></canvas>
-
-    <!-- EXTERNAL SCRIPTS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="../ambient.js"></script>
     <script src="../bg.js"></script>
     <script src="../hud.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
-
     <script>
-        // == CANVAS & SETUP ==
-        const W = 1080;
-        const H = 1920;
+        const W = 1080, H = 1920;
         const DPR = Math.min(window.devicePixelRatio || 1, 2);
         const canvas = document.getElementById('c');
         const ctx = canvas.getContext('2d');
-        canvas.width = W * DPR;
-        canvas.height = H * DPR;
-        canvas.style.width = W + 'px';
-        canvas.style.height = H + 'px';
+        canvas.width = W * DPR; canvas.height = H * DPR;
+        canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
         ctx.scale(DPR, DPR);
 
-        // == STYLE SELECTOR ==
-        const VERSION = 'v2';
-
-        const STYLE = {
-            v1: { strokeW: 5, shadowX: 8, shadowY: 8, shadowOpacity: 1.0, shadowColor: '#1A1A2E', strokeColor: '#1A1A2E' },
-            v2: { strokeW: 2, shadowX: 4, shadowY: 4, shadowOpacity: 0.15, shadowColor: '#000', strokeColor: '#0D0D0D' },
-            v3: { strokeW: 3, shadowX: 6, shadowY: 4, shadowOpacity: 0.18, shadowColor: '#3D2B1F', strokeColor: '#3D2B1F' },
-            v4: { strokeW: 7, shadowX: 10, shadowY: 10, shadowOpacity: 1.0, shadowColor: '#000000', strokeColor: '#000000' },
-        }[VERSION];
-
-        // == COLOR VARIABLES ==
-        const color1 = "#FF006E";
-        const color2 = "#3A86FF";
-        const color3 = "#FFBE0B";
-        const bgColor = "#F0F4FF";
-
-        // == MATTER.JS SETUP ==
-        const Engine = Matter.Engine,
-            Render = Matter.Render,
-            Runner = Matter.Runner,
-            Bodies = Matter.Bodies,
-            Composite = Matter.Composite,
-            Body = Matter.Body,
-            Vector = Matter.Vector;
-
+        const color1 = "#FF006E", color2 = "#3A86FF", color3 = "#FFBE0B", bgColor = "#F0F4FF";
+        const Engine = Matter.Engine, Bodies = Matter.Bodies, Composite = Matter.Composite, Body = Matter.Body, Vector = Matter.Vector;
         const engine = Engine.create();
+        window.score = 0;
+        let lf,rf,bmps=[];
 
-        // == SHAPE DRAWING FUNCTIONS ==
         function drawFlatRect(x, y, w, h, col) {
-            if (STYLE.shadowOpacity > 0) {
-                ctx.fillStyle = `rgba(0,0,0,${STYLE.shadowOpacity})`;
-                ctx.fillRect(x + STYLE.shadowX, y + STYLE.shadowY, w, h);
-            }
-            ctx.fillStyle = col;
-            ctx.fillRect(x, y, w, h);
-            if (STYLE.strokeW > 0) {
-                ctx.strokeStyle = STYLE.strokeColor;
-                ctx.lineWidth = STYLE.strokeW;
-                ctx.strokeRect(x, y, w, h);
-            }
+            ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.fillRect(x+4, y+4, w, h);
+            ctx.fillStyle = col; ctx.fillRect(x, y, w, h);
+            ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.strokeRect(x, y, w, h);
+        }
+        function drawPoly(b, col) {
+            ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.beginPath(); ctx.moveTo(b.vertices[0].x+4, b.vertices[0].y+4);
+            for(let j=1;j<b.vertices.length;j++) ctx.lineTo(b.vertices[j].x+4, b.vertices[j].y+4); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(b.vertices[0].x, b.vertices[0].y);
+            for(let j=1;j<b.vertices.length;j++) ctx.lineTo(b.vertices[j].x, b.vertices[j].y); ctx.closePath(); ctx.fill();
+            ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.stroke();
         }
         function drawFlatCircle(x, y, r, col) {
-            if (STYLE.shadowOpacity > 0) {
-                ctx.fillStyle = `rgba(0,0,0,${STYLE.shadowOpacity})`;
-                ctx.beginPath(); ctx.arc(x + STYLE.shadowX, y + STYLE.shadowY, r, 0, Math.PI * 2); ctx.fill();
-            }
-            ctx.fillStyle = col;
-            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-            if (STYLE.strokeW > 0) {
-                ctx.strokeStyle = STYLE.strokeColor;
-                ctx.lineWidth = STYLE.strokeW;
-                ctx.stroke();
-            }
+            ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.beginPath(); ctx.arc(x+4,y+4,r,0,Math.PI*2); ctx.fill();
+            ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
+            ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.stroke();
         }
-
-        // == BACKGROUND FUNCTION ==
         function drawRetroBg() {
-            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
-            ctx.strokeStyle = "rgba(0,0,0,0.08)";
-            ctx.lineWidth = 2;
-            for (let i = 0; i < 24; i++) {
-                let angle = (i / 24) * Math.PI * 2;
-                ctx.beginPath(); ctx.moveTo(W / 2, H / 2);
-                ctx.lineTo(W / 2 + Math.cos(angle) * W, H / 2 + Math.sin(angle) * W);
-                ctx.stroke();
-            }
+            ctx.fillStyle = bgColor; ctx.fillRect(0,0,W,H);
+            ctx.strokeStyle = "rgba(0,0,0,0.08)"; ctx.lineWidth = 2;
+            for(let i=0;i<24;i++){ let a=(i/24)*Math.PI*2; ctx.beginPath(); ctx.moveTo(W/2,H/2); ctx.lineTo(W/2+Math.cos(a)*W,H/2+Math.sin(a)*W); ctx.stroke(); }
+        }
+        function drawTitle() {
+            ctx.save();
+            ctx.font = "bold 80px 'Helvetica Neue', Helvetica, Arial, sans-serif";
+            ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.fillText("Pinball Machine", W/2+4, 100+4);
+            ctx.fillStyle = color1; ctx.fillText("Pinball Machine", W/2, 100);
+            ctx.restore();
+        }
+        function drawScore() {
+            ctx.save();
+            ctx.font = "bold 60px 'Helvetica Neue', Helvetica, Arial, sans-serif";
+            ctx.textAlign = "left"; ctx.textBaseline = "bottom";
+            let label = typeof window.getHudLabel!=='undefined' ? window.getHudLabel() : "SCORE";
+            let val = typeof window.score!=='undefined' ? window.score : 0;
+            let txt = label + ": " + val;
+            if(label==="LOAD"||label==="BRIDGE LOAD") txt += " KG";
+            ctx.fillStyle = color1; ctx.fillText(txt, 40, H - 40);
+            ctx.restore();
         }
 
-        // == SIMULATION GLOBALS ==
-        let components = [];
-        let flipperLeft, flipperRight;
-        let ball;
-        let score = 0;
-        let particles = [];
+        
 
-        function createParticles(x, y, col) {
-            for (let i = 0; i < 8; i++) {
-                particles.push({
-                    x: x, y: y,
-                    vx: (Math.random() - 0.5) * 12,
-                    vy: (Math.random() - 0.5) * 12,
-                    life: 1.0,
-                    size: 5 + Math.random() * 8,
-                    color: col
-                });
-            }
-        }
-
-        // == RENDER & LOOP STRUCTURE ==
         function renderScene() {
             drawRetroBg();
-
-            // Draw all Matter bodies
             let bodies = Composite.allBodies(engine.world);
-            bodies.forEach(b => {
-                if (b.label === 'Circle Body' && !b.plugin.isBumper) {
-                    // It's the ball or a particle
-                    drawFlatCircle(b.position.x, b.position.y, b.circleRadius, b.plugin.color || '#fff');
-                } else if (b.plugin.isBumper) {
-                    drawFlatCircle(b.position.x, b.position.y, b.circleRadius, b.plugin.color);
-                } else {
-                    // Rectangle bodies (walls, flippers, slants)
-                    ctx.save();
-                    ctx.translate(b.position.x, b.position.y);
-                    ctx.rotate(b.angle);
-                    let w = b.bounds.max.x - b.bounds.min.x;
-                    let h = b.bounds.max.y - b.bounds.min.y;
-                    // Adjust for rotation if needed, but for flippers we can just use the vertices
-                    ctx.restore();
+            for(let b of bodies) {
+                if(b.render && b.render.visible===false) continue;
+                let col = (b.plugin && b.plugin.color) ? b.plugin.color : color1;
+                if(b.circleRadius) drawFlatCircle(b.position.x, b.position.y, b.circleRadius, col);
+                else if(b.vertices && b.vertices.length>0) drawPoly(b, col);
+            }
+            let cons = Composite.allConstraints(engine.world);
+            for(let c of cons) {
+                if(c.render && c.render.visible===false) continue;
+                let bA=c.bodyA, bB=c.bodyB, pA=c.pointA, pB=c.pointB;
+                let sx=bA?bA.position.x+pA.x:pA.x, sy=bA?bA.position.y+pA.y:pA.y;
+                let ex=bB?bB.position.x+pB.x:pB.x, ey=bB?bB.position.y+pB.y:pB.y;
+                ctx.beginPath(); ctx.moveTo(sx,sy); ctx.lineTo(ex,ey); ctx.strokeStyle='#0D0D0D'; ctx.lineWidth=4; ctx.stroke();
+            }
+            drawTitle();
+            drawScore();
+            Engine.update(engine, 1000/60);
+        }
+        function loop() { renderScene(); requestAnimationFrame(loop); }
 
-                    // Better way: draw using vertices
-                    ctx.beginPath();
-                    ctx.moveTo(b.vertices[0].x, b.vertices[0].y);
-                    for (let j = 1; j < b.vertices.length; j++) ctx.lineTo(b.vertices[j].x, b.vertices[j].y);
-                    ctx.closePath();
-
-                    if (STYLE.shadowOpacity > 0) {
-                        ctx.save();
-                        ctx.shadowColor = `rgba(0,0,0,${STYLE.shadowOpacity})`;
-                        ctx.shadowBlur = 0;
-                        ctx.shadowOffsetX = STYLE.shadowX;
-                        ctx.shadowOffsetY = STYLE.shadowY;
-                        ctx.fillStyle = b.plugin.color || '#333';
-                        ctx.fill();
-                        ctx.restore();
-                    } else {
-                        ctx.fillStyle = b.plugin.color || '#333';
-                        ctx.fill();
-                    }
-
-                    if (STYLE.strokeW > 0) {
-                        ctx.strokeStyle = STYLE.strokeColor;
-                        ctx.lineWidth = STYLE.strokeW;
-                        ctx.stroke();
-                    }
+        function init() {
+            
+        engine.gravity.y=1.2; window.score=0;
+        let walls=[
+            Bodies.rectangle(W/2,H+25,W,50,{isStatic:true,plugin:{color:'#EAEAEA'}}),
+            Bodies.rectangle(-25,H/2,50,H,{isStatic:true,plugin:{color:'#222'}}),
+            Bodies.rectangle(W+25,H/2,50,H,{isStatic:true,plugin:{color:'#222'}}),
+            Bodies.rectangle(W/2,25,W,50,{isStatic:true,plugin:{color:'#222'}}),
+            Bodies.rectangle(W/2-280,H-160,380,30,{isStatic:true,angle:Math.PI/5,plugin:{color:'#222'}}),
+            Bodies.rectangle(W/2+280,H-160,380,30,{isStatic:true,angle:-Math.PI/5,plugin:{color:'#222'}})
+        ];
+        Composite.add(engine.world,walls);
+        lf=Bodies.rectangle(W/2-160,H-80,200,28,{plugin:{color:color2}});
+        rf=Bodies.rectangle(W/2+160,H-80,200,28,{plugin:{color:color1}});
+        Composite.add(engine.world,[lf,rf,
+            Matter.Constraint.create({pointA:{x:W/2-250,y:H-80},bodyB:lf,pointB:{x:-80,y:0},stiffness:1,render:{visible:false}}),
+            Matter.Constraint.create({pointA:{x:W/2+250,y:H-80},bodyB:rf,pointB:{x:80,y:0},stiffness:1,render:{visible:false}})
+        ]);
+        bmps=[
+            Bodies.circle(W/2,H/2-200,55,{isStatic:true,restitution:1.5,plugin:{color:color1}}),
+            Bodies.circle(W/2-200,H/2-350,45,{isStatic:true,restitution:1.5,plugin:{color:color3}}),
+            Bodies.circle(W/2+200,H/2-350,45,{isStatic:true,restitution:1.5,plugin:{color:color3}}),
+            Bodies.circle(W/2-200,H/2-100,40,{isStatic:true,restitution:1.5,plugin:{color:color2}}),
+            Bodies.circle(W/2+200,H/2-100,40,{isStatic:true,restitution:1.5,plugin:{color:color2}}),
+            Bodies.circle(W/2,H/2-500,40,{isStatic:true,restitution:1.5,plugin:{color:color1}})
+        ];
+        Composite.add(engine.world,bmps);
+        setInterval(()=>{
+            let b=Bodies.circle(W/2+(Math.random()*100-50),H*.2,18,{restitution:.8,plugin:{color:'#FFFFFF'}});
+            Body.setVelocity(b,{x:(Math.random()*4-2),y:-12});
+            Composite.add(engine.world,b);
+            let all=Composite.allBodies(engine.world).filter(x=>!x.isStatic);
+            if(all.length>12) Composite.remove(engine.world,all[0]);
+        },2000);
+        Matter.Events.on(engine,'beforeUpdate',()=>{
+            Body.setAngle(lf,Math.max(-0.5,lf.angle-0.1));
+            Body.setAngle(rf,Math.min(0.5,rf.angle+0.1));
+            let moving=Composite.allBodies(engine.world).filter(x=>!x.isStatic&&!bmps.includes(x));
+            moving.forEach(b=>{
+                if(b.position.y>H-280&&b.position.y<H-100){
+                    if(b.position.x<W/2) Body.setAngularVelocity(lf,-0.5);
+                    else Body.setAngularVelocity(rf,0.5);
                 }
             });
-
-            // Draw particles
-            for (let i = particles.length - 1; i >= 0; i--) {
-                let p = particles[i];
-                p.x += p.vx; p.y += p.vy; p.life -= 0.02;
-                if (p.life <= 0) { particles.splice(i, 1); continue; }
-                ctx.globalAlpha = p.life;
-                drawFlatRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size, p.color);
-            }
-            ctx.globalAlpha = 1.0;
-
-            // HUD
-            if (window.hudDraw) window.hudDraw(ctx, W, H);
-
-            // Ball reset if lost
-            if (ball.position.y > H + 100) {
-                Body.setPosition(ball, { x: W / 2, y: H - 50 });
-                Body.setVelocity(ball, { x: 0, y: -45 });
-            
-        Engine.update(engine, 1000 / 60);
-        }
-        // == HUD TITLE ==
-        window.hudDraw = function (ctx, width, height) {
-            ctx.save();
-            ctx.font = "bold 120px 'Courier New', Courier, monospace";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            let displayVal = typeof score !== 'undefined' ? score : 0;
-            let label = "SCORE";
-            if (typeof getHudLabel !== 'undefined') { label = getHudLabel(); }
-            let displayText = label + ": " + displayVal;
-            if (label === "LOAD") displayText += " KG";
-
-            let scoreX = W / 2;
-            let scoreY = H - 120;
-
-            ctx.fillStyle = '#0D0D0D';
-            ctx.globalAlpha = 0.15;
-            ctx.fillText(displayText, scoreX + 6, scoreY + 6);
-            ctx.globalAlpha = 1.0;
-            ctx.fillStyle = typeof color1 !== 'undefined' ? color1 : '#000';
-            ctx.fillText(displayText, scoreX, scoreY);
-            ctx.restore();
-        };
-;
-
-        function loop() {
-            renderScene();
+        });
+        Matter.Events.on(engine,'collisionStart',e=>{
+            e.pairs.forEach(p=>{
+                if(bmps.includes(p.bodyA)||bmps.includes(p.bodyB)){ window.score+=50; if(window.playSound) window.playSound('pop',0.8); }
+            });
+        });
+    
             requestAnimationFrame(loop);
-        
-        function loop() {
-            renderScene();
-            requestAnimationFrame(loop);
-        }
-
-        // == INIT & START ==
-        function init() {
-            engine.gravity.y = 1.0;
-
-            // Walls (hidden at edges)
-            let wallColor = '#2b2b2b';
-            let leftWall = Bodies.rectangle(-20, H / 2, 40, H + 200, { isStatic: true, plugin: { color: wallColor } });
-            let rightWall = Bodies.rectangle(W + 20, H / 2, 40, H + 200, { isStatic: true, plugin: { color: wallColor } });
-
-            // Slanted funnel at bottom - adjusted to perfectly align with flipper pivots
-            let leftSlant = Bodies.rectangle(130, 1440, 350, 40, { isStatic: true, angle: Math.PI / 5, plugin: { color: wallColor } });
-            let rightSlant = Bodies.rectangle(W - 130, 1440, 350, 40, { isStatic: true, angle: -Math.PI / 5, plugin: { color: wallColor } });
-
-            // Top arcs - shifted up to make room for text at Y=130
-            let top1 = Bodies.rectangle(270, 60, 600, 40, { isStatic: true, angle: -Math.PI / 16, plugin: { color: wallColor } });
-            let top2 = Bodies.rectangle(1080 - 270, 60, 600, 40, { isStatic: true, angle: Math.PI / 16, plugin: { color: wallColor } });
-
-            components.push(leftWall, rightWall, leftSlant, rightSlant, top1, top2);
-
-            // Bumpers
-            let bumperCoords = [
-                { x: W / 2, y: 400 },
-                { x: W / 3, y: 550 },
-                { x: W * 2 / 3, y: 550 },
-                { x: W / 2, y: 700 },
-                { x: W / 4, y: 850 },
-                { x: W * 3 / 4, y: 850 },
-                { x: W / 3, y: 1000 },
-                { x: W * 2 / 3, y: 1000 }
-            ];
-            bumperCoords.forEach((bc, i) => {
-                let bumperColor = [color1, color2, color3][i % 3];
-                let bumper = Bodies.circle(bc.x, bc.y, 45, {
-                    isStatic: true,
-                    restitution: 1.2, // extra bouncy
-                    plugin: { color: bumperColor, isBumper: true }
-                });
-                components.push(bumper);
-            });
-
-            // Flippers
-            flipperLeft = Bodies.rectangle(350, 1530, 200, 30, {
-                restitution: 0.5,
-                plugin: { color: color2, isFlipper: true }
-            });
-            let leftPivot = Matter.Constraint.create({
-                pointA: { x: 270, y: 1530 },
-                bodyB: flipperLeft,
-                pointB: { x: -80, y: 0 },
-                stiffness: 1, length: 0
-            });
-
-            flipperRight = Bodies.rectangle(W - 350, 1530, 200, 30, {
-                restitution: 0.5,
-                plugin: { color: color1, isFlipper: true }
-            });
-            let rightPivot = Matter.Constraint.create({
-                pointA: { x: W - 270, y: 1530 },
-                bodyB: flipperRight,
-                pointB: { x: 80, y: 0 },
-                stiffness: 1, length: 0
-            });
-
-            components.push(flipperLeft, flipperRight);
-
-            // The Ball
-            ball = Bodies.circle(W / 2 + (Math.random() - 0.5) * 50, H - 50, 25, {
-                restitution: 0.6,
-                density: 0.05,
-                plugin: { color: '#FFFFFF' }
-            });
-            Body.setVelocity(ball, { x: (Math.random() - 0.5) * 10, y: -40 - Math.random() * 15 });
-            components.push(ball);
-
-            Composite.add(engine.world, components);
-            Composite.add(engine.world, [leftPivot, rightPivot]);
-
-            Matter.Events.on(engine, 'beforeUpdate', () => {
-                // Auto flipper logic - fast and hard hitting
-                let inLeftZone = ball.position.x < W / 2 && ball.position.y > 1460 && ball.position.y < 1560;
-                let inRightZone = ball.position.x >= W / 2 && ball.position.y > 1460 && ball.position.y < 1560;
-
-                let leftFlipUp = inLeftZone && ball.velocity.y > -2;
-                let rightFlipUp = inRightZone && ball.velocity.y > -2;
-
-                let targetLeftAngle = leftFlipUp ? -Math.PI / 4 : Math.PI / 5;
-                let targetRightAngle = rightFlipUp ? Math.PI / 4 : -Math.PI / 5;
-
-                // Move left flipper aggressively
-                let leftDiff = targetLeftAngle - flipperLeft.angle;
-                Body.setAngularVelocity(flipperLeft, leftDiff * 0.8);
-
-                // Move right flipper aggressively
-                let rightDiff = targetRightAngle - flipperRight.angle;
-                Body.setAngularVelocity(flipperRight, rightDiff * 0.8);
-            });
-
-            Matter.Events.on(engine, 'collisionStart', (e) => {
-                e.pairs.forEach(pair => {
-                    let bodyA = pair.bodyA;
-                    let bodyB = pair.bodyB;
-
-                    let bumper = bodyA.plugin && bodyA.plugin.isBumper ? bodyA : (bodyB.plugin && bodyB.plugin.isBumper ? bodyB : null);
-                    let other = bodyA === bumper ? bodyB : bodyA;
-
-                    if (bumper && other === ball) {
-                        score += 100;
-                        if (window.playSound) window.playSound('pop', 1.0 + Math.random() * 0.5);
-                        createParticles(bumper.position.x, bumper.position.y, bumper.plugin.color);
-
-                        // Extra boost
-                        let force = Vector.mult(Vector.normalise(Vector.sub(ball.position, bumper.position)), 0.08);
-                        Body.applyForce(ball, ball.position, force);
-                    }
-
-                    let flipper = bodyA.plugin && bodyA.plugin.isFlipper ? bodyA : (bodyB.plugin && bodyB.plugin.isFlipper ? bodyB : null);
-                    let otherF = flipper ? (bodyA === flipper ? bodyB : bodyA) : null;
-                    if (flipper && otherF === ball) {
-                        createParticles(ball.position.x, ball.position.y, '#fff');
-
-                        // Apply powerful upward speed boost when flipper flips up
-                        if (flipper === flipperLeft && flipperLeft.angularVelocity < -0.1) {
-                            Body.setVelocity(ball, { x: 8 + Math.random() * 4, y: -28 - Math.random() * 8 });
-                            if (window.playSound) window.playSound('hit', 1.5);
-                        } else if (flipper === flipperRight && flipperRight.angularVelocity > 0.1) {
-                            Body.setVelocity(ball, { x: -8 - Math.random() * 4, y: -28 - Math.random() * 8 });
-                            if (window.playSound) window.playSound('hit', 1.5);
-                        } else {
-                            if (window.playSound && pair.collision.depth > 1.0) window.playSound('hit', 1.0);
-                        }
-                    }
-                });
-            });
-
         }
         init();
-        if (window.HUD) window.HUD.init('17', 'Pinball Machine');
-        if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+        if(window.HUD) window.HUD.init('02', 'Pinball Machine');
+        if(window.initRecordingStudio) window.initRecordingStudio(canvas);
     </script>
 </body>
-
 </html>

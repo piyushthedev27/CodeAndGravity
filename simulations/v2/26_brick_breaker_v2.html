@@ -1,234 +1,155 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Brick Breaker</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background: #FFF8F0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100vw;
-            height: 100vh;
-            overflow: hidden;
-            font-family: 'Courier New', Courier, monospace;
-        }
-
-        canvas {
-            display: block;
-            max-width: 100vw;
-            max-height: 100vh;
-            object-fit: contain;
-            transition: transform 0.4s ease;
-        }
-
-        body.rotated canvas {
-            transform: rotate(90deg);
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #FFF8F0; display: flex; justify-content: center; align-items: center; width: 100vw; height: 100vh; overflow: hidden; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+        canvas { display: block; max-width: 100vw; max-height: 100vh; object-fit: contain; }
+        body.rotated canvas { transform: rotate(90deg); }
     </style>
 </head>
-
 <body>
     <canvas id="c"></canvas>
-
-    <!-- EXTERNAL SCRIPTS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="../ambient.js"></script>
     <script src="../bg.js"></script>
     <script src="../hud.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
-
     <script>
-        // == CANVAS & SETUP ==
-        const W = 1080;
-        const H = 1920;
+        const W = 1080, H = 1920;
         const DPR = Math.min(window.devicePixelRatio || 1, 2);
         const canvas = document.getElementById('c');
         const ctx = canvas.getContext('2d');
-        canvas.width = W * DPR;
-        canvas.height = H * DPR;
-        canvas.style.width = W + 'px';
-        canvas.style.height = H + 'px';
+        canvas.width = W * DPR; canvas.height = H * DPR;
+        canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
         ctx.scale(DPR, DPR);
 
-        // == STYLE SELECTOR ==
-        const VERSION = 'v2';
-
-        const STYLE = {
-            v1: { strokeW: 5, shadowX: 8, shadowY: 8, shadowOpacity: 1.0, shadowColor: '#1A1A2E', strokeColor: '#1A1A2E' },
-            v2: { strokeW: 2, shadowX: 4, shadowY: 4, shadowOpacity: 0.15, shadowColor: '#000', strokeColor: '#0D0D0D' },
-            v3: { strokeW: 3, shadowX: 6, shadowY: 4, shadowOpacity: 0.18, shadowColor: '#3D2B1F', strokeColor: '#3D2B1F' },
-            v4: { strokeW: 7, shadowX: 10, shadowY: 10, shadowOpacity: 1.0, shadowColor: '#000000', strokeColor: '#000000' },
-        }[VERSION];
-
-        // == COLOR VARIABLES ==
-        const color1 = "#FF006E";
-        const color2 = "#3A86FF";
-        const color3 = "#FFBE0B";
-        const bgColor = "#FFF8F0";
-
-        // == MATTER.JS SETUP ==
-        const Engine = Matter.Engine,
-            Render = Matter.Render,
-            Runner = Matter.Runner,
-            Bodies = Matter.Bodies,
-            Composite = Matter.Composite,
-            Body = Matter.Body,
-            Vector = Matter.Vector;
-
+        const color1 = "#FF006E", color2 = "#3A86FF", color3 = "#FFBE0B", bgColor = "#FFF8F0";
+        const Engine = Matter.Engine, Bodies = Matter.Bodies, Composite = Matter.Composite, Body = Matter.Body, Vector = Matter.Vector;
         const engine = Engine.create();
-        // engine.gravity.y = 1;
+        window.score = 0;
+        let bricks=[],brBall,paddle,rebuilding=false; window.getHudLabel=()=>'SCORE';
 
-        // == SHAPE DRAWING FUNCTIONS ==
         function drawFlatRect(x, y, w, h, col) {
-            ctx.fillStyle = 'rgba(0,0,0,0.10)';
-            ctx.fillRect(x + 4, y + 4, w, h);
-            ctx.fillStyle = col;
-            ctx.fillRect(x, y, w, h);
-            ctx.strokeStyle = '#0D0D0D';
-            ctx.lineWidth = 2;
-            ctx.strokeRect(x, y, w, h);
+            ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.fillRect(x+4, y+4, w, h);
+            ctx.fillStyle = col; ctx.fillRect(x, y, w, h);
+            ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.strokeRect(x, y, w, h);
+        }
+        function drawPoly(b, col) {
+            ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.beginPath(); ctx.moveTo(b.vertices[0].x+4, b.vertices[0].y+4);
+            for(let j=1;j<b.vertices.length;j++) ctx.lineTo(b.vertices[j].x+4, b.vertices[j].y+4); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(b.vertices[0].x, b.vertices[0].y);
+            for(let j=1;j<b.vertices.length;j++) ctx.lineTo(b.vertices[j].x, b.vertices[j].y); ctx.closePath(); ctx.fill();
+            ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.stroke();
         }
         function drawFlatCircle(x, y, r, col) {
-            ctx.fillStyle = 'rgba(0,0,0,0.10)';
-            ctx.beginPath(); ctx.arc(x + 4, y + 4, r, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = col;
-            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = '#0D0D0D';
-            ctx.lineWidth = 2;
-            ctx.stroke();
+            ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.beginPath(); ctx.arc(x+4,y+4,r,0,Math.PI*2); ctx.fill();
+            ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
+            ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.stroke();
         }
-
-        // == BACKGROUND FUNCTION ==
         function drawRetroBg() {
-            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
-            ctx.strokeStyle = "rgba(0,0,0,0.08)";
-            ctx.lineWidth = 2;
-            for (let i = 0; i < 24; i++) {
-                let angle = (i / 24) * Math.PI * 2;
-                ctx.beginPath(); ctx.moveTo(W / 2, H / 2);
-                ctx.lineTo(W / 2 + Math.cos(angle) * W, H / 2 + Math.sin(angle) * W);
-                ctx.stroke();
-            }
+            ctx.fillStyle = bgColor; ctx.fillRect(0,0,W,H);
+            ctx.strokeStyle = "rgba(0,0,0,0.08)"; ctx.lineWidth = 2;
+            for(let i=0;i<24;i++){ let a=(i/24)*Math.PI*2; ctx.beginPath(); ctx.moveTo(W/2,H/2); ctx.lineTo(W/2+Math.cos(a)*W,H/2+Math.sin(a)*W); ctx.stroke(); }
         }
-        // == HUD TITLE ==
-        window.hudDraw = function (ctx, width, height) {
+        function drawTitle() {
             ctx.save();
-            ctx.font = "bold 120px 'Courier New', Courier, monospace";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            let displayVal = typeof score !== 'undefined' ? score : 0;
-            let label = typeof getHudLabel !== 'undefined' ? getHudLabel() : "SCORE";
-            let displayText = label + ": " + displayVal;
-            if (label === "LOAD") displayText += " KG";
-            let scoreX = W / 2;
-            let scoreY = H - 120;
-            ctx.fillStyle = '#0D0D0D';
-            ctx.globalAlpha = 0.15;
-            ctx.fillText(displayText, scoreX + 6, scoreY + 6);
-            ctx.globalAlpha = 1.0;
-            ctx.fillStyle = typeof color1 !== 'undefined' ? color1 : '#000';
-            ctx.fillText(displayText, scoreX, scoreY);
+            ctx.font = "bold 80px 'Helvetica Neue', Helvetica, Arial, sans-serif";
+            ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.fillText("Brick Breaker", W/2+4, 100+4);
+            ctx.fillStyle = color1; ctx.fillText("Brick Breaker", W/2, 100);
             ctx.restore();
-        };
+        }
+        function drawScore() {
+            ctx.save();
+            ctx.font = "bold 60px 'Helvetica Neue', Helvetica, Arial, sans-serif";
+            ctx.textAlign = "left"; ctx.textBaseline = "bottom";
+            let label = typeof window.getHudLabel!=='undefined' ? window.getHudLabel() : "SCORE";
+            let val = typeof window.score!=='undefined' ? window.score : 0;
+            let txt = label + ": " + val;
+            if(label==="LOAD"||label==="BRIDGE LOAD") txt += " KG";
+            ctx.fillStyle = color1; ctx.fillText(txt, 40, H - 40);
+            ctx.restore();
+        }
 
-
-
-            
-            
-
-            Engine.update(engine, 1000 / 60);
         
 
-        function buildBricks() {
-            let cols = 8;
-            let rows = 6;
-            let bw = (W - 140) / cols;
-            let bh = 40;
-            let startX = 70;
-            let startY = 200;
-            for (let c = 0; c < cols; c++) {
-                for (let r = 0; r < rows; r++) {
-                    let col = [color1, color2, color3][(c + r) % 3];
-                    let brick = Bodies.rectangle(startX + c * bw + bw / 2, startY + r * bh + bh / 2, bw - 4, bh - 4, {
-                        isStatic: true,
-                        isSensor: false,
-                        plugin: { color: col, isBrick: true }
-                    });
-                    bricks.push(brick);
-                    Composite.add(engine.world, brick);
-                }
+        function renderScene() {
+            drawRetroBg();
+            let bodies = Composite.allBodies(engine.world);
+            for(let b of bodies) {
+                if(b.render && b.render.visible===false) continue;
+                let col = (b.plugin && b.plugin.color) ? b.plugin.color : color1;
+                if(b.circleRadius) drawFlatCircle(b.position.x, b.position.y, b.circleRadius, col);
+                else if(b.vertices && b.vertices.length>0) drawPoly(b, col);
             }
+            let cons = Composite.allConstraints(engine.world);
+            for(let c of cons) {
+                if(c.render && c.render.visible===false) continue;
+                let bA=c.bodyA, bB=c.bodyB, pA=c.pointA, pB=c.pointB;
+                let sx=bA?bA.position.x+pA.x:pA.x, sy=bA?bA.position.y+pA.y:pA.y;
+                let ex=bB?bB.position.x+pB.x:pB.x, ey=bB?bB.position.y+pB.y:pB.y;
+                ctx.beginPath(); ctx.moveTo(sx,sy); ctx.lineTo(ex,ey); ctx.strokeStyle='#0D0D0D'; ctx.lineWidth=4; ctx.stroke();
+            }
+            drawTitle();
+            drawScore();
+            Engine.update(engine, 1000/60);
         }
+        function loop() { renderScene(); requestAnimationFrame(loop); }
 
-        function spawnBall() {
-            if (ball) Composite.remove(engine.world, ball);
-            ball = Bodies.circle(W / 2, H / 2 + 200, 15, {
-                restitution: 1.0, friction: 0, frictionAir: 0, inertia: Infinity, // don't spin
-                plugin: { color: '#FFFFFF' }
-            });
-            Body.setVelocity(ball, { x: (Math.random() - 0.5) * 10, y: 15 });
-            Composite.add(engine.world, ball);
-        
-        function loop() {
-            renderScene();
-            requestAnimationFrame(loop);
-        }
-
-        // == INIT & START ==
         function init() {
-            engine.gravity.y = 0; // No gravity for breakout
-
-            let topWall = Bodies.rectangle(W / 2, -50, W + 200, 100, { isStatic: true, restitution: 1 });
-            let leftWall = Bodies.rectangle(-50, H / 2, 100, H * 2, { isStatic: true, restitution: 1 });
-            let rightWall = Bodies.rectangle(W + 50, H / 2, 100, H * 2, { isStatic: true, restitution: 1 });
-            Composite.add(engine.world, [topWall, leftWall, rightWall]);
-
-            paddle = Bodies.rectangle(W / 2, H - 150, 200, 30, {
-                isStatic: true, restitution: 1.02, friction: 0, plugin: { color: color2 }
+            
+        engine.gravity.y=0; window.score=0;
+        let walls=[
+            Bodies.rectangle(W/2,25,W,50,{isStatic:true,plugin:{color:'#222'}}),
+            Bodies.rectangle(25,H/2,50,H,{isStatic:true,plugin:{color:'#222'}}),
+            Bodies.rectangle(W-25,H/2,50,H,{isStatic:true,plugin:{color:'#222'}})
+        ];
+        Composite.add(engine.world,walls);
+        function buildBricks(){
+            rebuilding=true;
+            let cols=8,rows=6,bw=110,bh=50,startX=90,startY=250;
+            for(let c=0;c<cols;c++) for(let r=0;r<rows;r++){
+                let col=[color1,color2,color3][(c+r)%3];
+                let b=Bodies.rectangle(startX+c*(bw+8)+bw/2,startY+r*(bh+8)+bh/2,bw,bh,{isStatic:false,restitution:1,friction:0,frictionAir:0,plugin:{color:col}});
+                b.isBrick=true; bricks.push(b); Composite.add(engine.world,b);
+            }
+            setTimeout(()=>{rebuilding=false;},1000);
+        }
+        paddle=Bodies.rectangle(W/2,H-200,260,30,{isStatic:true,restitution:1,plugin:{color:color2}});
+        Composite.add(engine.world,paddle);
+        brBall=Bodies.circle(W/2,H-280,16,{restitution:1,friction:0,frictionAir:0,plugin:{color:'#FFFFFF'}});
+        Body.setVelocity(brBall,{x:4,y:-12});
+        Composite.add(engine.world,brBall);
+        buildBricks();
+        Matter.Events.on(engine,'beforeUpdate',()=>{
+            // Paddle follows ball
+            let tx=Math.max(180,Math.min(W-180,brBall.position.x));
+            Body.setPosition(paddle,{x:paddle.position.x+(tx-paddle.position.x)*.12,y:H-200});
+            // Speed cap
+            let spd=Math.hypot(brBall.velocity.x,brBall.velocity.y);
+            if(spd<10) Body.setVelocity(brBall,{x:brBall.velocity.x*1.05,y:brBall.velocity.y*1.05});
+            if(spd>20) Body.setVelocity(brBall,{x:brBall.velocity.x*.9,y:brBall.velocity.y*.9});
+            // Reset if fell
+            if(brBall.position.y>H){ Body.setPosition(brBall,{x:W/2,y:H-280}); Body.setVelocity(brBall,{x:4,y:-12}); }
+        });
+        Matter.Events.on(engine,'collisionStart',e=>{
+            e.pairs.forEach(p=>{
+                let br=bricks.find(b=>b===p.bodyA||b===p.bodyB);
+                if(br){ Composite.remove(engine.world,br); bricks=bricks.filter(b=>b!==br); window.score+=10; if(window.playSound) window.playSound('pop',.8); }
             });
-            Composite.add(engine.world, paddle);
-
-            buildBricks();
-            spawnBall();
-
-            Matter.Events.on(engine, 'collisionStart', (e) => {
-                e.pairs.forEach(pair => {
-                    let brick = pair.bodyA.plugin && pair.bodyA.plugin.isBrick ? pair.bodyA : (pair.bodyB.plugin && pair.bodyB.plugin.isBrick ? pair.bodyB : null);
-                    let other = brick === pair.bodyA ? pair.bodyB : pair.bodyA;
-
-                    if (brick && other === ball) {
-                        Composite.remove(engine.world, brick);
-                        bricks.splice(bricks.indexOf(brick), 1);
-                        score += 10;
-                        if (window.playSound) window.playSound('pop', 1.0 + Math.random() * 0.5);
-                        createParticles(brick.position.x, brick.position.y, brick.plugin.color);
-                    }
-                    else if ((pair.bodyA === paddle || pair.bodyB === paddle) && other === ball) {
-                        if (window.playSound) window.playSound('hit', 1.2);
-                        // Add some english based on hit position
-                        let offset = ball.position.x - paddle.position.x;
-                        Body.setVelocity(ball, { x: ball.velocity.x + offset * 0.08, y: Math.min(-10, ball.velocity.y - 2) });
-                    }
-                });
-            });
-
+            if(!rebuilding&&bricks.length===0) buildBricks();
+        });
+    
             requestAnimationFrame(loop);
         }
         init();
-        if (window.HUD) window.HUD.init('26', 'Brick Breaker');
-        if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+        if(window.HUD) window.HUD.init('11', 'Brick Breaker');
+        if(window.initRecordingStudio) window.initRecordingStudio(canvas);
     </script>
 </body>
-
 </html>

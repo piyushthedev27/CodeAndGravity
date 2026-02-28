@@ -1,256 +1,165 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Orbital Gravity</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background: #FAF0FF;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100vw;
-            height: 100vh;
-            overflow: hidden;
-            font-family: 'Courier New', Courier, monospace;
-        }
-
-        canvas {
-            display: block;
-            max-width: 100vw;
-            max-height: 100vh;
-            object-fit: contain;
-            transition: transform 0.4s ease;
-        }
-
-        body.rotated canvas {
-            transform: rotate(90deg);
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #FAF0FF; display: flex; justify-content: center; align-items: center; width: 100vw; height: 100vh; overflow: hidden; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+        canvas { display: block; max-width: 100vw; max-height: 100vh; object-fit: contain; }
+        body.rotated canvas { transform: rotate(90deg); }
     </style>
 </head>
-
 <body>
     <canvas id="c"></canvas>
-
-    <!-- EXTERNAL SCRIPTS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="../ambient.js"></script>
     <script src="../bg.js"></script>
     <script src="../hud.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
-
     <script>
-        // == CANVAS & SETUP ==
-        const W = 1080;
-        const H = 1920;
+        const W = 1080, H = 1920;
         const DPR = Math.min(window.devicePixelRatio || 1, 2);
         const canvas = document.getElementById('c');
         const ctx = canvas.getContext('2d');
-        canvas.width = W * DPR;
-        canvas.height = H * DPR;
-        canvas.style.width = W + 'px';
-        canvas.style.height = H + 'px';
+        canvas.width = W * DPR; canvas.height = H * DPR;
+        canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
         ctx.scale(DPR, DPR);
 
-        // == STYLE SELECTOR ==
-        const VERSION = 'v2';
-
-        const STYLE = {
-            v1: { strokeW: 5, shadowX: 8, shadowY: 8, shadowOpacity: 1.0, shadowColor: '#1A1A2E', strokeColor: '#1A1A2E' },
-            v2: { strokeW: 2, shadowX: 4, shadowY: 4, shadowOpacity: 0.15, shadowColor: '#000', strokeColor: '#0D0D0D' },
-            v3: { strokeW: 3, shadowX: 6, shadowY: 4, shadowOpacity: 0.18, shadowColor: '#3D2B1F', strokeColor: '#3D2B1F' },
-            v4: { strokeW: 7, shadowX: 10, shadowY: 10, shadowOpacity: 1.0, shadowColor: '#000000', strokeColor: '#000000' },
-        }[VERSION];
-
-        // == COLOR VARIABLES ==
-        const color1 = "#F72585";
-        const color2 = "#4CC9F0";
-        const color3 = "#FFBE0B";
-        const bgColor = "#FAF0FF";
-
-        // == MATTER.JS SETUP ==
-        const Engine = Matter.Engine,
-            Render = Matter.Render,
-            Runner = Matter.Runner,
-            Bodies = Matter.Bodies,
-            Composite = Matter.Composite,
-            Body = Matter.Body,
-            Vector = Matter.Vector;
-
+        const color1 = "#F72585", color2 = "#4CC9F0", color3 = "#FFBE0B", bgColor = "#FAF0FF";
+        const Engine = Matter.Engine, Bodies = Matter.Bodies, Composite = Matter.Composite, Body = Matter.Body, Vector = Matter.Vector;
         const engine = Engine.create();
-        // engine.gravity.y = 1;
+        window.score = 0;
+        let planets=[],trails=[]; window.getHudLabel=()=>'ORBITS';
 
-        // == SHAPE DRAWING FUNCTIONS ==
         function drawFlatRect(x, y, w, h, col) {
-            ctx.fillStyle = 'rgba(0,0,0,0.10)';
-            ctx.fillRect(x + 4, y + 4, w, h);
-            ctx.fillStyle = col;
-            ctx.fillRect(x, y, w, h);
-            ctx.strokeStyle = '#0D0D0D';
-            ctx.lineWidth = 2;
-            ctx.strokeRect(x, y, w, h);
+            ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.fillRect(x+4, y+4, w, h);
+            ctx.fillStyle = col; ctx.fillRect(x, y, w, h);
+            ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.strokeRect(x, y, w, h);
+        }
+        function drawPoly(b, col) {
+            ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.beginPath(); ctx.moveTo(b.vertices[0].x+4, b.vertices[0].y+4);
+            for(let j=1;j<b.vertices.length;j++) ctx.lineTo(b.vertices[j].x+4, b.vertices[j].y+4); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(b.vertices[0].x, b.vertices[0].y);
+            for(let j=1;j<b.vertices.length;j++) ctx.lineTo(b.vertices[j].x, b.vertices[j].y); ctx.closePath(); ctx.fill();
+            ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.stroke();
         }
         function drawFlatCircle(x, y, r, col) {
-            ctx.fillStyle = 'rgba(0,0,0,0.10)';
-            ctx.beginPath(); ctx.arc(x + 4, y + 4, r, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = col;
-            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = '#0D0D0D';
-            ctx.lineWidth = 2;
-            ctx.stroke();
+            ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.beginPath(); ctx.arc(x+4,y+4,r,0,Math.PI*2); ctx.fill();
+            ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
+            ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.stroke();
         }
-
-        // == BACKGROUND FUNCTION ==
         function drawRetroBg() {
-            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
-            ctx.strokeStyle = "rgba(0,0,0,0.08)";
-            ctx.lineWidth = 2;
-            for (let i = 0; i < 24; i++) {
-                let angle = (i / 24) * Math.PI * 2;
-                ctx.beginPath(); ctx.moveTo(W / 2, H / 2);
-                ctx.lineTo(W / 2 + Math.cos(angle) * W, H / 2 + Math.sin(angle) * W);
-                ctx.stroke();
-            }
+            ctx.fillStyle = bgColor; ctx.fillRect(0,0,W,H);
+            ctx.strokeStyle = "rgba(0,0,0,0.08)"; ctx.lineWidth = 2;
+            for(let i=0;i<24;i++){ let a=(i/24)*Math.PI*2; ctx.beginPath(); ctx.moveTo(W/2,H/2); ctx.lineTo(W/2+Math.cos(a)*W,H/2+Math.sin(a)*W); ctx.stroke(); }
         }
-        // == HUD TITLE ==
-        window.hudDraw = function (ctx, width, height) {
+        function drawTitle() {
             ctx.save();
-            ctx.font = "bold 120px 'Courier New', Courier, monospace";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            let displayVal = typeof score !== 'undefined' ? score : 0;
-            let label = typeof getHudLabel !== 'undefined' ? getHudLabel() : "SCORE";
-            let displayText = label + ": " + displayVal;
-            if (label === "LOAD") displayText += " KG";
-            let scoreX = W / 2;
-            let scoreY = H - 120;
-            ctx.fillStyle = '#0D0D0D';
-            ctx.globalAlpha = 0.15;
-            ctx.fillText(displayText, scoreX + 6, scoreY + 6);
-            ctx.globalAlpha = 1.0;
-            ctx.fillStyle = typeof color1 !== 'undefined' ? color1 : '#000';
-            ctx.fillText(displayText, scoreX, scoreY);
+            ctx.font = "bold 80px 'Helvetica Neue', Helvetica, Arial, sans-serif";
+            ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.fillText("Orbital Gravity", W/2+4, 100+4);
+            ctx.fillStyle = color1; ctx.fillText("Orbital Gravity", W/2, 100);
             ctx.restore();
-        };
+        }
+        function drawScore() {
+            ctx.save();
+            ctx.font = "bold 60px 'Helvetica Neue', Helvetica, Arial, sans-serif";
+            ctx.textAlign = "left"; ctx.textBaseline = "bottom";
+            let label = typeof window.getHudLabel!=='undefined' ? window.getHudLabel() : "SCORE";
+            let val = typeof window.score!=='undefined' ? window.score : 0;
+            let txt = label + ": " + val;
+            if(label==="LOAD"||label==="BRIDGE LOAD") txt += " KG";
+            ctx.fillStyle = color1; ctx.fillText(txt, 40, H - 40);
+            ctx.restore();
+        }
 
-
-
-
-
-            Engine.update(engine, 1000 / 60);
+        
+        function drawTrails(){ planets.forEach((p,i)=>{ let t=trails[i]; if(!t||t.length<2) return; ctx.beginPath(); ctx.moveTo(t[0].x,t[0].y); for(let j=1;j<t.length;j++) ctx.lineTo(t[j].x,t[j].y); ctx.strokeStyle=[color1,color2,color3,color1,color2][i%3]; ctx.lineWidth=2; ctx.globalAlpha=.5; ctx.stroke(); ctx.globalAlpha=1; }); }
     
 
-        function loop() {
-            renderScene();
-            requestAnimationFrame(loop);
+        function renderScene() {
+            drawRetroBg();
+            let bodies = Composite.allBodies(engine.world);
+            for(let b of bodies) {
+                if(b.render && b.render.visible===false) continue;
+                let col = (b.plugin && b.plugin.color) ? b.plugin.color : color1;
+                if(b.circleRadius) drawFlatCircle(b.position.x, b.position.y, b.circleRadius, col);
+                else if(b.vertices && b.vertices.length>0) drawPoly(b, col);
+            }
+            let cons = Composite.allConstraints(engine.world);
+            for(let c of cons) {
+                if(c.render && c.render.visible===false) continue;
+                let bA=c.bodyA, bB=c.bodyB, pA=c.pointA, pB=c.pointB;
+                let sx=bA?bA.position.x+pA.x:pA.x, sy=bA?bA.position.y+pA.y:pA.y;
+                let ex=bB?bB.position.x+pB.x:pB.x, ey=bB?bB.position.y+pB.y:pB.y;
+                ctx.beginPath(); ctx.moveTo(sx,sy); ctx.lineTo(ex,ey); ctx.strokeStyle='#0D0D0D'; ctx.lineWidth=4; ctx.stroke();
+            }
+            drawTitle();
+            drawScore();
+            Engine.update(engine, 1000/60);
         }
+        function loop() { renderScene(); requestAnimationFrame(loop); }
 
-        // == INIT & START ==
         function init() {
-            engine.gravity.y = 0; // Zero gravity for space
-
-            sun = Bodies.circle(W / 2, H / 2, 80, {
-                isStatic: true,
-                plugin: { color: color3 }
+            
+        engine.gravity.y=0; engine.gravity.x=0; window.score=0;
+        let G=6e-5;
+        let sun=Bodies.circle(W/2,H/2,55,{isStatic:true,plugin:{color:color3}});
+        Composite.add(engine.world,sun);
+        let planetData=[
+            {r:220,speed:5.0,radius:22,col:color1},
+            {r:380,speed:3.8,radius:18,col:color2},
+            {r:520,speed:3.0,radius:25,col:color1},
+            {r:680,speed:2.4,radius:16,col:color3},
+            {r:820,speed:2.0,radius:20,col:color2},
+        ];
+        planetData.forEach((pd,i)=>{
+            let ang=Math.random()*Math.PI*2;
+            let px=W/2+Math.cos(ang)*pd.r, py=H/2+Math.sin(ang)*pd.r;
+            let p=Bodies.circle(px,py,pd.radius,{frictionAir:0,restitution:1,plugin:{color:pd.col}});
+            let vx=pd.speed*Math.sin(ang)*-1, vy=pd.speed*Math.cos(ang);
+            Body.setVelocity(p,{x:vx,y:vy});
+            planets.push(p); trails.push([]);
+            Composite.add(engine.world,p);
+        });
+        // Asteroids
+        for(let i=0;i<8;i++){
+            let ang=Math.random()*Math.PI*2, r=900+Math.random()*200;
+            let px=W/2+Math.cos(ang)*r, py=H/2+Math.sin(ang)*r;
+            let p=Bodies.circle(px,py,8,{frictionAir:0,restitution:1,plugin:{color:'#888'}});
+            let spd=1.5+Math.random();
+            Body.setVelocity(p,{x:spd*Math.sin(ang)*-1,y:spd*Math.cos(ang)});
+            planets.push(p); trails.push([]);
+            Composite.add(engine.world,p);
+        }
+        Matter.Events.on(engine,'beforeUpdate',()=>{
+            let sunM=1e8;
+            planets.forEach((p,i)=>{
+                let dx=sun.position.x-p.position.x, dy=sun.position.y-p.position.y;
+                let d=Math.sqrt(dx*dx+dy*dy)+1;
+                let f=G*sunM/(d*d);
+                Body.applyForce(p,p.position,{x:dx/d*f,y:dy/d*f});
+                // Record trail
+                if(!trails[i]) trails[i]=[];
+                trails[i].push({x:p.position.x,y:p.position.y});
+                if(trails[i].length>180) trails[i].shift();
+                // Remove if too far
+                if(d>1300) { Body.setPosition(p,{x:W/2+(Math.random()*200-100),y:H/4}); trails[i]=[]; }
             });
-            Composite.add(engine.world, sun);
-
-            // Spawn planets
-            let orbits = [200, 300, 420];
-            let colors = [color1, color2, '#FFFFFF'];
-            let speeds = [4, 3.5, 3]; // Tangential velocities
-
-            for (let i = 0; i < 3; i++) {
-                // start at the right side of the sun
-                let px = W / 2 + orbits[i];
-                let py = H / 2;
-
-                let planet = Bodies.circle(px, py, 15 + Math.random() * 15, {
-                    frictionAir: 0,
-                    friction: 0,
-                    restitution: 0.9,
-                    density: 0.01,
-                    plugin: { color: colors[i], trail: [] }
-                });
-
-                // Give it some initial tangent velocity (orbiting downwards)
-                Body.setVelocity(planet, { x: 0, y: speeds[i] });
-
-                planets.push(planet);
-                Composite.add(engine.world, planet);
-            }
-
-            // Also add some random scattered asteroids
-            for (let i = 0; i < 25; i++) {
-                let r = 100 + Math.random() * 400;
-                let ang = Math.random() * 2 * Math.PI;
-                let px = W / 2 + Math.cos(ang) * r;
-                let py = H / 2 + Math.sin(ang) * r;
-
-                let vmag = 2 + Math.random() * 3;
-                // Tangent vector: (-sin(ang), cos(ang))
-                let vx = -Math.sin(ang) * vmag;
-                let vy = Math.cos(ang) * vmag;
-
-                let ast = Bodies.circle(px, py, 4 + Math.random() * 6, {
-                    frictionAir: 0, friction: 0, restitution: 0.9, density: 0.001,
-                    plugin: { color: '#888888', trail: [] }
-                });
-                Body.setVelocity(ast, { x: vx, y: vy });
-                planets.push(ast);
-                Composite.add(engine.world, ast);
-            }
-
-            // Apply gravitational force
-            Matter.Events.on(engine, 'beforeUpdate', () => {
-                let sunPos = sun.position;
-                let G_CONSTANT = 0.5; // tuned for visuals
-
-                planets.forEach(p => {
-                    // Record trail occasionally
-                    if (engine.timing.frame % 3 === 0) {
-                        p.plugin.trail.push({ x: p.position.x, y: p.position.y });
-                        if (p.plugin.trail.length > 50) p.plugin.trail.shift();
-                    }
-
-                    let forceVector = Vector.sub(sunPos, p.position);
-                    let dist = Vector.magnitude(forceVector);
-                    if (dist < 40) dist = 40;
-
-                    // Simple r^1 inverse gravity for stability in Matter.js
-                    let gravityMag = (G_CONSTANT * p.mass) / dist;
-                    let force = Vector.mult(Vector.normalise(forceVector), gravityMag);
-
-                    Body.applyForce(p, p.position, force);
-                });
-            });
-
-            Matter.Events.on(engine, 'collisionStart', (e) => {
-                e.pairs.forEach(pair => {
-                    if (window.playSound && pair.collision.depth > 1.0) {
-                        window.playSound('pop', 0.8 + Math.random() * 0.4);
-                        if (pair.collision.supports.length > 0) {
-                            createParticles(pair.collision.supports[0].x, pair.collision.supports[0].y, '#fff');
-                        }
-                    }
-                });
-            });
-
+            window.score=planets.length;
+        });
+        // Override renderScene to draw trails
+        const _orig=renderScene;
+        renderScene=function(){ _orig(); drawTrails(); };
+    
             requestAnimationFrame(loop);
         }
         init();
-        if (window.HUD) window.HUD.init('19', 'Orbital Gravity');
-        if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+        if(window.HUD) window.HUD.init('04', 'Orbital Gravity');
+        if(window.initRecordingStudio) window.initRecordingStudio(canvas);
     </script>
 </body>
-
 </html>
