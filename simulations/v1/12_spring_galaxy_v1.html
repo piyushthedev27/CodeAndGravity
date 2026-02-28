@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring Galaxy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #F0FFF4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+
+        body.rotated canvas {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="c"></canvas>
+
+    <!-- EXTERNAL SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="../ambient.js"></script>
+    <script src="../bg.js"></script>
+    <script src="../hud.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+    <script>
+        // == CANVAS & SETUP ==
+        const W = 1080;
+        const H = 1920;
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        canvas.width = W * DPR;
+        canvas.height = H * DPR;
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.scale(DPR, DPR);
+
+        // == STYLE SELECTOR ==
+        const VERSION = 'v1';
+
+        const STYLE = {
+            v1: { strokeW: 5, shadowX: 8, shadowY: 8, shadowOpacity: 1.0, shadowColor: '#1A1A2E', strokeColor: '#1A1A2E' },
+            v2: { strokeW: 2, shadowX: 4, shadowY: 4, shadowOpacity: 0.15, shadowColor: '#000', strokeColor: '#0D0D0D' },
+            v3: { strokeW: 3, shadowX: 6, shadowY: 4, shadowOpacity: 0.18, shadowColor: '#3D2B1F', strokeColor: '#3D2B1F' },
+            v4: { strokeW: 7, shadowX: 10, shadowY: 10, shadowOpacity: 1.0, shadowColor: '#000000', strokeColor: '#000000' },
+        }[VERSION];
+
+        // == COLOR VARIABLES ==
+        const color1 = "#FF4D6D";
+        const color2 = "#06D6A0";
+        const color3 = "#FFD166";
+        const bgColor = "#F0FFF4";
+
+        // == MATTER.JS SETUP ==
+        const Engine = Matter.Engine,
+            Render = Matter.Render,
+            Runner = Matter.Runner,
+            Bodies = Matter.Bodies,
+            Composite = Matter.Composite,
+            Body = Matter.Body,
+            Vector = Matter.Vector;
+
+        const engine = Engine.create();
+        // engine.gravity.y = 1;
+
+        // == SHAPE DRAWING FUNCTIONS ==
+        function drawFlatRect(x, y, w, h, col) {
+            ctx.fillStyle = STYLE.strokeColor;
+            ctx.fillRect(x + 8, y + 8, w, h);     // hard shadow
+            ctx.fillStyle = col;
+            ctx.fillRect(x, y, w, h);         // fill
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.lineWidth = 5;
+            ctx.strokeRect(x, y, w, h);       // border
+        }
+        function drawFlatCircle(x, y, r, col) {
+            ctx.fillStyle = STYLE.strokeColor;
+            ctx.beginPath(); ctx.arc(x + 8, y + 8, r, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = col;
+            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.lineWidth = 5;
+            ctx.stroke();
+        }
+
+        // == BACKGROUND FUNCTION ==
+        function drawRetroBg() {
+            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+            ctx.fillStyle = "rgba(0,0,0,0.05)";
+            let lcg = 12345;
+            function rand() { lcg = (lcg * 1664525 + 1013904223) % 4294967296; return lcg / 4294967296; }
+            for (let i = 0; i < 200; i++) {
+                let cx = rand() * W; let cy = rand() * H; let cr = 2 + rand() * 2;
+                ctx.beginPath(); ctx.arc(cx, cy, cr, 0, Math.PI * 2); ctx.fill();
+            }
+            // Border
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.lineWidth = 20;
+            ctx.strokeRect(10, 10, W - 20, H - 20);
+        }
+
+        // == HUD TITLE ==
+        window.hudDraw = function (ctx, width, height) {
+            ctx.save();
+            ctx.font = "900 72px 'Courier New', Courier, monospace";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.lineJoin = "round";
+            let text = "Spring Galaxy".toUpperCase();
+            let textY = 120;
+
+            ctx.fillStyle = STYLE.strokeColor;
+            ctx.fillText(text, width / 2 + 8, textY + 8);
+
+            ctx.lineWidth = 14;
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.strokeText(text, width / 2, textY);
+
+            ctx.fillStyle = color1;
+            ctx.fillText(text, width / 2, textY);
+
+            ctx.fillStyle = bgColor;
+            ctx.fillText(text, width / 2 - 4, textY - 4);
+
+            ctx.restore();
+        };
+
+        // == RENDER & LOOP STRUCTURE ==
+        let balls = [];
+        let springs = [];
+        let anchor;
+
+        function renderScene() {
+            drawRetroBg();
+            ctx.save();
+
+            // Draw Springs
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.lineWidth = 5;
+            springs.forEach(s => {
+                ctx.beginPath();
+                let pA = s.bodyA ? Vector.add(s.bodyA.position, s.pointA) : s.pointA;
+                let pB = s.bodyB ? Vector.add(s.bodyB.position, s.pointB) : s.pointB;
+                ctx.moveTo(pA.x, pA.y);
+                ctx.lineTo(pB.x, pB.y);
+                ctx.stroke();
+            });
+
+            // Draw Anchor
+            drawFlatCircle(anchor.position.x, anchor.position.y, Number(anchor.circleRadius), STYLE.strokeColor);
+
+            // Draw Balls
+            balls.forEach(b => {
+                drawFlatCircle(b.body.position.x, b.body.position.y, Number(b.body.circleRadius), b.col);
+            });
+
+            ctx.restore();
+
+            if (window.hudDraw) window.hudDraw(ctx, W, H);
+
+            Engine.update(engine, 1000 / 60);
+
+            // Calculate kinetic energy roughly for audio
+            let ke = 0;
+            balls.forEach(b => {
+                ke += b.body.speed * b.body.speed;
+            });
+            // Could map to volume if needed
+        }
+
+        function loop() {
+            renderScene();
+            requestAnimationFrame(loop);
+        }
+
+        // == INIT & START ==
+        function init() {
+            engine.gravity.y = 0; // Space
+
+            let cx = W / 2;
+            let cy = H / 2 + 50;
+
+            anchor = Bodies.circle(cx, cy, 30, { isStatic: true });
+            Composite.add(engine.world, anchor);
+
+            let numBalls = 16;
+            let radius = 300;
+            let colors = [color1, color2, color3];
+
+            // Create Balls
+            for (let i = 0; i < numBalls; i++) {
+                let angle = (i / numBalls) * Math.PI * 2;
+                let bx = cx + Math.cos(angle) * radius;
+                let by = cy + Math.sin(angle) * radius;
+
+                let b = Bodies.circle(bx, by, 25, {
+                    restitution: 0.8,
+                    frictionAir: 0.05,
+                    density: 0.05
+                });
+
+                balls.push({ body: b, col: colors[i % colors.length] });
+                Composite.add(engine.world, b);
+
+                // Initial spin velocity
+                let vx = -Math.sin(angle) * 15;
+                let vy = Math.cos(angle) * 15;
+                Body.setVelocity(b, { x: vx, y: vy });
+
+                // Spring to anchor
+                let sAnchor = Matter.Constraint.create({
+                    bodyA: anchor,
+                    bodyB: b,
+                    stiffness: 0.02,
+                    damping: 0.05,
+                    length: radius
+                });
+                springs.push(sAnchor);
+                Composite.add(engine.world, sAnchor);
+            }
+
+            // Connect adjacent balls
+            for (let i = 0; i < numBalls; i++) {
+                let current = balls[i].body;
+                let next = balls[(i + 1) % numBalls].body;
+
+                let dist = Vector.magnitude(Vector.sub(current.position, next.position));
+
+                let sAdjacent = Matter.Constraint.create({
+                    bodyA: current,
+                    bodyB: next,
+                    stiffness: 0.01,
+                    damping: 0.05,
+                    length: dist
+                });
+                springs.push(sAdjacent);
+                Composite.add(engine.world, sAdjacent);
+            }
+
+            // Impulse loop
+            setInterval(() => {
+                let randIndex = Math.floor(Math.random() * numBalls);
+                let target = balls[randIndex].body;
+
+                let forceX = (Math.random() - 0.5) * 5;
+                let forceY = (Math.random() - 0.5) * 5;
+
+                Body.applyForce(target, target.position, { x: forceX, y: forceY });
+
+                if (window.playSound) window.playSound('hit');
+            }, 300);
+
+            requestAnimationFrame(loop);
+        }
+        init();
+        if (window.HUD) window.HUD.init('12', 'Spring Galaxy');
+        if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+    </script>
+</body>
+
+</html>

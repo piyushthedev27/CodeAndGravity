@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marble Race</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #FFF0F5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+
+        body.rotated canvas {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="c"></canvas>
+
+    <!-- EXTERNAL SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="../ambient.js"></script>
+    <script src="../bg.js"></script>
+    <script src="../hud.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+    <script>
+        // == CANVAS & SETUP ==
+        const W = 1080;
+        const H = 1920;
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        canvas.width = W * DPR;
+        canvas.height = H * DPR;
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.scale(DPR, DPR);
+
+        // == STYLE SELECTOR ==
+        const VERSION = 'v1';
+
+        const STYLE = {
+            v1: { strokeW: 5, shadowX: 8, shadowY: 8, shadowOpacity: 1.0, shadowColor: '#1A1A2E', strokeColor: '#1A1A2E' },
+            v2: { strokeW: 2, shadowX: 4, shadowY: 4, shadowOpacity: 0.15, shadowColor: '#000', strokeColor: '#0D0D0D' },
+            v3: { strokeW: 3, shadowX: 6, shadowY: 4, shadowOpacity: 0.18, shadowColor: '#3D2B1F', strokeColor: '#3D2B1F' },
+            v4: { strokeW: 7, shadowX: 10, shadowY: 10, shadowOpacity: 1.0, shadowColor: '#000000', strokeColor: '#000000' },
+        }[VERSION];
+
+        // == COLOR VARIABLES ==
+        const color1 = "#FF006E";
+        const color2 = "#3A86FF";
+        const color3 = "#FFBE0B";
+        const bgColor = "#FFF0F5";
+
+        // == MATTER.JS SETUP ==
+        const Engine = Matter.Engine,
+            Render = Matter.Render,
+            Runner = Matter.Runner,
+            Bodies = Matter.Bodies,
+            Composite = Matter.Composite,
+            Body = Matter.Body,
+            Vector = Matter.Vector;
+
+        const engine = Engine.create();
+        // engine.gravity.y = 1;
+
+        // == SHAPE DRAWING FUNCTIONS ==
+        function drawFlatRect(x, y, w, h, col) {
+            ctx.fillStyle = STYLE.strokeColor;
+            ctx.fillRect(x + 8, y + 8, w, h);     // hard shadow
+            ctx.fillStyle = col;
+            ctx.fillRect(x, y, w, h);         // fill
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.lineWidth = 5;
+            ctx.strokeRect(x, y, w, h);       // border
+        }
+        function drawFlatCircle(x, y, r, col) {
+            ctx.fillStyle = STYLE.strokeColor;
+            ctx.beginPath(); ctx.arc(x + 8, y + 8, r, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = col;
+            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.lineWidth = 5;
+            ctx.stroke();
+        }
+
+        // == BACKGROUND FUNCTION ==
+        function drawRetroBg() {
+            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+            ctx.strokeStyle = "rgba(0,0,0,0.05)"; ctx.lineWidth = 2;
+
+            for (let x = 0; x < W; x += 60) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+            }
+            // Border
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.lineWidth = 20;
+            ctx.strokeRect(10, 10, W - 20, H - 20);
+        }
+
+        // == HUD TITLE ==
+        window.hudDraw = function (ctx, width, height) {
+            ctx.save();
+            ctx.font = "900 72px 'Courier New', Courier, monospace";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.lineJoin = "round";
+            let text = "Marble Race".toUpperCase();
+            let textY = 120;
+
+            ctx.fillStyle = STYLE.strokeColor;
+            ctx.fillText(text, width / 2 + 8, textY + 8);
+
+            ctx.lineWidth = 14;
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.strokeText(text, width / 2, textY);
+
+            ctx.fillStyle = color1;
+            ctx.fillText(text, width / 2, textY);
+
+            ctx.fillStyle = bgColor;
+            ctx.fillText(text, width / 2 - 4, textY - 4);
+
+            ctx.restore();
+        };
+
+        // == RENDER & LOOP STRUCTURE ==
+        let marbles = [];
+        let track = [];
+        let obstacles = [];
+        let finishLineY = H - 200;
+        let finishedMarbles = [];
+        let colors = [color1, color2, color3, '#E63946', '#2A9D8F', '#9D4EDD', '#F4A261', '#118AB2'];
+
+        function renderScene() {
+            drawRetroBg();
+            ctx.save();
+
+            // Draw Track (Rects)
+            track.forEach(t => {
+                ctx.translate(t.position.x, t.position.y);
+                ctx.rotate(t.angle);
+                let w = t.bounds.max.x - t.bounds.min.x; // approx width before rotation
+                let h = t.bounds.max.y - t.bounds.min.y;
+                // Matter js bodies are centered, but our bounds trick fails on rotated.
+                // We know thickness is 20, lengths vary.
+                let len = Matter.Vector.magnitude(Matter.Vector.sub(t.vertices[0], t.vertices[1]));
+                drawFlatRect(-len / 2, -10, len, 20, STYLE.strokeColor);
+                ctx.rotate(-t.angle);
+                ctx.translate(-t.position.x, -t.position.y);
+            });
+
+            // Draw Obstacles (Circles)
+            obstacles.forEach(o => {
+                drawFlatCircle(o.position.x, o.position.y, Number(o.circleRadius), STYLE.strokeColor);
+            });
+
+            // Draw Finish Line
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.lineWidth = 10;
+            ctx.setLineDash([20, 20]);
+            ctx.beginPath();
+            ctx.moveTo(0, finishLineY);
+            ctx.lineTo(W, finishLineY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Draw Marbles
+            marbles.forEach((m, i) => {
+                drawFlatCircle(m.body.position.x, m.body.position.y, Number(m.body.circleRadius), m.col);
+            });
+
+            ctx.restore();
+
+            if (window.hudDraw) window.hudDraw(ctx, W, H);
+
+            // Draw Leaderboard
+            ctx.font = "900 40px 'Courier New', Courier, monospace";
+            ctx.textAlign = "right";
+            ctx.fillStyle = STYLE.strokeColor;
+            finishedMarbles.forEach((m, i) => {
+                ctx.fillText(`${i + 1}. Marble ${m.id}`, W - 40, 220 + i * 50);
+            });
+
+            Engine.update(engine, 1000 / 60);
+
+            // Check finishes
+            marbles.forEach(m => {
+                if (!m.finished && m.body.position.y > finishLineY) {
+                    m.finished = true;
+                    finishedMarbles.push(m);
+                    if (finishedMarbles.length === 1 && window.playSound) window.playSound('win'); // First place!
+                    if (finishedMarbles.length === 8) setTimeout(resetRace, 4000);
+                }
+            });
+        }
+
+        function resetRace() {
+            finishedMarbles = [];
+            marbles.forEach((m, i) => {
+                m.finished = false;
+                Body.setPosition(m.body, { x: 150 + i * 110, y: 50 });
+                Body.setVelocity(m.body, { x: 0, y: 0 });
+                Body.setAngularVelocity(m.body, 0);
+            });
+        }
+
+        function loop() {
+            renderScene();
+            requestAnimationFrame(loop);
+        }
+
+        // == INIT & START ==
+        function init() {
+            engine.gravity.y = 1;
+
+            // boundaries
+            const leftWall = Bodies.rectangle(0, H / 2, 40, H * 2, { isStatic: true });
+            const rightWall = Bodies.rectangle(W, H / 2, 40, H * 2, { isStatic: true });
+            Composite.add(engine.world, [leftWall, rightWall]);
+            track.push(leftWall, rightWall);
+
+            // Zig Zag Track Ramps
+            let ramps = [
+                Bodies.rectangle(W / 2 - 100, 250, W - 200, 20, { isStatic: true, angle: 0.1 }),
+                Bodies.rectangle(W / 2 + 100, 500, W - 200, 20, { isStatic: true, angle: -0.15 }),
+                Bodies.rectangle(W / 2 - 50, 750, W - 150, 20, { isStatic: true, angle: 0.2 }),
+                Bodies.rectangle(W / 2 + 150, 1000, W - 250, 20, { isStatic: true, angle: -0.1 }),
+                Bodies.rectangle(W / 2 - 150, 1250, W - 100, 20, { isStatic: true, angle: 0.18 }),
+                Bodies.rectangle(W / 2, 1500, W - 50, 20, { isStatic: true, angle: -0.05 })
+            ];
+            track.push(...ramps);
+            Composite.add(engine.world, ramps);
+
+            // Random Obstacles on Ramps
+            // (Removed as per user request because they were blocking the balls)
+
+            // Marbles
+            for (let i = 0; i < 8; i++) {
+                let m = Bodies.circle(150 + i * 110, 50 + Math.random() * 20, 25, {
+                    restitution: 0.4,
+                    friction: 0.005,
+                    density: 0.05
+                });
+                marbles.push({ body: m, col: colors[i], id: i + 1, finished: false });
+                Composite.add(engine.world, m);
+            }
+
+            // Sounds
+            let lastPlay = 0;
+            Matter.Events.on(engine, 'collisionStart', function (event) {
+                let now = Date.now();
+                if (now - lastPlay < 40) return;
+
+                let hitObstacle = false;
+                let pairs = event.pairs;
+                for (let i = 0; i < pairs.length; i++) {
+                    let pair = pairs[i];
+                    if (obstacles.includes(pair.bodyA) || obstacles.includes(pair.bodyB)) {
+                        hitObstacle = true; break;
+                    }
+                }
+
+                if (hitObstacle) {
+                    lastPlay = now;
+                    if (window.playSound) window.playSound('hit');
+                }
+            });
+
+            requestAnimationFrame(loop);
+        }
+        init();
+        if (window.HUD) window.HUD.init('06', 'Marble Race');
+        if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+    </script>
+</body>
+
+</html>

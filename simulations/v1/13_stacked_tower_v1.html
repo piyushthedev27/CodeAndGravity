@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stacked Tower</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #FFF0E8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+
+        body.rotated canvas {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="c"></canvas>
+
+    <!-- EXTERNAL SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="../ambient.js"></script>
+    <script src="../bg.js"></script>
+    <script src="../hud.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+    <script>
+        // == CANVAS & SETUP ==
+        const W = 1080;
+        const H = 1920;
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        canvas.width = W * DPR;
+        canvas.height = H * DPR;
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.scale(DPR, DPR);
+
+        // == STYLE SELECTOR ==
+        const VERSION = 'v1';
+
+        const STYLE = {
+            v1: { strokeW: 5, shadowX: 8, shadowY: 8, shadowOpacity: 1.0, shadowColor: '#1A1A2E', strokeColor: '#1A1A2E' },
+            v2: { strokeW: 2, shadowX: 4, shadowY: 4, shadowOpacity: 0.15, shadowColor: '#000', strokeColor: '#0D0D0D' },
+            v3: { strokeW: 3, shadowX: 6, shadowY: 4, shadowOpacity: 0.18, shadowColor: '#3D2B1F', strokeColor: '#3D2B1F' },
+            v4: { strokeW: 7, shadowX: 10, shadowY: 10, shadowOpacity: 1.0, shadowColor: '#000000', strokeColor: '#000000' },
+        }[VERSION];
+
+        // == COLOR VARIABLES ==
+        const color1 = "#D62828";
+        const color2 = "#457B9D";
+        const color3 = "#F4A261";
+        const bgColor = "#FFF0E8";
+
+        // == MATTER.JS SETUP ==
+        const Engine = Matter.Engine,
+            Render = Matter.Render,
+            Runner = Matter.Runner,
+            Bodies = Matter.Bodies,
+            Composite = Matter.Composite,
+            Body = Matter.Body,
+            Vector = Matter.Vector;
+
+        const engine = Engine.create();
+        // engine.gravity.y = 1;
+
+        // == SHAPE DRAWING FUNCTIONS ==
+        function drawFlatRect(x, y, w, h, col) {
+            ctx.fillStyle = STYLE.strokeColor;
+            ctx.fillRect(x + 8, y + 8, w, h);     // hard shadow
+            ctx.fillStyle = col;
+            ctx.fillRect(x, y, w, h);         // fill
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.lineWidth = 5;
+            ctx.strokeRect(x, y, w, h);       // border
+        }
+        function drawFlatCircle(x, y, r, col) {
+            ctx.fillStyle = STYLE.strokeColor;
+            ctx.beginPath(); ctx.arc(x + 8, y + 8, r, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = col;
+            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.lineWidth = 5;
+            ctx.stroke();
+        }
+
+        // == BACKGROUND FUNCTION ==
+        function drawRetroBg() {
+            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+            ctx.strokeStyle = "rgba(0,0,0,0.05)"; ctx.lineWidth = 2;
+
+            for (let y = 0; y < H; y += 80) {
+                ctx.beginPath();
+                for (let x = 0; x <= W; x += 40) {
+                    ctx.lineTo(x, y + ((x / 40) % 2 == 0 ? 20 : -20));
+                }
+                ctx.stroke();
+            }
+            // Border
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.lineWidth = 20;
+            ctx.strokeRect(10, 10, W - 20, H - 20);
+        }
+
+        // == HUD TITLE ==
+        window.hudDraw = function (ctx, width, height) {
+            ctx.save();
+            ctx.font = "900 72px 'Courier New', Courier, monospace";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.lineJoin = "round";
+            let text = "Stacked Tower".toUpperCase();
+            let textY = 120;
+
+            ctx.fillStyle = STYLE.strokeColor;
+            ctx.fillText(text, width / 2 + 8, textY + 8);
+
+            ctx.lineWidth = 14;
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.strokeText(text, width / 2, textY);
+
+            ctx.fillStyle = color1;
+            ctx.fillText(text, width / 2, textY);
+
+            ctx.fillStyle = bgColor;
+            ctx.fillText(text, width / 2 - 4, textY - 4);
+
+            ctx.restore();
+        };
+
+        // == RENDER & LOOP STRUCTURE ==
+        let boxes = [];
+        let cannonball;
+        let ground;
+        let score = 0;
+        let shotFired = false;
+        let resetting = false;
+
+        function renderScene() {
+            drawRetroBg();
+            ctx.save();
+
+            // Draw Ground
+            drawFlatRect(10, H - 60, W - 20, 50, STYLE.strokeColor);
+
+            // Draw Boxes
+            boxes.forEach(b => {
+                ctx.translate(b.body.position.x, b.body.position.y);
+                ctx.rotate(b.body.angle);
+                drawFlatRect(-30, -30, 60, 60, b.col);
+                ctx.rotate(-b.body.angle);
+                ctx.translate(-b.body.position.x, -b.body.position.y);
+            });
+
+            // Draw Cannonball
+            if (cannonball) {
+                drawFlatCircle(cannonball.position.x, cannonball.position.y, Number(cannonball.circleRadius), color1);
+            }
+
+            ctx.restore();
+
+            if (window.hudDraw) window.hudDraw(ctx, W, H);
+
+            // Draw Score
+            ctx.font = "900 40px 'Courier New', Courier, monospace";
+            ctx.textAlign = "center";
+            ctx.fillStyle = STYLE.strokeColor;
+
+            // Calculate flying boxes
+            if (shotFired && !resetting) {
+                let flying = 0;
+                boxes.forEach(b => {
+                    if (b.body.speed > 2 || b.body.angularVelocity > 0.1) flying++;
+                });
+                if (flying > score) score = flying;
+            }
+            ctx.fillText(`DESTRUCTION: ${score}`, W / 2, 220);
+
+            Engine.update(engine, 1000 / 60);
+
+            // Auto Reset Logic
+            if (shotFired && !resetting) {
+                let settled = true;
+                boxes.forEach(b => {
+                    if (b.body.speed > 0.5) settled = false;
+                });
+                if (cannonball && cannonball.speed > 1) settled = false;
+
+                if (settled) {
+                    resetting = true;
+                    setTimeout(resetTower, 3000);
+                }
+            }
+        }
+
+        function resetTower() {
+            score = 0;
+            shotFired = false;
+
+            // Remove old bodies
+            boxes.forEach(b => Composite.remove(engine.world, b.body));
+            boxes = [];
+            if (cannonball) Composite.remove(engine.world, cannonball);
+
+            buildTower();
+            resetting = false;
+
+            // Fire again after 2s
+            setTimeout(fireCannon, 2000);
+        }
+
+        function fireCannon() {
+            cannonball = Bodies.circle(-100, H - 400, 50, {
+                restitution: 0.5,
+                friction: 0.5,
+                density: 2.0 // Heavy!
+            });
+            Composite.add(engine.world, cannonball);
+            Body.setVelocity(cannonball, { x: 80, y: -10 }); // Fast horizontal
+            shotFired = true;
+            if (window.playSound) window.playSound('win');
+        }
+
+        function buildTower() {
+            let startX = W / 2 - 60;
+            let startY = H - 100;
+            let colors = [color2, color3, '#E63946'];
+
+            for (let row = 0; row < 15; row++) {
+                for (let col = 0; col < 3; col++) {
+                    let b = Bodies.rectangle(startX + col * 60, startY - row * 60, 60, 60, {
+                        restitution: 0.1,
+                        friction: 0.8,
+                        density: 0.05
+                    });
+                    boxes.push({ body: b, col: colors[(row + col) % colors.length] });
+                    Composite.add(engine.world, b);
+                }
+            }
+        }
+
+        function loop() {
+            renderScene();
+            requestAnimationFrame(loop);
+        }
+
+        // == INIT & START ==
+        function init() {
+            engine.gravity.y = 1;
+
+            ground = Bodies.rectangle(W / 2, H - 35, W, 50, { isStatic: true, friction: 1.0 });
+            Composite.add(engine.world, ground);
+
+            // Bounds
+            Composite.add(engine.world, [
+                Bodies.rectangle(-200, H / 2, 40, H * 2, { isStatic: true }), // Further back to allow cannonball start
+                Bodies.rectangle(W + 200, H / 2, 40, H * 2, { isStatic: true })
+            ]);
+
+            buildTower();
+
+            // Fire after initial pause
+            setTimeout(fireCannon, 2000);
+
+            // Audio
+            let lastPlay = 0;
+            Matter.Events.on(engine, 'collisionStart', function (event) {
+                let now = Date.now();
+                if (now - lastPlay < 40) return;
+
+                let energetic = false;
+                event.pairs.forEach(pair => {
+                    let A = pair.bodyA;
+                    let B = pair.bodyB;
+                    // Check if collision velocity is high enough
+                    let relVel = Vector.magnitude(Vector.sub(A.velocity, B.velocity));
+                    if (relVel > 5) energetic = true;
+                });
+
+                if (energetic) {
+                    lastPlay = now;
+                    if (window.playSound) window.playSound('hit');
+                }
+            });
+
+            requestAnimationFrame(loop);
+        }
+        init();
+        if (window.HUD) window.HUD.init('13', 'Stacked Tower');
+        if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+    </script>
+</body>
+
+</html>

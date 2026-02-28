@@ -41,9 +41,10 @@ from playwright.async_api import async_playwright
 # ------------------------------------------------------------------------------
 #  CONFIG
 # ------------------------------------------------------------------------------
+VERSION      = "v1"          # <--- CHANGE THIS TO v1, v2, OR v3
 PROJECT_DIR  = Path(__file__).parent.resolve()
-EXPORTS_DIR  = PROJECT_DIR / "exports" / "v1.2"
-STATUS_FILE  = PROJECT_DIR / "status.v1.2.json"
+EXPORTS_DIR  = PROJECT_DIR / "exports" / VERSION
+STATUS_FILE  = PROJECT_DIR / "config" / f"status.{VERSION}.json"
 SERVER_PORT  = 8767          # separate port to avoid conflicts
 BASE_URL     = f"http://localhost:{SERVER_PORT}"
 REC_DURATION = 60            # seconds per video
@@ -53,23 +54,16 @@ DL_TIMEOUT   = 300_000       # 5-min timeout
 
 EXPORTS_DIR.mkdir(parents=True, exist_ok=True)
 
-SIMULATIONS = [
-    {"num": "01", "file": "simulations/v2/01_ball_shrinking_circle_v2.html", "title": "Brutalist Chrome Ball"},
-    {"num": "02", "file": "simulations/v2/02_ball_multiplying_v2.html",      "title": "Retro CRT Pixel Ball"},
-    {"num": "03", "file": "simulations/v2/03_layered_walls_v2.html",         "title": "Molten Iron Ball"},
-    {"num": "04", "file": "simulations/v2/04_spinning_hexagon_v2.html",      "title": "Holographic Prism Ball"},
-    {"num": "05", "file": "simulations/v2/05_galton_board_v2.html",          "title": "Blueprint Probability"},
-    {"num": "06", "file": "simulations/v2/06_neon_vortex_v2.html",           "title": "Bioluminescent Jelly"},
-    {"num": "07", "file": "simulations/v2/07_spring_galaxy_v2.html",         "title": "Plasma Starfield"},
-    {"num": "08", "file": "simulations/v2/08_rainbow_cascade_v2.html",       "title": "Watercolor Wash"},
-    {"num": "09", "file": "simulations/v2/09_bouncing_ball_song_v2.html",    "title": "Vinyl Record Song"},
-    {"num": "10", "file": "simulations/v2/10_double_pendulum_v2.html",       "title": "Ink Splatter Chaos"},
-    {"num": "11", "file": "simulations/v2/11_fluid_simulation_v2.html",      "title": "Lava Lamp Fluid"},
-    {"num": "12", "file": "simulations/v2/12_polygon_collisions_v2.html",    "title": "Origami Paper Matrix"},
-    {"num": "13", "file": "simulations/v2/13_marble_race_v2.html",           "title": "Industrial Copper Race"},
-    {"num": "14", "file": "simulations/v2/14_wrecking_ball_v2.html",         "title": "Stone Temple Wrecking Ball"},
-    {"num": "15", "file": "simulations/v2/15_color_mixing_v2.html",          "title": "Neon Liquid Mixer"},
-]
+# LOAD SIMULATIONS FROM JSON
+def load_sims_from_all():
+    all_sims_path = PROJECT_DIR / "config" / "simulations_manifest.json"
+    if all_sims_path.exists():
+        with open(all_sims_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            return data.get(VERSION, [])
+    return []
+
+SIMULATIONS = load_sims_from_all()
 
 # ------------------------------------------------------------------------------
 #  STATUS.JSON HELPERS
@@ -78,12 +72,15 @@ def load_status() -> dict:
     if STATUS_FILE.exists():
         with open(STATUS_FILE, "r", encoding="utf-8") as f:
             return json.load(f)
+    
+    # Initialize if missing
     data = {}
     for s in SIMULATIONS:
         data[s["num"]] = {
             "title": s["title"], "recorded": False, "uploaded": False,
             "file": "", "date": "", "export_path": str(EXPORTS_DIR) + "\\",
-            "recorded_at": "", "uploaded_at": ""
+            "recorded_at": "", "uploaded_at": "",
+            "description": "" # Placeholder for description if needed
         }
     save_status(data)
     return data
@@ -186,7 +183,7 @@ async def record_one(page, sim: dict, status: dict) -> bool:
 
         await download.save_as(str(final_path))
         mb = final_path.stat().st_size / 1e6
-        print(f"  [OK] Saved -> exports/v1.2/{final_name} ({mb:.1f} MB)")
+        print(f"  [OK] Saved -> exports/{VERSION}/{final_name} ({mb:.1f} MB)")
 
         mark_recorded(status, num, final_name, str(final_path))
         page.remove_listener("console", _on_console)
@@ -208,7 +205,7 @@ async def record_one(page, sim: dict, status: dict) -> bool:
 async def main_async():
     print("------------------------------------------------------------")
     print("   AUTOMATED PHYSICS - Playwright Recorder (Final)")
-    print(f"   {REC_DURATION}s per video - exports/v1.2/ - status.v1.2.json")
+    print(f"   {REC_DURATION}s per video - exports/{VERSION}/ - status.{VERSION}.json")
     print("------------------------------------------------------------\n")
 
     status = load_status()

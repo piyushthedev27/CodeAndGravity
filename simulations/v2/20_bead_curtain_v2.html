@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bead Curtain</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #FFFBF0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+
+        body.rotated canvas {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="c"></canvas>
+
+    <!-- EXTERNAL SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="../ambient.js"></script>
+    <script src="../bg.js"></script>
+    <script src="../hud.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+    <script>
+        // == CANVAS & SETUP ==
+        const W = 1080;
+        const H = 1920;
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        canvas.width = W * DPR;
+        canvas.height = H * DPR;
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.scale(DPR, DPR);
+
+        // == STYLE SELECTOR ==
+        const VERSION = 'v2';
+
+        const STYLE = {
+            v1: { strokeW: 5, shadowX: 8, shadowY: 8, shadowOpacity: 1.0, shadowColor: '#1A1A2E', strokeColor: '#1A1A2E' },
+            v2: { strokeW: 2, shadowX: 4, shadowY: 4, shadowOpacity: 0.15, shadowColor: '#000', strokeColor: '#0D0D0D' },
+            v3: { strokeW: 3, shadowX: 6, shadowY: 4, shadowOpacity: 0.18, shadowColor: '#3D2B1F', strokeColor: '#3D2B1F' },
+            v4: { strokeW: 7, shadowX: 10, shadowY: 10, shadowOpacity: 1.0, shadowColor: '#000000', strokeColor: '#000000' },
+        }[VERSION];
+
+        // == COLOR VARIABLES ==
+        const color1 = "#FF595E"; // Coral
+        const color2 = "#1982C4"; // Royal Blue
+        const color3 = "#8AC926"; // Lime Green
+        const color4 = "#FFCA3A"; // Amber
+        const bgColor = "#F8F9FA"; // Off-white/Gray bg
+
+        // == MATTER.JS SETUP ==
+        const Engine = Matter.Engine,
+            Render = Matter.Render,
+            Runner = Matter.Runner,
+            Bodies = Matter.Bodies,
+            Composite = Matter.Composite,
+            Body = Matter.Body,
+            Vector = Matter.Vector;
+
+        const engine = Engine.create();
+        // engine.gravity.y = 1;
+
+        // == SHAPE DRAWING FUNCTIONS ==
+        function drawFlatRect(x, y, w, h, col) {
+            ctx.fillStyle = 'rgba(0,0,0,0.10)';
+            ctx.fillRect(x + 4, y + 4, w, h);
+            ctx.fillStyle = col;
+            ctx.fillRect(x, y, w, h);
+            ctx.strokeStyle = '#0D0D0D';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(x, y, w, h);
+        }
+        function drawFlatCircle(x, y, r, col) {
+            ctx.fillStyle = 'rgba(0,0,0,0.10)';
+            ctx.beginPath(); ctx.arc(x + 4, y + 4, r, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = col;
+            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#0D0D0D';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        }
+
+        // == BACKGROUND FUNCTION ==
+        function drawRetroBg() {
+            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+            ctx.strokeStyle = "rgba(0,0,0,0.08)";
+            ctx.lineWidth = 2;
+            for (let i = 0; i < 24; i++) {
+                let angle = (i / 24) * Math.PI * 2;
+                ctx.beginPath(); ctx.moveTo(W / 2, H / 2);
+                ctx.lineTo(W / 2 + Math.cos(angle) * W, H / 2 + Math.sin(angle) * W);
+                ctx.stroke();
+            }
+        }
+        // == HUD TITLE ==
+        window.hudDraw = function (ctx, width, height) {
+            ctx.save();
+            ctx.font = "bold 120px 'Courier New', Courier, monospace";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            let displayVal = typeof score !== 'undefined' ? score : 0;
+            let label = typeof getHudLabel !== 'undefined' ? getHudLabel() : "SCORE";
+            let displayText = label + ": " + displayVal;
+            if (label === "LOAD") displayText += " KG";
+            let scoreX = W / 2;
+            let scoreY = H - 120;
+            ctx.fillStyle = '#0D0D0D';
+            ctx.globalAlpha = 0.15;
+            ctx.fillText(displayText, scoreX + 6, scoreY + 6);
+            ctx.globalAlpha = 1.0;
+            ctx.fillStyle = typeof color1 !== 'undefined' ? color1 : '#000';
+            ctx.fillText(displayText, scoreX, scoreY);
+            ctx.restore();
+        };
+
+
+
+            Engine.update(engine, 1000 / 60);
+        
+        function loop() {
+            renderScene();
+            requestAnimationFrame(loop);
+        }
+
+        // == INIT & START ==
+        function init() {
+            engine.gravity.y = 1.0;
+
+            let floor = Bodies.rectangle(W / 2, H, W + 200, 100, { isStatic: true });
+            topRail = Bodies.rectangle(W / 2, 185, W - 200, 10, { isStatic: true });
+            Composite.add(engine.world, [floor, topRail]);
+
+            // Create Bead Curtain
+            let numStrands = 30;
+            let spacing = (W - 200) / numStrands;
+            let beadsPerStrand = 28;
+
+            for (let i = 0; i <= numStrands; i++) {
+                let lx = 100 + i * spacing;
+                let strand = [];
+                let prevBody = topRail;
+                let strandColor = [color1, color2, color3, color4][i % 4];
+                // Different groups to allow them to overlap slightly but not entirely bunch up
+                let group = Matter.Body.nextGroup(true);
+
+                for (let j = 0; j < beadsPerStrand; j++) {
+                    let r = 14;
+                    let by = 220 + j * 32;
+                    let bead = Bodies.circle(lx, by, r, {
+                        density: 0.005,
+                        frictionAir: 0.01,
+                        restitution: 0.1,
+                        collisionFilter: { group: group },
+                        plugin: { color: strandColor }
+                    });
+
+                    let c = Matter.Constraint.create({
+                        bodyA: prevBody,
+                        pointA: prevBody === topRail ? { x: lx - topRail.position.x, y: 0 } : { x: 0, y: r - 4 },
+                        bodyB: bead,
+                        pointB: { x: 0, y: -r + 4 },
+                        stiffness: 0.8,
+                        length: 8
+                    });
+
+                    strand.push(bead);
+                    constraints.push(c);
+                    Composite.add(engine.world, [bead, c]);
+                    prevBody = bead;
+                }
+                strands.push(strand);
+            }
+
+            // Mover Ball
+            mover = Bodies.circle(W / 2, H / 2, 90, {
+                isStatic: true,
+                plugin: { color: '#FFFFFF' }
+            });
+            Composite.add(engine.world, mover);
+
+            Matter.Events.on(engine, 'collisionStart', (e) => {
+                e.pairs.forEach(pair => {
+                    let bead = null;
+                    strands.forEach(list => {
+                        if (list.includes(pair.bodyA)) bead = pair.bodyA;
+                        else if (list.includes(pair.bodyB)) bead = pair.bodyB;
+                    });
+
+                    if (bead && (pair.bodyA === mover || pair.bodyB === mover)) {
+                        if (window.playSound && pair.collision.depth > 1.5) {
+                            window.playSound('hit', 1.0 + Math.random() * 0.5);
+                            if (Math.random() < 0.2) createParticles(pair.collision.supports[0].x, pair.collision.supports[0].y, bead.plugin.color);
+                        }
+                    }
+                });
+            });
+
+            requestAnimationFrame(loop);
+        }
+        init();
+        if (window.HUD) window.HUD.init('20', 'Bead Curtain');
+        if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+    </script>
+</body>
+
+</html>

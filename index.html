@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Physics Automation v1.2</title>
+    <title>Physics Automation v1.3</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap');
 
@@ -223,6 +223,19 @@
 
     <div class="container">
 
+
+        <!-- VERSION 4 SECTION -->
+        <section class="v4">
+            <div class="section-header">
+                <h2>Version 4.0</h2>
+                <div class="line"></div>
+                <span class="card-num" style="color: #ec4899">BOLD_COMIC_POP</span>
+            </div>
+            <div class="grid" id="v4-grid">
+                <!-- V4 CARDS INJECTED HERE -->
+            </div>
+        </section>
+
         <!-- VERSION 3 SECTION -->
         <section class="v3">
             <div class="section-header">
@@ -266,59 +279,12 @@
     </footer>
 
     <script>
-        const V1_SIMS = [
-            { num: '01', title: 'Shrinking Circle', file: 'simulations/v1/01_ball_shrinking_circle_v1.html' },
-            { num: '02', title: 'Multiplying Balls', file: 'simulations/v1/02_ball_multiplying_v1.html' },
-            { num: '03', title: 'Layered Walls', file: 'simulations/v1/03_layered_walls_v1.html' },
-            { num: '04', title: 'Spinning Hexagon', file: 'simulations/v1/04_spinning_hexagon_v1.html' },
-            { num: '05', title: 'Galton Board', file: 'simulations/v1/05_galton_board_v1.html' },
-            { num: '06', title: 'Neon Vortex', file: 'simulations/v1/06_neon_vortex_v1.html' },
-            { num: '07', title: 'Spring Galaxy', file: 'simulations/v1/07_spring_galaxy_v1.html' },
-            { num: '08', title: 'Rainbow Cascade', file: 'simulations/v1/08_rainbow_cascade_v1.html' },
-            { num: '09', title: 'Musical Bounces', file: 'simulations/v1/09_bouncing_ball_song_v1.html' },
-            { num: '10', title: 'Chaos Pendulum', file: 'simulations/v1/10_double_pendulum_v1.html' },
-            { num: '11', title: 'Fluid Physics', file: 'simulations/v1/11_fluid_simulation_v1.html' },
-            { num: '12', title: 'Polygon Matrix', file: 'simulations/v1/12_polygon_collisions_v1.html' },
-            { num: '13', title: 'Marble Race', file: 'simulations/v1/13_marble_race_v1.html' },
-            { num: '14', title: 'Gravity Dance', file: 'simulations/v1/14_gravity_dance_v1.html' },
-            { num: '15', title: 'Color Mixer', file: 'simulations/v1/15_color_mixing_v1.html' }
-        ];
+        const V1_SIMS = [{ "num": "01", "title": "Orbital Slingshot", "file": "simulations/v1/01_orbital_slingshot_v1.html" }, { "num": "02", "title": "Galton Board", "file": "simulations/v1/02_galton_board_v1.html" }, { "num": "03", "title": "Newton's Cradle", "file": "simulations/v1/03_newtons_cradle_v1.html" }, { "num": "04", "title": "Double Pendulum", "file": "simulations/v1/04_double_pendulum_v1.html" }, { "num": "05", "title": "Ball Multiplier", "file": "simulations/v1/05_ball_multiplier_v1.html" }, { "num": "06", "title": "Marble Race", "file": "simulations/v1/06_marble_race_v1.html" }, { "num": "07", "title": "Gyro Spinner", "file": "simulations/v1/07_gyro_spinner_v1.html" }, { "num": "08", "title": "Spinning Hexagon", "file": "simulations/v1/08_spinning_hexagon_v1.html" }, { "num": "09", "title": "Sand Hourglass", "file": "simulations/v1/09_sand_hourglass_v1.html" }, { "num": "10", "title": "Polygon Collisions", "file": "simulations/v1/10_polygon_collisions_v1.html" }, { "num": "11", "title": "Plinko Board", "file": "simulations/v1/11_plinko_board_v1.html" }, { "num": "12", "title": "Spring Galaxy", "file": "simulations/v1/12_spring_galaxy_v1.html" }, { "num": "13", "title": "Stacked Tower", "file": "simulations/v1/13_stacked_tower_v1.html" }, { "num": "14", "title": "Cloth Drop", "file": "simulations/v1/14_cloth_drop_v1.html" }, { "num": "15", "title": "Bouncing Ball Song", "file": "simulations/v1/15_bouncing_ball_song_v1.html" }];
 
-        const V2_SIMS = [
-            { num: '01', title: 'Brutalist Chrome', file: 'simulations/v2/01_ball_shrinking_circle_v2.html' },
-            { num: '02', title: 'Retro CRT Pixel', file: 'simulations/v2/02_ball_multiplying_v2.html' },
-            { num: '03', title: 'Molten Iron', file: 'simulations/v2/03_layered_walls_v2.html' },
-            { num: '04', title: 'Hologram Prism', file: 'simulations/v2/04_spinning_hexagon_v2.html' },
-            { num: '05', title: 'Blueprint Graph', file: 'simulations/v2/05_galton_board_v2.html' },
-            { num: '06', title: 'Jelly Abyss', file: 'simulations/v2/06_neon_vortex_v2.html' },
-            { num: '07', title: 'Plasma Starfield', file: 'simulations/v2/07_spring_galaxy_v2.html' },
-            { num: '08', title: 'Watercolor Ink', file: 'simulations/v2/08_rainbow_cascade_v2.html' },
-            { num: '09', title: 'Vinyl Record', file: 'simulations/v2/09_bouncing_ball_song_v2.html' },
-            { num: '10', title: 'Calligraphy Ink', file: 'simulations/v2/10_double_pendulum_v2.html' },
-            { num: '11', title: 'Lava Flow', file: 'simulations/v2/11_fluid_simulation_v2.html' },
-            { num: '12', title: 'Origami Fold', file: 'simulations/v2/12_polygon_collisions_v2.html' },
-            { num: '13', title: 'Industrial Copper', file: 'simulations/v2/13_marble_race_v2.html' },
-            { num: '14', title: 'Obsidian Temple', file: 'simulations/v2/14_wrecking_ball_v2.html' },
-            { num: '15', title: 'Liquid Mixer', file: 'simulations/v2/15_color_mixing_v2.html' }
-        ];
+        const V2_SIMS = [{ "num": "16", "title": "Chain Wrecking Ball", "file": "simulations/v2/16_chain_wrecking_ball_v2.html" }, { "num": "17", "title": "Pinball Machine", "file": "simulations/v2/17_pinball_machine_v2.html" }, { "num": "18", "title": "Rope Bridge", "file": "simulations/v2/18_rope_bridge_v2.html" }, { "num": "19", "title": "Orbital Gravity", "file": "simulations/v2/19_orbital_gravity_v2.html" }, { "num": "20", "title": "Bead Curtain", "file": "simulations/v2/20_bead_curtain_v2.html" }, { "num": "21", "title": "Avalanche", "file": "simulations/v2/21_avalanche_v2.html" }, { "num": "22", "title": "Harmonograph", "file": "simulations/v2/22_harmonograph_v2.html" }, { "num": "23", "title": "Fluid Balls", "file": "simulations/v2/23_fluid_balls_v2.html" }, { "num": "24", "title": "Xylophone Drop", "file": "simulations/v2/24_xylophone_drop_v2.html" }, { "num": "25", "title": "Triple Pendulum", "file": "simulations/v2/25_triple_pendulum_v2.html" }, { "num": "26", "title": "Brick Breaker", "file": "simulations/v2/26_brick_breaker_v2.html" }, { "num": "27", "title": "Pendulum Wave", "file": "simulations/v2/27_pendulum_wave_v2.html" }, { "num": "28", "title": "Tower of Blocks", "file": "simulations/v2/28_tower_of_blocks_v2.html" }, { "num": "29", "title": "Magnetic Balls", "file": "simulations/v2/29_magnetic_balls_v2.html" }, { "num": "30", "title": "Spiral Cascade", "file": "simulations/v2/30_spiral_cascade_v2.html" }];
 
-        const V3_SIMS = [
-            { num: '01', title: 'Ball Percussion', file: 'simulations/v3/01_ball_percussion_v3.html' },
-            { num: '02', title: 'Grid Drops', file: 'simulations/v3/02_grid_drops_v3.html' },
-            { num: '03', title: 'Marble Infinity', file: 'simulations/v3/03_marble_infinity_v3.html' },
-            { num: '04', title: 'Elastic Pyramid', file: 'simulations/v3/04_elastic_balls_v3.html' },
-            { num: '05', title: 'Expanding Hexagons', file: 'simulations/v3/05_expanding_hexagons_v3.html' },
-            { num: '06', title: 'Ripple Pulse', file: 'simulations/v3/06_ripple_pulse_v3.html' },
-            { num: '07', title: 'Magnetic Orbit', file: 'simulations/v3/07_magnetic_orbit_v3.html' },
-            { num: '08', title: 'Orbiting Rings', file: 'simulations/v3/08_orbiting_rings_v3.html' },
-            { num: '09', title: 'Color Fill Grid', file: 'simulations/v3/09_color_fill_grid_v3.html' },
-            { num: '10', title: 'Sliding Puzzle', file: 'simulations/v3/10_sliding_puzzle_v3.html' },
-            { num: '11', title: 'Sorting Bars', file: 'simulations/v3/11_sorting_bars_v3.html' },
-            { num: '12', title: 'Sine Wave Dots', file: 'simulations/v3/12_sine_wave_dots_v3.html' },
-            { num: '13', title: 'Spiral Draw', file: 'simulations/v3/13_spiral_draw_v3.html' },
-            { num: '14', title: 'Stair Bounce', file: 'simulations/v3/14_stair_bounce_v3.html' },
-            { num: '15', title: 'Geometric Flower', file: 'simulations/v3/15_geometric_flower_v3.html' }
-        ];
+        const V3_SIMS = [{ "num": "31", "title": "Black Hole", "file": "simulations/v3/31_black_hole_v3.html" }, { "num": "32", "title": "Rube Goldberg", "file": "simulations/v3/32_rube_goldberg_v3.html" }, { "num": "33", "title": "Spinning Triangles", "file": "simulations/v3/33_spinning_triangles_v3.html" }, { "num": "34", "title": "Conways Life", "file": "simulations/v3/34_conways_life_v3.html" }, { "num": "35", "title": "Boids Flock", "file": "simulations/v3/35_boids_flock_v3.html" }, { "num": "36", "title": "Sand Pour", "file": "simulations/v3/36_sand_pour_v3.html" }, { "num": "37", "title": "Elastic Bands", "file": "simulations/v3/37_elastic_bands_v3.html" }, { "num": "38", "title": "Lissajous Tracer", "file": "simulations/v3/38_lissajous_tracer_v3.html" }, { "num": "39", "title": "Sorting Race", "file": "simulations/v3/39_sorting_race_v3.html" }, { "num": "40", "title": "Fluid Sim", "file": "simulations/v3/40_fluid_sim_v3.html" }, { "num": "41", "title": "Catapult Launch", "file": "simulations/v3/41_catapult_launch_v3.html" }, { "num": "42", "title": "Wave Machine", "file": "simulations/v3/42_wave_machine_v3.html" }, { "num": "43", "title": "Ragdoll Fall", "file": "simulations/v3/43_ragdoll_fall_v3.html" }, { "num": "44", "title": "Tornado Balls", "file": "simulations/v3/44_tornado_balls_v3.html" }, { "num": "45", "title": "Snooker Break", "file": "simulations/v3/45_snooker_break_v3.html" }];
+        const V4_SIMS = [];
 
         function createCard(sim, version) {
             const card = document.createElement('a');
@@ -335,8 +301,10 @@
 
         const v1Grid = document.getElementById('v1-grid');
         const v2Grid = document.getElementById('v2-grid');
+        const v4Grid = document.getElementById('v4-grid');
         const v3Grid = document.getElementById('v3-grid');
 
+        V4_SIMS.forEach(s => v4Grid.appendChild(createCard(s, 'v4')));
         V3_SIMS.forEach(s => v3Grid.appendChild(createCard(s, 'v3')));
         V2_SIMS.forEach(s => v2Grid.appendChild(createCard(s, 'v2')));
         V1_SIMS.forEach(s => v1Grid.appendChild(createCard(s, 'v1')));

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balancing Act</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #F5FFF5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+
+        body.rotated canvas {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="c"></canvas>
+
+    <!-- EXTERNAL SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="../ambient.js"></script>
+    <script src="../bg.js"></script>
+    <script src="../hud.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+    <script>
+        // == CANVAS & SETUP ==
+        const W = 1080;
+        const H = 1920;
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        canvas.width = W * DPR;
+        canvas.height = H * DPR;
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.scale(DPR, DPR);
+
+        // == COLOR VARIABLES ==
+        const color1 = "#FF006E";
+        const color2 = "#3A86FF";
+        const color3 = "#FFBE0B";
+        const bgColor = "#F5FFF5";
+        const strokeColor = "#1A1A2E";
+
+        // == MATTER.JS SETUP ==
+        const Engine = Matter.Engine,
+            Render = Matter.Render,
+            Runner = Matter.Runner,
+            Bodies = Matter.Bodies,
+            Composite = Matter.Composite,
+            Constraint = Matter.Constraint,
+            Body = Matter.Body;
+
+        const engine = Engine.create();
+        engine.gravity.y = 1;
+
+        // == BACKGROUND FUNCTION ==
+                function drawRetroBg() {
+            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+ctx.strokeStyle = "rgba(0,0,0,0.05)"; ctx.lineWidth = 2;
+            ctx.lineCap = "round"; ctx.lineJoin = "round";
+
+            for(let x=0; x<W; x+=60) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+            }
+            // Border
+            ctx.strokeStyle = '#3D2B1F';
+            ctx.lineWidth   = 6;
+            ctx.lineJoin    = 'round';
+            ctx.strokeRect(15, 15, W-30, H-30);
+            ctx.strokeStyle = 'rgba(61,43,31,0.25)';
+            ctx.lineWidth   = 2;
+            ctx.strokeRect(25, 25, W-50, H-50);
+        }
+
+
+        // == HELPER DRAW FUNCTIONS ==
+        function drawFlatPolygon(x, y, radius, sides, col, angle = 0, isTriangle = false) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(angle);
+
+            let drawShape = () => {
+                ctx.beginPath();
+                if (isTriangle) {
+                    ctx.moveTo(0, -radius);
+                    ctx.lineTo(radius, radius * 0.8);
+                    ctx.lineTo(-radius, radius * 0.8);
+                } else {
+                    for (let i = 0; i < sides; i++) {
+                        let a = (i / sides) * Math.PI * 2 - Math.PI / 2;
+                        if (i === 0) ctx.moveTo(Math.cos(a) * radius, Math.sin(a) * radius);
+                        else ctx.lineTo(Math.cos(a) * radius, Math.sin(a) * radius);
+                    }
+                }
+                ctx.closePath();
+            };
+
+            ctx.fillStyle = strokeColor;
+            ctx.save(); ctx.translate(8, 8); drawShape(); ctx.fill(); ctx.restore();
+
+            ctx.fillStyle = col;
+            drawShape(); ctx.fill();
+
+            ctx.strokeStyle = strokeColor;
+            ctx.lineWidth = 5;
+            drawShape(); ctx.stroke();
+
+            ctx.restore();
+        }
+
+        function drawFlatRect(x, y, w, h, col, angle = 0) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(angle);
+            ctx.fillStyle = strokeColor;
+            ctx.fillRect(-w / 2 + 8, -h / 2 + 8, w, h);
+            ctx.fillStyle = col;
+            ctx.fillRect(-w / 2, -h / 2, w, h);
+            ctx.strokeStyle = strokeColor;
+            ctx.lineWidth = 5;
+            ctx.strokeRect(-w / 2, -h / 2, w, h);
+            ctx.restore();
+        }
+
+        // == HUD TITLE ==
+        window.hudDraw = function(ctx, width, height) {
+            ctx.save();
+            ctx.font = "700 64px 'Georgia', 'Times New Roman', serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            let text = "Snooker Break";
+            let textY = 115;
+            
+            ctx.fillStyle = '#3D2B1F';
+            ctx.fillText(text, width/2 + 4, textY + 3);
+            
+            ctx.fillStyle = color1;
+            ctx.fillText(text, width/2, textY);
+            
+            ctx.strokeStyle = color2;
+            ctx.lineWidth   = 4;
+            ctx.lineCap     = 'round';
+            ctx.beginPath();
+            ctx.moveTo(width/2 - 200, textY + 50);
+            ctx.lineTo(width/2 + 200, textY + 52); 
+            ctx.stroke();
+            
+            ctx.restore();
+        };
+
+        let seesaw, fulcrum, fallingObjects = [];
+        let timeAlive = 0;
+
+        function createScene() {
+            Engine.clear(engine);
+            Composite.clear(engine.world);
+            fallingObjects = [];
+            timeAlive = 0;
+
+            // Fulcrum (Triangleish)
+            fulcrum = Bodies.polygon(W / 2, H - 300, 3, 150, { isStatic: true, renderColor: color1, angle: Math.PI / 2 });
+
+            // Seesaw Board
+            seesaw = Bodies.rectangle(W / 2, H - 430, 800, 40, {
+                restitution: 0.2, friction: 0.8, density: 0.05, renderColor: color3
+            });
+
+            let pivot = Constraint.create({
+                bodyA: fulcrum, pointA: { x: -75, y: 0 }, // Tip of triangle
+                bodyB: seesaw, pointB: { x: 0, y: 0 },
+                length: 0, stiffness: 1
+            });
+
+            Composite.add(engine.world, [fulcrum, seesaw, pivot]);
+        }
+
+        function dropRandomObject() {
+            let isLeft = Math.random() > 0.5;
+            let x = W / 2 + (isLeft ? -1 : 1) * (100 + Math.random() * 250);
+            let y = -100;
+
+            let w = 50 + Math.random() * 80;
+            let h = 50 + Math.random() * 80;
+
+            let obj = Bodies.rectangle(x, y, w, h, {
+                restitution: 0.1, friction: 0.5, density: 0.01 + Math.random() * 0.02,
+                renderColor: isLeft ? color2 : color1,
+                renderW: w, renderH: h
+            });
+
+            Composite.add(engine.world, obj);
+            fallingObjects.push(obj);
+
+            // Check tilt
+            if (Math.abs(seesaw.angle) > 0.8) {
+                // Too tilted, respawn
+                setTimeout(createScene, 2000);
+                return; // Stop dropping
+            }
+
+            setTimeout(dropRandomObject, 1500 + Math.random() * 2000);
+        }
+
+        let lastTime = 0;
+
+        // == RENDER & LOOP STRUCTURE ==
+        function renderScene(time) {
+            if (!lastTime) lastTime = time;
+            let dt = (time - lastTime) / 1000;
+            lastTime = time;
+
+            if (Math.abs(seesaw.angle) < 0.8) {
+                timeAlive += dt;
+            }
+
+            drawRetroBg();
+            ctx.save();
+
+            drawFlatPolygon(fulcrum.position.x, fulcrum.position.y, 150, 3, fulcrum.renderColor, fulcrum.angle + Math.PI / 6, true);
+
+            drawFlatRect(seesaw.position.x, seesaw.position.y, 800, 40, seesaw.renderColor, seesaw.angle);
+
+            fallingObjects.forEach(o => {
+                drawFlatRect(o.position.x, o.position.y, o.renderW, o.renderH, o.renderColor, o.angle);
+            });
+
+            ctx.font = "bold 60px 'Courier New'";
+            ctx.textAlign = "center";
+            ctx.fillStyle = strokeColor;
+            ctx.fillText(`BALANCE TIME: ${timeAlive.toFixed(1)}s`, W / 2, H - 100);
+            if (Math.abs(seesaw.angle) > 0.8) {
+                ctx.fillStyle = color3;
+                ctx.fillText(`FAIL`, W / 2, H - 180);
+            }
+
+            ctx.restore();
+
+            if (window.hudDraw) window.hudDraw(ctx, W, H);
+
+            
+            // DRAW STANDARDIZED SCORE/METRIC
+            if (true) {
+                ctx.save();
+                ctx.font = "bold 120px 'Courier New', Courier, monospace";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                let displayVal = Matter.Composite.allBodies(engine.world).length;
+                let label = "ITEMS";
+                
+                let displayText = label + ": " + displayVal;
+                if (label === "LOAD") displayText += " KG";
+                
+                let scoreX = W / 2;
+                let scoreY = H - 120;
+                
+                ctx.fillStyle = '#0D0D0D';
+                ctx.globalAlpha = 0.15;
+                ctx.fillText(displayText, scoreX + 6, scoreY + 6);
+                ctx.globalAlpha = 1.0;
+                ctx.fillStyle = color1;
+                ctx.fillText(displayText, scoreX, scoreY);
+                ctx.restore();
+            }
+
+            Engine.update(engine, 1000 / 60);
+        }
+
+        function loop(t) {
+            renderScene(t);
+            requestAnimationFrame(loop);
+        }
+
+        // == INIT & START ==
+        function init() {
+            createScene();
+            setTimeout(dropRandomObject, 2000);
+            requestAnimationFrame(loop);
+        }
+        init();
+        if (window.HUD) window.HUD.init('45', 'Snooker Break');
+        if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+    </script>
+</body>
+
+</html>

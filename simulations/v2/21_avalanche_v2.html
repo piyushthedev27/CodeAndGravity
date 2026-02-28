@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avalanche</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #FFF0F5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+
+        body.rotated canvas {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="c"></canvas>
+
+    <!-- EXTERNAL SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="../ambient.js"></script>
+    <script src="../bg.js"></script>
+    <script src="../hud.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+    <script>
+        // == CANVAS & SETUP ==
+        const W = 1080;
+        const H = 1920;
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        canvas.width = W * DPR;
+        canvas.height = H * DPR;
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.scale(DPR, DPR);
+
+        // == STYLE SELECTOR ==
+        const VERSION = 'v2';
+
+        const STYLE = {
+            v1: { strokeW: 5, shadowX: 8, shadowY: 8, shadowOpacity: 1.0, shadowColor: '#1A1A2E', strokeColor: '#1A1A2E' },
+            v2: { strokeW: 2, shadowX: 4, shadowY: 4, shadowOpacity: 0.15, shadowColor: '#000', strokeColor: '#0D0D0D' },
+            v3: { strokeW: 3, shadowX: 6, shadowY: 4, shadowOpacity: 0.18, shadowColor: '#3D2B1F', strokeColor: '#3D2B1F' },
+            v4: { strokeW: 7, shadowX: 10, shadowY: 10, shadowOpacity: 1.0, shadowColor: '#000000', strokeColor: '#000000' },
+        }[VERSION];
+
+        // == COLOR VARIABLES ==
+        const color1 = "#D62828";
+        const color2 = "#457B9D";
+        const color3 = "#F4A261";
+        const bgColor = "#FFF0F5";
+
+        // == MATTER.JS SETUP ==
+        const Engine = Matter.Engine,
+            Render = Matter.Render,
+            Runner = Matter.Runner,
+            Bodies = Matter.Bodies,
+            Composite = Matter.Composite,
+            Body = Matter.Body,
+            Vector = Matter.Vector;
+
+        const engine = Engine.create();
+        // engine.gravity.y = 1;
+
+        // == SHAPE DRAWING FUNCTIONS ==
+        function drawFlatRect(x, y, w, h, col) {
+            ctx.fillStyle = 'rgba(0,0,0,0.10)';
+            ctx.fillRect(x + 4, y + 4, w, h);
+            ctx.fillStyle = col;
+            ctx.fillRect(x, y, w, h);
+            ctx.strokeStyle = '#0D0D0D';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(x, y, w, h);
+        }
+        function drawFlatCircle(x, y, r, col) {
+            ctx.fillStyle = 'rgba(0,0,0,0.10)';
+            ctx.beginPath(); ctx.arc(x + 4, y + 4, r, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = col;
+            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#0D0D0D';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        }
+
+                // == BACKGROUND FUNCTION ==
+        function drawRetroBg() {
+            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+            ctx.strokeStyle = "rgba(0,0,0,0.08)";
+            ctx.lineWidth = 2;
+            for (let i = 0; i < 24; i++) {
+                let angle = (i / 24) * Math.PI * 2;
+                ctx.beginPath(); ctx.moveTo(W / 2, H / 2);
+                ctx.lineTo(W / 2 + Math.cos(angle) * W, H / 2 + Math.sin(angle) * W);
+                ctx.stroke();
+            }
+        }
+
+        // == SIMULATION GLOBALS ==
+        let blocks = [];
+        let debris = [];
+        let slope;
+        let ball;
+        let score = 0;
+        let particles = [];
+
+        function createParticles(x, y, col) {
+            for (let i = 0; i < 6; i++) {
+                particles.push({
+                    x: x, y: y,
+                    vx: (Math.random() - 0.5) * 10,
+                    vy: (Math.random() - 0.5) * 10,
+                    life: 1.0,
+                    size: 4 + Math.random() * 6,
+                    color: col
+                });
+            }
+        }
+
+        // == RENDER & LOOP STRUCTURE ==
+        function renderScene() {
+            drawRetroBg();
+
+            // Draw all Matter bodies
+            let bodies = Composite.allBodies(engine.world);
+            bodies.forEach(b => {
+                if (b.label === 'Circle Body') {
+                    drawFlatCircle(b.position.x, b.position.y, b.circleRadius, b.plugin.color || '#fff');
+                } else {
+                    ctx.beginPath();
+                    ctx.moveTo(b.vertices[0].x, b.vertices[0].y);
+                    for (let j = 1; j < b.vertices.length; j++) ctx.lineTo(b.vertices[j].x, b.vertices[j].y);
+                    ctx.closePath();
+
+                    ctx.fillStyle = 'rgba(0,0,0,0.10)';
+                    ctx.save();
+                    ctx.translate(4, 4);
+                    ctx.fill();
+                    ctx.restore();
+
+                    ctx.fillStyle = b.plugin.color || '#333';
+                    ctx.fill();
+                    ctx.strokeStyle = '#0D0D0D';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                }
+            });
+
+            // Draw particles
+            for (let i = particles.length - 1; i >= 0; i--) {
+                let p = particles[i];
+                p.x += p.vx; p.y += p.vy; p.life -= 0.03;
+                if (p.life <= 0) { particles.splice(i, 1); continue; }
+                ctx.globalAlpha = p.life;
+                drawFlatRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size, p.color);
+            }
+            ctx.globalAlpha = 1.0;
+
+            // HUD
+            if (window.hudDraw) window.hudDraw(ctx, W, H);
+
+            Engine.update(engine, 1000 / 60);
+        }
+        // == HUD TITLE ==
+        window.hudDraw = function (ctx, width, height) {
+            ctx.save();
+            ctx.font = "bold 120px 'Courier New', Courier, monospace";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            let displayVal = typeof score !== 'undefined' ? score : 0;
+            let label = "SCORE";
+            if (typeof getHudLabel !== 'undefined') { label = getHudLabel(); }
+            let displayText = label + ": " + displayVal;
+            if (label === "LOAD") displayText += " KG";
+
+            let scoreX = W / 2;
+            let scoreY = H - 120;
+
+            ctx.fillStyle = '#0D0D0D';
+            ctx.globalAlpha = 0.15;
+            ctx.fillText(displayText, scoreX + 6, scoreY + 6);
+            ctx.globalAlpha = 1.0;
+            ctx.fillStyle = typeof color1 !== 'undefined' ? color1 : '#000';
+            ctx.fillText(displayText, scoreX, scoreY);
+            ctx.restore();
+        };
+;
+
+        function buildPyramid() {
+            blocks.forEach(b => Composite.remove(engine.world, b));
+            blocks = [];
+
+            let colors = [color1, color2, color3];
+            let startX = W / 2 - 250;
+            let startY = 300;
+
+            // Generate a huge stack on the slope
+            let stack = Matter.Composites.stack(startX, startY, 12, 10, 2, 2, function (x, y) {
+                if (Math.random() > 0.5) {
+                    return Bodies.rectangle(x, y, 35, 35, {
+                        friction: 0.1, restitution: 0.1, density: 0.02,
+                        plugin: { color: colors[Math.floor(Math.random() * colors.length)] }
+                    });
+                } else {
+                    return Bodies.circle(x, y, 18, {
+                        friction: 0.5, restitution: 0.3, density: 0.02,
+                        plugin: { color: colors[Math.floor(Math.random() * colors.length)] }
+                    });
+                }
+            });
+
+            stack.bodies.forEach(b => blocks.push(b));
+            Composite.add(engine.world, stack);
+        }
+
+        function setupAvalanche() {
+            if (slope) Composite.remove(engine.world, slope);
+            if (debris.length > 0) debris.forEach(d => Composite.remove(engine.world, d));
+            if (ball) Composite.remove(engine.world, ball);
+            debris = [];
+            ball = null;
+
+            // Slope (angled down towards right)
+            slope = Bodies.rectangle(W / 2 + 100, 950, 1600, 80, {
+                isStatic: true,
+                angle: Math.PI / 7,
+                friction: 0.1,
+                plugin: { color: '#2b2b2b' }
+            });
+
+            // Catch wedge at the bottom right
+            let wedge = Bodies.rectangle(W - 50, 1500, 400, 80, {
+                isStatic: true,
+                angle: -Math.PI / 4,
+                plugin: { color: '#2b2b2b' }
+            });
+            debris.push(wedge);
+
+            // Add a smaller bump lower down
+            let bump = Bodies.circle(W / 2 + 300, 1100, 30, {
+                isStatic: true, plugin: { color: '#2b2b2b' }
+            });
+            debris.push(bump);
+
+            Composite.add(engine.world, [slope, wedge, bump]);
+
+            buildPyramid();
+        
+        function loop() {
+            renderScene();
+            requestAnimationFrame(loop);
+        }
+
+        // == INIT & START ==
+        function init() {
+            engine.gravity.y = 1.0;
+
+            let floor = Bodies.rectangle(W / 2, H, W + 200, 100, { isStatic: true, friction: 1.0 });
+            let rightWall = Bodies.rectangle(W + 50, H / 2, 100, H, { isStatic: true }); // stop flying off infinitely
+            Composite.add(engine.world, [floor, rightWall]);
+
+            setupAvalanche();
+
+            Matter.Events.on(engine, 'collisionStart', (e) => {
+                e.pairs.forEach(pair => {
+                    let b = blocks.includes(pair.bodyA) ? pair.bodyA : (blocks.includes(pair.bodyB) ? pair.bodyB : null);
+                    if (b) {
+                        if (window.playSound && pair.collision.depth > 2.0 && pair.collision.speed > 5) {
+                            window.playSound('hit', 0.6 + Math.random() * 0.4);
+                            if (Math.random() < 0.2) createParticles(b.position.x, b.position.y, b.plugin.color);
+                        }
+                    }
+                });
+            });
+
+            requestAnimationFrame(loop);
+        }
+        init();
+        if (window.HUD) window.HUD.init('21', 'Avalanche');
+        if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+    </script>
+</body>
+
+</html>

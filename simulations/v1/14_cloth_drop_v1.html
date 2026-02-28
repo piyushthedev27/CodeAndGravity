@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloth Drop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #F0FAFF;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+
+        body.rotated canvas {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="c"></canvas>
+
+    <!-- EXTERNAL SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="../ambient.js"></script>
+    <script src="../bg.js"></script>
+    <script src="../hud.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+    <script>
+        // == CANVAS & SETUP ==
+        const W = 1080;
+        const H = 1920;
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        canvas.width = W * DPR;
+        canvas.height = H * DPR;
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.scale(DPR, DPR);
+
+        // == STYLE SELECTOR ==
+        const VERSION = 'v1';
+
+        const STYLE = {
+            v1: { strokeW: 5, shadowX: 8, shadowY: 8, shadowOpacity: 1.0, shadowColor: '#1A1A2E', strokeColor: '#1A1A2E' },
+            v2: { strokeW: 2, shadowX: 4, shadowY: 4, shadowOpacity: 0.15, shadowColor: '#000', strokeColor: '#0D0D0D' },
+            v3: { strokeW: 3, shadowX: 6, shadowY: 4, shadowOpacity: 0.18, shadowColor: '#3D2B1F', strokeColor: '#3D2B1F' },
+            v4: { strokeW: 7, shadowX: 10, shadowY: 10, shadowOpacity: 1.0, shadowColor: '#000000', strokeColor: '#000000' },
+        }[VERSION];
+
+        // == COLOR VARIABLES ==
+        const color1 = "#E76F51";
+        const color2 = "#2EC4B6";
+        const color3 = "#FFBF69";
+        const bgColor = "#F0FAFF";
+
+        // == MATTER.JS SETUP ==
+        const Engine = Matter.Engine,
+            Render = Matter.Render,
+            Runner = Matter.Runner,
+            Bodies = Matter.Bodies,
+            Composite = Matter.Composite,
+            Body = Matter.Body,
+            Vector = Matter.Vector;
+
+        const engine = Engine.create();
+        // engine.gravity.y = 1;
+
+        // == SHAPE DRAWING FUNCTIONS ==
+        function drawFlatRect(x, y, w, h, col) {
+            ctx.fillStyle = STYLE.strokeColor;
+            ctx.fillRect(x + 8, y + 8, w, h);     // hard shadow
+            ctx.fillStyle = col;
+            ctx.fillRect(x, y, w, h);         // fill
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.lineWidth = 5;
+            ctx.strokeRect(x, y, w, h);       // border
+        }
+        function drawFlatCircle(x, y, r, col) {
+            ctx.fillStyle = STYLE.strokeColor;
+            ctx.beginPath(); ctx.arc(x + 8, y + 8, r, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = col;
+            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.lineWidth = 5;
+            ctx.stroke();
+        }
+
+        // == BACKGROUND FUNCTION ==
+        function drawRetroBg() {
+            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+            ctx.strokeStyle = "rgba(0,0,0,0.05)"; ctx.lineWidth = 2;
+
+            for (let i = -H; i < W + H; i += 60) {
+                ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i - H, H); ctx.stroke();
+            }
+            // Border
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.lineWidth = 20;
+            ctx.strokeRect(10, 10, W - 20, H - 20);
+        }
+
+        // == HUD TITLE ==
+        window.hudDraw = function (ctx, width, height) {
+            ctx.save();
+            ctx.font = "900 72px 'Courier New', Courier, monospace";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.lineJoin = "round";
+            let text = "Cloth Drop".toUpperCase();
+            let textY = 120;
+
+            ctx.fillStyle = STYLE.strokeColor;
+            ctx.fillText(text, width / 2 + 8, textY + 8);
+
+            ctx.lineWidth = 14;
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.strokeText(text, width / 2, textY);
+
+            ctx.fillStyle = color1;
+            ctx.fillText(text, width / 2, textY);
+
+            ctx.fillStyle = bgColor;
+            ctx.fillText(text, width / 2 - 4, textY - 4);
+
+            ctx.restore();
+        };
+
+        // == RENDER & LOOP STRUCTURE ==
+        let cloth;
+        let sphere;
+        let constraints = [];
+        let particles = [];
+        let time = 0;
+        let isDropped = false;
+
+        function renderScene() {
+            drawRetroBg();
+            ctx.save();
+
+            // Draw Sphere
+            drawFlatCircle(sphere.position.x, sphere.position.y, Number(sphere.circleRadius), color2);
+
+            // Draw Cloth Mesh
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.lineWidth = 3;
+
+            ctx.beginPath();
+            constraints.forEach(c => {
+                let pA = c.bodyA.position;
+                let pB = c.bodyB.position;
+                ctx.moveTo(pA.x, pA.y);
+                ctx.lineTo(pB.x, pB.y);
+            });
+            ctx.stroke();
+
+            // Draw Particles (Nodes)
+            particles.forEach((p, i) => {
+                let col = (i % 2 === 0) ? color1 : color3;
+                ctx.fillStyle = col;
+                ctx.beginPath();
+                ctx.arc(p.position.x, p.position.y, 4, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            ctx.restore();
+
+            if (window.hudDraw) window.hudDraw(ctx, W, H);
+
+            // Wind Force
+            time += 0.05;
+            if (!isDropped) {
+                let windForce = Math.sin(time) * 0.002;
+                particles.forEach(p => {
+                    Body.applyForce(p, p.position, { x: windForce, y: 0 });
+                });
+
+                // Audio swish based on average velocity
+                let totalVel = 0;
+                particles.forEach(p => totalVel += p.speed);
+                let avgVel = totalVel / particles.length;
+                if (avgVel > 1.5 && Math.random() < 0.05) {
+                    if (window.playSound) window.playSound('hit');
+                }
+            }
+
+            Engine.update(engine, 1000 / 60);
+        }
+
+        function loop() {
+            renderScene();
+            requestAnimationFrame(loop);
+        }
+
+        function createCloth(x, y, columns, rows, columnGap, rowGap) {
+            let group = Body.nextGroup(true);
+            let particleRadius = 6;
+            let clothParticles = [];
+            let clothConstraints = [];
+
+            for (let row = 0; row < rows; row++) {
+                for (let col = 0; col < columns; col++) {
+                    let particle = Bodies.circle(x + col * columnGap, y + row * rowGap, particleRadius, {
+                        collisionFilter: { group: group },
+                        friction: 0.1,
+                        restitution: 0.1,
+                        density: 0.01
+                    });
+                    clothParticles.push(particle);
+                }
+            }
+
+            // Connect them
+            for (let row = 0; row < rows; row++) {
+                for (let col = 0; col < columns; col++) {
+                    let current = row * columns + col;
+
+                    // Connect right
+                    if (col < columns - 1) {
+                        let right = current + 1;
+                        clothConstraints.push(Matter.Constraint.create({
+                            bodyA: clothParticles[current],
+                            bodyB: clothParticles[right],
+                            stiffness: 0.8,
+                            damping: 0.1,
+                            render: { visible: false }
+                        }));
+                    }
+
+                    // Connect down
+                    if (row < rows - 1) {
+                        let down = current + columns;
+                        clothConstraints.push(Matter.Constraint.create({
+                            bodyA: clothParticles[current],
+                            bodyB: clothParticles[down],
+                            stiffness: 0.8,
+                            damping: 0.1,
+                            render: { visible: false }
+                        }));
+                    }
+                }
+            }
+
+            return { particles: clothParticles, constraints: clothConstraints };
+        }
+
+        // == INIT & START ==
+        function init() {
+            engine.gravity.y = 1.0;
+
+            // Sphere obstacle
+            sphere = Bodies.circle(W / 2, H / 2 + 200, 150, { isStatic: true, friction: 0.8 });
+            Composite.add(engine.world, sphere);
+
+            // Floor
+            Composite.add(engine.world, Bodies.rectangle(W / 2, H + 50, W * 2, 100, { isStatic: true }));
+
+            function setupCloth() {
+                if (particles.length > 0) {
+                    particles.forEach(p => Composite.remove(engine.world, p));
+                    constraints.forEach(c => Composite.remove(engine.world, c));
+                }
+
+                // Create
+                cloth = createCloth(W / 2 - 300, 150, 20, 12, 30, 30);
+                particles = cloth.particles;
+                constraints = cloth.constraints;
+
+                Composite.add(engine.world, particles);
+                Composite.add(engine.world, constraints);
+
+                // Pin top corners
+                Body.setStatic(particles[0], true); // Top Left
+                Body.setStatic(particles[19], true); // Top Right
+
+                isDropped = false;
+            }
+
+            setupCloth();
+
+            // Sequence loop
+            setInterval(() => {
+                if (!isDropped) {
+                    // Unpin
+                    Body.setStatic(particles[0], false);
+                    Body.setStatic(particles[19], false);
+                    isDropped = true;
+                    if (window.playSound) window.playSound('win');
+                } else {
+                    // Reset
+                    setupCloth();
+                }
+            }, 8000);
+
+            requestAnimationFrame(loop);
+        }
+        init();
+        if (window.HUD) window.HUD.init('14', 'Cloth Drop');
+        if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+    </script>
+</body>
+
+</html>

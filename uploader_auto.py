@@ -12,16 +12,13 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.keys import Keys
 from webdriver_manager.chrome import ChromeDriverManager
 # --- CONFIGURATION ---
-# We use a LOCAL profile folder to avoid conflicts with your main Chrome.
-# The first time you run this, a NEW Chrome window will open.
-# YOU MUST LOG IN TO YOUTUBE MANUALLY IN THAT WINDOW.
-# The script will wait for you to log in.
+VERSION = "v1" # <--- CHANGE THIS TO v1, v2, OR v3
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CHROME_PROFILE_PATH = os.path.join(SCRIPT_DIR, "automation_profile")
 PROFILE_NAME = "AutomatedUpload"
-VIDEO_FOLDER = SCRIPT_DIR
-STATUS_FILE = os.path.join(VIDEO_FOLDER, "status.v1.1.json")
-SCHEDULE_FILE = os.path.join(VIDEO_FOLDER, "schedule.json")
+VIDEO_FOLDER = os.path.join(SCRIPT_DIR, "exports", VERSION)
+STATUS_FILE = os.path.join(SCRIPT_DIR, "config", f"status.{VERSION}.json")
+SCHEDULE_FILE = os.path.join(SCRIPT_DIR, "config", "schedule.json")
 # ---------------------
 def load_status():
     """Loads the status.json file."""
@@ -51,44 +48,57 @@ def mark_scheduled(data, num, schedule_time):
         save_status(data)
 
 def get_next_schedule_slot(status_data):
-    """Calculates the next available date and time slot using the weekly_schedule in schedule.json."""
-    # Load schedule config
-    if not os.path.exists(SCHEDULE_FILE):
-        # Minimal fallback if missing
-        weekly = {str(i): {"slots": ["12:00", "16:00", "20:00"]} for i in range(7)}
-    else:
-        with open(SCHEDULE_FILE, 'r') as f:
-            config = json.load(f)
-            weekly = config.get("weekly_schedule", {})
+    """Calculates the next available date and time slot.
+    Rules:
+    - Finds the latest already scheduled date, or uses today.
+    - 2 videos per day max.
+    - Specific times: 09:00 and 17:00.
+    - Skips weekends (Saturday, Sunday).
+    - Ensures the slot is at least 1 hour in the future.
+    """
+    now = datetime.datetime.now()
 
-    # Collect all already-scheduled times from status.json
-    scheduled_times = set()
+    # Collect all already-scheduled datetimes from status.json
+    scheduled_dts = []
     for item in status_data.values():
         if item.get("scheduled") and item.get("scheduled_at"):
-            scheduled_times.add(item["scheduled_at"])
+            try:
+                # Format is "YYYY-MM-DD HH:MM"
+                dt = datetime.datetime.strptime(item["scheduled_at"], "%Y-%m-%d %H:%M")
+                scheduled_dts.append(dt)
+            except ValueError:
+                continue
 
-    # Walk through the next 30 days and find the first free slot
-    now = datetime.datetime.now()
-    for i in range(30):
-        check_date = datetime.date.today() + datetime.timedelta(days=i)
-        day_key = str(check_date.weekday())  # 0=Monday, 6=Sunday
+    # Determine the starting date
+    if scheduled_dts:
+        latest_scheduled_dt = max(scheduled_dts)
+        start_date = latest_scheduled_dt.date()
+    else:
+        start_date = now.date()
 
-        if day_key not in weekly:
+    # Define the daily slots we want to use
+    daily_slots = ["09:00", "17:00"]
+
+    # We only look ahead up to 60 days to avoid infinite loops just in case
+    for i in range(60):
+        check_date = start_date + datetime.timedelta(days=i)
+        
+        # Skip weekends (5=Saturday, 6=Sunday)
+        if check_date.weekday() >= 5:
             continue
 
-        slots = weekly[day_key].get("slots", [])
-        for slot in slots:
+        for slot in daily_slots:
             slot_time = datetime.datetime.strptime(f"{check_date} {slot}", "%Y-%m-%d %H:%M")
 
             # YouTube requires scheduling at least 1 hour in the future
             if slot_time < now + datetime.timedelta(hours=1):
                 continue
 
-            # Skip already taken slots
-            slot_str = slot_time.strftime("%Y-%m-%d %H:%M")
-            if slot_str in scheduled_times:
+            # Check if this exact slot is already taken
+            if slot_time in scheduled_dts:
                 continue
 
+            # Found an available slot!
             return slot_time.strftime("%Y-%m-%d"), slot_time.strftime("%H:%M")
 
     return None, None

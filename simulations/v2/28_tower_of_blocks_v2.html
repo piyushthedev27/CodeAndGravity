@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tower of Blocks</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #FFF0E8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+
+        body.rotated canvas {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="c"></canvas>
+
+    <!-- EXTERNAL SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="../ambient.js"></script>
+    <script src="../bg.js"></script>
+    <script src="../hud.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+    <script>
+        // == CANVAS & SETUP ==
+        const W = 1080;
+        const H = 1920;
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        canvas.width = W * DPR;
+        canvas.height = H * DPR;
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.scale(DPR, DPR);
+
+        // == STYLE SELECTOR ==
+        const VERSION = 'v2';
+
+        const STYLE = {
+            v1: { strokeW: 5, shadowX: 8, shadowY: 8, shadowOpacity: 1.0, shadowColor: '#1A1A2E', strokeColor: '#1A1A2E' },
+            v2: { strokeW: 2, shadowX: 4, shadowY: 4, shadowOpacity: 0.15, shadowColor: '#000', strokeColor: '#0D0D0D' },
+            v3: { strokeW: 3, shadowX: 6, shadowY: 4, shadowOpacity: 0.18, shadowColor: '#3D2B1F', strokeColor: '#3D2B1F' },
+            v4: { strokeW: 7, shadowX: 10, shadowY: 10, shadowOpacity: 1.0, shadowColor: '#000000', strokeColor: '#000000' },
+        }[VERSION];
+
+        // == COLOR VARIABLES ==
+        const color1 = "#D62828";
+        const color2 = "#457B9D";
+        const color3 = "#F4A261";
+        const bgColor = "#FFF0E8";
+
+        // == MATTER.JS SETUP ==
+        const Engine = Matter.Engine,
+            Render = Matter.Render,
+            Runner = Matter.Runner,
+            Bodies = Matter.Bodies,
+            Composite = Matter.Composite,
+            Body = Matter.Body,
+            Vector = Matter.Vector;
+
+        const engine = Engine.create();
+        // engine.gravity.y = 1;
+
+        // == SHAPE DRAWING FUNCTIONS ==
+        function drawFlatRect(x, y, w, h, col) {
+            ctx.fillStyle = 'rgba(0,0,0,0.10)';
+            ctx.fillRect(x + 4, y + 4, w, h);
+            ctx.fillStyle = col;
+            ctx.fillRect(x, y, w, h);
+            ctx.strokeStyle = '#0D0D0D';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(x, y, w, h);
+        }
+        function drawFlatCircle(x, y, r, col) {
+            ctx.fillStyle = 'rgba(0,0,0,0.10)';
+            ctx.beginPath(); ctx.arc(x + 4, y + 4, r, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = col;
+            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#0D0D0D';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        }
+
+        // == BACKGROUND FUNCTION ==
+        function drawRetroBg() {
+            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+            ctx.strokeStyle = "rgba(0,0,0,0.08)";
+            ctx.lineWidth = 2;
+            for (let i = 0; i < 24; i++) {
+                let angle = (i / 24) * Math.PI * 2;
+                ctx.beginPath(); ctx.moveTo(W / 2, H / 2);
+                ctx.lineTo(W / 2 + Math.cos(angle) * W, H / 2 + Math.sin(angle) * W);
+                ctx.stroke();
+            }
+        }
+        // == HUD TITLE ==
+        window.hudDraw = function (ctx, width, height) {
+            ctx.save();
+            ctx.font = "bold 120px 'Courier New', Courier, monospace";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            let displayVal = typeof score !== 'undefined' ? score : 0;
+            let label = typeof getHudLabel !== 'undefined' ? getHudLabel() : "SCORE";
+            let displayText = label + ": " + displayVal;
+            if (label === "LOAD") displayText += " KG";
+            let scoreX = W / 2;
+            let scoreY = H - 120;
+            ctx.fillStyle = '#0D0D0D';
+            ctx.globalAlpha = 0.15;
+            ctx.fillText(displayText, scoreX + 6, scoreY + 6);
+            ctx.globalAlpha = 1.0;
+            ctx.fillStyle = typeof color1 !== 'undefined' ? color1 : '#000';
+            ctx.fillText(displayText, scoreX, scoreY);
+            ctx.restore();
+        };
+
+
+
+            
+            
+
+            Engine.update(engine, 1000 / 60);
+        
+
+        function setupTower() {
+            blocks.forEach(b => Composite.remove(engine.world, b));
+            blocks = [];
+
+            let colors = [color1, color2, color3];
+            let rows = 20;
+            let bw = 40; // Block width
+            let bh = 30; // Block height
+
+            // Tower building
+            for (let i = 0; i < rows; i++) {
+                let startY = H - 50 - bh / 2 - (i * bh);
+                // alternate layer orientation (simulated by layout pattern)
+                let alt = i % 2 === 0;
+
+                if (alt) {
+                    // 3 blocks side by side
+                    for (let j = 0; j < 3; j++) {
+                        let startX = W / 2 - bw + (j * bw);
+                        let block = Bodies.rectangle(startX, startY, bw - 2, bh, {
+                            friction: 0.8, restitution: 0.1, density: 0.04,
+                            plugin: { color: colors[(i + j) % 3] }
+                        });
+                        blocks.push(block);
+                        Composite.add(engine.world, block);
+                    }
+                } else {
+                    // 2 wider blocks
+                    for (let j = 0; j < 2; j++) {
+                        let startX = W / 2 - (bw * 1.5) / 2 + (j * bw * 1.5);
+                        let block = Bodies.rectangle(startX, startY, (bw * 1.5) - 2, bh, {
+                            friction: 0.8, restitution: 0.1, density: 0.04,
+                            plugin: { color: colors[(i + j) % 3] }
+                        });
+                        blocks.push(block);
+                        Composite.add(engine.world, block);
+                    }
+                }
+            }
+
+            // Drop a huge wrecker ball from the side after 2 seconds
+            setTimeout(() => {
+                let wrecker = Bodies.circle(-50, H - 600, 60, {
+                    density: 0.2, restitution: 0.1,
+                    plugin: { color: '#FFFFFF' }
+                });
+                Body.setVelocity(wrecker, { x: 22, y: -4 });
+                blocks.push(wrecker);
+                Composite.add(engine.world, wrecker);
+            }, 2000);
+        
+        function loop() {
+            renderScene();
+            requestAnimationFrame(loop);
+        }
+
+        // == INIT & START ==
+        function init() {
+            engine.gravity.y = 1.0;
+
+            let floor = Bodies.rectangle(W / 2, H, W + 200, 100, { isStatic: true, friction: 1 });
+            Composite.add(engine.world, floor);
+
+            setupTower();
+
+            Matter.Events.on(engine, 'collisionStart', (e) => {
+                e.pairs.forEach(pair => {
+                    let b = blocks.includes(pair.bodyA) ? pair.bodyA : (blocks.includes(pair.bodyB) ? pair.bodyB : null);
+                    if (b) {
+                        if (window.playSound && pair.collision.depth > 1.5 && pair.collision.speed > 8) {
+                            window.playSound('hit', 0.5 + Math.random() * 0.5);
+                            if (Math.random() < 0.1) createParticles(pair.collision.supports[0].x, pair.collision.supports[0].y, b.plugin.color);
+                        }
+                    }
+                });
+            });
+
+            requestAnimationFrame(loop);
+        }
+        init();
+        if (window.HUD) window.HUD.init('28', 'Tower of Blocks');
+        if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+    </script>
+</body>
+
+</html>

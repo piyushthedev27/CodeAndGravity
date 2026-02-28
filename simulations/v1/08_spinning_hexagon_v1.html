@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spinning Hexagon</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #F0F4FF;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+
+        body.rotated canvas {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="c"></canvas>
+
+    <!-- EXTERNAL SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="../ambient.js"></script>
+    <script src="../bg.js"></script>
+    <script src="../hud.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+    <script>
+        // == CANVAS & SETUP ==
+        const W = 1080;
+        const H = 1920;
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        canvas.width = W * DPR;
+        canvas.height = H * DPR;
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.scale(DPR, DPR);
+
+        // == STYLE SELECTOR ==
+        const VERSION = 'v1';
+
+        const STYLE = {
+            v1: { strokeW: 5, shadowX: 8, shadowY: 8, shadowOpacity: 1.0, shadowColor: '#1A1A2E', strokeColor: '#1A1A2E' },
+            v2: { strokeW: 2, shadowX: 4, shadowY: 4, shadowOpacity: 0.15, shadowColor: '#000', strokeColor: '#0D0D0D' },
+            v3: { strokeW: 3, shadowX: 6, shadowY: 4, shadowOpacity: 0.18, shadowColor: '#3D2B1F', strokeColor: '#3D2B1F' },
+            v4: { strokeW: 7, shadowX: 10, shadowY: 10, shadowOpacity: 1.0, shadowColor: '#000000', strokeColor: '#000000' },
+        }[VERSION];
+
+        // == COLOR VARIABLES ==
+        const color1 = "#E63946";
+        const color2 = "#2A9D8F";
+        const color3 = "#E9C46A";
+        const bgColor = "#F0F4FF";
+
+        // == MATTER.JS SETUP ==
+        const Engine = Matter.Engine,
+            Render = Matter.Render,
+            Runner = Matter.Runner,
+            Bodies = Matter.Bodies,
+            Composite = Matter.Composite,
+            Body = Matter.Body,
+            Vector = Matter.Vector;
+
+        const engine = Engine.create();
+        // engine.gravity.y = 1;
+
+        // == SHAPE DRAWING FUNCTIONS ==
+        function drawFlatRect(x, y, w, h, col) {
+            ctx.fillStyle = STYLE.strokeColor;
+            ctx.fillRect(x + 8, y + 8, w, h);     // hard shadow
+            ctx.fillStyle = col;
+            ctx.fillRect(x, y, w, h);         // fill
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.lineWidth = 5;
+            ctx.strokeRect(x, y, w, h);       // border
+        }
+        function drawFlatCircle(x, y, r, col) {
+            ctx.fillStyle = STYLE.strokeColor;
+            ctx.beginPath(); ctx.arc(x + 8, y + 8, r, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = col;
+            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.lineWidth = 5;
+            ctx.stroke();
+        }
+
+        // == BACKGROUND FUNCTION ==
+        function drawRetroBg() {
+            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+            ctx.strokeStyle = "rgba(0,0,0,0.05)"; ctx.lineWidth = 2;
+
+            for (let i = 0; i < 24; i++) {
+                let angle = (i / 24) * Math.PI * 2;
+                ctx.beginPath(); ctx.moveTo(W / 2, H / 2);
+                ctx.lineTo(W / 2 + Math.cos(angle) * W, H / 2 + Math.sin(angle) * W);
+                ctx.stroke();
+            }
+            // Border
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.lineWidth = 20;
+            ctx.strokeRect(10, 10, W - 20, H - 20);
+        }
+
+        // == HUD TITLE ==
+        window.hudDraw = function (ctx, width, height) {
+            ctx.save();
+            ctx.font = "900 72px 'Courier New', Courier, monospace";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.lineJoin = "round";
+            let text = "Spinning Hexagon".toUpperCase();
+            let textY = 120;
+
+            ctx.fillStyle = STYLE.strokeColor;
+            ctx.fillText(text, width / 2 + 8, textY + 8);
+
+            ctx.lineWidth = 14;
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.strokeText(text, width / 2, textY);
+
+            ctx.fillStyle = color1;
+            ctx.fillText(text, width / 2, textY);
+
+            ctx.fillStyle = bgColor;
+            ctx.fillText(text, width / 2 - 4, textY - 4);
+
+            ctx.restore();
+        };
+
+        // == RENDER & LOOP STRUCTURE ==
+        let ball;
+        let hexagonParts = [];
+        let hexCenter = { x: W / 2, y: H / 2 + 50 };
+        let hexAngle = 0;
+        let spinSpeed = 0.02;
+        let maxSpeed = 0.15;
+        let currentColor = color1;
+        let colors = [color1, color2, color3, '#E63946', '#2A9D8F', '#E9C46A'];
+
+        function renderScene() {
+            drawRetroBg();
+            ctx.save();
+
+            // Draw Hexagon Lines
+            ctx.translate(hexCenter.x, hexCenter.y);
+            ctx.rotate(hexAngle);
+
+            // Reconstruct the visual rects matching the bodies
+            let r = 400; // Radius to center of wall
+            let t = 40;  // Thickness
+            let l = 480; // Length
+
+            for (let i = 0; i < 6; i++) {
+                ctx.save();
+                ctx.rotate((Math.PI / 3) * i);
+                // The body is at (r, 0) relative to hex center rotated
+                drawFlatRect(r - t / 2, -l / 2, t, l, STYLE.strokeColor);
+                ctx.restore();
+            }
+
+            ctx.rotate(-hexAngle);
+            ctx.translate(-hexCenter.x, -hexCenter.y);
+
+            // Draw Ball
+            drawFlatCircle(ball.position.x, ball.position.y, Number(ball.circleRadius), currentColor);
+
+            ctx.restore();
+
+            if (window.hudDraw) window.hudDraw(ctx, W, H);
+
+            // HUD
+            ctx.font = "900 40px 'Courier New', Courier, monospace";
+            ctx.textAlign = "center";
+            ctx.fillStyle = STYLE.strokeColor;
+            ctx.fillText(`SPEED: ${Math.floor((spinSpeed / maxSpeed) * 100)}%`, W / 2, 220);
+
+            // Manual rotation of the hexagon 'compound'
+            hexAngle += spinSpeed;
+            spinSpeed += 0.00005; // slowly increase
+
+            if (spinSpeed > maxSpeed) {
+                spinSpeed = 0.02; // Reset speed
+                if (window.playSound) window.playSound('win'); // dramatic flash/reset
+            }
+
+            // Apply rotation to bodies
+            for (let i = 0; i < 6; i++) {
+                let body = hexagonParts[i];
+                let angle = hexAngle + (Math.PI / 3) * i;
+                let bx = hexCenter.x + Math.cos(angle) * 400; // 400 is dist
+                let by = hexCenter.y + Math.sin(angle) * 400;
+                Body.setPosition(body, { x: bx, y: by });
+                Body.setAngle(body, angle);
+            }
+
+            Engine.update(engine, 1000 / 60);
+        }
+
+        function loop() {
+            renderScene();
+            requestAnimationFrame(loop);
+        }
+
+        // == INIT & START ==
+        function init() {
+            engine.gravity.y = 0.5;
+
+            // Create 6 static walls for the hexagon
+            let dist = 400;
+            let length = 480;
+            let thick = 40;
+
+            for (let i = 0; i < 6; i++) {
+                let angle = (Math.PI / 3) * i;
+                let bx = hexCenter.x + Math.cos(angle) * dist;
+                let by = hexCenter.y + Math.sin(angle) * dist;
+                let wall = Bodies.rectangle(bx, by, thick, length, {
+                    isStatic: true,
+                    angle: angle,
+                    restitution: 0.9,
+                    friction: 0
+                });
+                wall.wallId = i; // Store ID for coloring/sound
+                hexagonParts.push(wall);
+            }
+            Composite.add(engine.world, hexagonParts);
+
+            // Ball
+            ball = Bodies.circle(hexCenter.x, hexCenter.y, 40, {
+                restitution: 1.0,
+                friction: 0,
+                frictionAir: 0,
+                density: 0.05
+            });
+            Body.setVelocity(ball, { x: 5, y: -5 });
+            Composite.add(engine.world, ball);
+
+            // Bounces
+            let lastPlay = 0;
+            Matter.Events.on(engine, 'collisionStart', function (event) {
+                let now = Date.now();
+                let pairs = event.pairs;
+                for (let i = 0; i < pairs.length; i++) {
+                    let pair = pairs[i];
+                    let isBall = pair.bodyA === ball || pair.bodyB === ball;
+                    if (isBall) {
+                        let wall = (pair.bodyA === ball) ? pair.bodyB : pair.bodyA;
+                        if (wall.wallId !== undefined) {
+                            currentColor = colors[wall.wallId];
+
+                            if (now - lastPlay > 30) {
+                                lastPlay = now;
+                                if (window.playSound) window.playSound('hit');
+                            }
+                        }
+                    }
+                }
+            });
+
+            requestAnimationFrame(loop);
+        }
+        init();
+        if (window.HUD) window.HUD.init('08', 'Spinning Hexagon');
+        if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Softbody Drop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #F0FAFF;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+
+        body.rotated canvas {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="c"></canvas>
+
+    <!-- EXTERNAL SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="../ambient.js"></script>
+    <script src="../bg.js"></script>
+    <script src="../hud.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+    <script>
+        // == CANVAS & SETUP ==
+        const W = 1080;
+        const H = 1920;
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        canvas.width = W * DPR;
+        canvas.height = H * DPR;
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.scale(DPR, DPR);
+
+        // == COLOR VARIABLES ==
+        const color1 = "#F72585";
+        const color2 = "#4CC9F0";
+        const color3 = "#FFBE0B";
+        const bgColor = "#F0FAFF";
+        const strokeColor = "#1A1A2E";
+
+        // == MATTER.JS SETUP ==
+        const Engine = Matter.Engine,
+            Render = Matter.Render,
+            Runner = Matter.Runner,
+            Bodies = Matter.Bodies,
+            Composites = Matter.Composites,
+            Composite = Matter.Composite,
+            Constraint = Matter.Constraint,
+            Body = Matter.Body;
+
+        const engine = Engine.create();
+        engine.gravity.y = 1;
+
+        // == BACKGROUND FUNCTION ==
+        function drawRetroBg() {
+            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+            ctx.strokeStyle = "rgba(0,0,0,0.06)"; ctx.lineWidth = 3;
+            for (let y = 0; y < H; y += 40) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                for (let x = 0; x <= W; x += 20) {
+                    ctx.lineTo(x, y + (Math.random() * 10 - 5));
+                }
+                ctx.stroke();
+            }
+            // Thick border
+            ctx.strokeStyle = strokeColor;
+            ctx.lineWidth = 20;
+            ctx.strokeRect(10, 10, W - 20, H - 20);
+        }
+
+        // == HUD TITLE ==
+        window.hudDraw = function(ctx, width, height) {
+            ctx.save();
+            ctx.font = "700 64px 'Georgia', 'Times New Roman', serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            let text = "Tornado Balls";
+            let textY = 115;
+            
+            ctx.fillStyle = '#3D2B1F';
+            ctx.fillText(text, width/2 + 4, textY + 3);
+            
+            ctx.fillStyle = color1;
+            ctx.fillText(text, width/2, textY);
+            
+            ctx.strokeStyle = color2;
+            ctx.lineWidth   = 4;
+            ctx.lineCap     = 'round';
+            ctx.beginPath();
+            ctx.moveTo(width/2 - 200, textY + 50);
+            ctx.lineTo(width/2 + 200, textY + 52); 
+            ctx.stroke();
+            
+            ctx.restore();
+        };
+
+        let softBodies = [];
+        let statics = [];
+
+        function createScene() {
+            Engine.clear(engine);
+            Composite.clear(engine.world);
+            softBodies = [];
+            statics = [];
+
+            // Floor
+            let floor = Bodies.rectangle(W / 2, H - 50, W, 100, { isStatic: true, renderColor: strokeColor });
+            statics.push(floor);
+
+            // Stairs
+            for (let i = 0; i < 6; i++) {
+                let step = Bodies.rectangle(W - 200 - i * 150, H - 150 - i * 150, 300, 40, {
+                    isStatic: true, renderColor: strokeColor, angle: -0.1
+                });
+                statics.push(step);
+            }
+            // Left ramp
+            statics.push(Bodies.rectangle(200, 600, 600, 40, { isStatic: true, angle: 0.3, renderColor: strokeColor }));
+
+            Composite.add(engine.world, statics);
+        }
+
+        function createSoftBody(x, y, cols, rows, radius) {
+            let particles = [];
+            // Create particles
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    let p = Bodies.circle(x + c * radius * 2.5, y + r * radius * 2.5, radius, {
+                        friction: 0.8, restitution: 0.1, renderColor: color3
+                    });
+                    particles.push(p);
+                }
+            }
+
+            // Create constraints
+            let constraints = [];
+            let stiffness = 0.8;
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    let idx = r * cols + c;
+                    // Horizontal
+                    if (c < cols - 1) {
+                        constraints.push(Constraint.create({
+                            bodyA: particles[idx], bodyB: particles[idx + 1],
+                            stiffness: stiffness, damping: 0.1, length: radius * 2.5
+                        }));
+                    }
+                    // Vertical
+                    if (r < rows - 1) {
+                        constraints.push(Constraint.create({
+                            bodyA: particles[idx], bodyB: particles[idx + cols],
+                            stiffness: stiffness, damping: 0.1, length: radius * 2.5
+                        }));
+                    }
+                    // Diagonal
+                    if (r < rows - 1 && c < cols - 1) {
+                        constraints.push(Constraint.create({
+                            bodyA: particles[idx], bodyB: particles[idx + cols + 1],
+                            stiffness: stiffness - 0.2, damping: 0.1, length: radius * 2.5 * 1.414
+                        }));
+                        constraints.push(Constraint.create({
+                            bodyA: particles[idx + 1], bodyB: particles[idx + cols],
+                            stiffness: stiffness - 0.2, damping: 0.1, length: radius * 2.5 * 1.414
+                        }));
+                    }
+                }
+            }
+
+            let sb = { particles, constraints, cols, rows, radius, color: Math.random() > 0.5 ? color1 : color2 };
+            Composite.add(engine.world, [...particles, ...constraints]);
+            softBodies.push(sb);
+        }
+
+        function drop() {
+            setTimeout(() => {
+                createSoftBody(200, -200, 5, 5, 20); // Square
+            }, 1000);
+            setTimeout(() => {
+                createSoftBody(150, -600, 4, 8, 15); // Tall
+            }, 5000);
+
+            setTimeout(() => {
+                // Clear old
+                softBodies.forEach(sb => {
+                    Composite.remove(engine.world, sb.particles);
+                    Composite.remove(engine.world, sb.constraints);
+                });
+                softBodies = [];
+                drop();
+            }, 12000);
+        }
+
+        // == RENDER & LOOP STRUCTURE ==
+        function renderScene() {
+            drawRetroBg();
+            ctx.save();
+
+            // Draw Statics
+            statics.forEach(b => {
+                ctx.save();
+                ctx.translate(b.position.x, b.position.y);
+                ctx.rotate(b.angle);
+                // Approx W H (since they are rectangles)
+                let w = b.bounds.max.x - b.bounds.min.x;
+                let h = b.bounds.max.y - b.bounds.min.y;
+                // Correct for rotation calculation issues with min/max
+                if (b.angle !== 0) {
+                    w = Matter.Vector.magnitude(Matter.Vector.sub(b.vertices[0], b.vertices[1]));
+                    h = Matter.Vector.magnitude(Matter.Vector.sub(b.vertices[1], b.vertices[2]));
+                }
+
+                ctx.fillStyle = strokeColor;
+                ctx.fillRect(-w / 2 + 8, -h / 2 + 8, w, h);
+                ctx.fillStyle = b.renderColor;
+                ctx.fillRect(-w / 2, -h / 2, w, h);
+                ctx.strokeStyle = strokeColor;
+                ctx.lineWidth = 5;
+                ctx.strokeRect(-w / 2, -h / 2, w, h);
+                ctx.restore();
+            });
+
+            // Draw Softbodies
+            softBodies.forEach(sb => {
+                // Draw inner particles
+                sb.particles.forEach(p => {
+                    ctx.fillStyle = strokeColor;
+                    ctx.beginPath(); ctx.arc(p.position.x + 4, p.position.y + 4, sb.radius, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = sb.color;
+                    ctx.beginPath(); ctx.arc(p.position.x, p.position.y, sb.radius, 0, Math.PI * 2); ctx.fill();
+                    ctx.strokeStyle = strokeColor;
+                    ctx.lineWidth = 3; ctx.stroke();
+                });
+
+                // Draw constraint lines
+                ctx.strokeStyle = strokeColor;
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                sb.constraints.forEach(c => {
+                    ctx.moveTo(c.bodyA.position.x, c.bodyA.position.y);
+                    ctx.lineTo(c.bodyB.position.x, c.bodyB.position.y);
+                });
+                ctx.stroke();
+            });
+
+            ctx.restore();
+
+            if (window.hudDraw) window.hudDraw(ctx, W, H);
+
+            
+            // DRAW STANDARDIZED SCORE/METRIC
+            if (true) {
+                ctx.save();
+                ctx.font = "bold 120px 'Courier New', Courier, monospace";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                let displayVal = Matter.Composite.allBodies(engine.world).length;
+                let label = "ITEMS";
+                
+                let displayText = label + ": " + displayVal;
+                if (label === "LOAD") displayText += " KG";
+                
+                let scoreX = W / 2;
+                let scoreY = H - 120;
+                
+                ctx.fillStyle = '#0D0D0D';
+                ctx.globalAlpha = 0.15;
+                ctx.fillText(displayText, scoreX + 6, scoreY + 6);
+                ctx.globalAlpha = 1.0;
+                ctx.fillStyle = color1;
+                ctx.fillText(displayText, scoreX, scoreY);
+                ctx.restore();
+            }
+
+            Engine.update(engine, 1000 / 60);
+        }
+
+        function loop() {
+            renderScene();
+            requestAnimationFrame(loop);
+        }
+
+        // == INIT & START ==
+        function init() {
+            createScene();
+            drop();
+            requestAnimationFrame(loop);
+        }
+        init();
+        if (window.HUD) window.HUD.init('44', 'Tornado Balls');
+        if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+    </script>
+</body>
+
+</html>

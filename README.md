@@ -8,35 +8,28 @@
 
 ## 🏗 Architecture
 
+## 🏗 Architecture
+
 ```
-┌──────────────┐     ┌────────────────┐     ┌──────────────────┐
-│  Simulations │────▶│  record_auto   │────▶│  uploader_auto   │
-│  (HTML+JS)   │     │  (Selenium)    │     │  (Selenium)      │
-│              │     │                │     │                  │
-│  15 × Canvas │     │  VP9 @ 16Mbps  │     │  YouTube Studio  │
-│  + Web Audio │     │  + Opus Audio  │     │  Direct/Scheduled│
-└──────────────┘     │  → .webm       │     └──────────────────┘
-                     └────────────────┘
-                            │
-                     ┌──────┴───────┐
-                     │  status.json │ ← tracks recorded/uploaded state
-                     └──────────────┘
+┌────────────────┐     ┌──────────────┐     ┌────────────────┐     ┌──────────────────┐
+│ all_simulations│────▶│ generate_all │────▶│  Simulations   │────▶│  record_auto   │────▶ (Exports & Uploads)
+│ .json          │     │ .py          │     │  (V1, V2, V3...) │     │  (Selenium)    │
+└────────────────┘     └──────────────┘     └───────────────┘     └────────────────┘
 ```
 
 ## 📁 Project Structure
 
-```
 Automated Physics/
-├── simulations/                 # 15 physics simulation HTML files
-│   ├── 01_ball_shrinking_circle_v1.html
-│   ├── 02_ball_multiplying_v1.html
-│   ├── ...
-│   ├── 15_color_mixing_v1.html
+├── simulations/                 # Auto-generated physics simulation HTML files
+│   ├── v1/                      # Video 01-15: Retro Pixel Art (Courier, hard shadows)
+│   ├── v2/                      # Video 16-30: Clean Modern Minimal (Helvetica, thin lines)
+│   ├── v3/                      # Video 31-45: Soft Paper Sketch (Georgia, uneven lines, textures)
+│   ├── v4/                      # Video 46-60: Bold Comic Pop (Arial Black, halftone, pure black outlines)
 │   ├── ambient.js               # Shared: music engine, recording, physics helpers
-│   └── bg.js                    # Shared: 9 animated background renderers
+│   └── bg.js                    # Shared: 15 animated background renderers
+├── config/simulations_manifest.json # Master JSON dataset for all code properties and physics specs
+├── generate_all.py              # Unified python builder injecting correct style templates per version
 ├── exports/                     # Recorded .webm video files
-│   ├── v1.1/                    # Version 1.1 exports (15 videos)
-│   └── v1.2/                    # Version 1.2 exports
 ├── downloads/                   # Temporary browser download directory
 ├── image/                       # Branding assets (banner, logo)
 ├── automation_profile/          # Chrome profile for YouTube login persistence
@@ -44,29 +37,20 @@ Automated Physics/
 ├── uploader_auto.py             # Selenium: batch-upload to YouTube Shorts
 ├── create_log.py                # Generate recording_log.xlsx spreadsheet
 ├── index.html                   # Dashboard — visual overview of all simulations
-├── status.json                  # State tracker (recorded/uploaded per sim)
-└── schedule.json                # YouTube upload schedule (weekly time slots)
+├── config/status.json                  # State tracker (recorded/uploaded per sim)
+└── config/schedule.json                # YouTube upload schedule (weekly time slots)
 ```
 
 ## 🎬 Simulations
 
-| # | Title | Background | Key Physics |
-|---|-------|-----------|-------------|
-| 01 | Ball in Shrinking Circle | Synthwave | Bouncing ball trapped in a shrinking boundary |
-| 02 | Ball Multiplying Inside Circle | Aurora | Ball splits on wall hits until explosion |
-| 03 | Ball Breaking Layered Walls | Deep Space | Ball gains speed, smashes through walls |
-| 04 | Balls in a Spinning Hexagon | Cosmic Dust | Multi-ball chaos in a rotating container |
-| 05 | Galton Board Chaos | Blueprint | Balls cascade through pegs into bins |
-| 06 | Neon Vortex | Neon Rhythm | Particle spiral with gravitational pull |
-| 07 | Spring Galaxy | Chaos Cloud | Spring-connected particles forming a galaxy |
-| 08 | Rainbow Cascade | Lava | Color-cycling waterfall of bouncing spheres |
-| 09 | Bouncing Ball Playing a Song | Deep Space | Ball plays musical notes on each bounce |
-| 10 | Double Pendulum Chaos | Blueprint | Two pendulums demonstrating chaotic motion |
-| 11 | Fluid Abyss | Underwater Abyss | SPH fluid simulation with ambient wash |
-| 12 | Polygon Matrix | Cosmic Dust | Spinning polygons colliding and bouncing |
-| 13 | Marble Race | Synthwave | Marbles racing through an obstacle course |
-| 14 | Gravity Dance | Aurora | Orbital gravity choreography |
-| 15 | Color Mixer | Neon Rhythm | Color-blending particles on collision |
+A unified generator (`generate_all.py`) builds 60 specific files powered by `config/simulations_manifest.json`. Each 15-video chunk uses totally different aesthetic rules across 4 thematic blocks:
+
+| Block | Range | Title | Typography | Border / Strokes | Shadow Strategy | Extra Flourish |
+|-------|-------|-------|------------|------------------|-----------------|----------------|
+| **V1** | 01-15 | **Retro Pixel Art** | Courier New | 5px thick lines | Solid 8x8px shadow | Saturated block colors |
+| **V2** | 16-30 | **Clean Modern** | Helvetica | 2px thin lines | Soft rgba(0,0,0,0.15) | Surgical minimal palettes |
+| **V3** | 31-45 | **Paper Sketch** | Georgia | 3px round lineCap| Soft organic offsets | Stippled dot textures |
+| **V4** | 46-60 | **Bold Comic Pop**| Arial Black | 7px miter bounds| Pure black 10x10px| Action halftone dots |
 
 Each simulation includes:
 - **Web Audio music** — Electronic beats at 128 BPM (kick, snare, hi-hat, bass, arp synth)
@@ -105,8 +89,8 @@ This will:
 - Launch Chrome in 1080×1920 resolution
 - Open each unrecorded simulation with `?record=true&rotate=true`
 - Wait for `simCompleted` signal or timeout
-- Save `.webm` files to `exports/v1.1/`
-- Update `status.json` with recording status
+- Save `.webm` files to `exports/`
+- Update `config/status.json` with recording status
 
 ### 3. Upload to YouTube
 
@@ -116,7 +100,7 @@ python uploader_auto.py
 
 Options:
 - **Direct upload** — Publishes immediately as YouTube Shorts
-- **Scheduled upload** — Uses `schedule.json` weekly time slots
+- **Scheduled upload** — Uses `config/schedule.json` weekly time slots
 
 The script uses a persistent Chrome profile (`automation_profile/`) to maintain your YouTube login.
 
@@ -136,7 +120,7 @@ The recording is handled entirely in-browser via `ambient.js`:
 
 ## 📊 Status Tracking
 
-`status.json` tracks each simulation:
+`config/status.json` tracks each simulation:
 
 ```json
 {
@@ -155,7 +139,7 @@ Both `record_auto.py` and `uploader_auto.py` read/write this file to track progr
 
 ## 📅 Upload Schedule
 
-`schedule.json` defines weekly time slots for scheduled uploads:
+`config/schedule.json` defines weekly time slots for scheduled uploads:
 
 ```json
 {

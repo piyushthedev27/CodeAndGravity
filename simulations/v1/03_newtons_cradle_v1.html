@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newton's Cradle</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #F5FFF5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+
+        body.rotated canvas {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="c"></canvas>
+
+    <!-- EXTERNAL SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="../ambient.js"></script>
+    <script src="../bg.js"></script>
+    <script src="../hud.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+    <script>
+        // == CANVAS & SETUP ==
+        const W = 1080;
+        const H = 1920;
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        canvas.width = W * DPR;
+        canvas.height = H * DPR;
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.scale(DPR, DPR);
+
+        // == STYLE SELECTOR ==
+        const VERSION = 'v1';
+
+        const STYLE = {
+            v1: { strokeW: 5, shadowX: 8, shadowY: 8, shadowOpacity: 1.0, shadowColor: '#1A1A2E', strokeColor: '#1A1A2E' },
+            v2: { strokeW: 2, shadowX: 4, shadowY: 4, shadowOpacity: 0.15, shadowColor: '#000', strokeColor: '#0D0D0D' },
+            v3: { strokeW: 3, shadowX: 6, shadowY: 4, shadowOpacity: 0.18, shadowColor: '#3D2B1F', strokeColor: '#3D2B1F' },
+            v4: { strokeW: 7, shadowX: 10, shadowY: 10, shadowOpacity: 1.0, shadowColor: '#000000', strokeColor: '#000000' },
+        }[VERSION];
+
+        // == COLOR VARIABLES ==
+        const color1 = "#FF4D6D";
+        const color2 = "#06D6A0";
+        const color3 = "#FFD166";
+        const bgColor = "#F5FFF5";
+
+        // == MATTER.JS SETUP ==
+        const Engine = Matter.Engine,
+            Render = Matter.Render,
+            Runner = Matter.Runner,
+            Bodies = Matter.Bodies,
+            Composite = Matter.Composite,
+            Body = Matter.Body,
+            Vector = Matter.Vector;
+
+        const engine = Engine.create();
+        // engine.gravity.y = 1;
+
+        // == SHAPE DRAWING FUNCTIONS ==
+        function drawFlatRect(x, y, w, h, col) {
+            ctx.fillStyle = STYLE.strokeColor;
+            ctx.fillRect(x + 8, y + 8, w, h);     // hard shadow
+            ctx.fillStyle = col;
+            ctx.fillRect(x, y, w, h);         // fill
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.lineWidth = 5;
+            ctx.strokeRect(x, y, w, h);       // border
+        }
+        function drawFlatCircle(x, y, r, col) {
+            ctx.fillStyle = STYLE.strokeColor;
+            ctx.beginPath(); ctx.arc(x + 8, y + 8, r, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = col;
+            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.lineWidth = 5;
+            ctx.stroke();
+        }
+
+        // == BACKGROUND FUNCTION ==
+        function drawRetroBg() {
+            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+            ctx.strokeStyle = "rgba(0,0,0,0.05)"; ctx.lineWidth = 2;
+
+            for (let y = 0; y < H; y += 60) {
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+            }
+            // Border
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.lineWidth = 20;
+            ctx.strokeRect(10, 10, W - 20, H - 20);
+        }
+
+        // == HUD TITLE ==
+        window.hudDraw = function (ctx, width, height) {
+            ctx.save();
+            ctx.font = "900 72px 'Courier New', Courier, monospace";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.lineJoin = "round";
+            let text = "Newton's Cradle".toUpperCase();
+            let textY = 120;
+
+            ctx.fillStyle = STYLE.strokeColor;
+            ctx.fillText(text, width / 2 + 8, textY + 8);
+
+            ctx.lineWidth = 14;
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.strokeText(text, width / 2, textY);
+
+            ctx.fillStyle = color1;
+            ctx.fillText(text, width / 2, textY);
+
+            ctx.fillStyle = bgColor;
+            ctx.fillText(text, width / 2 - 4, textY - 4);
+
+            ctx.restore();
+        };
+
+        // == RENDER & LOOP STRUCTURE ==
+        let pendulums = [];
+        let constraints = [];
+
+        function renderScene() {
+            drawRetroBg();
+            ctx.save();
+
+            // Draw Top Bar
+            drawFlatRect(W / 2 - 200, 300, 400, 40, STYLE.strokeColor);
+
+            // Draw Strings
+            ctx.beginPath();
+            constraints.forEach(c => {
+                ctx.moveTo(c.pointA.x + c.bodyB.position.x * 0, c.pointA.y);
+                ctx.lineTo(c.bodyB.position.x, c.bodyB.position.y);
+            });
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.lineWidth = STYLE.strokeW;
+            ctx.stroke();
+
+            // Draw Balls
+            pendulums.forEach((b, i) => {
+                let col = i % 2 === 0 ? color1 : color2;
+                if (i === 2) col = color3;
+                drawFlatCircle(b.position.x, b.position.y, Number(b.circleRadius), col);
+            });
+
+            ctx.restore();
+
+            if (window.hudDraw) window.hudDraw(ctx, W, H);
+
+            Engine.update(engine, 1000 / 60);
+        }
+
+        function loop() {
+            renderScene();
+            requestAnimationFrame(loop);
+        }
+
+        // == INIT & START ==
+        function init() {
+            let startY = 320;
+            let length = 600;
+            let radius = 45;
+            let cols = 5;
+            let startX = W / 2 - (cols * radius);
+
+            engine.gravity.y = 1;
+
+            for (let i = 0; i < cols; i++) {
+                let x = startX + (i * radius * 2) + radius;
+                let ball = Bodies.circle(x, startY + length, radius, {
+                    restitution: 1, // perfect bounce
+                    friction: 0,
+                    frictionAir: 0,
+                    inertia: Infinity, // prevents rotation
+                    slop: 1
+                });
+
+                let constraint = Matter.Constraint.create({
+                    pointA: { x: x, y: startY },
+                    bodyB: ball,
+                    stiffness: 1,
+                    length: length
+                });
+
+                pendulums.push(ball);
+                constraints.push(constraint);
+            }
+
+            Composite.add(engine.world, [...pendulums, ...constraints]);
+
+            // Pull first ball
+            Body.setPosition(pendulums[0], { x: pendulums[0].position.x - 350, y: pendulums[0].position.y - 150 });
+
+            // Pull two balls later
+            setTimeout(() => {
+                Body.setPosition(pendulums[0], { x: pendulums[0].position.x - 300, y: pendulums[0].position.y - 120 });
+                Body.setPosition(pendulums[1], { x: pendulums[1].position.x - 300, y: pendulums[1].position.y - 120 });
+            }, 30000);
+
+            // Collisions
+            let lastPlay = 0;
+            Matter.Events.on(engine, 'collisionStart', function (event) {
+                let now = Date.now();
+                if (now - lastPlay < 50) return;
+                lastPlay = now;
+                if (window.playSound) window.playSound('hit');
+            });
+
+            requestAnimationFrame(loop);
+        }
+        init();
+        if (window.HUD) window.HUD.init('03', "Newton's Cradle");
+        if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+    </script>
+</body>
+
+</html>

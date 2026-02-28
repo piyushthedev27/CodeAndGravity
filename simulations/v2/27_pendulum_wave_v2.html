@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendulum Wave</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #F0FFF4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+
+        body.rotated canvas {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="c"></canvas>
+
+    <!-- EXTERNAL SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="../ambient.js"></script>
+    <script src="../bg.js"></script>
+    <script src="../hud.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+    <script>
+        // == CANVAS & SETUP ==
+        const W = 1080;
+        const H = 1920;
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        canvas.width = W * DPR;
+        canvas.height = H * DPR;
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.scale(DPR, DPR);
+
+        // == STYLE SELECTOR ==
+        const VERSION = 'v2';
+
+        const STYLE = {
+            v1: { strokeW: 5, shadowX: 8, shadowY: 8, shadowOpacity: 1.0, shadowColor: '#1A1A2E', strokeColor: '#1A1A2E' },
+            v2: { strokeW: 2, shadowX: 4, shadowY: 4, shadowOpacity: 0.15, shadowColor: '#000', strokeColor: '#0D0D0D' },
+            v3: { strokeW: 3, shadowX: 6, shadowY: 4, shadowOpacity: 0.18, shadowColor: '#3D2B1F', strokeColor: '#3D2B1F' },
+            v4: { strokeW: 7, shadowX: 10, shadowY: 10, shadowOpacity: 1.0, shadowColor: '#000000', strokeColor: '#000000' },
+        }[VERSION];
+
+        // == COLOR VARIABLES ==
+        const color1 = "#E63946";
+        const color2 = "#2A9D8F";
+        const color3 = "#E9C46A";
+        const bgColor = "#F0FFF4";
+
+        // == MATTER.JS SETUP ==
+        const Engine = Matter.Engine,
+            Render = Matter.Render,
+            Runner = Matter.Runner,
+            Bodies = Matter.Bodies,
+            Composite = Matter.Composite,
+            Body = Matter.Body,
+            Vector = Matter.Vector;
+
+        const engine = Engine.create();
+        // engine.gravity.y = 1;
+
+        // == SHAPE DRAWING FUNCTIONS ==
+        function drawFlatRect(x, y, w, h, col) {
+            ctx.fillStyle = 'rgba(0,0,0,0.10)';
+            ctx.fillRect(x + 4, y + 4, w, h);
+            ctx.fillStyle = col;
+            ctx.fillRect(x, y, w, h);
+            ctx.strokeStyle = '#0D0D0D';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(x, y, w, h);
+        }
+        function drawFlatCircle(x, y, r, col) {
+            ctx.fillStyle = 'rgba(0,0,0,0.10)';
+            ctx.beginPath(); ctx.arc(x + 4, y + 4, r, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = col;
+            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#0D0D0D';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        }
+
+        // == BACKGROUND FUNCTION ==
+        function drawRetroBg() {
+            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+            ctx.strokeStyle = "rgba(0,0,0,0.08)";
+            ctx.lineWidth = 2;
+            for (let i = 0; i < 24; i++) {
+                let angle = (i / 24) * Math.PI * 2;
+                ctx.beginPath(); ctx.moveTo(W / 2, H / 2);
+                ctx.lineTo(W / 2 + Math.cos(angle) * W, H / 2 + Math.sin(angle) * W);
+                ctx.stroke();
+            }
+        }
+        // == HUD TITLE ==
+        window.hudDraw = function (ctx, width, height) {
+            ctx.save();
+            ctx.font = "bold 120px 'Courier New', Courier, monospace";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            let displayVal = typeof score !== 'undefined' ? score : 0;
+            let label = typeof getHudLabel !== 'undefined' ? getHudLabel() : "SCORE";
+            let displayText = label + ": " + displayVal;
+            if (label === "LOAD") displayText += " KG";
+            let scoreX = W / 2;
+            let scoreY = H - 120;
+            ctx.fillStyle = '#0D0D0D';
+            ctx.globalAlpha = 0.15;
+            ctx.fillText(displayText, scoreX + 6, scoreY + 6);
+            ctx.globalAlpha = 1.0;
+            ctx.fillStyle = typeof color1 !== 'undefined' ? color1 : '#000';
+            ctx.fillText(displayText, scoreX, scoreY);
+            ctx.restore();
+        };
+
+
+
+            Engine.update(engine, 1000 / 60);
+        
+        function loop() {
+            renderScene();
+            requestAnimationFrame(loop);
+        }
+
+        // == INIT & START ==
+        function init() {
+            engine.gravity.y = 1.0;
+
+            let floor = Bodies.rectangle(W / 2, H, W + 200, 100, { isStatic: true });
+            Composite.add(engine.world, floor);
+
+            pivotBar = Bodies.rectangle(W / 2, 200, W - 200, 20, { isStatic: true });
+            Composite.add(engine.world, pivotBar);
+
+            let numPendulums = 15;
+            let spacing = (W - 400) / (numPendulums - 1);
+            let colors = [color1, color2, color3];
+
+            // Pendulum wave mathematically requires strictly tuned lengths 
+            // We use a curve that approximates the visual effect of uncoupled oscillators
+            for (let i = 0; i < numPendulums; i++) {
+                let px = 200 + i * spacing;
+
+                // L ~ 1 / freq^2. To get a nice wave, we create a non-linear length progression
+                // Tune these carefully for the "serpent" effect to emerge over time
+                let T = 60 + i * 2; // increasing period arbitrarily
+                let L = 1200 - Math.pow(i / (numPendulums - 1), 1.2) * 500;
+
+                let bob = Bodies.circle(px, 200 + L, 22, {
+                    restitution: 1.0,
+                    frictionAir: 0.000, // zero air friction keeps it perfectly synced longer
+                    friction: 0.0,
+                    density: 0.1,
+                    collisionFilter: { group: Matter.Body.nextGroup(true) }, // no colliding with each other
+                    plugin: { color: colors[i % 3] }
+                });
+                pendulums.push(bob);
+
+                let c = Matter.Constraint.create({
+                    bodyA: pivotBar,
+                    pointA: { x: px - pivotBar.position.x, y: 0 },
+                    bodyB: bob,
+                    pointB: { x: 0, y: 0 },
+                    stiffness: 1, // Rigid
+                    length: L
+                });
+                constraints.push(c);
+            }
+
+            Composite.add(engine.world, pendulums);
+            Composite.add(engine.world, constraints);
+
+            // Give them all the exact same starting angle (e.g. pulled backwards)
+            let startAngle = Math.PI / 4; // 45 degrees
+            pendulums.forEach((p, i) => {
+                let pivotPt = {
+                    x: pivotBar.position.x + constraints[i].pointA.x,
+                    y: pivotBar.position.y + constraints[i].pointA.y
+                };
+                let L = constraints[i].length;
+                Body.setPosition(p, {
+                    x: pivotPt.x + Math.sin(startAngle) * L,
+                    y: pivotPt.y + Math.cos(startAngle) * L
+                });
+            });
+
+            requestAnimationFrame(loop);
+        }
+        init();
+        if (window.HUD) window.HUD.init('27', 'Pendulum Wave');
+        if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+    </script>
+</body>
+
+</html>
