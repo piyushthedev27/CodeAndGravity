@@ -190,7 +190,7 @@
 
 
             engine.gravity.y = 0; // custom gravity
-            sun = Bodies.circle(W / 2, H / 2, 80, { isStatic: true, render: { fillStyle: '#333' } });
+            sun = Bodies.circle(W / 2, H / 2, 80, { isStatic: true, isSensor: true, render: { fillStyle: '#333' } });
             World.add(engine.world, sun);
 
             const GM = 8000;
@@ -198,18 +198,30 @@
             for (let i = 0; i < 5; i++) {
                 let r = 200 + i * 100;
                 let ang = Math.random() * Math.PI * 2;
-                let p = Bodies.circle(W / 2 + Math.cos(ang) * r, H / 2 + Math.sin(ang) * r, 20, { frictionAir: 0, restitution: 0.9, render: { fillStyle: [color1, color2, color3][i % 3] } });
-                let speed = Math.sqrt(GM / r); // exact orbital vel
+                let p = Bodies.circle(W / 2 + Math.cos(ang) * r, H / 2 + Math.sin(ang) * r, 20, { frictionAir: 0.001, restitution: 0.9, render: { fillStyle: [color1, color2, color3][i % 3] } });
+                let speed = Math.sqrt(GM / r) * 0.9; // exact orbital vel
                 Body.setVelocity(p, { x: -Math.sin(ang) * speed, y: Math.cos(ang) * speed });
                 planets.push(p); World.add(engine.world, p);
                 trails.push({ b: p, pts: [], c: [color1, color2, color3][i % 3] });
             }
 
             Events.on(engine, 'beforeUpdate', () => {
-                planets.forEach(p => {
+                for (let i = planets.length - 1; i >= 0; i--) {
+                    let p = planets[i];
                     let dx = sun.position.x - p.position.x, dy = sun.position.y - p.position.y;
                     let d2 = dx * dx + dy * dy;
-                    if (d2 > 1500) {
+
+                    if (d2 < 2500) { // absorbed at center (within 50px)
+                        playDestroy();
+                        World.remove(engine.world, p);
+                        planets.splice(i, 1);
+                        // find and remove trail
+                        let trailIdx = trails.findIndex(t => t.b === p);
+                        if (trailIdx !== -1) trails.splice(trailIdx, 1);
+                        continue;
+                    }
+
+                    if (d2 > 2500) {
                         let d = Math.sqrt(d2);
                         let accel = GM / d2;
                         Body.setVelocity(p, {
@@ -217,7 +229,7 @@
                             y: p.velocity.y + accel * (dy / d)
                         });
                     }
-                });
+                }
                 trails.forEach(t => {
                     t.pts.push({ x: t.b.position.x, y: t.b.position.y });
                     if (t.pts.length > 250) t.pts.shift(); // longer trails
@@ -231,11 +243,11 @@
                 const clientX = (e.clientX - rect.left) * scaleX;
                 const clientY = (e.clientY - rect.top) * scaleY;
 
-                let p = Bodies.circle(clientX, clientY, 15, { frictionAir: 0, restitution: 0.9, render: { fillStyle: color2 } });
+                let p = Bodies.circle(clientX, clientY, 15, { frictionAir: 0.001, restitution: 0.9, render: { fillStyle: color2 } });
                 let dx = sun.position.x - clientX, dy = sun.position.y - clientY;
                 let d = Math.sqrt(dx * dx + dy * dy);
                 if (d < 50) return; // ignore clicks too close to sun
-                let speed = Math.sqrt(GM / d);
+                let speed = Math.sqrt(GM / d) * 0.9;
                 Body.setVelocity(p, { x: -dy / d * speed, y: dx / d * speed });
                 planets.push(p); World.add(engine.world, p);
                 trails.push({ b: p, pts: [], c: color2 });

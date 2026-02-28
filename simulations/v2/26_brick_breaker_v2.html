@@ -1,16 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Brick Breaker</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background: #FFFFFF; display: flex; justify-content: center; align-items: center; width: 100vw; height: 100vh; overflow: hidden; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
-        canvas { display: block; max-width: 100vw; max-height: 100vh; object-fit: contain; }
-        body.rotated canvas { transform: rotate(90deg); }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #FFFFFF;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+        }
+
+        body.rotated canvas {
+            transform: rotate(90deg);
+        }
     </style>
 </head>
+
 <body>
     <canvas id="c"></canvas>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
@@ -26,14 +51,14 @@
         canvas.width = W * DPR; canvas.height = H * DPR; canvas.style.width = W + 'px'; canvas.style.height = H + 'px'; ctx.scale(DPR, DPR);
 
         const color1 = "#264653";
-const color2 = "#2A9D8F";
-const color3 = "#E9C46A";
-const bgColor = "#FFFFFF";
-const strokeColor = "#0D0D0D";
+        const color2 = "#2A9D8F";
+        const color3 = "#E9C46A";
+        const bgColor = "#FFFFFF";
+        const strokeColor = "#0D0D0D";
 
         function drawRetroBg() {
             ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
-            ctx.fillStyle='rgba(0,0,0,0.04)'; for(let x=20; x<=W; x+=60) for(let y=20; y<=H; y+=60){ ctx.beginPath(); ctx.arc(x,y,2,0,Math.PI*2); ctx.fill(); }
+            ctx.fillStyle = 'rgba(0,0,0,0.04)'; for (let x = 20; x <= W; x += 60) for (let y = 20; y <= H; y += 60) { ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2); ctx.fill(); }
             ctx.strokeStyle = 'rgba(0,0,0,0.08)'; ctx.lineWidth = 1; ctx.strokeRect(30, 30, W - 60, H - 60);
         }
 
@@ -53,8 +78,8 @@ const strokeColor = "#0D0D0D";
         const engine = Engine.create({ enableSleeping: true });
         engine.positionIterations = 6; engine.velocityIterations = 4; engine.constraintIterations = 2;
         const runner = Runner.create();
-        
-        let paddle, ball, score=0, levelUp=false;
+
+        let paddle, ball, score = 0, levelUp = false;
 
         Events.on(engine, 'afterUpdate', () => {
             Composite.allBodies(engine.world).forEach(body => {
@@ -65,36 +90,36 @@ const strokeColor = "#0D0D0D";
         });
 
         let bounceSynth, musicSynth, bassSynth, bassFilter, noiseSynth, reverb;
-        const SCALE = ["C4","D4","E4","G4","A4","C5","D5","E5","G5","A5"];
+        const SCALE = ["C4", "D4", "E4", "G4", "A4", "C5", "D5", "E5", "G5", "A5"];
         function playBounceSound(ballY) {
-            if(!bounceSynth) return;
+            if (!bounceSynth) return;
             const idx = Math.floor((1 - ballY / H) * SCALE.length);
             const note = SCALE[Math.max(0, Math.min(SCALE.length - 1, idx))];
             bounceSynth.triggerAttackRelease(note, "32n", Tone.now());
         }
         function playDestroy() {
-            if(!noiseSynth) return;
+            if (!noiseSynth) return;
             noiseSynth.triggerAttackRelease("16n", Tone.now()); bassSynth.triggerAttackRelease("C2", "16n", Tone.now());
         }
 
         const CHORDS = {
-            bouncy: [["C4","E4","G4"], ["F4","A4","C5"], ["G4","B4","D5"], ["C4","E4","G4"]],
-            relaxed: [["D3","F3","A3"], ["G3","B3","D4"], ["A3","C4","E4"], ["D3","F3","A3"]],
-            epic: [["E3","G3","B3"], ["C3","E3","G3"], ["D3","F3","A3"], ["B2","D3","F3"]],
-            chaos: [["C4","Eb4","G4"],["Ab3","C4","Eb4"],["Bb3","D4","F4"],["G3","B3","D4"]],
-            minimal: [["C4","G4"], ["A3","E4"], ["F3","C4"], ["G3","D4"]]
+            bouncy: [["C4", "E4", "G4"], ["F4", "A4", "C5"], ["G4", "B4", "D5"], ["C4", "E4", "G4"]],
+            relaxed: [["D3", "F3", "A3"], ["G3", "B3", "D4"], ["A3", "C4", "E4"], ["D3", "F3", "A3"]],
+            epic: [["E3", "G3", "B3"], ["C3", "E3", "G3"], ["D3", "F3", "A3"], ["B2", "D3", "F3"]],
+            chaos: [["C4", "Eb4", "G4"], ["Ab3", "C4", "Eb4"], ["Bb3", "D4", "F4"], ["G3", "B3", "D4"]],
+            minimal: [["C4", "G4"], ["A3", "E4"], ["F3", "C4"], ["G3", "D4"]]
         };
         function startBackgroundMusic(mood) {
             const progression = CHORDS[mood] || CHORDS.bouncy;
-            const bpm = { bouncy:120, relaxed:85, epic:95, chaos:130, minimal:100 };
+            const bpm = { bouncy: 120, relaxed: 85, epic: 95, chaos: 130, minimal: 100 };
             Tone.Transport.bpm.value = bpm[mood] || 110;
             const chordLoop = new Tone.Sequence((time, chord) => { musicSynth.triggerAttackRelease(chord, "4n", time); }, progression, "2n");
-            const bassNotes = { bouncy:"C2", relaxed:"D2", epic:"E2", chaos:"C2", minimal:"C2" };
-            const bassLoop = new Tone.Sequence((time, note) => { if(note) bassSynth.triggerAttackRelease(note, "8n", time); }, [bassNotes[mood], null, bassNotes[mood], null], "4n", Tone.now());
+            const bassNotes = { bouncy: "C2", relaxed: "D2", epic: "E2", chaos: "C2", minimal: "C2" };
+            const bassLoop = new Tone.Sequence((time, note) => { if (note) bassSynth.triggerAttackRelease(note, "8n", time); }, [bassNotes[mood], null, bassNotes[mood], null], "4n", Tone.now());
             chordLoop.start(0); bassLoop.start(0); Tone.Transport.start();
         }
 
-        window.hudDraw = function(ctx, width, height) {
+        window.hudDraw = function (ctx, width, height) {
             ctx.save();
             ctx.font = "300 56px 'Helvetica Neue', Helvetica, Arial, sans-serif";
             ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
@@ -112,42 +137,42 @@ const strokeColor = "#0D0D0D";
             drawRetroBg(); ctx.save();
             Composite.allBodies(engine.world).forEach(body => {
                 if (body.isStatic) {
-                    const pos=body.position, angle=body.angle, verts=body.vertices;
+                    const pos = body.position, angle = body.angle, verts = body.vertices;
                     ctx.save(); ctx.translate(pos.x, pos.y); ctx.rotate(angle);
-                    if(body.circleRadius) {
-                        ctx.beginPath(); ctx.arc(0,0,body.circleRadius,0,Math.PI*2);
-                        ctx.fillStyle=body.render?.fillStyle||color1; ctx.fill();
-                        ctx.strokeStyle='#0D0D0D'; ctx.lineWidth=2; ctx.stroke();
+                    if (body.circleRadius) {
+                        ctx.beginPath(); ctx.arc(0, 0, body.circleRadius, 0, Math.PI * 2);
+                        ctx.fillStyle = body.render?.fillStyle || color1; ctx.fill();
+                        ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.stroke();
                     } else {
-                        ctx.beginPath(); ctx.moveTo(verts[0].x-pos.x, verts[0].y-pos.y);
-                        verts.forEach(v=>ctx.lineTo(v.x-pos.x, v.y-pos.y)); ctx.closePath();
-                        ctx.fillStyle=body.render?.fillStyle||color1; ctx.fill();
-                        ctx.strokeStyle='#0D0D0D'; ctx.lineWidth=2; ctx.stroke();
+                        ctx.beginPath(); ctx.moveTo(verts[0].x - pos.x, verts[0].y - pos.y);
+                        verts.forEach(v => ctx.lineTo(v.x - pos.x, v.y - pos.y)); ctx.closePath();
+                        ctx.fillStyle = body.render?.fillStyle || color1; ctx.fill();
+                        ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.stroke();
                     }
                     ctx.restore(); return;
                 }
-                
-                const pos=body.position, angle=body.angle;
+
+                const pos = body.position, angle = body.angle;
                 ctx.save(); ctx.translate(pos.x, pos.y); ctx.rotate(angle);
-                if(body.circleRadius) { drawFlatCircle(0,0, body.circleRadius, body.render?.fillStyle || color1); } 
+                if (body.circleRadius) { drawFlatCircle(0, 0, body.circleRadius, body.render?.fillStyle || color1); }
                 else {
-                    const verts=body.vertices; ctx.beginPath(); ctx.moveTo(verts[0].x-pos.x+4, verts[0].y-pos.y+4);
-                    verts.forEach(v=>ctx.lineTo(v.x-pos.x+4, v.y-pos.y+4)); ctx.closePath(); ctx.fillStyle='rgba(0,0,0,0.10)'; ctx.fill();
-                    ctx.beginPath(); ctx.moveTo(verts[0].x-pos.x, verts[0].y-pos.y); verts.forEach(v=>ctx.lineTo(v.x-pos.x, v.y-pos.y)); ctx.closePath();
-                    ctx.fillStyle=body.render?.fillStyle||color1; ctx.fill(); ctx.strokeStyle='#0D0D0D'; ctx.lineWidth=2; ctx.stroke();
+                    const verts = body.vertices; ctx.beginPath(); ctx.moveTo(verts[0].x - pos.x + 4, verts[0].y - pos.y + 4);
+                    verts.forEach(v => ctx.lineTo(v.x - pos.x + 4, v.y - pos.y + 4)); ctx.closePath(); ctx.fillStyle = 'rgba(0,0,0,0.10)'; ctx.fill();
+                    ctx.beginPath(); ctx.moveTo(verts[0].x - pos.x, verts[0].y - pos.y); verts.forEach(v => ctx.lineTo(v.x - pos.x, v.y - pos.y)); ctx.closePath();
+                    ctx.fillStyle = body.render?.fillStyle || color1; ctx.fill(); ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.stroke();
                 }
                 ctx.restore();
             });
-            
-            if(window.customRender) window.customRender(ctx);
-            
+
+            if (window.customRender) window.customRender(ctx);
+
             Composite.allConstraints(engine.world).forEach(c => {
-                if(c.render && c.render.visible===false) return;
+                if (c.render && c.render.visible === false) return;
                 let sx = c.bodyA ? c.bodyA.position.x + c.pointA.x : c.pointA.x;
                 let sy = c.bodyA ? c.bodyA.position.y + c.pointA.y : c.pointA.y;
                 let ex = c.bodyB ? c.bodyB.position.x + c.pointB.x : c.pointB.x;
                 let ey = c.bodyB ? c.bodyB.position.y + c.pointB.y : c.pointB.y;
-                ctx.beginPath(); ctx.moveTo(sx,sy); ctx.lineTo(ex,ey); ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.stroke();
             });
             ctx.restore();
             if (window.hudDraw) window.hudDraw(ctx, W, H);
@@ -163,62 +188,84 @@ const strokeColor = "#0D0D0D";
             noiseSynth = new Tone.NoiseSynth({ noise: { type: "white" }, envelope: { attack: 0.001, decay: 0.15, sustain: 0, release: 0.1 } }).toDestination(); noiseSynth.volume.value = -14;
             reverb = new Tone.Reverb({ decay: 2, wet: 0.3 }).toDestination(); musicSynth.connect(reverb);
 
-            
-        engine.gravity.y = 0;
-        let wL = Bodies.rectangle(20, H/2, 40, H, {isStatic:true});
-        let wR = Bodies.rectangle(W-20, H/2, 40, H, {isStatic:true});
-        let wT = Bodies.rectangle(W/2, 20, W, 40, {isStatic:true});
-        paddle = Bodies.rectangle(W/2, H-150, 250, 40, {isStatic:true, render:{fillStyle:color1}});
-        World.add(engine.world, [wL,wR,wT,paddle]);
-        
-        let cols = [color1, color2, color3, color1, color2, color3];
-        for(let r=0;r<6;r++){
-            for(let c=0;c<8;c++){
-                let br = Bodies.rectangle(130 + c*115, 200 + r*50, 100, 35, {isStatic:true, render:{fillStyle:cols[r]}});
-                br.isBrick = true; br.row = r;
-                World.add(engine.world, br);
+
+            engine.gravity.y = 0;
+            let wL = Bodies.rectangle(20, H / 2, 40, H, { isStatic: true });
+            let wR = Bodies.rectangle(W - 20, H / 2, 40, H, { isStatic: true });
+            let wT = Bodies.rectangle(W / 2, 20, W, 40, { isStatic: true });
+            paddle = Bodies.rectangle(W / 2, H - 200, 250, 40, { isStatic: true, render: { fillStyle: color1 } });
+            World.add(engine.world, [wL, wR, wT, paddle]);
+
+            let cols = [color1, color2, color3, color1, color2, color3];
+            for (let r = 0; r < 6; r++) {
+                for (let c = 0; c < 8; c++) {
+                    let br = Bodies.rectangle(130 + c * 115, 200 + r * 50, 100, 35, { isStatic: true, render: { fillStyle: cols[r] } });
+                    br.isBrick = true; br.row = r;
+                    World.add(engine.world, br);
+                }
             }
-        }
-        
-        ball = Bodies.circle(W/2, H/2, 20, {restitution:1, frictionAir:0, friction:0, density:0.01, render:{fillStyle:'#FFF'}});
-        Body.setVelocity(ball, {x:8, y:12});
-        World.add(engine.world, ball);
-        
-        Events.on(engine, 'beforeUpdate', () => {
-            let px = ball.position.x;
-            if(px<150) px=150; if(px>W-150) px=W-150;
-            // smoothly track X
-            Body.setPosition(paddle, {x: paddle.position.x + (px - paddle.position.x)*0.1, y:paddle.position.y});
-            
-            let vel = ball.velocity;
-            let spd = Math.sqrt(vel.x*vel.x + vel.y*vel.y);
-            if(spd < 15) { Body.applyForce(ball, ball.position, {x:vel.x*0.0001, y:vel.y*0.0001}); }
-            
-            if(ball.position.y > H+50) {
-                Body.setPosition(ball, {x:W/2, y:H/2}); Body.setVelocity(ball, {x:8,y:12});
-            }
-        });
-        
-        Events.on(engine, 'collisionStart', e=> {
-            e.pairs.forEach(p=>{
-                if(p.bodyA.isBrick || p.bodyB.isBrick){
-                    let br = p.bodyA.isBrick ? p.bodyA : p.bodyB;
-                    World.remove(engine.world, br);
-                    if(Tone.context.state === 'running') playBounceSound(H - br.row*200);
-                    score += 10;
-                } else if(p.bodyA===paddle || p.bodyB===paddle) {
-                    if(Tone.context.state === 'running') playBounceSound(H);
+
+            ball = Bodies.circle(W / 2, H / 2, 20, { restitution: 1, frictionAir: 0, friction: 0, density: 0.01, render: { fillStyle: '#FFF' } });
+            Body.setVelocity(ball, { x: 8, y: 12 });
+            World.add(engine.world, ball);
+
+            Events.on(engine, 'beforeUpdate', () => {
+                let px = ball.position.x;
+                if (px < 150) px = 150; if (px > W - 150) px = W - 150;
+                // smoothly track X, increased speed
+                Body.setPosition(paddle, { x: paddle.position.x + (px - paddle.position.x) * 0.2, y: paddle.position.y });
+
+                let vel = ball.velocity;
+                let spd = Math.sqrt(vel.x * vel.x + vel.y * vel.y);
+
+                // Prevent horizontal getting stuck
+                if (Math.abs(vel.y) < 2 && spd > 2) {
+                    Body.setVelocity(ball, { x: vel.x, y: vel.y > 0 ? 3 : -3 });
+                }
+
+                // Maintain constant speed
+                let targetSpd = 16;
+                if (spd > 0) {
+                    Body.setVelocity(ball, {
+                        x: (vel.x / spd) * targetSpd,
+                        y: (vel.y / spd) * targetSpd
+                    });
+                }
+
+                if (ball.position.y > H + 50) {
+                    Body.setPosition(ball, { x: W / 2, y: H / 2 }); Body.setVelocity(ball, { x: 8, y: 12 });
                 }
             });
-        });
-        
-        let oldHUD = window.hudDraw;
-        window.hudDraw = function(ctx, w, h){
-            if(oldHUD) oldHUD(ctx, w, h);
-            ctx.font = "300 36px 'Helvetica Neue', Helvetica, Arial, sans-serif"; ctx.letterSpacing = "0.1em"; ctx.fillStyle=strokeColor; ctx.fillText("SCORE: "+score, w/2+6, h-80+6);
-            ctx.fillStyle=color2; ctx.fillText("SCORE: "+score, w/2, h-80);
-        };
-    
+
+            Events.on(engine, 'collisionStart', e => {
+                e.pairs.forEach(p => {
+                    if (p.bodyA.isBrick || p.bodyB.isBrick) {
+                        let br = p.bodyA.isBrick ? p.bodyA : p.bodyB;
+                        World.remove(engine.world, br);
+                        if (Tone.context.state === 'running') playBounceSound(H - br.row * 200);
+                        score += 10;
+                    } else if (p.bodyA === paddle || p.bodyB === paddle) {
+                        if (Tone.context.state === 'running') playBounceSound(H);
+                    }
+                });
+            });
+
+            let oldHUD = window.hudDraw;
+            window.hudDraw = function (ctx, w, h) {
+                if (oldHUD) oldHUD(ctx, w, h);
+                ctx.save();
+                ctx.font = "300 80px 'Helvetica Neue', Helvetica, Arial, sans-serif";
+                ctx.letterSpacing = "0.05em";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+
+                ctx.fillStyle = strokeColor;
+                ctx.fillText("SCORE: " + score, w / 2 + 6, h - 100 + 6);
+                ctx.fillStyle = color2;
+                ctx.fillText("SCORE: " + score, w / 2, h - 100);
+                ctx.restore();
+            };
+
 
             document.addEventListener('click', async () => {
                 await Tone.start(); startBackgroundMusic('bouncy');
@@ -230,4 +277,5 @@ const strokeColor = "#0D0D0D";
         if (window.initRecordingStudio) window.initRecordingStudio(canvas);
     </script>
 </body>
+
 </html>

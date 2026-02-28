@@ -82,13 +82,13 @@
         }
 
         const { Engine, Runner, Bodies, Body, World, Events, Constraint, Composite } = Matter;
-        const engine = Engine.create({ enableSleeping: true });
+        const engine = Engine.create({ enableSleeping: false });
         engine.positionIterations = 6;
         engine.velocityIterations = 4;
         engine.constraintIterations = 2;
         const runner = Runner.create();
 
-        let anchor, ball, chainLinks = [], bricks = [], moveDir = 1;
+        let anchor, ball, chainLinks = [], bricks = [], moveDir = 1, score = 0;
 
         Events.on(engine, 'afterUpdate', () => {
             Composite.allBodies(engine.world).forEach(body => {
@@ -141,10 +141,19 @@
             ctx.font = "300 56px 'Helvetica Neue', Helvetica, Arial, sans-serif";
             ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
             ctx.letterSpacing = '0.12em';
-            const text = "Chain Wrecking Ball";
-            const textY = 100;
-            ctx.fillStyle = '#0D0D0D'; ctx.fillText(text, width / 2, textY);
-            ctx.fillStyle = color1; ctx.fillText(text, width / 2 - 1, textY - 1);
+            const title = "Chain Wrecking Ball";
+            const titleY = 100;
+            ctx.fillStyle = '#0D0D0D'; ctx.fillText(title, width / 2, titleY);
+            ctx.fillStyle = color1; ctx.fillText(title, width / 2 - 1, titleY - 1);
+
+            // Score display
+            ctx.font = "300 80px 'Helvetica Neue', Helvetica, Arial, sans-serif";
+            ctx.letterSpacing = "0.05em";
+            const scoreText = "SCORE: " + score;
+            const scoreY = height - 100;
+            ctx.fillStyle = '#0D0D0D'; ctx.fillText(scoreText, width / 2 + 6, scoreY + 6);
+            ctx.fillStyle = color2; ctx.fillText(scoreText, width / 2, scoreY);
+
             ctx.restore();
         };
 
@@ -236,13 +245,17 @@
                 World.add(engine.world, Constraint.create({ bodyA: prev, bodyB: link, stiffness: 0.1, length: 40 }));
                 prev = link;
             }
-            ball = Bodies.circle(startAnchorX, anchorY + 10 * 40 + 80, 80, { density: 0.08, restitution: 0.2, render: { fillStyle: color1 } });
+            ball = Bodies.circle(startAnchorX, anchorY + 10 * 40 + 80, 80, { density: 0.15, restitution: 0.4, render: { fillStyle: color1 } });
             World.add(engine.world, ball);
-            World.add(engine.world, Constraint.create({ bodyA: prev, bodyB: ball, stiffness: 0.1, length: 80 }));
+            World.add(engine.world, Constraint.create({ bodyA: prev, bodyB: ball, stiffness: 0.2, length: 80 }));
 
             // Bricks in the center, flipped horizontally for easier hitting
             for (let c = -4; c <= 4; c++) for (let r = 0; r < 12; r++) {
-                let b = Bodies.rectangle(W / 2 + c * 70, H - 80 - r * 45, 65, 40, { density: 0.05, render: { fillStyle: [color1, color2, color3][Math.abs((c + r) % 3)] } });
+                let b = Bodies.rectangle(W / 2 + c * 70, H - 500 - r * 45, 65, 40, {
+                    density: 0.05,
+                    label: 'brick',
+                    render: { fillStyle: [color1, color2, color3][Math.abs((c + r) % 3)] }
+                });
                 bricks.push(b); World.add(engine.world, b);
             }
 
@@ -253,7 +266,20 @@
                 Body.setPosition(anchor, { x: ax, y: anchorY });
             });
             Events.on(engine, 'collisionStart', e => {
-                e.pairs.forEach(p => { if (p.collision.depth > 1.5) if (Tone.context.state === 'running') playDestroy(); });
+                e.pairs.forEach(p => {
+                    const bodyA = p.bodyA;
+                    const bodyB = p.bodyB;
+                    const brick = bodyA.label === 'brick' ? bodyA : (bodyB.label === 'brick' ? bodyB : null);
+
+                    if (brick) {
+                        if (p.collision.depth > 1.5) {
+                            if (Tone.context.state === 'running') playDestroy();
+                            // Optional: remove brick or just mark as hit for score
+                            // For simplicity, let's just count hits with enough depth
+                            score += 10;
+                        }
+                    }
+                });
             });
 
 
