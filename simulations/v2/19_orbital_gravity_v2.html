@@ -1,16 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Orbital Gravity</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background: #FAF0FF; display: flex; justify-content: center; align-items: center; width: 100vw; height: 100vh; overflow: hidden; font-family: 'Courier New', Courier, monospace; }
-        canvas { display: block; max-width: 100vw; max-height: 100vh; object-fit: contain; }
-        body.rotated canvas { transform: rotate(90deg); }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #F7F9FC;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+        }
+
+        body.rotated canvas {
+            transform: rotate(90deg);
+        }
     </style>
 </head>
+
 <body>
     <canvas id="c"></canvas>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
@@ -25,32 +50,36 @@
         const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
         canvas.width = W * DPR; canvas.height = H * DPR; canvas.style.width = W + 'px'; canvas.style.height = H + 'px'; ctx.scale(DPR, DPR);
 
-        const color1 = "#F72585", color2 = "#4CC9F0", color3 = "#FFBE0B", bgColor = "#FAF0FF", strokeColor = "#1A1A2E";
+        const color1 = "#6D6875";
+        const color2 = "#E63946";
+        const color3 = "#F4A261";
+        const bgColor = "#F7F9FC";
+        const strokeColor = "#0D0D0D";
 
         function drawRetroBg() {
             ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
-            ctx.strokeStyle = "rgba(0,0,0,0.05)"; ctx.lineWidth=2; for(let r=0;r<=W;r+=80){ ctx.beginPath(); ctx.arc(W/2,H/2,r,0,Math.PI*2); ctx.stroke(); }
-            ctx.strokeStyle = strokeColor; ctx.lineWidth = 20; ctx.strokeRect(10, 10, W - 20, H - 20);
+            ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(0,0,0,0.03)'; for (let x = 0; x <= W; x += 100) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); } for (let y = 0; y <= H; y += 100) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+            ctx.strokeStyle = 'rgba(0,0,0,0.08)'; ctx.lineWidth = 1; ctx.strokeRect(30, 30, W - 60, H - 60);
         }
 
         function drawFlatRect(x, y, w, h, col) {
-            ctx.fillStyle = strokeColor; ctx.fillRect(x + 8, y + 8, w, h);
+            ctx.fillStyle = 'rgba(0,0,0,0.10)'; ctx.fillRect(x + 4, y + 4, w, h);
             ctx.fillStyle = col; ctx.fillRect(x, y, w, h);
-            ctx.strokeStyle = strokeColor; ctx.lineWidth = 5; ctx.strokeRect(x, y, w, h);
+            ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.strokeRect(x, y, w, h);
         }
 
         function drawFlatCircle(x, y, r, col) {
-            ctx.fillStyle = strokeColor; ctx.beginPath(); ctx.arc(x + 8, y + 8, r, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = 'rgba(0,0,0,0.10)'; ctx.beginPath(); ctx.arc(x + 4, y + 4, r, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = strokeColor; ctx.lineWidth = 5; ctx.stroke();
+            ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.stroke();
         }
 
         const { Engine, Runner, Bodies, Body, World, Events, Constraint, Composite } = Matter;
         const engine = Engine.create({ enableSleeping: true });
         engine.positionIterations = 6; engine.velocityIterations = 4; engine.constraintIterations = 2;
         const runner = Runner.create();
-        
-        let sun, planets=[], trails=[]; window.customRender = function(ctx){ trails.forEach(t=>{ ctx.beginPath(); ctx.moveTo(t.pts[0].x, t.pts[0].y); t.pts.forEach(p=>ctx.lineTo(p.x,p.y)); ctx.strokeStyle=t.c; ctx.lineWidth=3; ctx.stroke(); }); };
+
+        let sun, planets = [], trails = []; window.customRender = function (ctx) { trails.forEach(t => { ctx.beginPath(); ctx.moveTo(t.pts[0].x, t.pts[0].y); t.pts.forEach(p => ctx.lineTo(p.x, p.y)); ctx.strokeStyle = t.c; ctx.lineWidth = 3; ctx.stroke(); }); };
 
         Events.on(engine, 'afterUpdate', () => {
             Composite.allBodies(engine.world).forEach(body => {
@@ -61,45 +90,45 @@
         });
 
         let bounceSynth, musicSynth, bassSynth, bassFilter, noiseSynth, reverb;
-        const SCALE = ["C4","D4","E4","G4","A4","C5","D5","E5","G5","A5"];
+        const SCALE = ["C4", "D4", "E4", "G4", "A4", "C5", "D5", "E5", "G5", "A5"];
         function playBounceSound(ballY) {
-            if(!bounceSynth) return;
+            if (!bounceSynth) return;
             const idx = Math.floor((1 - ballY / H) * SCALE.length);
             const note = SCALE[Math.max(0, Math.min(SCALE.length - 1, idx))];
-            bounceSynth.triggerAttackRelease(note, "32n");
+            bounceSynth.triggerAttackRelease(note, "32n", Tone.now());
         }
         function playDestroy() {
-            if(!noiseSynth) return;
-            noiseSynth.triggerAttackRelease("16n"); bassSynth.triggerAttackRelease("C2", "16n");
+            if (!noiseSynth) return;
+            noiseSynth.triggerAttackRelease("16n", Tone.now()); bassSynth.triggerAttackRelease("C2", "16n", Tone.now());
         }
 
         const CHORDS = {
-            bouncy: [["C4","E4","G4"], ["F4","A4","C5"], ["G4","B4","D5"], ["C4","E4","G4"]],
-            relaxed: [["D3","F3","A3"], ["G3","B3","D4"], ["A3","C4","E4"], ["D3","F3","A3"]],
-            epic: [["E3","G3","B3"], ["C3","E3","G3"], ["D3","F3","A3"], ["B2","D3","F3"]],
-            chaos: [["C4","Eb4","G4"],["Ab3","C4","Eb4"],["Bb3","D4","F4"],["G3","B3","D4"]],
-            minimal: [["C4","G4"], ["A3","E4"], ["F3","C4"], ["G3","D4"]]
+            bouncy: [["C4", "E4", "G4"], ["F4", "A4", "C5"], ["G4", "B4", "D5"], ["C4", "E4", "G4"]],
+            relaxed: [["D3", "F3", "A3"], ["G3", "B3", "D4"], ["A3", "C4", "E4"], ["D3", "F3", "A3"]],
+            epic: [["E3", "G3", "B3"], ["C3", "E3", "G3"], ["D3", "F3", "A3"], ["B2", "D3", "F3"]],
+            chaos: [["C4", "Eb4", "G4"], ["Ab3", "C4", "Eb4"], ["Bb3", "D4", "F4"], ["G3", "B3", "D4"]],
+            minimal: [["C4", "G4"], ["A3", "E4"], ["F3", "C4"], ["G3", "D4"]]
         };
         function startBackgroundMusic(mood) {
             const progression = CHORDS[mood] || CHORDS.bouncy;
-            const bpm = { bouncy:120, relaxed:85, epic:95, chaos:130, minimal:100 };
+            const bpm = { bouncy: 120, relaxed: 85, epic: 95, chaos: 130, minimal: 100 };
             Tone.Transport.bpm.value = bpm[mood] || 110;
             const chordLoop = new Tone.Sequence((time, chord) => { musicSynth.triggerAttackRelease(chord, "4n", time); }, progression, "2n");
-            const bassNotes = { bouncy:"C2", relaxed:"D2", epic:"E2", chaos:"C2", minimal:"C2" };
-            const bassLoop = new Tone.Sequence((time, note) => { if(note) bassSynth.triggerAttackRelease(note, "8n", time); }, [bassNotes[mood], null, bassNotes[mood], null], "4n");
+            const bassNotes = { bouncy: "C2", relaxed: "D2", epic: "E2", chaos: "C2", minimal: "C2" };
+            const bassLoop = new Tone.Sequence((time, note) => { if (note) bassSynth.triggerAttackRelease(note, "8n", time); }, [bassNotes[mood], null, bassNotes[mood], null], "4n", Tone.now());
             chordLoop.start(0); bassLoop.start(0); Tone.Transport.start();
         }
 
-        window.hudDraw = function(ctx, width, height) {
-            ctx.save(); ctx.font = "900 72px 'Courier New', Courier, monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
-            const text = "Orbital Gravity".toUpperCase(); const textY = 120;
-            ctx.lineWidth = 14; ctx.strokeStyle = strokeColor; ctx.strokeText(text, width / 2 + 8, textY + 8);
-            ctx.fillStyle = strokeColor; ctx.fillText(text, width / 2 + 8, textY + 8);
-            ctx.lineWidth = 14; ctx.strokeStyle = strokeColor; ctx.strokeText(text, width / 2, textY);
-            ctx.fillStyle = color1; ctx.fillText(text, width / 2, textY);
-            ctx.fillStyle = bgColor; ctx.fillText(text, width / 2 - 4, textY - 4);
+        window.hudDraw = function (ctx, width, height) {
+            ctx.save();
+            ctx.font = "300 56px 'Helvetica Neue', Helvetica, Arial, sans-serif";
+            ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
+            ctx.letterSpacing = '0.12em';
+            const text = "Orbital Gravity";
+            const textY = 100;
+            ctx.fillStyle = '#0D0D0D'; ctx.fillText(text, width / 2, textY);
+            ctx.fillStyle = color1; ctx.fillText(text, width / 2 - 1, textY - 1);
             ctx.restore();
-            // custom draw appended per simulation inside renderScene
         };
 
         Runner.run(runner, engine);
@@ -108,42 +137,42 @@
             drawRetroBg(); ctx.save();
             Composite.allBodies(engine.world).forEach(body => {
                 if (body.isStatic) {
-                    const pos=body.position, angle=body.angle, verts=body.vertices;
+                    const pos = body.position, angle = body.angle, verts = body.vertices;
                     ctx.save(); ctx.translate(pos.x, pos.y); ctx.rotate(angle);
-                    if(body.circleRadius) {
-                        ctx.beginPath(); ctx.arc(0,0,body.circleRadius,0,Math.PI*2);
-                        ctx.fillStyle=body.render?.fillStyle||color1; ctx.fill();
-                        ctx.strokeStyle=strokeColor; ctx.lineWidth=5; ctx.stroke();
+                    if (body.circleRadius) {
+                        ctx.beginPath(); ctx.arc(0, 0, body.circleRadius, 0, Math.PI * 2);
+                        ctx.fillStyle = body.render?.fillStyle || color1; ctx.fill();
+                        ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.stroke();
                     } else {
-                        ctx.beginPath(); ctx.moveTo(verts[0].x-pos.x, verts[0].y-pos.y);
-                        verts.forEach(v=>ctx.lineTo(v.x-pos.x, v.y-pos.y)); ctx.closePath();
-                        ctx.fillStyle=body.render?.fillStyle||color1; ctx.fill();
-                        ctx.strokeStyle=strokeColor; ctx.lineWidth=5; ctx.stroke();
+                        ctx.beginPath(); ctx.moveTo(verts[0].x - pos.x, verts[0].y - pos.y);
+                        verts.forEach(v => ctx.lineTo(v.x - pos.x, v.y - pos.y)); ctx.closePath();
+                        ctx.fillStyle = body.render?.fillStyle || color1; ctx.fill();
+                        ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.stroke();
                     }
                     ctx.restore(); return;
                 }
-                
-                const pos=body.position, angle=body.angle;
+
+                const pos = body.position, angle = body.angle;
                 ctx.save(); ctx.translate(pos.x, pos.y); ctx.rotate(angle);
-                if(body.circleRadius) { drawFlatCircle(0,0, body.circleRadius, body.render?.fillStyle || color1); } 
+                if (body.circleRadius) { drawFlatCircle(0, 0, body.circleRadius, body.render?.fillStyle || color1); }
                 else {
-                    const verts=body.vertices; ctx.beginPath(); ctx.moveTo(verts[0].x-pos.x+8, verts[0].y-pos.y+8);
-                    verts.forEach(v=>ctx.lineTo(v.x-pos.x+8, v.y-pos.y+8)); ctx.closePath(); ctx.fillStyle=strokeColor; ctx.fill();
-                    ctx.beginPath(); ctx.moveTo(verts[0].x-pos.x, verts[0].y-pos.y); verts.forEach(v=>ctx.lineTo(v.x-pos.x, v.y-pos.y)); ctx.closePath();
-                    ctx.fillStyle=body.render?.fillStyle||color1; ctx.fill(); ctx.strokeStyle=strokeColor; ctx.lineWidth=5; ctx.stroke();
+                    const verts = body.vertices; ctx.beginPath(); ctx.moveTo(verts[0].x - pos.x + 4, verts[0].y - pos.y + 4);
+                    verts.forEach(v => ctx.lineTo(v.x - pos.x + 4, v.y - pos.y + 4)); ctx.closePath(); ctx.fillStyle = 'rgba(0,0,0,0.10)'; ctx.fill();
+                    ctx.beginPath(); ctx.moveTo(verts[0].x - pos.x, verts[0].y - pos.y); verts.forEach(v => ctx.lineTo(v.x - pos.x, v.y - pos.y)); ctx.closePath();
+                    ctx.fillStyle = body.render?.fillStyle || color1; ctx.fill(); ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.stroke();
                 }
                 ctx.restore();
             });
-            
-            if(window.customRender) window.customRender(ctx);
-            
+
+            if (window.customRender) window.customRender(ctx);
+
             Composite.allConstraints(engine.world).forEach(c => {
-                if(c.render && c.render.visible===false) return;
+                if (c.render && c.render.visible === false) return;
                 let sx = c.bodyA ? c.bodyA.position.x + c.pointA.x : c.pointA.x;
                 let sy = c.bodyA ? c.bodyA.position.y + c.pointA.y : c.pointA.y;
                 let ex = c.bodyB ? c.bodyB.position.x + c.pointB.x : c.pointB.x;
                 let ey = c.bodyB ? c.bodyB.position.y + c.pointB.y : c.pointB.y;
-                ctx.beginPath(); ctx.moveTo(sx,sy); ctx.lineTo(ex,ey); ctx.strokeStyle = strokeColor; ctx.lineWidth = 5; ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.stroke();
             });
             ctx.restore();
             if (window.hudDraw) window.hudDraw(ctx, W, H);
@@ -159,46 +188,60 @@
             noiseSynth = new Tone.NoiseSynth({ noise: { type: "white" }, envelope: { attack: 0.001, decay: 0.15, sustain: 0, release: 0.1 } }).toDestination(); noiseSynth.volume.value = -14;
             reverb = new Tone.Reverb({ decay: 2, wet: 0.3 }).toDestination(); musicSynth.connect(reverb);
 
-            
-        engine.gravity.y = 0; // custom gravity
-        sun = Bodies.circle(W/2, H/2, 80, {isStatic:true, render:{fillStyle:'#333'}});
-        World.add(engine.world, sun);
-        
-        for(let i=0;i<5;i++){
-            let r = 200 + i*100;
-            let ang = Math.random()*Math.PI*2;
-            let p = Bodies.circle(W/2+Math.cos(ang)*r, H/2+Math.sin(ang)*r, 20, {frictionAir:0, restitution:0.9, render:{fillStyle:[color1,color2,color3][i%3]}});
-            let speed = Math.sqrt(200000 / r); // approx orbital vel
-            Body.setVelocity(p, {x: -Math.sin(ang)*speed, y: Math.cos(ang)*speed});
-            planets.push(p); World.add(engine.world, p);
-            trails.push({b:p, pts:[], c:[color1,color2,color3][i%3]});
-        }
-        
-        Events.on(engine, 'beforeUpdate', () => {
-            planets.forEach(p => {
-                let dx = sun.position.x - p.position.x, dy = sun.position.y - p.position.y;
-                let d2 = dx*dx + dy*dy;
-                if(d2 > 4000) {
-                    let d = Math.sqrt(d2);
-                    let f = 0.005 * (p.mass * 800) / d2;
-                    Body.applyForce(p, p.position, {x: f*(dx/d), y: f*(dy/d)});
-                }
+
+            engine.gravity.y = 0; // custom gravity
+            sun = Bodies.circle(W / 2, H / 2, 80, { isStatic: true, render: { fillStyle: '#333' } });
+            World.add(engine.world, sun);
+
+            const GM = 8000;
+
+            for (let i = 0; i < 5; i++) {
+                let r = 200 + i * 100;
+                let ang = Math.random() * Math.PI * 2;
+                let p = Bodies.circle(W / 2 + Math.cos(ang) * r, H / 2 + Math.sin(ang) * r, 20, { frictionAir: 0, restitution: 0.9, render: { fillStyle: [color1, color2, color3][i % 3] } });
+                let speed = Math.sqrt(GM / r); // exact orbital vel
+                Body.setVelocity(p, { x: -Math.sin(ang) * speed, y: Math.cos(ang) * speed });
+                planets.push(p); World.add(engine.world, p);
+                trails.push({ b: p, pts: [], c: [color1, color2, color3][i % 3] });
+            }
+
+            Events.on(engine, 'beforeUpdate', () => {
+                planets.forEach(p => {
+                    let dx = sun.position.x - p.position.x, dy = sun.position.y - p.position.y;
+                    let d2 = dx * dx + dy * dy;
+                    if (d2 > 1500) {
+                        let d = Math.sqrt(d2);
+                        let accel = GM / d2;
+                        Body.setVelocity(p, {
+                            x: p.velocity.x + accel * (dx / d),
+                            y: p.velocity.y + accel * (dy / d)
+                        });
+                    }
+                });
+                trails.forEach(t => {
+                    t.pts.push({ x: t.b.position.x, y: t.b.position.y });
+                    if (t.pts.length > 250) t.pts.shift(); // longer trails
+                });
             });
-            trails.forEach(t => {
-                t.pts.push({x:t.b.position.x, y:t.b.position.y});
-                if(t.pts.length>150) t.pts.shift();
+
+            document.addEventListener('click', e => {
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width / DPR;
+                const scaleY = canvas.height / rect.height / DPR;
+                const clientX = (e.clientX - rect.left) * scaleX;
+                const clientY = (e.clientY - rect.top) * scaleY;
+
+                let p = Bodies.circle(clientX, clientY, 15, { frictionAir: 0, restitution: 0.9, render: { fillStyle: color2 } });
+                let dx = sun.position.x - clientX, dy = sun.position.y - clientY;
+                let d = Math.sqrt(dx * dx + dy * dy);
+                if (d < 50) return; // ignore clicks too close to sun
+                let speed = Math.sqrt(GM / d);
+                Body.setVelocity(p, { x: -dy / d * speed, y: dx / d * speed });
+                planets.push(p); World.add(engine.world, p);
+                trails.push({ b: p, pts: [], c: color2 });
+                if (Tone.context.state === 'running') playBounceSound(clientY);
             });
-        });
-        
-        document.addEventListener('click', e => {
-            let p = Bodies.circle(e.clientX, e.clientY, 15, {frictionAir:0, render:{fillStyle:color2}});
-            let dx = W/2 - e.clientX, dy = H/2 - e.clientY; let d = Math.sqrt(dx*dx+dy*dy);
-            Body.setVelocity(p, {x: -dy/d * 10, y: dx/d * 10});
-            planets.push(p); World.add(engine.world, p);
-            trails.push({b:p, pts:[], c:color2});
-            playBounceSound(e.clientY);
-        });
-    
+
 
             document.addEventListener('click', async () => {
                 await Tone.start(); startBackgroundMusic('relaxed');
@@ -210,4 +253,5 @@
         if (window.initRecordingStudio) window.initRecordingStudio(canvas);
     </script>
 </body>
+
 </html>

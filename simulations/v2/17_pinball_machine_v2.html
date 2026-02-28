@@ -6,7 +6,7 @@
     <title>Pinball Machine</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background: #F0F4FF; display: flex; justify-content: center; align-items: center; width: 100vw; height: 100vh; overflow: hidden; font-family: 'Courier New', Courier, monospace; }
+        body { background: #FAFAFA; display: flex; justify-content: center; align-items: center; width: 100vw; height: 100vh; overflow: hidden; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
         canvas { display: block; max-width: 100vw; max-height: 100vh; object-fit: contain; }
         body.rotated canvas { transform: rotate(90deg); }
     </style>
@@ -32,34 +32,28 @@
         canvas.style.height = H + 'px';
         ctx.scale(DPR, DPR);
 
-        const color1 = "#FF006E";
-        const color2 = "#3A86FF";
-        const color3 = "#FFBE0B";
-        const bgColor = "#F0F4FF";
-        const strokeColor = "#1A1A2E";
+        const color1 = "#264653";
+        const color2 = "#2A9D8F";
+        const color3 = "#E9C46A";
+        const bgColor = "#FAFAFA";
+        const strokeColor = "#0D0D0D";
 
         function drawRetroBg() {
-            ctx.fillStyle = bgColor;
-            ctx.fillRect(0, 0, W, H);
-            
-            ctx.strokeStyle = "rgba(0,0,0,0.05)";
-            ctx.lineWidth = 2; for(let x=0;x<=W;x+=80){ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke();} for(let y=0;y<=H;y+=80){ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke();}
-
-            ctx.strokeStyle = strokeColor;
-            ctx.lineWidth = 20;
-            ctx.strokeRect(10, 10, W - 20, H - 20);
+            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+            ctx.lineWidth=1; ctx.strokeStyle='rgba(0,0,0,0.04)'; for(let y=0; y<=H; y+=80){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+            ctx.strokeStyle = 'rgba(0,0,0,0.08)'; ctx.lineWidth = 1; ctx.strokeRect(30, 30, W - 60, H - 60);
         }
 
         function drawFlatRect(x, y, w, h, col) {
-            ctx.fillStyle = strokeColor; ctx.fillRect(x + 8, y + 8, w, h);
+            ctx.fillStyle = 'rgba(0,0,0,0.10)'; ctx.fillRect(x + 4, y + 4, w, h);
             ctx.fillStyle = col; ctx.fillRect(x, y, w, h);
-            ctx.strokeStyle = strokeColor; ctx.lineWidth = 5; ctx.strokeRect(x, y, w, h);
+            ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.strokeRect(x, y, w, h);
         }
 
         function drawFlatCircle(x, y, r, col) {
-            ctx.fillStyle = strokeColor; ctx.beginPath(); ctx.arc(x + 8, y + 8, r, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = 'rgba(0,0,0,0.10)'; ctx.beginPath(); ctx.arc(x + 4, y + 4, r, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = strokeColor; ctx.lineWidth = 5; ctx.stroke();
+            ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.stroke();
         }
 
         const { Engine, Runner, Bodies, Body, World, Events, Constraint, Composite } = Matter;
@@ -85,12 +79,12 @@
             if(!bounceSynth) return;
             const idx = Math.floor((1 - ballY / H) * SCALE.length);
             const note = SCALE[Math.max(0, Math.min(SCALE.length - 1, idx))];
-            bounceSynth.triggerAttackRelease(note, "32n");
+            bounceSynth.triggerAttackRelease(note, "32n", Tone.now());
         }
         function playDestroy() {
             if(!noiseSynth) return;
-            noiseSynth.triggerAttackRelease("16n");
-            bassSynth.triggerAttackRelease("C2", "16n");
+            noiseSynth.triggerAttackRelease("16n", Tone.now());
+            bassSynth.triggerAttackRelease("C2", "16n", Tone.now());
         }
 
         const CHORDS = {
@@ -119,15 +113,13 @@
 
         window.hudDraw = function(ctx, width, height) {
             ctx.save();
-            ctx.font = "900 72px 'Courier New', Courier, monospace";
+            ctx.font = "300 56px 'Helvetica Neue', Helvetica, Arial, sans-serif";
             ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
-            const text = "Pinball Machine".toUpperCase();
-            const textY = 120;
-            ctx.lineWidth = 14; ctx.strokeStyle = strokeColor; ctx.strokeText(text, width / 2 + 8, textY + 8);
-            ctx.fillStyle = strokeColor; ctx.fillText(text, width / 2 + 8, textY + 8);
-            ctx.lineWidth = 14; ctx.strokeStyle = strokeColor; ctx.strokeText(text, width / 2, textY);
-            ctx.fillStyle = color1; ctx.fillText(text, width / 2, textY);
-            ctx.fillStyle = bgColor; ctx.fillText(text, width / 2 - 4, textY - 4);
+            ctx.letterSpacing = '0.12em';
+            const text = "Pinball Machine";
+            const textY = 100;
+            ctx.fillStyle = '#0D0D0D'; ctx.fillText(text, width / 2, textY);
+            ctx.fillStyle = color1; ctx.fillText(text, width / 2 - 1, textY - 1);
             ctx.restore();
         };
 
@@ -143,12 +135,12 @@
                     if(body.circleRadius) {
                         ctx.beginPath(); ctx.arc(0,0,body.circleRadius,0,Math.PI*2);
                         ctx.fillStyle=body.render?.fillStyle||color1; ctx.fill();
-                        ctx.strokeStyle=strokeColor; ctx.lineWidth=5; ctx.stroke();
+                        ctx.strokeStyle='#0D0D0D'; ctx.lineWidth=2; ctx.stroke();
                     } else {
                         ctx.beginPath(); ctx.moveTo(verts[0].x-pos.x, verts[0].y-pos.y);
                         verts.forEach(v=>ctx.lineTo(v.x-pos.x, v.y-pos.y)); ctx.closePath();
                         ctx.fillStyle=body.render?.fillStyle||color1; ctx.fill();
-                        ctx.strokeStyle=strokeColor; ctx.lineWidth=5; ctx.stroke();
+                        ctx.strokeStyle='#0D0D0D'; ctx.lineWidth=2; ctx.stroke();
                     }
                     ctx.restore();
                     return;
@@ -161,14 +153,14 @@
                 } else {
                     const verts=body.vertices;
                     // fake drop shadow for polys manually aligned like flatCircle offset
-                    ctx.beginPath(); ctx.moveTo(verts[0].x-pos.x+8, verts[0].y-pos.y+8);
-                    verts.forEach(v=>ctx.lineTo(v.x-pos.x+8, v.y-pos.y+8)); ctx.closePath();
-                    ctx.fillStyle=strokeColor; ctx.fill();
+                    ctx.beginPath(); ctx.moveTo(verts[0].x-pos.x+4, verts[0].y-pos.y+4);
+                    verts.forEach(v=>ctx.lineTo(v.x-pos.x+4, v.y-pos.y+4)); ctx.closePath();
+                    ctx.fillStyle='rgba(0,0,0,0.10)'; ctx.fill();
                     
                     ctx.beginPath(); ctx.moveTo(verts[0].x-pos.x, verts[0].y-pos.y);
                     verts.forEach(v=>ctx.lineTo(v.x-pos.x, v.y-pos.y)); ctx.closePath();
                     ctx.fillStyle=body.render?.fillStyle||color1; ctx.fill();
-                    ctx.strokeStyle=strokeColor; ctx.lineWidth=5; ctx.stroke();
+                    ctx.strokeStyle='#0D0D0D'; ctx.lineWidth=2; ctx.stroke();
                 }
                 ctx.restore();
             });
@@ -181,7 +173,7 @@
                 let ex = c.bodyB ? c.bodyB.position.x + c.pointB.x : c.pointB.x;
                 let ey = c.bodyB ? c.bodyB.position.y + c.pointB.y : c.pointB.y;
                 ctx.beginPath(); ctx.moveTo(sx,sy); ctx.lineTo(ex,ey);
-                ctx.strokeStyle = strokeColor; ctx.lineWidth = 5; ctx.stroke();
+                ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.stroke();
             });
 
             ctx.restore();
@@ -246,10 +238,10 @@
         
         Events.on(engine, 'collisionStart', e => {
             e.pairs.forEach(p => {
-                if(p.bodyA.circleRadius && p.bodyB.circleRadius) playBounceSound(p.bodyA.position.y);
+                if(p.bodyA.circleRadius && p.bodyB.circleRadius) if(Tone.context.state === 'running') playBounceSound(p.bodyA.position.y);
                 if(ball && (p.bodyA===lf || p.bodyA===rf || p.bodyB===lf || p.bodyB===rf)) {
                     Body.setVelocity(ball, {x:ball.velocity.x, y:-35});
-                    playBounceSound(H);
+                    if(Tone.context.state === 'running') playBounceSound(H);
                 }
             });
         });
