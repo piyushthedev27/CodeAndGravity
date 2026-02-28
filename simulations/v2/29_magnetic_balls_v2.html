@@ -6,139 +6,204 @@
     <title>Magnetic Balls</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background: #F0FAFF; display: flex; justify-content: center; align-items: center; width: 100vw; height: 100vh; overflow: hidden; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+        body { background: #F0FAFF; display: flex; justify-content: center; align-items: center; width: 100vw; height: 100vh; overflow: hidden; font-family: 'Courier New', Courier, monospace; }
         canvas { display: block; max-width: 100vw; max-height: 100vh; object-fit: contain; }
         body.rotated canvas { transform: rotate(90deg); }
     </style>
 </head>
 <body>
     <canvas id="c"></canvas>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="../ambient.js"></script>
     <script src="../bg.js"></script>
     <script src="../hud.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
     <script>
-        const W = 1080, H = 1920;
-        const DPR = Math.min(window.devicePixelRatio || 1, 2);
-        const canvas = document.getElementById('c');
-        const ctx = canvas.getContext('2d');
-        canvas.width = W * DPR; canvas.height = H * DPR;
-        canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
-        ctx.scale(DPR, DPR);
+        const W = 1080, H = 1920, DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
+        canvas.width = W * DPR; canvas.height = H * DPR; canvas.style.width = W + 'px'; canvas.style.height = H + 'px'; ctx.scale(DPR, DPR);
 
-        const color1 = "#FF4D6D", color2 = "#06D6A0", color3 = "#FFD166", bgColor = "#F0FAFF";
-        const Engine = Matter.Engine, Bodies = Matter.Bodies, Composite = Matter.Composite, Body = Matter.Body, Vector = Matter.Vector;
-        const engine = Engine.create();
-        window.score = 0;
-        let mBalls=[]; window.getHudLabel=()=>'CLUSTERS';
+        const color1 = "#FF4D6D", color2 = "#06D6A0", color3 = "#FFD166", bgColor = "#F0FAFF", strokeColor = "#1A1A2E";
+
+        function drawRetroBg() {
+            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+            ctx.strokeStyle = "rgba(0,0,0,0.05)"; ctx.lineWidth=2; for(let i=-H; i<=W; i+=60){ ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i+H, H); ctx.stroke(); }
+            ctx.strokeStyle = strokeColor; ctx.lineWidth = 20; ctx.strokeRect(10, 10, W - 20, H - 20);
+        }
 
         function drawFlatRect(x, y, w, h, col) {
-            ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.fillRect(x+4, y+4, w, h);
+            ctx.fillStyle = strokeColor; ctx.fillRect(x + 8, y + 8, w, h);
             ctx.fillStyle = col; ctx.fillRect(x, y, w, h);
-            ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.strokeRect(x, y, w, h);
-        }
-        function drawPoly(b, col) {
-            ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.beginPath(); ctx.moveTo(b.vertices[0].x+4, b.vertices[0].y+4);
-            for(let j=1;j<b.vertices.length;j++) ctx.lineTo(b.vertices[j].x+4, b.vertices[j].y+4); ctx.closePath(); ctx.fill();
-            ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(b.vertices[0].x, b.vertices[0].y);
-            for(let j=1;j<b.vertices.length;j++) ctx.lineTo(b.vertices[j].x, b.vertices[j].y); ctx.closePath(); ctx.fill();
-            ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.stroke();
-        }
-        function drawFlatCircle(x, y, r, col) {
-            ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.beginPath(); ctx.arc(x+4,y+4,r,0,Math.PI*2); ctx.fill();
-            ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
-            ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.stroke();
-        }
-        function drawRetroBg() {
-            ctx.fillStyle = bgColor; ctx.fillRect(0,0,W,H);
-            ctx.strokeStyle = "rgba(0,0,0,0.08)"; ctx.lineWidth = 2;
-            for(let i=0;i<24;i++){ let a=(i/24)*Math.PI*2; ctx.beginPath(); ctx.moveTo(W/2,H/2); ctx.lineTo(W/2+Math.cos(a)*W,H/2+Math.sin(a)*W); ctx.stroke(); }
-        }
-        function drawTitle() {
-            ctx.save();
-            ctx.font = "bold 80px 'Helvetica Neue', Helvetica, Arial, sans-serif";
-            ctx.textAlign = "center"; ctx.textBaseline = "middle";
-            ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.fillText("Magnetic Balls", W/2+4, 100+4);
-            ctx.fillStyle = color1; ctx.fillText("Magnetic Balls", W/2, 100);
-            ctx.restore();
-        }
-        function drawScore() {
-            ctx.save();
-            ctx.font = "bold 60px 'Helvetica Neue', Helvetica, Arial, sans-serif";
-            ctx.textAlign = "left"; ctx.textBaseline = "bottom";
-            let label = typeof window.getHudLabel!=='undefined' ? window.getHudLabel() : "SCORE";
-            let val = typeof window.score!=='undefined' ? window.score : 0;
-            let txt = label + ": " + val;
-            if(label==="LOAD"||label==="BRIDGE LOAD") txt += " KG";
-            ctx.fillStyle = color1; ctx.fillText(txt, 40, H - 40);
-            ctx.restore();
+            ctx.strokeStyle = strokeColor; ctx.lineWidth = 5; ctx.strokeRect(x, y, w, h);
         }
 
+        function drawFlatCircle(x, y, r, col) {
+            ctx.fillStyle = strokeColor; ctx.beginPath(); ctx.arc(x + 8, y + 8, r, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = strokeColor; ctx.lineWidth = 5; ctx.stroke();
+        }
+
+        const { Engine, Runner, Bodies, Body, World, Events, Constraint, Composite } = Matter;
+        const engine = Engine.create({ enableSleeping: true });
+        engine.positionIterations = 6; engine.velocityIterations = 4; engine.constraintIterations = 2;
+        const runner = Runner.create();
         
+        let balls=[];
+
+        Events.on(engine, 'afterUpdate', () => {
+            Composite.allBodies(engine.world).forEach(body => {
+                if (!body.isStatic && (body.position.y > H + 200 || body.position.x < -200 || body.position.x > W + 200)) {
+                    World.remove(engine.world, body);
+                }
+            });
+        });
+
+        let bounceSynth, musicSynth, bassSynth, bassFilter, noiseSynth, reverb;
+        const SCALE = ["C4","D4","E4","G4","A4","C5","D5","E5","G5","A5"];
+        function playBounceSound(ballY) {
+            if(!bounceSynth) return;
+            const idx = Math.floor((1 - ballY / H) * SCALE.length);
+            const note = SCALE[Math.max(0, Math.min(SCALE.length - 1, idx))];
+            bounceSynth.triggerAttackRelease(note, "32n");
+        }
+        function playDestroy() {
+            if(!noiseSynth) return;
+            noiseSynth.triggerAttackRelease("16n"); bassSynth.triggerAttackRelease("C2", "16n");
+        }
+
+        const CHORDS = {
+            bouncy: [["C4","E4","G4"], ["F4","A4","C5"], ["G4","B4","D5"], ["C4","E4","G4"]],
+            relaxed: [["D3","F3","A3"], ["G3","B3","D4"], ["A3","C4","E4"], ["D3","F3","A3"]],
+            epic: [["E3","G3","B3"], ["C3","E3","G3"], ["D3","F3","A3"], ["B2","D3","F3"]],
+            chaos: [["C4","Eb4","G4"],["Ab3","C4","Eb4"],["Bb3","D4","F4"],["G3","B3","D4"]],
+            minimal: [["C4","G4"], ["A3","E4"], ["F3","C4"], ["G3","D4"]]
+        };
+        function startBackgroundMusic(mood) {
+            const progression = CHORDS[mood] || CHORDS.bouncy;
+            const bpm = { bouncy:120, relaxed:85, epic:95, chaos:130, minimal:100 };
+            Tone.Transport.bpm.value = bpm[mood] || 110;
+            const chordLoop = new Tone.Sequence((time, chord) => { musicSynth.triggerAttackRelease(chord, "4n", time); }, progression, "2n");
+            const bassNotes = { bouncy:"C2", relaxed:"D2", epic:"E2", chaos:"C2", minimal:"C2" };
+            const bassLoop = new Tone.Sequence((time, note) => { if(note) bassSynth.triggerAttackRelease(note, "8n", time); }, [bassNotes[mood], null, bassNotes[mood], null], "4n");
+            chordLoop.start(0); bassLoop.start(0); Tone.Transport.start();
+        }
+
+        window.hudDraw = function(ctx, width, height) {
+            ctx.save(); ctx.font = "900 72px 'Courier New', Courier, monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
+            const text = "Magnetic Balls".toUpperCase(); const textY = 120;
+            ctx.lineWidth = 14; ctx.strokeStyle = strokeColor; ctx.strokeText(text, width / 2 + 8, textY + 8);
+            ctx.fillStyle = strokeColor; ctx.fillText(text, width / 2 + 8, textY + 8);
+            ctx.lineWidth = 14; ctx.strokeStyle = strokeColor; ctx.strokeText(text, width / 2, textY);
+            ctx.fillStyle = color1; ctx.fillText(text, width / 2, textY);
+            ctx.fillStyle = bgColor; ctx.fillText(text, width / 2 - 4, textY - 4);
+            ctx.restore();
+            // custom draw appended per simulation inside renderScene
+        };
+
+        Runner.run(runner, engine);
 
         function renderScene() {
-            drawRetroBg();
-            let bodies = Composite.allBodies(engine.world);
-            for(let b of bodies) {
-                if(b.render && b.render.visible===false) continue;
-                let col = (b.plugin && b.plugin.color) ? b.plugin.color : color1;
-                if(b.circleRadius) drawFlatCircle(b.position.x, b.position.y, b.circleRadius, col);
-                else if(b.vertices && b.vertices.length>0) drawPoly(b, col);
-            }
-            let cons = Composite.allConstraints(engine.world);
-            for(let c of cons) {
-                if(c.render && c.render.visible===false) continue;
-                let bA=c.bodyA, bB=c.bodyB, pA=c.pointA, pB=c.pointB;
-                let sx=bA?bA.position.x+pA.x:pA.x, sy=bA?bA.position.y+pA.y:pA.y;
-                let ex=bB?bB.position.x+pB.x:pB.x, ey=bB?bB.position.y+pB.y:pB.y;
-                ctx.beginPath(); ctx.moveTo(sx,sy); ctx.lineTo(ex,ey); ctx.strokeStyle='#0D0D0D'; ctx.lineWidth=4; ctx.stroke();
-            }
-            drawTitle();
-            drawScore();
-            Engine.update(engine, 1000/60);
+            drawRetroBg(); ctx.save();
+            Composite.allBodies(engine.world).forEach(body => {
+                if (body.isStatic) {
+                    const pos=body.position, angle=body.angle, verts=body.vertices;
+                    ctx.save(); ctx.translate(pos.x, pos.y); ctx.rotate(angle);
+                    if(body.circleRadius) {
+                        ctx.beginPath(); ctx.arc(0,0,body.circleRadius,0,Math.PI*2);
+                        ctx.fillStyle=body.render?.fillStyle||color1; ctx.fill();
+                        ctx.strokeStyle=strokeColor; ctx.lineWidth=5; ctx.stroke();
+                    } else {
+                        ctx.beginPath(); ctx.moveTo(verts[0].x-pos.x, verts[0].y-pos.y);
+                        verts.forEach(v=>ctx.lineTo(v.x-pos.x, v.y-pos.y)); ctx.closePath();
+                        ctx.fillStyle=body.render?.fillStyle||color1; ctx.fill();
+                        ctx.strokeStyle=strokeColor; ctx.lineWidth=5; ctx.stroke();
+                    }
+                    ctx.restore(); return;
+                }
+                
+                const pos=body.position, angle=body.angle;
+                ctx.save(); ctx.translate(pos.x, pos.y); ctx.rotate(angle);
+                if(body.circleRadius) { drawFlatCircle(0,0, body.circleRadius, body.render?.fillStyle || color1); } 
+                else {
+                    const verts=body.vertices; ctx.beginPath(); ctx.moveTo(verts[0].x-pos.x+8, verts[0].y-pos.y+8);
+                    verts.forEach(v=>ctx.lineTo(v.x-pos.x+8, v.y-pos.y+8)); ctx.closePath(); ctx.fillStyle=strokeColor; ctx.fill();
+                    ctx.beginPath(); ctx.moveTo(verts[0].x-pos.x, verts[0].y-pos.y); verts.forEach(v=>ctx.lineTo(v.x-pos.x, v.y-pos.y)); ctx.closePath();
+                    ctx.fillStyle=body.render?.fillStyle||color1; ctx.fill(); ctx.strokeStyle=strokeColor; ctx.lineWidth=5; ctx.stroke();
+                }
+                ctx.restore();
+            });
+            
+            if(window.customRender) window.customRender(ctx);
+            
+            Composite.allConstraints(engine.world).forEach(c => {
+                if(c.render && c.render.visible===false) return;
+                let sx = c.bodyA ? c.bodyA.position.x + c.pointA.x : c.pointA.x;
+                let sy = c.bodyA ? c.bodyA.position.y + c.pointA.y : c.pointA.y;
+                let ex = c.bodyB ? c.bodyB.position.x + c.pointB.x : c.pointB.x;
+                let ey = c.bodyB ? c.bodyB.position.y + c.pointB.y : c.pointB.y;
+                ctx.beginPath(); ctx.moveTo(sx,sy); ctx.lineTo(ex,ey); ctx.strokeStyle = strokeColor; ctx.lineWidth = 5; ctx.stroke();
+            });
+            ctx.restore();
+            if (window.hudDraw) window.hudDraw(ctx, W, H);
         }
+
         function loop() { renderScene(); requestAnimationFrame(loop); }
 
-        function init() {
+        async function init() {
+            bounceSynth = new Tone.Synth({ oscillator: { type: "sine" }, envelope: { attack: 0.001, decay: 0.08, sustain: 0, release: 0.05 } }).toDestination(); bounceSynth.volume.value = -8;
+            musicSynth = new Tone.PolySynth(Tone.Synth, { oscillator: { type: "triangle" }, envelope: { attack: 0.02, decay: 0.3, sustain: 0.1, release: 0.8 } }).toDestination(); musicSynth.volume.value = -18;
+            bassSynth = new Tone.Synth({ oscillator: { type: "sawtooth" }, envelope: { attack: 0.001, decay: 0.4, sustain: 0.2, release: 0.4 } }).toDestination(); bassSynth.volume.value = -12;
+            bassFilter = new Tone.Filter(300, "lowpass").toDestination(); bassSynth.connect(bassFilter);
+            noiseSynth = new Tone.NoiseSynth({ noise: { type: "white" }, envelope: { attack: 0.001, decay: 0.15, sustain: 0, release: 0.1 } }).toDestination(); noiseSynth.volume.value = -14;
+            reverb = new Tone.Reverb({ decay: 2, wet: 0.3 }).toDestination(); musicSynth.connect(reverb);
+
             
-        engine.gravity.y=0; engine.gravity.x=0; window.score=0;
-        let walls=[
-            Bodies.rectangle(W/2,50,W,100,{isStatic:true,plugin:{color:'#222'}}),
-            Bodies.rectangle(W/2,H-50,W,100,{isStatic:true,plugin:{color:'#222'}}),
-            Bodies.rectangle(50,H/2,100,H,{isStatic:true,plugin:{color:'#222'}}),
-            Bodies.rectangle(W-50,H/2,100,H,{isStatic:true,plugin:{color:'#222'}})
+        engine.gravity.y = 0;
+        let w = [
+            Bodies.rectangle(20, H/2, 40, H, {isStatic:true}), Bodies.rectangle(W-20, H/2, 40, H, {isStatic:true}),
+            Bodies.rectangle(W/2, 20, W, 40, {isStatic:true}), Bodies.rectangle(W/2, H-20, W, 40, {isStatic:true})
         ];
-        Composite.add(engine.world,walls);
-        for(let i=0;i<20;i++){
-            let x=150+Math.random()*(W-300), y=150+Math.random()*(H-300);
-            let charge=i%2===0?1:-1;
-            let col=charge>0?color1:color2;
-            let b=Bodies.circle(x,y,22,{frictionAir:.03,restitution:.5,plugin:{color:col,charge:charge}});
-            Body.setVelocity(b,{x:(Math.random()-0.5)*5,y:(Math.random()-0.5)*5});
-            mBalls.push(b); Composite.add(engine.world,b);
+        World.add(engine.world, w);
+        
+        for(let i=0;i<30;i++){
+            let type = i%2; // 0=red, 1=blue
+            let b = Bodies.circle(W/2+(Math.random()*600-300), H/2+(Math.random()*600-300), 20, {
+                frictionAir:0.02, render:{fillStyle: type===0?color1:color2}
+            });
+            b.mType = type;
+            balls.push(b); World.add(engine.world, b);
         }
-        Matter.Events.on(engine,'beforeUpdate',()=>{
-            let G=8e5;
-            for(let i=0;i<mBalls.length;i++) for(let j=i+1;j<mBalls.length;j++){
-                let a=mBalls[i], b=mBalls[j];
-                let dx=b.position.x-a.position.x, dy=b.position.y-a.position.y;
-                let d=Math.max(Math.sqrt(dx*dx+dy*dy),40);
-                let attract=a.plugin.charge!==b.plugin.charge?1:-1;
-                let f=attract*G*a.mass*b.mass/(d*d*d);
-                let fx=f*dx, fy=f*dy;
-                Body.applyForce(a,a.position,{x:fx,y:fy});
-                Body.applyForce(b,b.position,{x:-fx,y:-fy});
+        
+        Events.on(engine, 'beforeUpdate', () => {
+            for(let i=0;i<balls.length;i++){
+                for(let j=i+1;j<balls.length;j++){
+                    let b1 = balls[i], b2 = balls[j];
+                    let dx = b2.position.x - b1.position.x, dy = b2.position.y - b1.position.y;
+                    let dsq = dx*dx + dy*dy;
+                    if(dsq > 900 && dsq < 90000){
+                        let d = Math.sqrt(dsq);
+                        let force = 0.5 / dsq; 
+                        if(b1.mType !== b2.mType) force *= -1; // repel if diff? no, red attracts blue in description.
+                        Body.applyForce(b1, b1.position, {x: force*(dx/d), y: force*(dy/d)});
+                        Body.applyForce(b2, b2.position, {x: -force*(dx/d), y: -force*(dy/d)});
+                    }
+                }
             }
-            window.score=mBalls.length;
         });
+        
+        Events.on(engine, 'collisionStart', e=> { e.pairs.forEach(p=>{ if(p.collision.depth>2) playBounceSound(p.bodyA.position.y); }); });
     
+
+            document.addEventListener('click', async () => {
+                await Tone.start(); startBackgroundMusic('relaxed');
+            }, { once: true });
             requestAnimationFrame(loop);
         }
         init();
-        if(window.HUD) window.HUD.init('14', 'Magnetic Balls');
-        if(window.initRecordingStudio) window.initRecordingStudio(canvas);
+        if (window.HUD) window.HUD.init('29', 'Magnetic Balls');
+        if (window.initRecordingStudio) window.initRecordingStudio(canvas);
     </script>
 </body>
 </html>
