@@ -1,215 +1,223 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spiral Cascade</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background: #F5F5F5; display: flex; justify-content: center; align-items: center; width: 100vw; height: 100vh; overflow: hidden; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
-        canvas { display: block; max-width: 100vw; max-height: 100vh; object-fit: contain; }
-        body.rotated canvas { transform: rotate(90deg); }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #FFF0F5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+
+        body.rotated canvas {
+            transform: rotate(90deg);
+        }
     </style>
 </head>
+
 <body>
     <canvas id="c"></canvas>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <!-- EXTERNAL SCRIPTS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="../ambient.js"></script>
     <script src="../bg.js"></script>
     <script src="../hud.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
     <script>
-        const W = 1080, H = 1920, DPR = Math.min(window.devicePixelRatio || 1, 2);
-        const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
-        canvas.width = W * DPR; canvas.height = H * DPR; canvas.style.width = W + 'px'; canvas.style.height = H + 'px'; ctx.scale(DPR, DPR);
+        // == CANVAS & SETUP ==
+        const W = 1080;
+        const H = 1920;
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        canvas.width = W * DPR;
+        canvas.height = H * DPR;
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.scale(DPR, DPR);
 
-        const color1 = "#2D6A4F";
-const color2 = "#52B788";
-const color3 = "#F9C74F";
-const bgColor = "#F5F5F5";
-const strokeColor = "#0D0D0D";
+        // == STYLE SELECTOR ==
+        const VERSION = 'v2';
 
+        const STYLE = {
+            v1: { strokeW: 5, shadowX: 8, shadowY: 8, shadowOpacity: 1.0, shadowColor: '#1A1A2E', strokeColor: '#1A1A2E' },
+            v2: { strokeW: 2, shadowX: 4, shadowY: 4, shadowOpacity: 0.15, shadowColor: '#000', strokeColor: '#0D0D0D' },
+            v3: { strokeW: 3, shadowX: 6, shadowY: 4, shadowOpacity: 0.18, shadowColor: '#3D2B1F', strokeColor: '#3D2B1F' },
+            v4: { strokeW: 7, shadowX: 10, shadowY: 10, shadowOpacity: 1.0, shadowColor: '#000000', strokeColor: '#000000' },
+        }[VERSION];
+
+        // == COLOR VARIABLES ==
+        const color1 = "#FF6B35";
+        const color2 = "#4ECDC4";
+        const color3 = "#45B7D1";
+        const bgColor = "#FFF0F5";
+
+        // == MATTER.JS SETUP ==
+        const Engine = Matter.Engine,
+            Render = Matter.Render,
+            Runner = Matter.Runner,
+            Bodies = Matter.Bodies,
+            Composite = Matter.Composite,
+            Body = Matter.Body,
+            Vector = Matter.Vector;
+
+        const engine = Engine.create();
+        // engine.gravity.y = 1;
+
+        // == SHAPE DRAWING FUNCTIONS ==
+        function drawFlatRect(x, y, w, h, col) {
+            ctx.fillStyle = 'rgba(0,0,0,0.10)';
+            ctx.fillRect(x + 4, y + 4, w, h);
+            ctx.fillStyle = col;
+            ctx.fillRect(x, y, w, h);
+            ctx.strokeStyle = '#0D0D0D';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(x, y, w, h);
+        }
+        function drawFlatCircle(x, y, r, col) {
+            ctx.fillStyle = 'rgba(0,0,0,0.10)';
+            ctx.beginPath(); ctx.arc(x + 4, y + 4, r, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = col;
+            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#0D0D0D';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        }
+
+        // == BACKGROUND FUNCTION ==
         function drawRetroBg() {
             ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
-            ctx.fillStyle='rgba(0,0,0,0.04)'; for(let i=0; i<200; i++){ ctx.beginPath(); ctx.arc(Math.abs(Math.sin((i+1)*12)*W), Math.abs(Math.cos(i*30)*H), Math.abs(Math.sin(i*45)*1+1), 0, Math.PI*2); ctx.fill(); }
-            ctx.strokeStyle = 'rgba(0,0,0,0.08)'; ctx.lineWidth = 1; ctx.strokeRect(30, 30, W - 60, H - 60);
-        }
-
-        function drawFlatRect(x, y, w, h, col) {
-            ctx.fillStyle = 'rgba(0,0,0,0.10)'; ctx.fillRect(x + 4, y + 4, w, h);
-            ctx.fillStyle = col; ctx.fillRect(x, y, w, h);
-            ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.strokeRect(x, y, w, h);
-        }
-
-        function drawFlatCircle(x, y, r, col) {
-            ctx.fillStyle = 'rgba(0,0,0,0.10)'; ctx.beginPath(); ctx.arc(x + 4, y + 4, r, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.stroke();
-        }
-
-        const { Engine, Runner, Bodies, Body, World, Events, Constraint, Composite } = Matter;
-        const engine = Engine.create({ enableSleeping: true });
-        engine.positionIterations = 6; engine.velocityIterations = 4; engine.constraintIterations = 2;
-        const runner = Runner.create();
-        
-        let balls=[];
-
-        Events.on(engine, 'afterUpdate', () => {
-            Composite.allBodies(engine.world).forEach(body => {
-                if (!body.isStatic && (body.position.y > H + 200 || body.position.x < -200 || body.position.x > W + 200)) {
-                    World.remove(engine.world, body);
-                }
-            });
-        });
-
-        let bounceSynth, musicSynth, bassSynth, bassFilter, noiseSynth, reverb;
-        const SCALE = ["C4","D4","E4","G4","A4","C5","D5","E5","G5","A5"];
-        function playBounceSound(ballY) {
-            if(!bounceSynth) return;
-            const idx = Math.floor((1 - ballY / H) * SCALE.length);
-            const note = SCALE[Math.max(0, Math.min(SCALE.length - 1, idx))];
-            bounceSynth.triggerAttackRelease(note, "32n", Tone.now());
-        }
-        function playDestroy() {
-            if(!noiseSynth) return;
-            noiseSynth.triggerAttackRelease("16n", Tone.now()); bassSynth.triggerAttackRelease("C2", "16n", Tone.now());
-        }
-
-        const CHORDS = {
-            bouncy: [["C4","E4","G4"], ["F4","A4","C5"], ["G4","B4","D5"], ["C4","E4","G4"]],
-            relaxed: [["D3","F3","A3"], ["G3","B3","D4"], ["A3","C4","E4"], ["D3","F3","A3"]],
-            epic: [["E3","G3","B3"], ["C3","E3","G3"], ["D3","F3","A3"], ["B2","D3","F3"]],
-            chaos: [["C4","Eb4","G4"],["Ab3","C4","Eb4"],["Bb3","D4","F4"],["G3","B3","D4"]],
-            minimal: [["C4","G4"], ["A3","E4"], ["F3","C4"], ["G3","D4"]]
-        };
-        function startBackgroundMusic(mood) {
-            const progression = CHORDS[mood] || CHORDS.bouncy;
-            const bpm = { bouncy:120, relaxed:85, epic:95, chaos:130, minimal:100 };
-            Tone.Transport.bpm.value = bpm[mood] || 110;
-            const chordLoop = new Tone.Sequence((time, chord) => { musicSynth.triggerAttackRelease(chord, "4n", time); }, progression, "2n");
-            const bassNotes = { bouncy:"C2", relaxed:"D2", epic:"E2", chaos:"C2", minimal:"C2" };
-            const bassLoop = new Tone.Sequence((time, note) => { if(note) bassSynth.triggerAttackRelease(note, "8n", time); }, [bassNotes[mood], null, bassNotes[mood], null], "4n", Tone.now());
-            chordLoop.start(0); bassLoop.start(0); Tone.Transport.start();
-        }
-
-        window.hudDraw = function(ctx, width, height) {
-            ctx.save();
-            ctx.font = "300 56px 'Helvetica Neue', Helvetica, Arial, sans-serif";
-            ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
-            ctx.letterSpacing = '0.12em';
-            const text = "Spiral Cascade";
-            const textY = 100;
-            ctx.fillStyle = '#0D0D0D'; ctx.fillText(text, width / 2, textY);
-            ctx.fillStyle = color1; ctx.fillText(text, width / 2 - 1, textY - 1);
-            ctx.restore();
-        };
-
-        Runner.run(runner, engine);
-
-        function renderScene() {
-            drawRetroBg(); ctx.save();
-            Composite.allBodies(engine.world).forEach(body => {
-                if (body.isStatic) {
-                    const pos=body.position, angle=body.angle, verts=body.vertices;
-                    ctx.save(); ctx.translate(pos.x, pos.y); ctx.rotate(angle);
-                    if(body.circleRadius) {
-                        ctx.beginPath(); ctx.arc(0,0,body.circleRadius,0,Math.PI*2);
-                        ctx.fillStyle=body.render?.fillStyle||color1; ctx.fill();
-                        ctx.strokeStyle='#0D0D0D'; ctx.lineWidth=2; ctx.stroke();
-                    } else {
-                        ctx.beginPath(); ctx.moveTo(verts[0].x-pos.x, verts[0].y-pos.y);
-                        verts.forEach(v=>ctx.lineTo(v.x-pos.x, v.y-pos.y)); ctx.closePath();
-                        ctx.fillStyle=body.render?.fillStyle||color1; ctx.fill();
-                        ctx.strokeStyle='#0D0D0D'; ctx.lineWidth=2; ctx.stroke();
-                    }
-                    ctx.restore(); return;
-                }
-                
-                const pos=body.position, angle=body.angle;
-                ctx.save(); ctx.translate(pos.x, pos.y); ctx.rotate(angle);
-                if(body.circleRadius) { drawFlatCircle(0,0, body.circleRadius, body.render?.fillStyle || color1); } 
-                else {
-                    const verts=body.vertices; ctx.beginPath(); ctx.moveTo(verts[0].x-pos.x+4, verts[0].y-pos.y+4);
-                    verts.forEach(v=>ctx.lineTo(v.x-pos.x+4, v.y-pos.y+4)); ctx.closePath(); ctx.fillStyle='rgba(0,0,0,0.10)'; ctx.fill();
-                    ctx.beginPath(); ctx.moveTo(verts[0].x-pos.x, verts[0].y-pos.y); verts.forEach(v=>ctx.lineTo(v.x-pos.x, v.y-pos.y)); ctx.closePath();
-                    ctx.fillStyle=body.render?.fillStyle||color1; ctx.fill(); ctx.strokeStyle='#0D0D0D'; ctx.lineWidth=2; ctx.stroke();
-                }
-                ctx.restore();
-            });
-            
-            if(window.customRender) window.customRender(ctx);
-            
-            Composite.allConstraints(engine.world).forEach(c => {
-                if(c.render && c.render.visible===false) return;
-                let sx = c.bodyA ? c.bodyA.position.x + c.pointA.x : c.pointA.x;
-                let sy = c.bodyA ? c.bodyA.position.y + c.pointA.y : c.pointA.y;
-                let ex = c.bodyB ? c.bodyB.position.x + c.pointB.x : c.pointB.x;
-                let ey = c.bodyB ? c.bodyB.position.y + c.pointB.y : c.pointB.y;
-                ctx.beginPath(); ctx.moveTo(sx,sy); ctx.lineTo(ex,ey); ctx.strokeStyle = '#0D0D0D'; ctx.lineWidth = 2; ctx.stroke();
-            });
-            ctx.restore();
-            if (window.hudDraw) window.hudDraw(ctx, W, H);
-        }
-
-        function loop() { renderScene(); requestAnimationFrame(loop); }
-
-        async function init() {
-            bounceSynth = new Tone.Synth({ oscillator: { type: "sine" }, envelope: { attack: 0.001, decay: 0.08, sustain: 0, release: 0.05 } }).toDestination(); bounceSynth.volume.value = -8;
-            musicSynth = new Tone.PolySynth(Tone.Synth, { oscillator: { type: "triangle" }, envelope: { attack: 0.02, decay: 0.3, sustain: 0.1, release: 0.8 } }).toDestination(); musicSynth.volume.value = -18;
-            bassSynth = new Tone.Synth({ oscillator: { type: "sawtooth" }, envelope: { attack: 0.001, decay: 0.4, sustain: 0.2, release: 0.4 } }).toDestination(); bassSynth.volume.value = -12;
-            bassFilter = new Tone.Filter(300, "lowpass").toDestination(); bassSynth.connect(bassFilter);
-            noiseSynth = new Tone.NoiseSynth({ noise: { type: "white" }, envelope: { attack: 0.001, decay: 0.15, sustain: 0, release: 0.1 } }).toDestination(); noiseSynth.volume.value = -14;
-            reverb = new Tone.Reverb({ decay: 2, wet: 0.3 }).toDestination(); musicSynth.connect(reverb);
-
-            
-        engine.gravity.y = 1;
-        let w = [
-            Bodies.rectangle(20, H/2, 40, H, {isStatic:true, friction:0}), 
-            Bodies.rectangle(W-20, H/2, 40, H, {isStatic:true, friction:0})
-        ];
-        World.add(engine.world, w);
-        
-        for(let i=0;i<12;i++){
-            let isLeft = i%2===0;
-            let ang = isLeft ? 0.2 : -0.2;
-            let cx = isLeft ? 300 : W-300;
-            let rp = Bodies.rectangle(cx, 250 + i*130, 500, 30, {isStatic:true, angle:ang, friction:0, render:{fillStyle: [color1,color2,color3][i%3]}});
-            rp.rampIdx = i;
-            World.add(engine.world, rp);
-        }
-        
-        setInterval(()=>{
-            if(balls.length>10) return;
-            let b = Bodies.circle(W/2, 80, 25, {restitution:0.6, friction:0, render:{fillStyle:'#FFF'}});
-            balls.push(b); World.add(engine.world, b);
-        }, 3000);
-        
-        Events.on(engine, 'beforeUpdate', () => {
-            for(let i=balls.length-1; i>=0; i--){
-                let b = balls[i];
-                if(b.position.y > H+50) {
-                    Body.setPosition(b, {x:W/2, y:80}); Body.setVelocity(b, {x:0, y:-5});
-                }
+            ctx.strokeStyle = "rgba(0,0,0,0.08)";
+            ctx.lineWidth = 2;
+            for (let i = 0; i < 24; i++) {
+                let angle = (i / 24) * Math.PI * 2;
+                ctx.beginPath(); ctx.moveTo(W / 2, H / 2);
+                ctx.lineTo(W / 2 + Math.cos(angle) * W, H / 2 + Math.sin(angle) * W);
+                ctx.stroke();
             }
-        });
-        
-        Events.on(engine, 'collisionStart', e=> { 
-            e.pairs.forEach(p=>{ 
-                if((p.bodyA.rampIdx!==undefined || p.bodyB.rampIdx!==undefined) && p.collision.depth>1) {
-                    let rx = p.bodyA.rampIdx !== undefined ? p.bodyA.rampIdx : p.bodyB.rampIdx;
-                    if(Tone.context.state === 'running') playBounceSound(H - rx*100);
-                    if(p.bodyA.circleRadius) p.bodyA.render.fillStyle = [color1,color2,color3][rx%3];
-                    if(p.bodyB.circleRadius) p.bodyB.render.fillStyle = [color1,color2,color3][rx%3];
-                }
-            }); 
-        });
-    
+        }
 
-            document.addEventListener('click', async () => {
-                await Tone.start(); startBackgroundMusic('bouncy');
-            }, { once: true });
+
+        // == HUD TITLE ==
+        window.hudDraw = function (ctx, width, height) {
+            ctx.save();
+
+            ctx.globalAlpha = 1.0;
+            ctx.fillStyle = color1;
+            ctx.fillText(displayText, scoreX, scoreY);
+            ctx.restore();
+        }
+
+
+        // DRAW STANDARDIZED SCORE/METRIC
+        if (true) {
+            ctx.save();
+            ctx.font = "bold 120px 'Courier New', Courier, monospace";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            let displayVal = score;
+            let label = "SCORE";
+
+            let displayText = label + ": " + displayVal;
+            if (label === "LOAD") displayText += " KG";
+
+            let scoreX = W / 2;
+            let scoreY = H - 120;
+
+            ctx.fillStyle = '#0D0D0D';
+            ctx.globalAlpha = 0.15;
+            ctx.fillText(displayText, scoreX + 6, scoreY + 6);
+            ctx.globalAlpha = 1.0;
+            ctx.fillStyle = color1;
+            ctx.fillText(displayText, scoreX, scoreY);
+            ctx.restore();
+        }
+
+
+
+        Engine.update(engine, 1000 / 60);
+
+
+        function loop() {
+            renderScene();
+            requestAnimationFrame(loop);
+        }
+
+        // == INIT & START ==
+        function init() {
+            engine.gravity.y = 1.0;
+
+            // Zig-zag / spiral layout of static rectangles
+            let numPlats = 8;
+            let pHeight = 30;
+            let spacing = (H - 200) / numPlats;
+
+            let colorMap = [color1, color2, color3, '#2b2b2b'];
+
+            for (let i = 0; i < numPlats; i++) {
+                let y = 100 + i * spacing;
+                let isRightStrut = i % 2 === 0;
+                let cx = isRightStrut ? W / 2 + 100 : W / 2 - 100;
+                let angle = isRightStrut ? Math.PI / 12 : -Math.PI / 12;
+                let platW = 500 + i * 20;
+
+                let p = Bodies.rectangle(cx, y, platW, pHeight, {
+                    isStatic: true,
+                    angle: angle,
+                    friction: 0.05,
+                    restitution: 0.5,
+                    plugin: { color: colorMap[i % 4] }
+                });
+                platforms.push(p);
+                Composite.add(engine.world, p);
+            }
+
+            // Catch funnels
+            let funnelL = Bodies.rectangle(W / 2 - 350, H - 50, 400, 30, { isStatic: true, angle: Math.PI / 6, plugin: { color: '#2b2b2b' } });
+            let funnelR = Bodies.rectangle(W / 2 + 350, H - 50, 400, 30, { isStatic: true, angle: -Math.PI / 6, plugin: { color: '#2b2b2b' } });
+            platforms.push(funnelL, funnelR);
+            Composite.add(engine.world, [funnelL, funnelR]);
+
+            // Tiny gap at bottom center for them to fall out
+
+            Matter.Events.on(engine, 'collisionStart', (e) => {
+                e.pairs.forEach(pair => {
+                    let b = balls.includes(pair.bodyA) ? pair.bodyA : (balls.includes(pair.bodyB) ? pair.bodyB : null);
+                    let p = platforms.includes(pair.bodyA) ? pair.bodyA : (platforms.includes(pair.bodyB) ? pair.bodyB : null);
+
+                    if (b && p && window.playSound) {
+                        if (pair.collision.speed > 8) {
+                            window.playSound('hit', 0.2 + (Math.random() * 0.1));
+                        }
+                    }
+                });
+            });
+
             requestAnimationFrame(loop);
         }
         init();
@@ -217,4 +225,5 @@ const strokeColor = "#0D0D0D";
         if (window.initRecordingStudio) window.initRecordingStudio(canvas);
     </script>
 </body>
+
 </html>
