@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parabola Rays</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+
+        body.rotated canvas {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="c"></canvas>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="../ambient.js"></script>
+    <script src="../bg.js"></script>
+    <script src="../hud.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+    <script>
+        // == CANVAS & SETUP ==
+        const W = 1080;
+        const H = 1920;
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        canvas.width = W * DPR;
+        canvas.height = H * DPR;
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.scale(DPR, DPR);
+
+        // == STYLE SELECTOR ==
+        const VERSION = 'v1'; // Using v1 aesthetics for the "beautiful" look
+
+        const STYLE = {
+            v1: { strokeW: 5, shadowX: 0, shadowY: 0, shadowOpacity: 1.0, shadowColor: '#FFFFFF', strokeColor: '#222222', glowBlur: 15 },
+        }[VERSION];
+
+        // == COLOR VARIABLES ==
+        const color1 = "#00F5FF"; // Cyan
+        const color2 = "#FF006E"; // Pink
+        const color3 = "#FFE600"; // Yellow
+        const bgColor = "#000000";
+        const maxRays = 20;
+
+        // == MATTER.JS SETUP ==
+        const Engine = Matter.Engine,
+            Render = Matter.Render,
+            Runner = Matter.Runner,
+            Bodies = Matter.Bodies,
+            Composite = Matter.Composite,
+            Body = Matter.Body,
+            Vector = Matter.Vector;
+
+        const engine = Engine.create();
+        engine.gravity.y = 0; // No gravity, pure reflection
+
+        // == BACKGROUND FUNCTION ==
+        function drawRetroBg() {
+            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+
+            // Minimal frame
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.lineWidth = STYLE.strokeW;
+            ctx.lineJoin = 'round';
+            ctx.strokeRect(15, 15, W - 30, H - 30);
+
+            // Inner subtle frame
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(30, 30, W - 60, H - 60);
+        }
+
+        // == HUD TITLE ==
+        window.hudDraw = function (ctx, width, height) {
+            ctx.save();
+            ctx.font = "900 72px 'Courier New', Courier, monospace";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.lineJoin = "round";
+            let text = "PARABOLA RAYS";
+            let textY = 120;
+
+            // V1 Style HUD drawing
+            ctx.fillStyle = STYLE.strokeColor;
+            ctx.fillText(text, width / 2 + 8, textY + 8);
+
+            ctx.lineWidth = 14;
+            ctx.strokeStyle = STYLE.strokeColor;
+            ctx.strokeText(text, width / 2, textY);
+
+            ctx.fillStyle = color1;
+            ctx.fillText(text, width / 2, textY);
+
+            ctx.fillStyle = bgColor;
+            ctx.fillText(text, width / 2 - 4, textY - 4);
+
+            // Decorative line under title
+            ctx.strokeStyle = color2;
+            ctx.lineWidth = 4;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(width / 2 - 250, textY + 60);
+            ctx.lineTo(width / 2 + 250, textY + 60);
+            ctx.stroke();
+
+            ctx.restore();
+        };
+
+        // == SIMULATION LOGIC ==
+        const segments = 100;
+        const a = 0.0018; // Parabola width factor
+        const focusY = (H - 350) - 1 / (4 * a);
+
+        let walls = [];
+        let prevX = null, prevY = null;
+        for (let i = 0; i <= segments; i++) {
+            let t = i / segments;
+            let x = W * 0.15 + t * (W * 0.7);
+            let cx = x - W / 2;
+            let y = (H - 350) - a * cx * cx; // Opening downwards
+            if (prevX !== null) {
+                let dx = x - prevX;
+                let dy = y - prevY;
+                let dist = Math.sqrt(dx * dx + dy * dy);
+                let angle = Math.atan2(dy, dx);
+                let midX = (x + prevX) / 2;
+                let midY = (y + prevY) / 2;
+                let wall = Bodies.rectangle(midX, midY, dist + 2, 20, {
+                    isStatic: true,
+                    angle: angle,
+                    restitution: 1, // Perfect bounce
+                    friction: 0,
+                    frictionAir: 0
+                });
+                walls.push(wall);
+            }
+            prevX = x;
+            prevY = y;
+        }
+
+        // Add a straight line closing the bottom
+        let bottomWall = Bodies.rectangle(W / 2, prevY, W * 0.7 + 40, 20, {
+            isStatic: true,
+            restitution: 1,
+            friction: 0,
+            frictionAir: 0
+        });
+        walls.push(bottomWall);
+        Composite.add(engine.world, walls);
+
+        let rays = [];
+        let trails = [];
+
+        function spawnRay() {
+            if (rays.length >= maxRays) return;
+
+            let fx = W / 2 + (Math.random() - 0.5) * 50;
+            let fy = focusY + (Math.random() - 0.5) * 50;
+
+            let angle = Math.random() * Math.PI * 2;
+            let color = [color1, color2, color3][rays.length % 3];
+
+            let ray = Bodies.circle(fx, fy, 6, {
+                restitution: 1,
+                friction: 0,
+                frictionAir: 0,
+                mass: 0.001,
+                plugin: { color: color }
+            });
+            let speed = 14;
+            Body.setVelocity(ray, { x: Math.cos(angle) * speed, y: Math.sin(angle) * speed });
+            rays.push(ray);
+            trails.push([]);
+            Composite.add(engine.world, ray);
+        }
+
+        for (let i = 0; i < 2; i++) spawnRay();
+        setInterval(spawnRay, 1800);
+
+        function renderScene() {
+            drawRetroBg();
+            ctx.save();
+
+            // Draw Parabola Boundaries
+            ctx.lineWidth = 6;
+            ctx.strokeStyle = '#333333';
+            ctx.lineJoin = 'round';
+            ctx.lineCap = 'round';
+
+            ctx.beginPath();
+            walls.forEach((b, index) => {
+                b.vertices.forEach((v, i) => {
+                    if (index === 0 && i === 0) ctx.moveTo(v.x, v.y);
+                    else ctx.lineTo(v.x, v.y);
+                });
+            });
+            ctx.stroke();
+
+            // Inner glow line for the parabola
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = color2;
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = color2;
+            ctx.stroke();
+            ctx.shadowBlur = 0; // Reset
+
+            // Update & Draw trails
+            ctx.lineWidth = STYLE.strokeW;
+            ctx.lineCap = "round";
+            ctx.lineJoin = "round";
+
+            for (let i = 0; i < rays.length; i++) {
+                let r = rays[i];
+                let t = trails[i];
+                t.push({ x: r.position.x, y: r.position.y });
+                if (t.length > 60) t.shift();
+
+                if (t.length > 1) {
+                    ctx.beginPath();
+                    ctx.moveTo(t[0].x, t[0].y);
+                    for (let j = 1; j < t.length; j++) ctx.lineTo(t[j].x, t[j].y);
+
+                    // V1 Aesthetic: Glow on the trails
+                    ctx.strokeStyle = r.plugin.color;
+                    ctx.shadowColor = r.plugin.color;
+                    ctx.shadowBlur = STYLE.glowBlur;
+                    ctx.globalAlpha = 0.8;
+                    ctx.stroke();
+
+                    // Core line
+                    ctx.shadowBlur = 0;
+                    ctx.strokeStyle = '#FFFFFF';
+                    ctx.lineWidth = STYLE.strokeW - 3;
+                    ctx.stroke();
+                    ctx.lineWidth = STYLE.strokeW;
+                    ctx.globalAlpha = 1.0;
+                }
+
+                // Keep velocity constant to prevent Energy loss/gain due to engine drift
+                let v = r.velocity;
+                let speed = Math.sqrt(v.x * v.x + v.y * v.y);
+                let targetSpeed = 14;
+                if (speed > 0 && Math.abs(speed - targetSpeed) > 0.05) {
+                    Body.setVelocity(r, { x: (v.x / speed) * targetSpeed, y: (v.y / speed) * targetSpeed });
+                }
+            }
+
+            // Draw ray heads
+            rays.forEach(r => {
+                ctx.beginPath();
+                ctx.arc(r.position.x, r.position.y, r.circleRadius, 0, Math.PI * 2);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.shadowColor = r.plugin.color;
+                ctx.shadowBlur = 20;
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            });
+
+            ctx.restore();
+            if (window.hudDraw) window.hudDraw(ctx, W, H);
+
+            // Metric
+            let scoreX = W / 2, scoreY = H - 120;
+            ctx.save();
+            ctx.font = "bold 80px 'Courier New', Courier, monospace";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillStyle = '#222222';
+            ctx.fillText("RAYS: " + rays.length, scoreX + 6, scoreY + 6);
+
+            ctx.fillStyle = color1;
+            ctx.shadowColor = color1;
+            ctx.shadowBlur = 15;
+            ctx.fillText("RAYS: " + rays.length, scoreX, scoreY);
+            ctx.restore();
+
+            Engine.update(engine, 1000 / 60);
+        }
+
+        function loop() {
+            renderScene();
+            requestAnimationFrame(loop);
+        }
+
+        function init() {
+            if (window.HUD) window.HUD.init('01', 'Parabola Rays');
+            if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+
+            Matter.Events.on(engine, 'collisionStart', function (event) {
+                if (window.playTone) {
+                    // Give a satisfying bright ping sound
+                    window.playTone(400 + Math.random() * 400, 'sine', 0.1);
+                }
+            });
+
+            requestAnimationFrame(loop);
+        }
+        init();
+
+    </script>
+</body>
+
+</html>

@@ -41,15 +41,15 @@ from playwright.async_api import async_playwright
 # ------------------------------------------------------------------------------
 #  CONFIG
 # ------------------------------------------------------------------------------
-VERSION      = "v1"          # <--- CHANGE THIS TO v1, v2, OR v3
+VERSION      = "v3"          # <--- CHANGE THIS TO v1, v2, OR v3
 PROJECT_DIR  = Path(__file__).parent.resolve()
 EXPORTS_DIR  = PROJECT_DIR / "exports" / VERSION
 STATUS_FILE  = PROJECT_DIR / "config" / f"status.{VERSION}.json"
 SERVER_PORT  = 8767          # separate port to avoid conflicts
 BASE_URL     = f"http://localhost:{SERVER_PORT}"
-REC_DURATION = 60            # seconds per video
-WARMUP_SECS  = 3             # simulation warmup
-AUDIO_PRE    = 1.5           # audio pre-warm (covers fade-in)
+REC_DURATION = 30            # seconds per video
+WARMUP_SECS  = 0             # simulation warmup
+AUDIO_PRE    = 0           # audio pre-warm (covers fade-in)
 DL_TIMEOUT   = 300_000       # 5-min timeout
 
 EXPORTS_DIR.mkdir(parents=True, exist_ok=True)

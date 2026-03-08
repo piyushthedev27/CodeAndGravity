@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rube Goldberg</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #FFF8F0;
+            display: flex; justify-content: center; align-items: center;
+            width: 100vw; height: 100vh; overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+        body.rotated canvas {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body>
+    <canvas id="c"></canvas>
+    
+    <!-- EXTERNAL SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="../ambient.js"></script>
+    <script src="../bg.js"></script>
+    <script src="../hud.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+    <script>
+        // == CANVAS & SETUP ==
+        const W = 1080; 
+        const H = 1920;
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        canvas.width = W * DPR; 
+        canvas.height = H * DPR;
+        canvas.style.width = W + 'px'; 
+        canvas.style.height = H + 'px';
+        ctx.scale(DPR, DPR);
+
+        // == COLOR VARIABLES ==
+        const color1 = "#FF6B35";
+        const color2 = "#4ECDC4";
+        const color3 = "#45B7D1";
+        const bgColor = "#FFF8F0";
+
+        // == MATTER.JS SETUP ==
+        const Engine = Matter.Engine,
+              Render = Matter.Render,
+              Runner = Matter.Runner,
+              Bodies = Matter.Bodies,
+              Composite = Matter.Composite,
+              Body = Matter.Body,
+              Vector = Matter.Vector;
+        
+        const engine = Engine.create();
+        engine.gravity.y = 1;
+
+        // == SHAPE DRAWING FUNCTIONS ==
+        function drawFlatRect(x, y, w, h, col) {
+            ctx.fillStyle = 'rgba(61,43,31,0.18)';
+            ctx.fillRect(x+6, y+4, w, h);
+            ctx.fillStyle = col;
+            ctx.fillRect(x, y, w, h);
+            ctx.strokeStyle = '#3D2B1F';
+            ctx.lineWidth   = 3;
+            ctx.lineJoin    = 'round';
+            ctx.lineCap     = 'round';
+            ctx.strokeRect(x, y, w, h);
+            addSketchTexture(x, y, w, h);
+        }
+        function drawFlatCircle(x, y, r, col) {
+            ctx.fillStyle = 'rgba(61,43,31,0.18)';
+            ctx.beginPath(); ctx.arc(x+6, y+4, r, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = col;
+            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fill();
+            ctx.strokeStyle = '#3D2B1F';
+            ctx.lineWidth   = 3;
+            ctx.lineJoin    = 'round';
+            ctx.stroke();
+            addSketchTexture(x-r, y-r, r*2, r*2);
+        }
+        function addSketchTexture(x, y, w, h) {
+            ctx.fillStyle = 'rgba(61,43,31,0.04)';
+            const dots = [[0.2,0.3],[0.5,0.6],[0.8,0.2],[0.3,0.7],[0.7,0.4]];
+            dots.forEach(([dx, dy]) => {
+                ctx.beginPath();
+                ctx.arc(x + dx*w, y + dy*h, 2, 0, Math.PI*2);
+                ctx.fill();
+            });
+        }
+
+        // == BACKGROUND FUNCTION ==
+
+        function drawRetroBg() {
+            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+            ctx.strokeStyle = "rgba(0,0,0,0.05)"; ctx.lineWidth = 2;
+            ctx.lineCap = "round"; ctx.lineJoin = "round";
+            for(let x=0; x<W; x+=80) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+            for(let y=0; y<H; y+=80) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+            ctx.strokeStyle = '#3D2B1F'; ctx.lineWidth = 6; ctx.lineJoin = 'round';
+            ctx.strokeRect(15, 15, W-30, H-30);
+            ctx.strokeStyle = 'rgba(61,43,31,0.25)'; ctx.lineWidth = 2;
+            ctx.strokeRect(25, 25, W-50, H-50);
+        }
+
+        // == HUD TITLE ==
+        window.hudDraw = function(ctx, width, height) {
+            ctx.save();
+            ctx.font = "700 64px 'Georgia', 'Times New Roman', serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            let text = "Rube Goldberg";
+            let textY = 115;
+            
+            ctx.fillStyle = '#3D2B1F';
+            ctx.fillText(text, width/2 + 4, textY + 3);
+            
+            ctx.fillStyle = color1;
+            ctx.fillText(text, width/2, textY);
+            
+            ctx.strokeStyle = color2;
+            ctx.lineWidth   = 4;
+            ctx.lineCap     = 'round';
+            ctx.beginPath();
+            ctx.moveTo(width/2 - 200, textY + 50);
+            ctx.lineTo(width/2 + 200, textY + 52); 
+            ctx.stroke();
+            
+            ctx.restore();
+        };
+
+        // == SIMULATION LOGIC ==
+        
+        let stage = 0;
+        let ground = Bodies.rectangle(W/2, H+50, W*2, 100, { isStatic: true, render: {fillStyle: '#3D2B1F'} });
+        let ramp1 = Bodies.rectangle(300, 300, 500, 20, { isStatic: true, angle: Math.PI*0.1, render: {fillStyle: color2} });
+        let leverPlank = Bodies.rectangle(800, 500, 300, 20, { render: {fillStyle: color1} });
+        let leverPivot = Bodies.circle(800, 500, 10, { isStatic: true, render: {fillStyle: '#3D2B1F'} });
+        let constraint1 = Matter.Constraint.create({bodyA: leverPlank, bodyB: leverPivot, length: 0, stiffness: 1});
+        let block1 = Bodies.rectangle(900, 450, 40, 40, { render: {fillStyle: color3} });
+        let ramp2 = Bodies.rectangle(W/2, 800, 800, 20, { isStatic: true, angle: -Math.PI*0.05, render: {fillStyle: color2} });
+        let ball = Bodies.circle(100, -100, 30, { restitution: 0.5, density:0.04, render: {fillStyle: color1} });
+        
+        let dominos = [];
+        for(let i=0; i<10; i++) {
+            dominos.push(Bodies.rectangle(800 - i*50, 750 + i*4.5, 15, 60, { render: {fillStyle: color1} }));
+        }
+
+        let seeSawPlank = Bodies.rectangle(W/2, H-200, 600, 20, { render: {fillStyle: color3} });
+        let seeSawFulcrum = Bodies.polygon(W/2, H-150, 3, 50, { isStatic: true, render: {fillStyle: color2} });
+        let constraint2 = Matter.Constraint.create({bodyA: seeSawPlank, pointB: {x: W/2, y: H-200}, length: 0, stiffness: 1});
+        let payload = Bodies.circle(W/2 + 250, H-250, 40, { density: 0.001, render: {fillStyle: color2} });
+
+        Composite.add(engine.world, [ground, ramp1, leverPlank, leverPivot, constraint1, block1, ramp2, ball, seeSawPlank, seeSawFulcrum, constraint2, payload, ...dominos]);
+        
+        Matter.Events.on(engine, 'collisionStart', function(event) {
+            let pairs = event.pairs;
+            for (let i = 0; i < pairs.length; i++) {
+                let bodyA = pairs[i].bodyA;
+                let bodyB = pairs[i].bodyB;
+                if ((bodyA === ball && bodyB === leverPlank) || (bodyB === ball && bodyA === leverPlank)) {
+                    if(stage===0) { stage=1; if(window.playTone) window.playTone(400, 'sine', 0.1); }
+                }
+                if ((bodyA === block1 && dominos.includes(bodyB)) || (bodyB === block1 && dominos.includes(bodyA))) {
+                    if(stage===1) { stage=2; if(window.playTone) window.playTone(500, 'square', 0.1); }
+                }
+                if ((dominos.includes(bodyA) && bodyB === seeSawPlank) || (dominos.includes(bodyB) && bodyA === seeSawPlank)) {
+                    if(stage===2) { stage=3; if(window.playTone) window.playTone(600, 'triangle', 0.1); }
+                }
+            }
+        });
+
+        function renderScene() {
+            drawRetroBg();
+            ctx.save();
+            
+            Composite.allBodies(engine.world).forEach(b => {
+                ctx.translate(b.position.x, b.position.y);
+                ctx.rotate(b.angle);
+                if(b.circleRadius) drawFlatCircle(0, 0, b.circleRadius, b.render.fillStyle);
+                else if(b.vertices.length > 0) {
+                    ctx.fillStyle = 'rgba(61,43,31,0.18)';
+                    ctx.beginPath(); b.vertices.forEach((v, i) => i===0 ? ctx.moveTo(v.x-b.position.x+6, v.y-b.position.y+4) : ctx.lineTo(v.x-b.position.x+6, v.y-b.position.y+4)); ctx.fill();
+                    ctx.fillStyle = b.render.fillStyle;
+                    ctx.beginPath(); b.vertices.forEach((v, i) => i===0 ? ctx.moveTo(v.x-b.position.x, v.y-b.position.y) : ctx.lineTo(v.x-b.position.x, v.y-b.position.y)); ctx.fill();
+                    ctx.strokeStyle = '#3D2B1F'; ctx.lineWidth = 3; ctx.stroke();
+                }
+                ctx.rotate(-b.angle);
+                ctx.translate(-b.position.x, -b.position.y);
+            });
+            
+            ctx.restore();
+            if (window.hudDraw) window.hudDraw(ctx, W, H);
+            
+            let scoreX = W / 2, scoreY = H - 120;
+            ctx.save(); ctx.font = "bold 120px 'Courier New', Courier, monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillStyle = '#0D0D0D'; ctx.globalAlpha = 0.15; ctx.fillText("STAGE: "+stage, scoreX+6, scoreY+6);
+            ctx.globalAlpha = 1.0; ctx.fillStyle = color1; ctx.fillText("STAGE: "+stage, scoreX, scoreY);
+            ctx.restore();
+
+            Engine.update(engine, 1000 / 60);
+        }
+
+        function loop() {
+            renderScene();
+            requestAnimationFrame(loop);
+        }
+
+        function init() {
+            if (window.HUD) window.HUD.init('32', 'Rube Goldberg');
+            if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+            
+            // Loop reset
+            setInterval(() => {
+                Body.setPosition(ball, {x:100, y:-100}); Body.setVelocity(ball, {x:0, y:0});
+                Body.setPosition(block1, {x:900, y:450}); Body.setVelocity(block1, {x:0, y:0}); Body.setAngle(block1, 0);
+                Body.setPosition(payload, {x:W/2 + 250, y:H-250}); Body.setVelocity(payload, {x:0, y:0});
+                dominos.forEach((d, i) => { Body.setPosition(d, {x:800 - i*50, y:750 + i*4.5}); Body.setAngle(d, 0); Body.setVelocity(d, {x:0, y:0}); Body.setAngularVelocity(d, 0); });
+                Body.setAngle(leverPlank, 0); Body.setAngularVelocity(leverPlank, 0);
+                Body.setAngle(seeSawPlank, 0); Body.setAngularVelocity(seeSawPlank, 0);
+                stage = 0;
+            }, 10000);
+            
+            requestAnimationFrame(loop);
+        }
+        init();
+        
+        
+    </script>
+</body>
+</html>

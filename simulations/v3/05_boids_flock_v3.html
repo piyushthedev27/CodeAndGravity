@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boids Flock</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #FFFBF0;
+            display: flex; justify-content: center; align-items: center;
+            width: 100vw; height: 100vh; overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+        body.rotated canvas {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body>
+    <canvas id="c"></canvas>
+    
+    <!-- EXTERNAL SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="../ambient.js"></script>
+    <script src="../bg.js"></script>
+    <script src="../hud.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+    <script>
+        // == CANVAS & SETUP ==
+        const W = 1080; 
+        const H = 1920;
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        canvas.width = W * DPR; 
+        canvas.height = H * DPR;
+        canvas.style.width = W + 'px'; 
+        canvas.style.height = H + 'px';
+        ctx.scale(DPR, DPR);
+
+        // == COLOR VARIABLES ==
+        const color1 = "#E63946";
+        const color2 = "#2A9D8F";
+        const color3 = "#E9C46A";
+        const bgColor = "#FFFBF0";
+
+        // == MATTER.JS SETUP ==
+        const Engine = Matter.Engine,
+              Render = Matter.Render,
+              Runner = Matter.Runner,
+              Bodies = Matter.Bodies,
+              Composite = Matter.Composite,
+              Body = Matter.Body,
+              Vector = Matter.Vector;
+        
+        // No matter.js for Boids
+
+        // == SHAPE DRAWING FUNCTIONS ==
+        function drawFlatRect(x, y, w, h, col) {
+            ctx.fillStyle = 'rgba(61,43,31,0.18)';
+            ctx.fillRect(x+6, y+4, w, h);
+            ctx.fillStyle = col;
+            ctx.fillRect(x, y, w, h);
+            ctx.strokeStyle = '#3D2B1F';
+            ctx.lineWidth   = 3;
+            ctx.lineJoin    = 'round';
+            ctx.lineCap     = 'round';
+            ctx.strokeRect(x, y, w, h);
+            addSketchTexture(x, y, w, h);
+        }
+        function drawFlatCircle(x, y, r, col) {
+            ctx.fillStyle = 'rgba(61,43,31,0.18)';
+            ctx.beginPath(); ctx.arc(x+6, y+4, r, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = col;
+            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fill();
+            ctx.strokeStyle = '#3D2B1F';
+            ctx.lineWidth   = 3;
+            ctx.lineJoin    = 'round';
+            ctx.stroke();
+            addSketchTexture(x-r, y-r, r*2, r*2);
+        }
+        function addSketchTexture(x, y, w, h) {
+            ctx.fillStyle = 'rgba(61,43,31,0.04)';
+            const dots = [[0.2,0.3],[0.5,0.6],[0.8,0.2],[0.3,0.7],[0.7,0.4]];
+            dots.forEach(([dx, dy]) => {
+                ctx.beginPath();
+                ctx.arc(x + dx*w, y + dy*h, 2, 0, Math.PI*2);
+                ctx.fill();
+            });
+        }
+
+        // == BACKGROUND FUNCTION ==
+
+        function drawRetroBg() {
+            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+            ctx.strokeStyle = "rgba(0,0,0,0.05)"; ctx.lineWidth = 2;
+            ctx.lineCap = "round"; ctx.lineJoin = "round";
+            let lcg = 12345;
+            function rand() { lcg = (lcg * 1664525 + 1013904223) % 4294967296; return lcg / 4294967296; }
+            for(let i=0; i<200; i++) {
+                let cx = rand() * W; let cy = rand() * H; let cr = 2 + rand()*2;
+                ctx.beginPath(); ctx.arc(cx, cy, cr, 0, Math.PI*2); ctx.fill();
+            }
+            ctx.strokeStyle = '#3D2B1F'; ctx.lineWidth = 6; ctx.lineJoin = 'round';
+            ctx.strokeRect(15, 15, W-30, H-30);
+            ctx.strokeStyle = 'rgba(61,43,31,0.25)'; ctx.lineWidth = 2;
+            ctx.strokeRect(25, 25, W-50, H-50);
+        }
+
+        // == HUD TITLE ==
+        window.hudDraw = function(ctx, width, height) {
+            ctx.save();
+            ctx.font = "700 64px 'Georgia', 'Times New Roman', serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            let text = "Boids Flock";
+            let textY = 115;
+            
+            ctx.fillStyle = '#3D2B1F';
+            ctx.fillText(text, width/2 + 4, textY + 3);
+            
+            ctx.fillStyle = color1;
+            ctx.fillText(text, width/2, textY);
+            
+            ctx.strokeStyle = color2;
+            ctx.lineWidth   = 4;
+            ctx.lineCap     = 'round';
+            ctx.beginPath();
+            ctx.moveTo(width/2 - 200, textY + 50);
+            ctx.lineTo(width/2 + 200, textY + 52); 
+            ctx.stroke();
+            
+            ctx.restore();
+        };
+
+        // == SIMULATION LOGIC ==
+        
+        let boids = [];
+        for(let i=0; i<80; i++) {
+            boids.push({
+                x: Math.random()*W,
+                y: Math.random()*H,
+                vx: (Math.random()-0.5)*4,
+                vy: (Math.random()-0.5)*4,
+                color: i%3===0?color1:(i%2===0?color2:color3)
+            });
+        }
+        
+        let predator = {x: W/2, y: H/2, vx: 2, vy: 2, t: 0};
+
+        function drawBoid(b) { // draw arrow
+            ctx.save();
+            ctx.translate(b.x, b.y);
+            ctx.rotate(Math.atan2(b.vy, b.vx));
+            ctx.fillStyle = 'rgba(61,43,31,0.18)';
+            ctx.beginPath(); ctx.moveTo(26, 4); ctx.lineTo(-14, -9); ctx.lineTo(-14, 17); ctx.fill();
+            ctx.fillStyle = b.color;
+            ctx.beginPath(); ctx.moveTo(20, 0); ctx.lineTo(-20, -13); ctx.lineTo(-20, 13); ctx.fill();
+            ctx.strokeStyle = '#3D2B1F'; ctx.lineWidth = 3; ctx.stroke();
+            ctx.restore();
+        }
+
+        function updateBoids() {
+            predator.t += 0.05;
+            predator.x = W/2 + Math.cos(predator.t)*300;
+            predator.y = H/2 + Math.sin(predator.t*0.7)*500;
+        
+            for(let b of boids) {
+                let sep = {x:0, y:0}, ali = {x:0, y:0}, coh = {x:0, y:0}, total = 0;
+                let sepCount = 0;
+                
+                for(let other of boids) {
+                    if(b === other) continue;
+                    let dx = b.x - other.x;
+                    let dy = b.y - other.y;
+                    let d2 = dx*dx + dy*dy;
+                    
+                    if(d2 < 6000) { // 77px
+                        ali.x += other.vx; ali.y += other.vy;
+                        coh.x += other.x; coh.y += other.y;
+                        total++;
+                        if(d2 < 1000) { // 31px
+                            sep.x += dx; sep.y += dy;
+                            sepCount++;
+                        }
+                    }
+                }
+                
+                let forceX = 0, forceY = 0;
+                if(total > 0) {
+                    ali.x /= total; ali.y /= total;
+                    coh.x /= total; coh.y /= total;
+                    coh.x -= b.x; coh.y -= b.y;
+                    forceX += ali.x * 0.05 + coh.x * 0.01;
+                    forceY += ali.y * 0.05 + coh.y * 0.01;
+                }
+                if(sepCount > 0) {
+                    forceX += sep.x * 0.1;
+                    forceY += sep.y * 0.1;
+                }
+                
+                // Avoid predator
+                let pdx = b.x - predator.x;
+                let pdy = b.y - predator.y;
+                let pd2 = pdx*pdx + pdy*pdy;
+                if(pd2 < 40000) {
+                    forceX += (pdx/pd2) * 500;
+                    forceY += (pdy/pd2) * 500;
+                }
+                
+                b.vx += forceX; b.vy += forceY;
+                
+                // Speed limit
+                let speed = Math.sqrt(b.vx*b.vx + b.vy*b.vy);
+                if(speed > 8) { b.vx = (b.vx/speed)*8; b.vy = (b.vy/speed)*8; }
+                if(speed < 3) { b.vx = (b.vx/speed)*3; b.vy = (b.vy/speed)*3; }
+                
+                b.x += b.vx; b.y += b.vy;
+                
+                // Wrap
+                if(b.x < -20) b.x = W+20; if(b.x > W+20) b.x = -20;
+                if(b.y < -20) b.y = H+20; if(b.y > H+20) b.y = -20;
+            }
+        }
+
+        function renderScene() {
+            drawRetroBg();
+            ctx.save();
+            
+            updateBoids();
+            
+            ctx.save();
+            ctx.translate(predator.x, predator.y);
+            ctx.fillStyle = '#111';
+            ctx.beginPath(); ctx.arc(0, 0, 40, 0, Math.PI*2); ctx.fill();
+            ctx.strokeStyle = '#f00'; ctx.lineWidth = 4; ctx.stroke();
+            ctx.restore();
+            
+            for(let b of boids) {
+                drawBoid(b);
+            }
+            
+            ctx.restore();
+            if (window.hudDraw) window.hudDraw(ctx, W, H);
+            
+            let scoreX = W / 2, scoreY = H - 120;
+            ctx.save(); ctx.font = "bold 120px 'Courier New', Courier, monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillStyle = '#0D0D0D'; ctx.globalAlpha = 0.15; ctx.fillText("FLOCK: "+boids.length, scoreX+6, scoreY+6);
+            ctx.globalAlpha = 1.0; ctx.fillStyle = color1; ctx.fillText("FLOCK: "+boids.length, scoreX, scoreY);
+            ctx.restore();
+        }
+
+        function loop() {
+            renderScene();
+            requestAnimationFrame(loop);
+        }
+
+        function init() {
+            if (window.HUD) window.HUD.init('35', 'Boids Flock');
+            if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+            
+            setInterval(() => {
+                if(window.playTone) {
+                    // Check clustering
+                    let cx=0, cy=0;
+                    boids.forEach(b => {cx+=b.x; cy+=b.y;});
+                    cx/=boids.length; cy/=boids.length;
+                    let varX=0, varY=0;
+                    boids.forEach(b => {varX+=(b.x-cx)**2; varY+=(b.y-cy)**2;});
+                    let spread = (varX/boids.length + varY/boids.length);
+                    if(spread < 60000) window.playTone(400, 'sine', 0.2); // tight cluster
+                    else if(spread > 120000) window.playTone(200, 'square', 0.1); // split 
+                }
+            }, 500);
+            
+            requestAnimationFrame(loop);
+        }
+        init();
+        
+        
+    </script>
+</body>
+</html>

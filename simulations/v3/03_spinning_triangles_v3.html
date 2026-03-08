@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spinning Triangles</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #F5FFF5;
+            display: flex; justify-content: center; align-items: center;
+            width: 100vw; height: 100vh; overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+        body.rotated canvas {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body>
+    <canvas id="c"></canvas>
+    
+    <!-- EXTERNAL SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="../ambient.js"></script>
+    <script src="../bg.js"></script>
+    <script src="../hud.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+    <script>
+        // == CANVAS & SETUP ==
+        const W = 1080; 
+        const H = 1920;
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        canvas.width = W * DPR; 
+        canvas.height = H * DPR;
+        canvas.style.width = W + 'px'; 
+        canvas.style.height = H + 'px';
+        ctx.scale(DPR, DPR);
+
+        // == COLOR VARIABLES ==
+        const color1 = "#E76F51";
+        const color2 = "#2EC4B6";
+        const color3 = "#FFBF69";
+        const bgColor = "#F5FFF5";
+
+        // == MATTER.JS SETUP ==
+        const Engine = Matter.Engine,
+              Render = Matter.Render,
+              Runner = Matter.Runner,
+              Bodies = Matter.Bodies,
+              Composite = Matter.Composite,
+              Body = Matter.Body,
+              Vector = Matter.Vector;
+        
+        const engine = Engine.create();
+        engine.gravity.y = 1;
+
+        // == SHAPE DRAWING FUNCTIONS ==
+        function drawFlatRect(x, y, w, h, col) {
+            ctx.fillStyle = 'rgba(61,43,31,0.18)';
+            ctx.fillRect(x+6, y+4, w, h);
+            ctx.fillStyle = col;
+            ctx.fillRect(x, y, w, h);
+            ctx.strokeStyle = '#3D2B1F';
+            ctx.lineWidth   = 3;
+            ctx.lineJoin    = 'round';
+            ctx.lineCap     = 'round';
+            ctx.strokeRect(x, y, w, h);
+            addSketchTexture(x, y, w, h);
+        }
+        function drawFlatCircle(x, y, r, col) {
+            ctx.fillStyle = 'rgba(61,43,31,0.18)';
+            ctx.beginPath(); ctx.arc(x+6, y+4, r, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = col;
+            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fill();
+            ctx.strokeStyle = '#3D2B1F';
+            ctx.lineWidth   = 3;
+            ctx.lineJoin    = 'round';
+            ctx.stroke();
+            addSketchTexture(x-r, y-r, r*2, r*2);
+        }
+        function addSketchTexture(x, y, w, h) {
+            ctx.fillStyle = 'rgba(61,43,31,0.04)';
+            const dots = [[0.2,0.3],[0.5,0.6],[0.8,0.2],[0.3,0.7],[0.7,0.4]];
+            dots.forEach(([dx, dy]) => {
+                ctx.beginPath();
+                ctx.arc(x + dx*w, y + dy*h, 2, 0, Math.PI*2);
+                ctx.fill();
+            });
+        }
+
+        // == BACKGROUND FUNCTION ==
+
+        function drawRetroBg() {
+            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+            ctx.strokeStyle = "rgba(0,0,0,0.05)"; ctx.lineWidth = 2;
+            ctx.lineCap = "round"; ctx.lineJoin = "round";
+            let size = 70; let h = size * Math.sqrt(3)/2;
+            for(let row=0; row<H/h+1; row++) {
+                ctx.beginPath();
+                for(let col=0; col<W/size+1; col++) {
+                    let cx = col * size + (row%2==1 ? size/2 : 0);
+                    let cy = row * h;
+                    ctx.moveTo(cx-size/2, cy+h); ctx.lineTo(cx, cy); ctx.lineTo(cx+size/2, cy+h);
+                }
+                ctx.stroke();
+            }
+            ctx.strokeStyle = '#3D2B1F'; ctx.lineWidth = 6; ctx.lineJoin = 'round';
+            ctx.strokeRect(15, 15, W-30, H-30);
+            ctx.strokeStyle = 'rgba(61,43,31,0.25)'; ctx.lineWidth = 2;
+            ctx.strokeRect(25, 25, W-50, H-50);
+        }
+
+        // == HUD TITLE ==
+        window.hudDraw = function(ctx, width, height) {
+            ctx.save();
+            ctx.font = "700 64px 'Georgia', 'Times New Roman', serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            let text = "Spinning Triangles";
+            let textY = 115;
+            
+            ctx.fillStyle = '#3D2B1F';
+            ctx.fillText(text, width/2 + 4, textY + 3);
+            
+            ctx.fillStyle = color1;
+            ctx.fillText(text, width/2, textY);
+            
+            ctx.strokeStyle = color2;
+            ctx.lineWidth   = 4;
+            ctx.lineCap     = 'round';
+            ctx.beginPath();
+            ctx.moveTo(width/2 - 200, textY + 50);
+            ctx.lineTo(width/2 + 200, textY + 52); 
+            ctx.stroke();
+            
+            ctx.restore();
+        };
+
+        // == SIMULATION LOGIC ==
+        
+        let triangles = [];
+        let speeds = [0.03, -0.04, 0.05, -0.06, 0.07];
+        let notes = [261, 293, 329, 392, 440]; // Pentatonic C
+        for(let j=0; j<5; j++) {
+            let r = 200 + j*130;
+            let parts = [];
+            for(let i=0; i<3; i++) {
+                let angle = (i/3) * Math.PI*2;
+                let x = W/2 + Math.cos(angle)*r;
+                let y = H/2 + Math.sin(angle)*r;
+                let angle2 = ((i+1)/3) * Math.PI*2;
+                let x2 = W/2 + Math.cos(angle2)*r;
+                let y2 = H/2 + Math.sin(angle2)*r;
+                
+                let mx = (x+x2)/2, my = (y+y2)/2;
+                let dist = Math.sqrt((x2-x)**2 + (y2-y)**2);
+                let a = Math.atan2(y2-y, x2-x);
+                let wall = Bodies.rectangle(mx, my, dist, 20, { isStatic: true, angle: a, render: {fillStyle: j%2?color2:color3} });
+                parts.push(wall);
+            }
+            let compound = Body.create({ parts: parts, isStatic: true });
+            triangles.push({body: compound, s: speeds[j]});
+            Composite.add(engine.world, compound);
+        }
+        
+        let ball = Bodies.circle(W/2, H/2 - 50, 20, { restitution: 1.05, render: {fillStyle: color1} });
+        Composite.add(engine.world, ball);
+
+        let ground = Bodies.rectangle(W/2, H+50, W*2, 100, { isStatic: true, render: {fillStyle: '#3D2B1F'} });
+        Composite.add(engine.world, ground);
+
+        let trail = [];
+
+        Matter.Events.on(engine, 'collisionStart', function(event) {
+            let pairs = event.pairs;
+            for (let i = 0; i < pairs.length; i++) {
+                let hitWall = triangles.findIndex(t => t.body.parts.includes(pairs[i].bodyA) || t.body.parts.includes(pairs[i].bodyB));
+                if(hitWall !== -1 && window.playTone) {
+                    window.playTone(notes[hitWall], 'square', 0.1);
+                    ball.render.fillStyle = [color1, color2, color3][Math.floor(Math.random()*3)];
+                }
+            }
+        });
+
+        function renderScene() {
+            drawRetroBg();
+            ctx.save();
+            
+            triangles.forEach(t => {
+                Body.rotate(t.body, t.s);
+            });
+            
+            trail.push({x:ball.position.x, y:ball.position.y});
+            if(trail.length > 80) trail.shift();
+            
+            ctx.beginPath();
+            for(let i=0; i<trail.length; i++) {
+                if(i===0) ctx.moveTo(trail[i].x, trail[i].y);
+                else ctx.lineTo(trail[i].x, trail[i].y);
+            }
+            ctx.strokeStyle = ball.render.fillStyle;
+            ctx.lineWidth = 4;
+            ctx.stroke();
+
+            Composite.allBodies(engine.world).forEach(b => {
+                if(b === ground) return;
+                ctx.translate(b.position.x, b.position.y);
+                ctx.rotate(b.angle);
+                if(b.circleRadius) drawFlatCircle(0, 0, b.circleRadius, b.render.fillStyle);
+                else if(b.parts && b.parts.length > 1) { // compound body parts
+                    b.parts.forEach((p, idx) => {
+                        if(idx===0) return; // skip base hull
+                        ctx.save();
+                        ctx.translate(p.position.x - b.position.x, p.position.y - b.position.y);
+                        // Reverse main rotation and apply part's rotation relative to base
+                        ctx.rotate(p.angle - b.angle); 
+                        drawFlatRect(-p.bounds.max.x + p.bounds.min.x, -p.bounds.max.y + p.bounds.min.y, p.bounds.max.x - p.bounds.min.x, p.bounds.max.y - p.bounds.min.y, p.render.fillStyle);
+                        
+                        // We implement pure rectangle rendering for walls
+                        ctx.fillStyle = p.render.fillStyle;
+                        let w = Math.sqrt((p.vertices[0].x-p.vertices[1].x)**2 + (p.vertices[0].y-p.vertices[1].y)**2);
+                        let h = Math.sqrt((p.vertices[1].x-p.vertices[2].x)**2 + (p.vertices[1].y-p.vertices[2].y)**2);
+                        drawFlatRect(-w/2, -h/2, w, h, p.render.fillStyle);
+                        ctx.restore();
+                    });
+                }
+                ctx.rotate(-b.angle);
+                ctx.translate(-b.position.x, -b.position.y);
+            });
+            
+            ctx.restore();
+            if (window.hudDraw) window.hudDraw(ctx, W, H);
+            
+            let scoreX = W / 2, scoreY = H - 120;
+            ctx.save(); ctx.font = "bold 120px 'Courier New', Courier, monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillStyle = '#0D0D0D'; ctx.globalAlpha = 0.15; ctx.fillText("CHAOS: 1", scoreX+6, scoreY+6);
+            ctx.globalAlpha = 1.0; ctx.fillStyle = color1; ctx.fillText("CHAOS: 1", scoreX, scoreY);
+            ctx.restore();
+
+            Engine.update(engine, 1000 / 60);
+        }
+
+        function loop() {
+            renderScene();
+            requestAnimationFrame(loop);
+        }
+
+        function init() {
+            if (window.HUD) window.HUD.init('33', 'Spinning Triangles');
+            if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+            
+            setInterval(() => {
+                if(ball.position.y > H || ball.position.x < 0 || ball.position.x > W) {
+                    Body.setPosition(ball, {x:W/2, y:H/2});
+                    Body.setVelocity(ball, {x:0, y:0});
+                }
+            }, 1000);
+            
+            requestAnimationFrame(loop);
+        }
+        init();
+        
+        
+    </script>
+</body>
+</html>

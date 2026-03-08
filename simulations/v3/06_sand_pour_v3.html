@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sand Pour</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #FFF0F5;
+            display: flex; justify-content: center; align-items: center;
+            width: 100vw; height: 100vh; overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+        body.rotated canvas {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body>
+    <canvas id="c"></canvas>
+    
+    <!-- EXTERNAL SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="../ambient.js"></script>
+    <script src="../bg.js"></script>
+    <script src="../hud.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+    <script>
+        const W = 1080; 
+        const H = 1920;
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        canvas.width = W * DPR; 
+        canvas.height = H * DPR;
+        canvas.style.width = W + 'px'; 
+        canvas.style.height = H + 'px';
+        ctx.scale(DPR, DPR);
+
+        const color1 = "#C77DFF";
+        const color2 = "#06D6A0";
+        const color3 = "#FF9F1C";
+        const bgColor = "#FFF0F5";
+
+        const Engine = Matter.Engine, Render = Matter.Render, Runner = Matter.Runner, Bodies = Matter.Bodies, Composite = Matter.Composite, Body = Matter.Body, Vector = Matter.Vector;
+        
+        const engine = Engine.create();
+        engine.gravity.y = 1;
+
+        function drawFlatRect(x, y, w, h, col) { ctx.fillStyle = 'rgba(61,43,31,0.18)'; ctx.fillRect(x+6, y+4, w, h); ctx.fillStyle = col; ctx.fillRect(x, y, w, h); ctx.strokeStyle = '#3D2B1F'; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeRect(x, y, w, h); addSketchTexture(x, y, w, h); }
+        function drawFlatCircle(x, y, r, col) { ctx.fillStyle = 'rgba(61,43,31,0.18)'; ctx.beginPath(); ctx.arc(x+6, y+4, r, 0, Math.PI*2); ctx.fill(); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fill(); ctx.strokeStyle = '#3D2B1F'; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.stroke(); addSketchTexture(x-r, y-r, r*2, r*2); }
+        function addSketchTexture(x, y, w, h) { ctx.fillStyle = 'rgba(61,43,31,0.04)'; const dots = [[0.2,0.3],[0.5,0.6],[0.8,0.2],[0.3,0.7],[0.7,0.4]]; dots.forEach(([dx, dy]) => { ctx.beginPath(); ctx.arc(x + dx*w, y + dy*h, 2, 0, Math.PI*2); ctx.fill(); }); }
+
+
+        function drawRetroBg() {
+            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+            ctx.strokeStyle = "rgba(0,0,0,0.05)"; ctx.lineWidth = 2; ctx.lineCap = "round"; ctx.lineJoin = "round";
+            for(let y=0; y<H; y+=70) { ctx.beginPath(); for(let x=0; x<=W; x+=10) { ctx.lineTo(x, y + Math.sin(x/30)*12); } ctx.stroke(); }
+            ctx.strokeStyle = '#3D2B1F'; ctx.lineWidth = 6; ctx.strokeRect(15, 15, W-30, H-30);
+            ctx.strokeStyle = 'rgba(61,43,31,0.25)'; ctx.lineWidth = 2; ctx.strokeRect(25, 25, W-50, H-50);
+        }
+
+        window.hudDraw = function(ctx, width, height) {
+            ctx.save(); ctx.font = "700 64px 'Georgia', 'Times New Roman', serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; let text = "Sand Pour"; let textY = 115; ctx.fillStyle = '#3D2B1F'; ctx.fillText(text, width/2 + 4, textY + 3); ctx.fillStyle = color1; ctx.fillText(text, width/2, textY); ctx.strokeStyle = color2; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(width/2 - 200, textY + 50); ctx.lineTo(width/2 + 200, textY + 52); ctx.stroke(); ctx.restore();
+        };
+
+        
+        let ground = Bodies.rectangle(W/2, H-50, W*2, 100, { isStatic: true, render: {fillStyle: '#3D2B1F'} });
+        let wallL = Bodies.rectangle(-50, H/2, 100, H*2, { isStatic: true, render: {fillStyle: '#3D2B1F'} });
+        let wallR = Bodies.rectangle(W+50, H/2, 100, H*2, { isStatic: true, render: {fillStyle: '#3D2B1F'} });
+        
+        let funnelL = Bodies.rectangle(150, 400, 600, 20, { isStatic: true, angle: Math.PI*0.15, render: {fillStyle: color1} });
+        let funnelR = Bodies.rectangle(W-150, 400, 600, 20, { isStatic: true, angle: -Math.PI*0.15, render: {fillStyle: color1} });
+        
+        let wedge = Body.create({ parts: [Bodies.rectangle(W/2-30, 1000, 100, 20, {angle: Math.PI*0.2}), Bodies.rectangle(W/2+30, 1000, 100, 20, {angle: -Math.PI*0.2})], isStatic: true, render: {fillStyle: color2} });
+        
+        Composite.add(engine.world, [ground, wallL, wallR, funnelL, funnelR, wedge]);
+        
+        let sands = [];
+        let open = true;
+        let count = 0;
+
+        function renderScene() {
+            drawRetroBg();
+            ctx.save();
+            
+            Composite.allBodies(engine.world).forEach(b => {
+                if(b === wallL || b === wallR || b === ground) return;
+                ctx.translate(b.position.x, b.position.y);
+                ctx.rotate(b.angle);
+                if(b.circleRadius) drawFlatCircle(0, 0, b.circleRadius, b.render.fillStyle);
+                else {
+                    let w = b.bounds.max.x - b.bounds.min.x, h = b.bounds.max.y - b.bounds.min.y;
+                    if(b === wedge) drawFlatRect(-w/2, -h/2, w, h, b.render.fillStyle);
+                    else drawFlatRect(-w/2, -h/2, w, h, b.render.fillStyle);
+                }
+                ctx.rotate(-b.angle);
+                ctx.translate(-b.position.x, -b.position.y);
+            });
+            
+            ctx.restore();
+            if (window.hudDraw) window.hudDraw(ctx, W, H);
+            
+            let scoreX = W / 2, scoreY = H - 120;
+            ctx.save(); ctx.font = "bold 120px 'Courier New', Courier, monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillStyle = '#0D0D0D'; ctx.globalAlpha = 0.15; ctx.fillText("SAND: "+count, scoreX+6, scoreY+6);
+            ctx.globalAlpha = 1.0; ctx.fillStyle = color1; ctx.fillText("SAND: "+count, scoreX, scoreY);
+            ctx.restore();
+
+            Engine.update(engine, 1000 / 60);
+        }
+
+        function loop() {
+            renderScene();
+            requestAnimationFrame(loop);
+        }
+
+        function init() {
+            if (window.HUD) window.HUD.init('36', 'Sand Pour');
+            if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+            
+            setInterval(() => {
+                if(open && count < 200) {
+                    let sand = Bodies.circle(W/2 + (Math.random()-0.5)*50, 50, 10, { restitution: 0.1, friction: 0.8, density: 0.04, render: {fillStyle: color3} });
+                    Composite.add(engine.world, sand);
+                    sands.push(sand);
+                    count++;
+                    if(window.playTone) window.playTone(800-count, 'noise', 0.05);
+                }
+                
+                if(count >= 200 && open) {
+                    open = false; 
+                    if(window.playTone) window.playTone(300, 'square', 0.1); // funnel close click
+                    setTimeout(() => {
+                        sands.forEach(s => Composite.remove(engine.world, s));
+                        sands = [];
+                        count = 0;
+                        open = true;
+                        if(window.playTone) window.playTone(400, 'square', 0.1); // reopen
+                    }, 5000);
+                }
+            }, 50);
+            
+            requestAnimationFrame(loop);
+        }
+        init();
+        
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conways Life</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #FAF0FF;
+            display: flex; justify-content: center; align-items: center;
+            width: 100vw; height: 100vh; overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+        body.rotated canvas {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body>
+    <canvas id="c"></canvas>
+    
+    <!-- EXTERNAL SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="../ambient.js"></script>
+    <script src="../bg.js"></script>
+    <script src="../hud.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+    <script>
+        // == CANVAS & SETUP ==
+        const W = 1080; 
+        const H = 1920;
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        canvas.width = W * DPR; 
+        canvas.height = H * DPR;
+        canvas.style.width = W + 'px'; 
+        canvas.style.height = H + 'px';
+        ctx.scale(DPR, DPR);
+
+        // == COLOR VARIABLES ==
+        const color1 = "#FF006E";
+        const color2 = "#3A86FF";
+        const color3 = "#FFBE0B";
+        const bgColor = "#FAF0FF";
+
+        // == MATTER.JS SETUP ==
+        const Engine = Matter.Engine,
+              Render = Matter.Render,
+              Runner = Matter.Runner,
+              Bodies = Matter.Bodies,
+              Composite = Matter.Composite,
+              Body = Matter.Body,
+              Vector = Matter.Vector;
+        
+        // No matter.js for CA
+
+        // == SHAPE DRAWING FUNCTIONS ==
+        function drawFlatRect(x, y, w, h, col) {
+            ctx.fillStyle = 'rgba(61,43,31,0.18)';
+            ctx.fillRect(x+6, y+4, w, h);
+            ctx.fillStyle = col;
+            ctx.fillRect(x, y, w, h);
+            ctx.strokeStyle = '#3D2B1F';
+            ctx.lineWidth   = 3;
+            ctx.lineJoin    = 'round';
+            ctx.lineCap     = 'round';
+            ctx.strokeRect(x, y, w, h);
+            addSketchTexture(x, y, w, h);
+        }
+        function drawFlatCircle(x, y, r, col) {
+            ctx.fillStyle = 'rgba(61,43,31,0.18)';
+            ctx.beginPath(); ctx.arc(x+6, y+4, r, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = col;
+            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fill();
+            ctx.strokeStyle = '#3D2B1F';
+            ctx.lineWidth   = 3;
+            ctx.lineJoin    = 'round';
+            ctx.stroke();
+            addSketchTexture(x-r, y-r, r*2, r*2);
+        }
+        function addSketchTexture(x, y, w, h) {
+            ctx.fillStyle = 'rgba(61,43,31,0.04)';
+            const dots = [[0.2,0.3],[0.5,0.6],[0.8,0.2],[0.3,0.7],[0.7,0.4]];
+            dots.forEach(([dx, dy]) => {
+                ctx.beginPath();
+                ctx.arc(x + dx*w, y + dy*h, 2, 0, Math.PI*2);
+                ctx.fill();
+            });
+        }
+
+        // == BACKGROUND FUNCTION ==
+
+        function drawRetroBg() {
+            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+            ctx.strokeStyle = "rgba(0,0,0,0.05)"; ctx.lineWidth = 2;
+            ctx.lineCap = "round"; ctx.lineJoin = "round";
+            for(let x=0; x<=W; x+=60) {
+                for(let y=0; y<=H; y+=60) {
+                    ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI*2); ctx.fill();
+                }
+            }
+            ctx.strokeStyle = '#3D2B1F'; ctx.lineWidth = 6; ctx.lineJoin = 'round';
+            ctx.strokeRect(15, 15, W-30, H-30);
+            ctx.strokeStyle = 'rgba(61,43,31,0.25)'; ctx.lineWidth = 2;
+            ctx.strokeRect(25, 25, W-50, H-50);
+        }
+
+        // == HUD TITLE ==
+        window.hudDraw = function(ctx, width, height) {
+            ctx.save();
+            ctx.font = "700 64px 'Georgia', 'Times New Roman', serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            let text = "Conways Life";
+            let textY = 115;
+            
+            ctx.fillStyle = '#3D2B1F';
+            ctx.fillText(text, width/2 + 4, textY + 3);
+            
+            ctx.fillStyle = color1;
+            ctx.fillText(text, width/2, textY);
+            
+            ctx.strokeStyle = color2;
+            ctx.lineWidth   = 4;
+            ctx.lineCap     = 'round';
+            ctx.beginPath();
+            ctx.moveTo(width/2 - 200, textY + 50);
+            ctx.lineTo(width/2 + 200, textY + 52); 
+            ctx.stroke();
+            
+            ctx.restore();
+        };
+
+        // == SIMULATION LOGIC ==
+        
+        const cols = 50, rows = 90;
+        const cellW = W / cols, cellH = H / rows;
+        let grid = new Array(cols).fill(0).map(() => new Array(rows).fill(0));
+        let ages = new Array(cols).fill(0).map(() => new Array(rows).fill(0));
+        let generation = 0;
+
+        function randomize() {
+            for(let i=0; i<cols; i++) {
+                for(let j=0; j<rows; j++) {
+                    grid[i][j] = Math.random() > 0.85 ? 1 : 0;
+                    ages[i][j] = grid[i][j] ? 1 : 0;
+                }
+            }
+        }
+        randomize();
+
+        function countNeighbors(x, y) {
+            let sum = 0;
+            for(let i=-1; i<=1; i++) {
+                for(let j=-1; j<=1; j++) {
+                    let col = (x + i + cols) % cols;
+                    let row = (y + j + rows) % rows;
+                    sum += grid[col][row];
+                }
+            }
+            sum -= grid[x][y];
+            return sum;
+        }
+
+        let lastTick = 0;
+        function updateLife() {
+            let next = new Array(cols).fill(0).map(() => new Array(rows).fill(0));
+            let born = 0, died = 0;
+            
+            for(let i=0; i<cols; i++) {
+                for(let j=0; j<rows; j++) {
+                    let neighbors = countNeighbors(i, j);
+                    if (grid[i][j] === 0 && neighbors === 3) {
+                        next[i][j] = 1;
+                        ages[i][j] = 1;
+                        born++;
+                    } else if (grid[i][j] === 1 && (neighbors < 2 || neighbors > 3)) {
+                        next[i][j] = 0;
+                        ages[i][j] = 0;
+                        died++;
+                    } else {
+                        next[i][j] = grid[i][j];
+                        if(next[i][j]) ages[i][j]++;
+                    }
+                }
+            }
+            grid = next;
+            generation++;
+            
+            if(window.playTone) {
+                if(born > 0) window.playTone(600 + born*2, 'sine', 0.05);
+                if(died > 0) window.playTone(200 - died, 'triangle', 0.05);
+            }
+            
+            if(born === 0 && died === 0 && generation > 10) randomize(); // still life detected
+        }
+
+        function renderScene() {
+            drawRetroBg();
+            ctx.save();
+            
+            for(let i=0; i<cols; i++) {
+                for(let j=0; j<rows; j++) {
+                    if (grid[i][j] === 1) {
+                        let c = color1;
+                        if (ages[i][j] > 10) c = color2;
+                        if (ages[i][j] > 30) c = color3;
+                        drawFlatRect(i*cellW, j*cellH, cellW-2, cellH-2, c);
+                    }
+                }
+            }
+            
+            ctx.restore();
+            if (window.hudDraw) window.hudDraw(ctx, W, H);
+            
+            let scoreX = W / 2, scoreY = H - 120;
+            ctx.save(); ctx.font = "bold 120px 'Courier New', Courier, monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillStyle = '#0D0D0D'; ctx.globalAlpha = 0.15; ctx.fillText("GEN: "+generation, scoreX+6, scoreY+6);
+            ctx.globalAlpha = 1.0; ctx.fillStyle = color1; ctx.fillText("GEN: "+generation, scoreX, scoreY);
+            ctx.restore();
+            
+            if(performance.now() - lastTick > 150) {
+                updateLife();
+                lastTick = performance.now();
+            }
+        }
+
+        function loop() {
+            renderScene();
+            requestAnimationFrame(loop);
+        }
+
+        function init() {
+            if (window.HUD) window.HUD.init('34', 'Conways Life');
+            if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+            
+            requestAnimationFrame(loop);
+        }
+        init();
+        
+        
+    </script>
+</body>
+</html>

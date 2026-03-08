@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ragdoll Fall</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #FFF0E8; display: flex; justify-content: center; align-items: center; width: 100vw; height: 100vh; overflow: hidden; font-family: 'Courier New', Courier, monospace; }
+        canvas { display: block; max-width: 100vw; max-height: 100vh; object-fit: contain; transition: transform 0.4s ease; }
+        body.rotated canvas { transform: rotate(90deg); }
+    </style>
+</head>
+<body>
+    <canvas id="c"></canvas>
+    
+    <!-- EXTERNAL SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="../ambient.js"></script>
+    <script src="../bg.js"></script>
+    <script src="../hud.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+    <script>
+        const W = 1080; const H = 1920; const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.getElementById('c'); const ctx = canvas.getContext('2d');
+        canvas.width = W * DPR; canvas.height = H * DPR; canvas.style.width = W + 'px'; canvas.style.height = H + 'px'; ctx.scale(DPR, DPR);
+
+        const color1 = "#FF6B35"; const color2 = "#4ECDC4"; const color3 = "#45B7D1"; const bgColor = "#FFF0E8";
+
+        const Engine = Matter.Engine, Render = Matter.Render, Runner = Matter.Runner, Bodies = Matter.Bodies, Composite = Matter.Composite, Body = Matter.Body, Vector = Matter.Vector;
+        
+        const engine = Engine.create();
+        engine.gravity.y = 1;
+
+        function drawFlatRect(x, y, w, h, col) { ctx.fillStyle = 'rgba(61,43,31,0.18)'; ctx.fillRect(x+6, y+4, w, h); ctx.fillStyle = col; ctx.fillRect(x, y, w, h); ctx.strokeStyle = '#3D2B1F'; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeRect(x, y, w, h); addSketchTexture(x, y, w, h); }
+        function drawFlatCircle(x, y, r, col) { ctx.fillStyle = 'rgba(61,43,31,0.18)'; ctx.beginPath(); ctx.arc(x+6, y+4, r, 0, Math.PI*2); ctx.fill(); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fill(); ctx.strokeStyle = '#3D2B1F'; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.stroke(); addSketchTexture(x-r, y-r, r*2, r*2); }
+        function addSketchTexture(x, y, w, h) { ctx.fillStyle = 'rgba(61,43,31,0.04)'; const dots = [[0.2,0.3],[0.5,0.6],[0.8,0.2],[0.3,0.7],[0.7,0.4]]; dots.forEach(([dx, dy]) => { ctx.beginPath(); ctx.arc(x + dx*w, y + dy*h, 2, 0, Math.PI*2); ctx.fill(); }); }
+
+
+        function drawRetroBg() {
+            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+            ctx.strokeStyle = "rgba(0,0,0,0.05)"; ctx.lineWidth = 2; ctx.lineCap = "round"; ctx.lineJoin = "round";
+            for(let x=0; x<W; x+=100) { for(let y=0; y<H; y+=100) { ctx.strokeRect(x,y,100,100); } } 
+            ctx.strokeStyle = '#3D2B1F'; ctx.lineWidth = 6; ctx.strokeRect(15, 15, W-30, H-30); ctx.strokeStyle = 'rgba(61,43,31,0.25)'; ctx.lineWidth = 2; ctx.strokeRect(25, 25, W-50, H-50);
+        }
+
+        window.hudDraw = function(ctx, width, height) {
+            ctx.save(); ctx.font = "700 64px 'Georgia', 'Times New Roman', serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; let text = "Ragdoll Fall"; let textY = 115; ctx.fillStyle = '#3D2B1F'; ctx.fillText(text, width/2 + 4, textY + 3); ctx.fillStyle = color1; ctx.fillText(text, width/2, textY); ctx.strokeStyle = color2; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(width/2 - 200, textY + 50); ctx.lineTo(width/2 + 200, textY + 52); ctx.stroke(); ctx.restore();
+        };
+
+        
+        let ground = Bodies.rectangle(W/2, H-50, W*2, 100, { isStatic: true, render: {fillStyle: '#3D2B1F'} });
+        Composite.add(engine.world, ground);
+        
+        let pegs = [];
+        for(let r=0; r<10; r++) {
+            for(let c=0; c<10; c++) {
+                let px = 150 + c*90 + (r%2)*45;
+                let py = 300 + r*120;
+                let peg = Bodies.circle(px, py, 15, { isStatic: true, render: {fillStyle: color1} });
+                pegs.push(peg);
+            }
+        }
+        Composite.add(engine.world, pegs);
+
+        function createRagdoll(x, y, colHead, colBody) {
+            let head = Bodies.circle(x, y-60, 25, { friction: 0.8, restitution: 0.1, render: {fillStyle: colHead} });
+            let torso = Bodies.rectangle(x, y-10, 40, 80, { friction: 0.8, restitution: 0.1, render: {fillStyle: colBody} });
+            let armL = Bodies.rectangle(x-35, y-30, 20, 60, { friction: 0.8, render: {fillStyle: colBody} });
+            let armR = Bodies.rectangle(x+35, y-30, 20, 60, { friction: 0.8, render: {fillStyle: colBody} });
+            let legL = Bodies.rectangle(x-15, y+50, 20, 60, { friction: 0.8, render: {fillStyle: colBody} });
+            let legR = Bodies.rectangle(x+15, y+50, 20, 60, { friction: 0.8, render: {fillStyle: colBody} });
+            
+            let parts = [head, torso, armL, armR, legL, legR];
+            Composite.add(engine.world, parts);
+            
+            Composite.add(engine.world, [
+                Matter.Constraint.create({ bodyA: head, pointA:{x:0, y:25}, bodyB: torso, pointB:{x:0, y:-40}, stiffness: 0.9, render:{visible:false} }),
+                Matter.Constraint.create({ bodyA: torso, pointA:{x:-20, y:-30}, bodyB: armL, pointB:{x:0, y:-20}, stiffness: 0.9, render:{visible:false} }),
+                Matter.Constraint.create({ bodyA: torso, pointA:{x:20, y:-30}, bodyB: armR, pointB:{x:0, y:-20}, stiffness: 0.9, render:{visible:false} }),
+                Matter.Constraint.create({ bodyA: torso, pointA:{x:-15, y:40}, bodyB: legL, pointB:{x:0, y:-20}, stiffness: 0.9, render:{visible:false} }),
+                Matter.Constraint.create({ bodyA: torso, pointA:{x:15, y:40}, bodyB: legR, pointB:{x:0, y:-20}, stiffness: 0.9, render:{visible:false} })
+            ]);
+            
+            return parts;
+        }
+        
+        let allParts = [];
+        let rCount = 0;
+
+        Matter.Events.on(engine, 'collisionStart', function(event) {
+            let pairs = event.pairs;
+            for (let i = 0; i < pairs.length; i++) {
+                if(pegs.includes(pairs[i].bodyA) || pegs.includes(pairs[i].bodyB)) {
+                    if(window.playTone) window.playTone(100 + Math.random()*50, 'sawtooth', 0.05);
+                }
+            }
+        });
+
+        function renderScene() {
+            drawRetroBg();
+            ctx.save();
+            
+            Composite.allBodies(engine.world).forEach(b => {
+                if(b === ground) return;
+                ctx.translate(b.position.x, b.position.y);
+                ctx.rotate(b.angle);
+                if(b.circleRadius) drawFlatCircle(0, 0, b.circleRadius, b.render.fillStyle);
+                else {
+                    let w = b.bounds.max.x - b.bounds.min.x, h = b.bounds.max.y - b.bounds.min.y;
+                    ctx.fillStyle = b.render.fillStyle; ctx.beginPath(); ctx.moveTo(b.vertices[0].x-b.position.x, b.vertices[0].y-b.position.y); ctx.lineTo(b.vertices[1].x-b.position.x, b.vertices[1].y-b.position.y); ctx.lineTo(b.vertices[2].x-b.position.x, b.vertices[2].y-b.position.y); ctx.lineTo(b.vertices[3].x-b.position.x, b.vertices[3].y-b.position.y); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#3D2B1F'; ctx.lineWidth = 3; ctx.stroke();
+                }
+                ctx.rotate(-b.angle);
+                ctx.translate(-b.position.x, -b.position.y);
+            });
+            
+            ctx.restore();
+            if (window.hudDraw) window.hudDraw(ctx, W, H);
+            
+            let scoreX = W / 2, scoreY = H - 120;
+            ctx.save(); ctx.font = "bold 120px 'Courier New', Courier, monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillStyle = '#0D0D0D'; ctx.globalAlpha = 0.15; ctx.fillText("BODIES: "+rCount, scoreX+6, scoreY+6);
+            ctx.globalAlpha = 1.0; ctx.fillStyle = color1; ctx.fillText("BODIES: "+rCount, scoreX, scoreY);
+            ctx.restore();
+
+            Engine.update(engine, 1000 / 60);
+        }
+
+        function loop() { renderScene(); requestAnimationFrame(loop); }
+        function init() {
+            if (window.HUD) window.HUD.init('43', 'Ragdoll Fall');
+            if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+            
+            setInterval(() => {
+                if(rCount < 15) {
+                    createRagdoll(W/2 + (Math.random()-0.5)*100, -100, color3, color2);
+                    rCount++;
+                }
+            }, 2000);
+            
+            requestAnimationFrame(loop);
+        }
+        init();
+        
+    </script>
+</body>
+</html>
