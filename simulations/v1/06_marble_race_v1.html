@@ -3,300 +3,447 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marble Race</title>
+    <title>V1 — Marble Race · Retro Pixel Art</title>
     <style>
         * {
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+            box-sizing: border-box
         }
 
         body {
-            background: #FFF0F5;
+            background: #0a0a14;
             display: flex;
-            justify-content: center;
             align-items: center;
-            width: 100vw;
-            height: 100vh;
-            overflow: hidden;
-            font-family: 'Courier New', Courier, monospace;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: 'Courier New', monospace;
+            gap: 24px
+        }
+
+        #wrapper {
+            position: relative;
+            flex-shrink: 0
         }
 
         canvas {
             display: block;
-            max-width: 100vw;
-            max-height: 100vh;
-            object-fit: contain;
-            transition: transform 0.4s ease;
+            width: 405px;
+            height: 720px;
+            image-rendering: pixelated
         }
 
-        body.rotated canvas {
-            transform: rotate(90deg);
+        #studio {
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            z-index: 10
+        }
+
+        #rec-panel {
+            background: rgba(10, 10, 20, 0.93);
+            border: 3px solid #FF006E;
+            padding: 10px 14px;
+            font-size: 13px;
+            color: #FFBE0B;
+            line-height: 1.8;
+            display: none;
+            box-shadow: 4px 4px 0 #1A1A2E;
+            min-width: 180px
+        }
+
+        #rec-panel .dot {
+            color: #FF006E;
+            animation: blink 1s infinite
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: 0
+            }
+        }
+
+        .btn {
+            background: #FF006E;
+            color: #FFF0F5;
+            border: 4px solid #1A1A2E;
+            font-family: 'Courier New', monospace;
+            font-weight: 900;
+            font-size: 13px;
+            padding: 8px 16px;
+            cursor: pointer;
+            box-shadow: 5px 5px 0 #1A1A2E;
+            letter-spacing: 1px;
+            text-transform: uppercase
+        }
+
+        .btn:hover {
+            background: #c2004f
+        }
+
+        .btn.recording {
+            background: #1A1A2E;
+            color: #FF006E;
+            border-color: #FF006E
         }
     </style>
 </head>
 
 <body>
-    <canvas id="c"></canvas>
-
-    <!-- EXTERNAL SCRIPTS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="../ambient.js"></script>
-    <script src="../bg.js"></script>
-    <script src="../hud.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
-
+    <div id="wrapper">
+        <canvas id="c"></canvas>
+        <div id="studio">
+            <div id="rec-panel">
+                <span class="dot">●</span> RECORDING<br>
+                ⏱ Time&nbsp;&nbsp;<span id="rec-time">00:00</span><br>
+                🎥 VP9+Opus · 🎞 60fps
+            </div>
+            <button class="btn" id="btn-record" onclick="toggleRecording()">⏺ Start Rec</button>
+        </div>
+    </div>
     <script>
-        // == CANVAS & SETUP ==
-        const W = 1080;
-        const H = 1920;
-        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        // ══════════════════════════════════════════════════════════════
+        //  V1 · 06 — MARBLE RACE
+        //  Shell  : SHELL_V1_retro_pixel   (Courier 900 · thick border · 128 BPM)
+        //  Physics: Pure canvas, balls bounce on zigzag ramps, race to bottom
+        //  Manifest:
+        //    bgColor #FFF0F5 · color1 #FF006E · color2 #3A86FF · color3 #FFBE0B
+        //    pattern F (vertical lines 60px) · duration 60s · mood bouncy
+        // ══════════════════════════════════════════════════════════════
+
+        window.SIM_DURATION_SEC = 60;
+        window.SIM_END_BEHAVIOR = 'fade_black';
+        const SIM_TITLE = 'MARBLE RACE';
+        let hudSubtitle = 'RACE ON!';
+
+        const bgColor = '#FFF0F5';
+        const darkNav = '#1A1A2E';
+        const color1 = '#FF006E';
+        const color2 = '#3A86FF';
+        const color3 = '#FFBE0B';
+
+        const MARBLE_COLS = [color1, color2, color3, '#9B5DE5', '#06D6A0', '#FF6B35', '#00B4D8', '#2DC653'];
+
+        const W = 1080, H = 1920;
         const canvas = document.getElementById('c');
         const ctx = canvas.getContext('2d');
-        canvas.width = W * DPR;
-        canvas.height = H * DPR;
-        canvas.style.width = W + 'px';
-        canvas.style.height = H + 'px';
-        ctx.scale(DPR, DPR);
+        canvas.width = W; canvas.height = H;
 
-        // == STYLE SELECTOR ==
-        const VERSION = 'v1';
+        const BORDER = 30, PAD = 6;
+        const PX = BORDER + PAD, PY = BORDER + PAD;
+        const PW = W - 2 * (BORDER + PAD), PH = H - 2 * (BORDER + PAD);
 
-        const STYLE = {
-            v1: { strokeW: 5, shadowX: 8, shadowY: 8, shadowOpacity: 1.0, shadowColor: '#1A1A2E', strokeColor: '#1A1A2E' },
-            v2: { strokeW: 2, shadowX: 4, shadowY: 4, shadowOpacity: 0.15, shadowColor: '#000', strokeColor: '#0D0D0D' },
-            v3: { strokeW: 3, shadowX: 6, shadowY: 4, shadowOpacity: 0.18, shadowColor: '#3D2B1F', strokeColor: '#3D2B1F' },
-            v4: { strokeW: 7, shadowX: 10, shadowY: 10, shadowOpacity: 1.0, shadowColor: '#000000', strokeColor: '#000000' },
-        }[VERSION];
-
-        // == COLOR VARIABLES ==
-        const color1 = "#FF006E";
-        const color2 = "#3A86FF";
-        const color3 = "#FFBE0B";
-        const bgColor = "#FFF0F5";
-
-        // == MATTER.JS SETUP ==
-        const Engine = Matter.Engine,
-            Render = Matter.Render,
-            Runner = Matter.Runner,
-            Bodies = Matter.Bodies,
-            Composite = Matter.Composite,
-            Body = Matter.Body,
-            Vector = Matter.Vector;
-
-        const engine = Engine.create();
-        // engine.gravity.y = 1;
-
-        // == SHAPE DRAWING FUNCTIONS ==
-        function drawFlatRect(x, y, w, h, col) {
-            ctx.fillStyle = STYLE.strokeColor;
-            ctx.fillRect(x + 8, y + 8, w, h);     // hard shadow
-            ctx.fillStyle = col;
-            ctx.fillRect(x, y, w, h);         // fill
-            ctx.strokeStyle = STYLE.strokeColor;
-            ctx.lineWidth = 5;
-            ctx.strokeRect(x, y, w, h);       // border
-        }
-        function drawFlatCircle(x, y, r, col) {
-            ctx.fillStyle = STYLE.strokeColor;
-            ctx.beginPath(); ctx.arc(x + 8, y + 8, r, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = col;
-            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = STYLE.strokeColor;
-            ctx.lineWidth = 5;
-            ctx.stroke();
+        // Pattern F — vertical lines 60px
+        function drawPattern() {
+            ctx.save();
+            ctx.beginPath(); ctx.rect(PX, PY, PW, PH); ctx.clip();
+            ctx.strokeStyle = `rgba(58,134,255,0.06)`;
+            ctx.lineWidth = 1.2;
+            for (let x = PX + 30; x < PX + PW; x += 60) {
+                ctx.beginPath(); ctx.moveTo(x, PY); ctx.lineTo(x, PY + PH); ctx.stroke();
+            }
+            ctx.restore();
         }
 
-        // == BACKGROUND FUNCTION ==
-        function drawRetroBg() {
+        function drawBg() {
             ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
-            ctx.strokeStyle = "rgba(0,0,0,0.05)"; ctx.lineWidth = 2;
-
-            for (let x = 0; x < W; x += 60) {
-                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
-            }
-            // Border
-            ctx.strokeStyle = STYLE.strokeColor;
-            ctx.lineWidth = 20;
-            ctx.strokeRect(10, 10, W - 20, H - 20);
+            drawPattern();
+            ctx.fillStyle = darkNav;
+            ctx.fillRect(0, 0, PX, H); ctx.fillRect(PX + PW, 0, PX, H);
+            ctx.fillRect(0, 0, W, PY); ctx.fillRect(0, PY + PH, W, PY);
+            ctx.strokeStyle = color2; ctx.lineWidth = 4;
+            ctx.strokeRect(PX - 2, PY - 2, PW + 4, PH + 4);
+            const cs = 26;
+            [[PX, PY], [PX + PW - cs, PY], [PX, PY + PH - cs], [PX + PW - cs, PY + PH - cs]].forEach(([cx, cy]) => {
+                ctx.fillStyle = color1; ctx.fillRect(cx, cy, cs, cs);
+            });
         }
 
-        // == HUD TITLE ==
-        window.hudDraw = function (ctx, width, height) {
-            ctx.save();
-            ctx.font = "900 72px 'Courier New', Courier, monospace";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.lineJoin = "round";
-            let text = "Marble Race".toUpperCase();
-            let textY = 120;
+        function drawHUD() {
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            const ty = PY + 185;
+            ctx.font = `900 62px 'Courier New',monospace`;
+            ctx.fillStyle = darkNav; ctx.fillText(SIM_TITLE, W / 2 + 8, ty + 8);
+            ctx.strokeStyle = darkNav; ctx.lineWidth = 8; ctx.lineJoin = 'round';
+            ctx.strokeText(SIM_TITLE, W / 2, ty);
+            ctx.fillStyle = color1; ctx.fillText(SIM_TITLE, W / 2, ty);
+            ctx.save(); ctx.globalAlpha = 0.2; ctx.fillStyle = '#fff'; ctx.fillText(SIM_TITLE, W / 2 - 4, ty - 4); ctx.restore();
+            ctx.font = `700 34px 'Courier New',monospace`;
+            ctx.fillStyle = darkNav; ctx.fillText(hudSubtitle, W / 2 + 4, PY + 262);
+            ctx.fillStyle = color3; ctx.fillText(hudSubtitle, W / 2, PY + 258);
+            ctx.fillStyle = darkNav; ctx.fillRect(PX + PW - 96, PY + 10, 84, 30);
+            ctx.fillStyle = color3; ctx.font = `900 18px 'Courier New',monospace`;
+            ctx.textAlign = 'center'; ctx.fillText('V1', PX + PW - 54, PY + 25);
+        }
 
-            ctx.fillStyle = STYLE.strokeColor;
-            ctx.fillText(text, width / 2 + 8, textY + 8);
-
-            ctx.lineWidth = 14;
-            ctx.strokeStyle = STYLE.strokeColor;
-            ctx.strokeText(text, width / 2, textY);
-
-            ctx.fillStyle = color1;
-            ctx.fillText(text, width / 2, textY);
-
-            ctx.fillStyle = bgColor;
-            ctx.fillText(text, width / 2 - 4, textY - 4);
-
-            ctx.restore();
-        };
-
-        // == RENDER & LOOP STRUCTURE ==
-        let marbles = [];
-        let track = [];
-        let obstacles = [];
-        let finishLineY = H - 200;
-        let finishedMarbles = [];
-        let colors = [color1, color2, color3, '#E63946', '#2A9D8F', '#9D4EDD', '#F4A261', '#118AB2'];
-
-        function renderScene() {
-            drawRetroBg();
-            ctx.save();
-
-            // Draw Track (Rects)
-            track.forEach(t => {
-                ctx.translate(t.position.x, t.position.y);
-                ctx.rotate(t.angle);
-                let w = t.bounds.max.x - t.bounds.min.x; // approx width before rotation
-                let h = t.bounds.max.y - t.bounds.min.y;
-                // Matter js bodies are centered, but our bounds trick fails on rotated.
-                // We know thickness is 20, lengths vary.
-                let len = Matter.Vector.magnitude(Matter.Vector.sub(t.vertices[0], t.vertices[1]));
-                drawFlatRect(-len / 2, -10, len, 20, STYLE.strokeColor);
-                ctx.rotate(-t.angle);
-                ctx.translate(-t.position.x, -t.position.y);
+        let actx, masterGain, audioDestStream;
+        function initAudio() {
+            actx = new (window.AudioContext || window.webkitAudioContext)();
+            masterGain = actx.createGain(); masterGain.gain.value = 0.22;
+            const dest = actx.createMediaStreamDestination();
+            masterGain.connect(actx.destination); masterGain.connect(dest);
+            audioDestStream = dest.stream;
+            const bpm = 128, beat = 60 / bpm;
+            function noise(d) { const b = actx.createBuffer(1, actx.sampleRate * d, actx.sampleRate); const da = b.getChannelData(0); for (let i = 0; i < da.length; i++)da[i] = Math.random() * 2 - 1; return b; }
+            function kick(t) { const o = actx.createOscillator(), g = actx.createGain(); o.connect(g); g.connect(masterGain); o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(0.001, t + 0.5); g.gain.setValueAtTime(0.9, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.5); o.start(t); o.stop(t + 0.5); }
+            function snare(t) { const s = actx.createBufferSource(), g = actx.createGain(), f = actx.createBiquadFilter(); s.buffer = noise(0.18); f.type = 'highpass'; f.frequency.value = 900; s.connect(f); f.connect(g); g.connect(masterGain); g.gain.setValueAtTime(0.4, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.18); s.start(t); s.stop(t + 0.18); }
+            function hat(t) { const s = actx.createBufferSource(), g = actx.createGain(), f = actx.createBiquadFilter(); s.buffer = noise(0.04); f.type = 'highpass'; f.frequency.value = 8000; s.connect(f); f.connect(g); g.connect(masterGain); g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.04); s.start(t); s.stop(t + 0.04); }
+            function bass(t, fr) { const o = actx.createOscillator(), g = actx.createGain(), fl = actx.createBiquadFilter(); o.type = 'sawtooth'; fl.type = 'lowpass'; fl.frequency.value = 380; o.connect(fl); fl.connect(g); g.connect(masterGain); o.frequency.value = fr; g.gain.setValueAtTime(0.28, t); g.gain.exponentialRampToValueAtTime(0.001, t + beat); o.start(t); o.stop(t + beat); }
+            const bl = [55, 55, 65.4, 55, 49, 49, 55, 65.4]; let st = 0;
+            function sched() { const t = actx.currentTime + 0.05; if (st % 4 === 0) kick(t); if (st % 4 === 2) snare(t); hat(t); if (st % 2 === 0) bass(t, bl[st % bl.length]); st++; setTimeout(sched, beat * 500); }
+            sched();
+        }
+        window.startAmbient = initAudio;
+        function playNote(freq) {
+            if (!actx) return;
+            const o = actx.createOscillator(), g = actx.createGain();
+            o.type = 'triangle'; o.frequency.value = freq || 500;
+            o.connect(g); g.connect(masterGain);
+            g.gain.setValueAtTime(0.1, actx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.15);
+            o.start(); o.stop(actx.currentTime + 0.15);
+        }
+        function playFanfare() {
+            if (!actx) return;
+            [523, 659, 784, 1047].forEach((f, i) => {
+                const o = actx.createOscillator(), g = actx.createGain();
+                o.type = 'triangle'; o.frequency.value = f;
+                o.connect(g); g.connect(masterGain);
+                const t = actx.currentTime + i * 0.12;
+                g.gain.setValueAtTime(0.15, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+                o.start(t); o.stop(t + 0.4);
             });
+        }
 
-            // Draw Obstacles (Circles)
-            obstacles.forEach(o => {
-                drawFlatCircle(o.position.x, o.position.y, Number(o.circleRadius), STYLE.strokeColor);
-            });
+        let mediaRecorder, recChunks = [], recTimer, isRecording = false;
+        function toggleRecording() { isRecording ? stopRecording() : startRecording(); }
+        function startRecording() {
+            if (!actx) initAudio(); isRecording = true;
+            document.getElementById('btn-record').textContent = '⏹ Stop Rec';
+            document.getElementById('btn-record').classList.add('recording');
+            document.getElementById('rec-panel').style.display = 'block';
+            const vs = canvas.captureStream(60), combined = new MediaStream([...vs.getTracks()]);
+            if (audioDestStream) audioDestStream.getTracks().forEach(t => combined.addTrack(t));
+            const opts = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus') ? { mimeType: 'video/webm;codecs=vp9,opus', videoBitsPerSecond: 8_000_000 } : { mimeType: 'video/webm', videoBitsPerSecond: 6_000_000 };
+            recChunks = []; mediaRecorder = new MediaRecorder(combined, opts);
+            mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recChunks.push(e.data); };
+            mediaRecorder.onstop = () => { const blob = new Blob(recChunks, { type: 'video/webm' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `v1_06_marble_race_${Date.now()}.webm`; a.click(); };
+            mediaRecorder.start(100);
+            const start = Date.now();
+            recTimer = setInterval(() => { const s = Math.floor((Date.now() - start) / 1000); document.getElementById('rec-time').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }, 500);
+        }
+        function stopRecording() {
+            if (!mediaRecorder) return; mediaRecorder.stop(); isRecording = false; clearInterval(recTimer);
+            document.getElementById('btn-record').textContent = '⏺ Start Rec';
+            document.getElementById('btn-record').classList.remove('recording');
+            document.getElementById('rec-panel').style.display = 'none';
+        }
+        window.forceStopRecording = stopRecording;
 
-            // Draw Finish Line
-            ctx.strokeStyle = STYLE.strokeColor;
-            ctx.lineWidth = 10;
-            ctx.setLineDash([20, 20]);
-            ctx.beginPath();
-            ctx.moveTo(0, finishLineY);
-            ctx.lineTo(W, finishLineY);
-            ctx.stroke();
-            ctx.setLineDash([]);
+        // ══════════════════════════════════════════════════════════════
+        //  PHYSICS — Marble Race
+        //  8 marbles start in separate gates at top.
+        //  Zigzag ramps alternate left/right directing marbles down.
+        //  Marbles bounce off ramps and walls. First to bottom wins.
+        // ══════════════════════════════════════════════════════════════
 
-            // Draw Marbles
-            marbles.forEach((m, i) => {
-                drawFlatCircle(m.body.position.x, m.body.position.y, Number(m.body.circleRadius), m.col);
-            });
+        const N_MARBLES = 8;
+        const MARBLE_R = 22;
+        const GRAVITY = 0.6;
+        const FRICTION = 0.96;
 
-            ctx.restore();
+        // Play area
+        const TRACK_X = PX + 20;
+        const TRACK_Y = PY + 315;
+        const TRACK_W = PW - 40;
+        const TRACK_H = PH - 340;
+        const FINISH_Y = TRACK_Y + TRACK_H - MARBLE_R - 10;
 
-            if (window.hudDraw) window.hudDraw(ctx, W, H);
+        // Build zigzag ramps
+        // 10 ramps alternating direction
+        const N_RAMPS = 10;
+        const RAMP_ROW_H = TRACK_H / (N_RAMPS + 1);
+        const RAMP_W = TRACK_W * 0.68;
+        const RAMP_H = 14;
 
-            // Draw Leaderboard
-            ctx.font = "900 40px 'Courier New', Courier, monospace";
-            ctx.textAlign = "right";
-            ctx.fillStyle = STYLE.strokeColor;
-            finishedMarbles.forEach((m, i) => {
-                ctx.fillText(`${i + 1}. Marble ${m.id}`, W - 40, 220 + i * 50);
-            });
+        const ramps = [];
+        for (let i = 0; i < N_RAMPS; i++) {
+            const fromLeft = i % 2 === 0;
+            const rx = fromLeft ? TRACK_X : TRACK_X + TRACK_W - RAMP_W;
+            const ry = TRACK_Y + RAMP_ROW_H * (i + 1);
+            ramps.push({ x: rx, y: ry, w: RAMP_W, h: RAMP_H, fromLeft });
+        }
 
-            Engine.update(engine, 1000 / 60);
+        // Finish line
+        const finishY = FINISH_Y;
+        const finishOrder = [];
+        let raceOver = false;
+        let raceResetTimer = null;
 
-            // Check finishes
-            marbles.forEach(m => {
-                if (!m.finished && m.body.position.y > finishLineY) {
+        function makeMarble(idx) {
+            const spacing = TRACK_W / (N_MARBLES);
+            return {
+                x: TRACK_X + spacing * (idx + 0.5),
+                y: TRACK_Y + 10 + MARBLE_R,
+                vx: (Math.random() - 0.5) * 1.5,
+                vy: 0.5,
+                r: MARBLE_R,
+                color: MARBLE_COLS[idx % MARBLE_COLS.length],
+                idx,
+                finished: false,
+                rank: 0,
+                flash: 0,
+                noteFreq: 220 + idx * 55,
+            };
+        }
+
+        let marbles = Array.from({ length: N_MARBLES }, (_, i) => makeMarble(i));
+
+        function resolveRampCollision(m, ramp) {
+            // AABB bottom face of ramp
+            if (m.x + m.r > ramp.x && m.x - m.r < ramp.x + ramp.w) {
+                if (m.y + m.r > ramp.y && m.y + m.r < ramp.y + ramp.h + m.r) {
+                    m.y = ramp.y - m.r;
+                    if (m.vy > 0) m.vy = -m.vy * 0.45;
+                    // Slight horizontal push toward open side
+                    m.vx += ramp.fromLeft ? 1.5 : -1.5;
+                    m.flash = 6;
+                    playNote(m.noteFreq + Math.random() * 80);
+                }
+            }
+        }
+
+        function updateMarbles() {
+            for (const m of marbles) {
+                if (m.finished) continue;
+                m.vy += GRAVITY;
+                m.x += m.vx;
+                m.y += m.vy;
+                m.vx *= FRICTION;
+                m.vy *= 0.999;
+
+                // Side walls
+                if (m.x - m.r < TRACK_X) { m.x = TRACK_X + m.r; m.vx = Math.abs(m.vx) * 0.7; }
+                if (m.x + m.r > TRACK_X + TRACK_W) { m.x = TRACK_X + TRACK_W - m.r; m.vx = -Math.abs(m.vx) * 0.7; }
+                // Top
+                if (m.y - m.r < TRACK_Y) { m.y = TRACK_Y + m.r; m.vy = Math.abs(m.vy) * 0.5; }
+
+                // Ramp collisions
+                for (const ramp of ramps) resolveRampCollision(m, ramp);
+
+                // Finish
+                if (m.y + m.r >= finishY && !m.finished) {
+                    m.y = finishY - m.r;
+                    m.vy = -m.vy * 0.2;
+                    m.vx *= 0.3;
                     m.finished = true;
-                    finishedMarbles.push(m);
-                    if (finishedMarbles.length === 1 && window.playSound) window.playSound('win'); // First place!
-                    if (finishedMarbles.length === 8) setTimeout(resetRace, 4000);
+                    m.rank = finishOrder.length + 1;
+                    finishOrder.push(m.idx);
+                    if (m.rank === 1) playFanfare();
+                    else playNote(600 - m.rank * 40);
                 }
-            });
-        }
-
-        function resetRace() {
-            finishedMarbles = [];
-            marbles.forEach((m, i) => {
-                m.finished = false;
-                Body.setPosition(m.body, { x: 150 + i * 110, y: 50 });
-                Body.setVelocity(m.body, { x: 0, y: 0 });
-                Body.setAngularVelocity(m.body, 0);
-            });
-        }
-
-        function loop() {
-            renderScene();
-            requestAnimationFrame(loop);
-        }
-
-        // == INIT & START ==
-        function init() {
-            engine.gravity.y = 1;
-
-            // boundaries
-            const leftWall = Bodies.rectangle(0, H / 2, 40, H * 2, { isStatic: true });
-            const rightWall = Bodies.rectangle(W, H / 2, 40, H * 2, { isStatic: true });
-            Composite.add(engine.world, [leftWall, rightWall]);
-            track.push(leftWall, rightWall);
-
-            // Zig Zag Track Ramps
-            let ramps = [
-                Bodies.rectangle(W / 2 - 100, 250, W - 200, 20, { isStatic: true, angle: 0.1 }),
-                Bodies.rectangle(W / 2 + 100, 500, W - 200, 20, { isStatic: true, angle: -0.15 }),
-                Bodies.rectangle(W / 2 - 50, 750, W - 150, 20, { isStatic: true, angle: 0.2 }),
-                Bodies.rectangle(W / 2 + 150, 1000, W - 250, 20, { isStatic: true, angle: -0.1 }),
-                Bodies.rectangle(W / 2 - 150, 1250, W - 100, 20, { isStatic: true, angle: 0.18 }),
-                Bodies.rectangle(W / 2, 1500, W - 50, 20, { isStatic: true, angle: -0.05 })
-            ];
-            track.push(...ramps);
-            Composite.add(engine.world, ramps);
-
-            // Random Obstacles on Ramps
-            // (Removed as per user request because they were blocking the balls)
-
-            // Marbles
-            for (let i = 0; i < 8; i++) {
-                let m = Bodies.circle(150 + i * 110, 50 + Math.random() * 20, 25, {
-                    restitution: 0.4,
-                    friction: 0.005,
-                    density: 0.05
-                });
-                marbles.push({ body: m, col: colors[i], id: i + 1, finished: false });
-                Composite.add(engine.world, m);
+                if (m.flash > 0) m.flash--;
             }
+            // Reset if all finished
+            if (!raceOver && marbles.every(m => m.finished)) {
+                raceOver = true;
+                setTimeout(() => {
+                    marbles = Array.from({ length: N_MARBLES }, (_, i) => makeMarble(i));
+                    finishOrder.length = 0;
+                    raceOver = false;
+                }, 3000);
+            }
+        }
 
-            // Sounds
-            let lastPlay = 0;
-            Matter.Events.on(engine, 'collisionStart', function (event) {
-                let now = Date.now();
-                if (now - lastPlay < 40) return;
+        function drawRamps() {
+            ctx.save();
+            ctx.beginPath(); ctx.rect(TRACK_X, TRACK_Y, TRACK_W, TRACK_H); ctx.clip();
+            for (const ramp of ramps) {
+                ctx.fillStyle = darkNav;
+                ctx.fillRect(ramp.x + 5, ramp.y + 5, ramp.w, ramp.h);
+                ctx.fillStyle = color2;
+                ctx.fillRect(ramp.x, ramp.y, ramp.w, ramp.h);
+                ctx.strokeStyle = darkNav; ctx.lineWidth = 3;
+                ctx.strokeRect(ramp.x, ramp.y, ramp.w, ramp.h);
+                // Arrow indicator
+                const arrowX = ramp.fromLeft ? ramp.x + ramp.w - 30 : ramp.x + 20;
+                ctx.fillStyle = color3 + 'CC';
+                ctx.font = `900 18px 'Courier New',monospace`;
+                ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(ramp.fromLeft ? '▶' : '◀', arrowX, ramp.y + ramp.h / 2);
+            }
+            // Finish line
+            ctx.strokeStyle = color3; ctx.lineWidth = 4;
+            ctx.setLineDash([16, 8]);
+            ctx.beginPath(); ctx.moveTo(TRACK_X, finishY + MARBLE_R + 5); ctx.lineTo(TRACK_X + TRACK_W, finishY + MARBLE_R + 5); ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.font = `900 24px 'Courier New',monospace`;
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillStyle = darkNav; ctx.fillText('FINISH', W / 2 + 3, finishY + MARBLE_R + 20);
+            ctx.fillStyle = color3; ctx.fillText('FINISH', W / 2, finishY + MARBLE_R + 18);
+            ctx.restore();
+        }
 
-                let hitObstacle = false;
-                let pairs = event.pairs;
-                for (let i = 0; i < pairs.length; i++) {
-                    let pair = pairs[i];
-                    if (obstacles.includes(pair.bodyA) || obstacles.includes(pair.bodyB)) {
-                        hitObstacle = true; break;
-                    }
+        function drawMarbles() {
+            ctx.save();
+            ctx.beginPath(); ctx.rect(TRACK_X, TRACK_Y, TRACK_W, TRACK_H + MARBLE_R + 20); ctx.clip();
+            for (const m of marbles) {
+                const col = m.flash > 0 ? '#FFFFFF' : m.color;
+                ctx.fillStyle = darkNav;
+                ctx.beginPath(); ctx.arc(m.x + 5, m.y + 5, m.r, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = col;
+                ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fill();
+                ctx.strokeStyle = darkNav; ctx.lineWidth = 4;
+                ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.stroke();
+                // Shine
+                ctx.fillStyle = 'rgba(255,255,255,0.38)';
+                ctx.beginPath(); ctx.arc(m.x - m.r * 0.35, m.y - m.r * 0.35, m.r * 0.24, 0, Math.PI * 2); ctx.fill();
+                // Rank badge if finished
+                if (m.finished) {
+                    ctx.font = `900 18px 'Courier New',monospace`;
+                    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                    ctx.fillStyle = darkNav; ctx.fillText('#' + m.rank, m.x + 2, m.y + 2);
+                    ctx.fillStyle = '#fff'; ctx.fillText('#' + m.rank, m.x, m.y);
                 }
+            }
+            ctx.restore();
+        }
 
-                if (hitObstacle) {
-                    lastPlay = now;
-                    if (window.playSound) window.playSound('hit');
-                }
-            });
+        let simStart = null;
+        function loop(ts) {
+            if (!simStart) simStart = ts;
+            const elapsed = ts - simStart;
+            updateMarbles();
 
+            const leader = marbles.reduce((best, m) => (m.finished ? m : (m.y > best.y ? m : best)), marbles[0]);
+            hudSubtitle = finishOrder.length > 0
+                ? `WINNER: #${finishOrder[0] + 1} · DONE: ${finishOrder.length}`
+                : `RACING: ${marbles.filter(m => !m.finished).length}`;
+
+            drawBg();
+            drawRamps();
+            drawMarbles();
+            drawHUD();
+
+            const fadeStart = (window.SIM_DURATION_SEC - 2) * 1000;
+            if (elapsed >= fadeStart) {
+                const fa = Math.min((elapsed - fadeStart) / 2000, 1);
+                ctx.fillStyle = `rgba(0,0,0,${fa})`; ctx.fillRect(0, 0, W, H);
+                if (fa >= 1 && isRecording) stopRecording();
+            }
             requestAnimationFrame(loop);
         }
-        init();
-        if (window.HUD) window.HUD.init('06', 'Marble Race');
-        if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+        requestAnimationFrame(loop);
     </script>
 </body>
 

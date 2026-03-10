@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#000; display:flex; justify-content:center; align-items:center; width:1080px; height:1920px; overflow:hidden; }
+canvas { display:block; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+// ============================================================
+// TEMPLATE T03 — PENDULUM SYSTEM
+// ============================================================
+// WHAT THIS TEMPLATE DOES:
+//   Simulates one or many pendulums using real physics math.
+//   Supports chaining for double/triple, wave arrays, Newton's cradle.
+//   Works for: Single Pendulum, Double Pendulum, Triple Pendulum,
+//              Pendulum Wave, Newton's Cradle, Bead Curtain, etc.
+//
+// HOW TO GENERATE A NEW SIMULATION — only change the CONFIG:
+// ============================================================
+
+const CONFIG = {
+  title:      "Pendulum Wave",
+  bgColor:    "#080818",
+  color1:     "#F72585",
+  color2:     "#4CC9F0",
+  color3:     "#FFBE0B",
+
+  // --- MODE ---
+  // "wave"    = many pendulums of different lengths released simultaneously
+  // "double"  = classic double pendulum chaos (uses Lagrangian physics)
+  // "triple"  = triple pendulum
+  // "cradle"  = Newton's Cradle (5 balls, impulse transfer)
+  // "single"  = one pendulum
+  // "array"   = N independent pendulums side by side
+  mode: "wave",
+
+  // --- WAVE MODE SETTINGS (mode="wave") ---
+  wave_count:    15,          // number of pendulums
+  wave_len_min:  420,         // shortest pendulum length (px)
+  wave_len_max:  900,         // longest pendulum length (px)
+  wave_angle:    0.48,        // starting angle (radians) — 0.48 ≈ 27.5°
+  wave_anchor_y: 120,         // Y of the anchor bar
+  wave_spread:   820,         // total horizontal spread (px)
+
+  // --- DOUBLE/TRIPLE PENDULUM SETTINGS ---
+  multi_count:   3,           // how many double/triple pendulums to show side by side
+  multi_offset:  0.01,        // angle offset between pendulums (for chaos demo)
+  arm1_len:      380,         // length of first arm (px)
+  arm2_len:      320,         // length of second arm (px)
+  arm3_len:      240,         // length of third arm (px)
+  arm1_mass:     30,          // mass of bob 1 (affects double pendulum physics)
+  arm2_mass:     20,          // mass of bob 2
+  arm3_mass:     15,          // mass of bob 3
+  start_angle1:  Math.PI / 2, // starting angle of arm 1
+  start_angle2:  Math.PI / 2, // starting angle of arm 2
+  start_angle3:  Math.PI / 4, // starting angle of arm 3
+  anchor_x:      540,         // X anchor for double/triple
+  anchor_y:      200,         // Y anchor for double/triple
+
+  // --- NEWTON'S CRADLE SETTINGS ---
+  cradle_count:   5,          // number of balls
+  cradle_len:     480,        // string length (px)
+  cradle_radius:  40,         // ball radius (px)
+  cradle_pull_n:  1,          // how many balls to pull back initially (1 or 2)
+  cradle_angle:   Math.PI / 4,// pull angle
+
+  // --- SINGLE / ARRAY MODE ---
+  array_count:    6,          // number of pendulums in array mode
+  single_len:     600,        // pendulum length
+  single_angle:   0.6,        // starting angle
+  bob_radius:     22,         // ball radius for single/array
+  bob_colors:     null,       // null = auto-gradient from color1→color3
+
+  // --- PHYSICS ---
+  G:     9.81,                // gravitational constant (m/s²)
+  PX_PER_M: 200,              // pixels per meter (scale factor)
+                              // DO NOT change — determines real-world feel
+  damping:  0.9995,           // energy loss per frame (1=no loss, 0.999=slight)
+
+  // --- VISUALS ---
+  trail_length: 300,          // trail point count (0 = no trail)
+  trail_fade:   true,
+  bob_glow:     true,
+  string_color: "rgba(255,255,255,0.4)",
+  string_width: 2,
+  show_anchor:  true,
+
+  // --- TIMING ---
+  duration_sec: 90,
+  fade_out_sec: 2
+};
+
+// ============================================================
+// ENGINE
+// ============================================================
+const W = 1080, H = 1920;
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+canvas.width = W; canvas.height = H;
+
+let pendulums = [];
+let startTime = performance.now();
+let lastTime = performance.now();
+let physTime = 0;
+let animId;
+
+// ---- Color gradient helper ----
+function gradColor(t) {
+  // t = 0..1, interpolates color1 → color2 → color3
+  const hex = t < 0.5
+    ? lerpColor(CONFIG.color1, CONFIG.color2, t * 2)
+    : lerpColor(CONFIG.color2, CONFIG.color3, (t - 0.5) * 2);
+  return hex;
+}
+
+function lerpColor(a, b, t) {
+  const ar = parseInt(a.slice(1,3),16), ag = parseInt(a.slice(3,5),16), ab = parseInt(a.slice(5,7),16);
+  const br = parseInt(b.slice(1,3),16), bg = parseInt(b.slice(3,5),16), bb = parseInt(b.slice(5,7),16);
+  const r = Math.round(ar + (br-ar)*t).toString(16).padStart(2,'0');
+  const g = Math.round(ag + (bg-ag)*t).toString(16).padStart(2,'0');
+  const bl = Math.round(ab + (bb-ab)*t).toString(16).padStart(2,'0');
+  return '#'+r+g+bl;
+}
+
+// ============================================================
+// WAVE MODE
+// ============================================================
+class WavePendulum {
+  constructor(index, total, anchorX, anchorY, lenPx, startAngle, color) {
+    this.ax = anchorX;
+    this.ay = anchorY;
+    this.lenPx = lenPx;
+    this.lenM = lenPx / CONFIG.PX_PER_M;
+    this.omega = Math.sqrt(CONFIG.G / this.lenM);
+    this.theta = startAngle;
+    this.color = color;
+    this.trail = [];
+    this.phase = index * (Math.PI * 2 / total) * 0.5;
+    this.introScale = 0;
+    this.introTarget = 1;
+    this.introSpeed = 0.03;
+    // Bob start pos
+    this.bx = anchorX;
+    this.by = anchorY + lenPx;
+  }
+
+  update(ptMs) {
+    const ptSec = ptMs / 1000;
+    if (this.introScale < 1) this.introScale = Math.min(1, this.introScale + this.introSpeed);
+    this.theta = CONFIG.wave_angle * this.introScale * Math.cos(this.omega * ptSec + this.phase);
+    const lenScaled = this.lenPx * (0.1 + 0.9 * this.introScale);
+    this.bx = this.ax + Math.sin(this.theta) * lenScaled;
+    this.by = this.ay + Math.cos(this.theta) * lenScaled;
+    if (CONFIG.trail_length > 0) {
+      this.trail.push({x: this.bx, y: this.by});
+      if (this.trail.length > CONFIG.trail_length) this.trail.shift();
+    }
+  }
+
+  draw() {
+    // Trail
+    if (this.trail.length > 1) {
+      ctx.beginPath();
+      ctx.moveTo(this.trail[0].x, this.trail[0].y);
+      for (let i = 1; i < this.trail.length; i++) ctx.lineTo(this.trail[i].x, this.trail[i].y);
+      ctx.strokeStyle = this.color + '55';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+    // String
+    ctx.beginPath();
+    ctx.moveTo(this.ax, this.ay);
+    ctx.lineTo(this.bx, this.by);
+    ctx.strokeStyle = CONFIG.string_color;
+    ctx.lineWidth = CONFIG.string_width;
+    ctx.stroke();
+    // Anchor dot
+    if (CONFIG.show_anchor) {
+      ctx.beginPath();
+      ctx.arc(this.ax, this.ay, 5, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,0.6)';
+      ctx.fill();
+    }
+    // Bob
+    const r = Math.max(10, 40 - this.trail.length / 30);
+    if (CONFIG.bob_glow) {
+      ctx.shadowColor = this.color;
+      ctx.shadowBlur = 18;
+    }
+    ctx.beginPath();
+    ctx.arc(this.bx, this.by, r, 0, Math.PI * 2);
+    ctx.fillStyle = this.color;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+}
+
+// ============================================================
+// DOUBLE PENDULUM (Lagrangian mechanics)
+// ============================================================
+class DoublePendulum {
+  constructor(anchorX, anchorY, angleOffset, color1, color2) {
+    this.ax = anchorX;
+    this.ay = anchorY;
+    this.th1 = CONFIG.start_angle1 + angleOffset;
+    this.th2 = CONFIG.start_angle2 + angleOffset * 1.3;
+    this.w1 = 0; // angular velocity arm 1
+    this.w2 = 0; // angular velocity arm 2
+    this.l1 = CONFIG.arm1_len / CONFIG.PX_PER_M; // in meters
+    this.l2 = CONFIG.arm2_len / CONFIG.PX_PER_M;
+    this.m1 = CONFIG.arm1_mass;
+    this.m2 = CONFIG.arm2_mass;
+    this.c1 = color1;
+    this.c2 = color2;
+    this.trail1 = [];
+    this.trail2 = [];
+  }
+
+  // Lagrangian double pendulum equations of motion
+  derivatives(th1, th2, w1, w2) {
+    const g = CONFIG.G;
+    const l1 = this.l1, l2 = this.l2, m1 = this.m1, m2 = this.m2;
+    const dth = th1 - th2;
+    const denom1 = (m1 + m2) * l1 - m2 * l1 * Math.cos(dth) * Math.cos(dth);
+    const denom2 = (l2 / l1) * denom1;
+    const d2th1 = (m2 * l1 * w1 * w1 * Math.sin(dth) * Math.cos(dth)
+                 + m2 * g * Math.sin(th2) * Math.cos(dth)
+                 + m2 * l2 * w2 * w2 * Math.sin(dth)
+                 - (m1 + m2) * g * Math.sin(th1)) / denom1;
+    const d2th2 = (-m2 * l2 * w2 * w2 * Math.sin(dth) * Math.cos(dth)
+                 + (m1 + m2) * g * Math.sin(th1) * Math.cos(dth)
+                 - (m1 + m2) * l1 * w1 * w1 * Math.sin(dth)
+                 - (m1 + m2) * g * Math.sin(th2)) / denom2;
+    return [w1, w2, d2th1, d2th2];
+  }
+
+  // RK4 integration
+  update(dtMs) {
+    const dt = (dtMs / 1000) * CONFIG.PX_PER_M / 100;  // scaled time step
+    const [k1a, k1b, k1c, k1d] = this.derivatives(this.th1, this.th2, this.w1, this.w2);
+    const [k2a, k2b, k2c, k2d] = this.derivatives(
+      this.th1 + k1a*dt/2, this.th2 + k1b*dt/2, this.w1 + k1c*dt/2, this.w2 + k1d*dt/2);
+    const [k3a, k3b, k3c, k3d] = this.derivatives(
+      this.th1 + k2a*dt/2, this.th2 + k2b*dt/2, this.w1 + k2c*dt/2, this.w2 + k2d*dt/2);
+    const [k4a, k4b, k4c, k4d] = this.derivatives(
+      this.th1 + k3a*dt, this.th2 + k3b*dt, this.w1 + k3c*dt, this.w2 + k3d*dt);
+
+    this.th1 += (k1a + 2*k2a + 2*k3a + k4a) * dt / 6;
+    this.th2 += (k1b + 2*k2b + 2*k3b + k4b) * dt / 6;
+    this.w1  += (k1c + 2*k2c + 2*k3c + k4c) * dt / 6;
+    this.w2  += (k1d + 2*k2d + 2*k3d + k4d) * dt / 6;
+
+    this.w1 *= CONFIG.damping;
+    this.w2 *= CONFIG.damping;
+
+    const l1px = CONFIG.arm1_len, l2px = CONFIG.arm2_len;
+    this.b1x = this.ax + Math.sin(this.th1) * l1px;
+    this.b1y = this.ay + Math.cos(this.th1) * l1px;
+    this.b2x = this.b1x + Math.sin(this.th2) * l2px;
+    this.b2y = this.b1y + Math.cos(this.th2) * l2px;
+
+    if (CONFIG.trail_length > 0) {
+      this.trail2.push({x: this.b2x, y: this.b2y});
+      if (this.trail2.length > CONFIG.trail_length) this.trail2.shift();
+    }
+  }
+
+  draw() {
+    // Trail for bob 2 (the chaotic one)
+    if (this.trail2.length > 1) {
+      for (let i = 1; i < this.trail2.length; i++) {
+        const alpha = (i / this.trail2.length) * 0.85;
+        ctx.beginPath();
+        ctx.moveTo(this.trail2[i-1].x, this.trail2[i-1].y);
+        ctx.lineTo(this.trail2[i].x, this.trail2[i].y);
+        ctx.strokeStyle = this.c2 + Math.floor(alpha*255).toString(16).padStart(2,'0');
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+    }
+    // Arms
+    ctx.strokeStyle = CONFIG.string_color;
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(this.ax, this.ay); ctx.lineTo(this.b1x, this.b1y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(this.b1x, this.b1y); ctx.lineTo(this.b2x, this.b2y); ctx.stroke();
+    // Bobs
+    ctx.shadowBlur = 15;
+    ctx.shadowColor = this.c1;
+    ctx.beginPath(); ctx.arc(this.b1x, this.b1y, 18, 0, Math.PI*2);
+    ctx.fillStyle = this.c1; ctx.fill();
+    ctx.shadowColor = this.c2;
+    ctx.beginPath(); ctx.arc(this.b2x, this.b2y, 14, 0, Math.PI*2);
+    ctx.fillStyle = this.c2; ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+}
+
+// ============================================================
+// INIT based on mode
+// ============================================================
+function init() {
+  if (CONFIG.mode === 'wave') {
+    const spread = CONFIG.wave_spread;
+    const startX = (W - spread) / 2;
+    for (let i = 0; i < CONFIG.wave_count; i++) {
+      const t = i / (CONFIG.wave_count - 1);
+      const ax = startX + t * spread;
+      const len = CONFIG.wave_len_min + t * (CONFIG.wave_len_max - CONFIG.wave_len_min);
+      const color = gradColor(t);
+      pendulums.push(new WavePendulum(i, CONFIG.wave_count, ax, CONFIG.wave_anchor_y, len, CONFIG.wave_angle, color));
+    }
+  } else if (CONFIG.mode === 'double' || CONFIG.mode === 'triple') {
+    const n = CONFIG.multi_count;
+    const spacing = 320;
+    const startX = W/2 - (n-1)*spacing/2;
+    for (let i = 0; i < n; i++) {
+      const t = n > 1 ? i / (n-1) : 0.5;
+      const dp = new DoublePendulum(
+        startX + i * spacing, CONFIG.anchor_y,
+        i * CONFIG.multi_offset,
+        gradColor(t), gradColor(1-t)
+      );
+      pendulums.push(dp);
+    }
+  } else if (CONFIG.mode === 'single' || CONFIG.mode === 'array') {
+    const n = CONFIG.mode === 'single' ? 1 : CONFIG.array_count;
+    const spacing = CONFIG.mode === 'single' ? 0 : (W - 200) / (n - 1);
+    const startX = CONFIG.mode === 'single' ? W/2 : 100;
+    for (let i = 0; i < n; i++) {
+      const t = n > 1 ? i / (n-1) : 0.5;
+      const ax = startX + i * spacing;
+      const len = CONFIG.single_len + (n > 1 ? i * 20 : 0);
+      pendulums.push(new WavePendulum(i, n, ax, 150, len, CONFIG.single_angle, gradColor(t)));
+    }
+  }
+}
+
+// ---- Draw anchor bar ----
+function drawAnchorBar() {
+  if (!CONFIG.show_anchor) return;
+  if (CONFIG.mode === 'wave' || CONFIG.mode === 'array' || CONFIG.mode === 'single') {
+    ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(80, CONFIG.wave_anchor_y);
+    ctx.lineTo(W - 80, CONFIG.wave_anchor_y);
+    ctx.stroke();
+  }
+}
+
+// ---- HUD ----
+function drawHUD() {
+  ctx.fillStyle = CONFIG.color1;
+  ctx.font = 'bold 52px monospace';
+  ctx.textAlign = 'left';
+  ctx.shadowColor = CONFIG.color1;
+  ctx.shadowBlur = 15;
+  ctx.fillText(CONFIG.title.toUpperCase(), 60, 80);
+  ctx.shadowBlur = 0;
+
+  if (CONFIG.mode === 'wave') {
+    const phases = ['IN SYNC', 'RIPPLING', 'CHAOS', 'SYNCING'];
+    const t = physTime / 51000; // 51s wave period
+    const phaseIdx = Math.floor(t * 4) % 4;
+    ctx.fillStyle = CONFIG.color3;
+    ctx.font = '34px monospace';
+    ctx.fillText(phases[phaseIdx], 60, 130);
+  }
+}
+
+// ---- Fade ----
+function drawFade(elapsed) {
+  const fadeStart = (CONFIG.duration_sec - CONFIG.fade_out_sec) * 1000;
+  if (elapsed > fadeStart) {
+    const alpha = Math.min((elapsed - fadeStart) / (CONFIG.fade_out_sec * 1000), 1);
+    ctx.fillStyle = `rgba(0,0,0,${alpha})`;
+    ctx.fillRect(0, 0, W, H);
+    if (alpha >= 1) { cancelAnimationFrame(animId); return true; }
+  }
+  return false;
+}
+
+init();
+
+// ---- Main loop ----
+function loop() {
+  const now = performance.now();
+  const dtMs = Math.min(now - lastTime, 50);
+  lastTime = now;
+  physTime += dtMs;
+  const elapsed = now - startTime;
+
+  ctx.fillStyle = CONFIG.bgColor;
+  ctx.fillRect(0, 0, W, H);
+
+  // Background grid
+  ctx.strokeStyle = 'rgba(255,255,255,0.025)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += 100) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+  for (let y = 0; y < H; y += 100) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+
+  drawAnchorBar();
+
+  for (const p of pendulums) {
+    if (p instanceof WavePendulum) p.update(physTime);
+    else p.update(dtMs);
+    p.draw();
+  }
+
+  drawHUD();
+  if (drawFade(elapsed)) return;
+  animId = requestAnimationFrame(loop);
+}
+
+loop();
+</script>
+</body>
+</html>

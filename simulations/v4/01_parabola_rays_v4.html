@@ -1,335 +1,431 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Parabola Rays</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background: #000000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100vw;
-            height: 100vh;
-            overflow: hidden;
-            font-family: 'Courier New', Courier, monospace;
-        }
-
-        canvas {
-            display: block;
-            max-width: 100vw;
-            max-height: 100vh;
-            object-fit: contain;
-            transition: transform 0.4s ease;
-        }
-
-        body.rotated canvas {
-            transform: rotate(90deg);
-        }
-    </style>
+<meta charset="UTF-8">
+<title>V4 — Parabola Rays · Ray Geometry Dark</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#000;display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:'Courier New',monospace;gap:24px}
+  #wrapper{position:relative;flex-shrink:0}
+  canvas{display:block;width:405px;height:720px}
+  #studio{position:absolute;bottom:14px;right:14px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:10}
+  #rec-panel{background:rgba(0,0,0,0.9);border:1px solid #FF8C00;padding:10px 14px;font-size:12px;color:#FF8C00;line-height:1.9;display:none;min-width:160px}
+  #rec-panel .dot{color:#FF8C00;animation:blink 1s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+  .btn{background:#000;color:#FF8C00;border:1px solid #FF8C00;font-family:'Courier New',monospace;font-weight:400;font-size:12px;padding:8px 16px;cursor:pointer;letter-spacing:1px}
+  .btn:hover{background:#FF8C0022}
+  .btn.recording{color:#FF4080;border-color:#FF4080}
+</style>
 </head>
-
 <body>
-    <canvas id="c"></canvas>
+<div id="wrapper">
+  <canvas id="c"></canvas>
+  <div id="studio">
+    <div id="rec-panel">
+      <span class="dot">●</span> REC<br>
+      <span id="rec-time">00:00</span> · VP9
+    </div>
+    <button class="btn" id="btn-record" onclick="toggleRecording()">⏺ REC</button>
+  </div>
+</div>
+<script>
+// ══════════════════════════════════════════════════════════════
+//  V4 · 01 — PARABOLA RAYS
+//  Shell  : SHELL_V4_ray_dark       (black bg · glow trails · cycle state machine)
+//  Physics: T08_ray_reflection      (ball bounces inside parabola shape)
+//  Manifest:
+//    bgColor #000000 · color1 #FF8C00 · color2 #FFFFFF · color3 #FF4080
+//    shape parabola · max_rays 200 · hud_label RAY · duration 60s · end_behavior loop
+//
+//  Rules (from SHELL_V4 header):
+//    1. hue += 0.8 every frame (not per bounce)
+//    2. After every wall reflection: re-normalise velocity to BALL_SPEED
+//    3. Clip layer canvas to parabola before drawImage
+//    4. Starting angle must reject near-axis dirs |sin|<0.18 || |cos|<0.18
+//    5. Cycle states: 'draw' → 'pause' → 'fade'
+// ══════════════════════════════════════════════════════════════
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="../ambient.js"></script>
-    <script src="../bg.js"></script>
-    <script src="../hud.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+// ── A · CONFIG ──────────────────────────────────────────────────
+window.SIM_DURATION_SEC = 60;
+window.SIM_END_BEHAVIOR = 'loop';
 
-    <script>
-        // == CANVAS & SETUP ==
-        const W = 1080;
-        const H = 1920;
-        const DPR = Math.min(window.devicePixelRatio || 1, 2);
-        const canvas = document.getElementById('c');
-        const ctx = canvas.getContext('2d');
-        canvas.width = W * DPR;
-        canvas.height = H * DPR;
-        canvas.style.width = W + 'px';
-        canvas.style.height = H + 'px';
-        ctx.scale(DPR, DPR);
+const HUD_LABEL  = 'RAY';
+const SIM_LABEL  = 'PARABOLA RAYS';
+const MAX_HITS   = 200;       // from manifest: max_rays 200
+const BALL_SPEED = 7.5;       // px/frame constant
+const BALL_R     = 18;
+const MAX_TRAIL  = 4000;
 
-        // == STYLE SELECTOR ==
-        const VERSION = 'v1'; // Using v1 aesthetics for the "beautiful" look
+// ── B · SHAPE — parabola ─────────────────────────────────────
+const W  = 1080, H = 1920;
+const canvas = document.getElementById('c');
+const ctx    = canvas.getContext('2d');
+canvas.width = W; canvas.height = H;
 
-        const STYLE = {
-            v1: { strokeW: 5, shadowX: 0, shadowY: 0, shadowOpacity: 1.0, shadowColor: '#FFFFFF', strokeColor: '#222222', glowBlur: 15 },
-        }[VERSION];
+// Parabola centered in canvas, shifted down for HUD room
+const CX = W/2;
+const CY = H/2 + 80;
+// Parabola size — half-width at base and depth
+const PARA_HW = 460;   // half-width of opening
+const PARA_HT = 520;   // depth from vertex to opening
+// Vertex is at (CX, CY - PARA_HT)
+const VX = CX;
+const VY = CY;         // vertex bottom
+// Opening at y = VY - PARA_HT
+// x = ±PARA_HW at the opening line
 
-        // == COLOR VARIABLES ==
-        const color1 = "#00F5FF"; // Cyan
-        const color2 = "#FF006E"; // Pink
-        const color3 = "#FFE600"; // Yellow
-        const bgColor = "#000000";
-        const maxRays = 20;
+// Build parabola polygon (approx with segments + flat base closing line)
+// Parabola arch: vertex at TOP (CX, VY-PARA_HT), opens at BOTTOM (y=VY)
+// archY(x) = (VY-PARA_HT) + a_coef*(x-CX)²  — gives arch ceiling height at x
+// Ball INSIDE: archY(ball.x) ≤ ball.y ≤ VY  AND  |ball.x-CX| ≤ PARA_HW
+const PARA_STEPS = 120;
+const a_coef = PARA_HT / (PARA_HW * PARA_HW);   // parabola curvature
 
-        // == MATTER.JS SETUP ==
-        const Engine = Matter.Engine,
-            Render = Matter.Render,
-            Runner = Matter.Runner,
-            Bodies = Matter.Bodies,
-            Composite = Matter.Composite,
-            Body = Matter.Body,
-            Vector = Matter.Vector;
+function archY(px) {
+  return (VY - PARA_HT) + a_coef * (px - CX) * (px - CX);
+}
 
-        const engine = Engine.create();
-        engine.gravity.y = 0; // No gravity, pure reflection
+function buildParabola() {
+  const pts = [];
+  for (let i = 0; i <= PARA_STEPS; i++) {
+    const t = -1 + (i / PARA_STEPS) * 2;   // t: −1 → +1
+    pts.push({ x: CX + t * PARA_HW, y: VY - (1 - t*t) * PARA_HT });
+  }
+  return pts;
+}
+const paraPts = buildParabola();
 
-        // == BACKGROUND FUNCTION ==
-        function drawRetroBg() {
-            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+// ── FIXED: AUDIO — bass drone + ping ─────────────────────────
+let actx, masterGain, audioDestStream;
+function initAudio(){
+  actx=new(window.AudioContext||window.webkitAudioContext)();
+  masterGain=actx.createGain();masterGain.gain.value=0.18;
+  const dest=actx.createMediaStreamDestination();
+  masterGain.connect(actx.destination);masterGain.connect(dest);
+  audioDestStream=dest.stream;
+  // Deep bass drone
+  const drone=actx.createOscillator(),dg=actx.createGain(),df=actx.createBiquadFilter();
+  drone.type='sawtooth';drone.frequency.value=55;df.type='lowpass';df.frequency.value=200;
+  drone.connect(df);df.connect(dg);dg.connect(masterGain);
+  dg.gain.value=0;dg.gain.linearRampToValueAtTime(0.3,actx.currentTime+2);drone.start();
+  // Sub-bass pulse
+  const sub=actx.createOscillator(),sg=actx.createGain();
+  sub.type='sine';sub.frequency.value=27.5;
+  sub.connect(sg);sg.connect(masterGain);
+  sg.gain.value=0;sg.gain.linearRampToValueAtTime(0.25,actx.currentTime+3);sub.start();
+}
+window.startAmbient=initAudio;
+function ping(freq){
+  if(!actx)return;
+  const o=actx.createOscillator(),g=actx.createGain();
+  o.type='sine';o.frequency.value=freq||880;
+  o.connect(g);g.connect(masterGain);
+  g.gain.setValueAtTime(0.06,actx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001,actx.currentTime+0.8);
+  o.start();o.stop(actx.currentTime+0.8);
+}
 
-            // Minimal frame
-            ctx.strokeStyle = STYLE.strokeColor;
-            ctx.lineWidth = STYLE.strokeW;
-            ctx.lineJoin = 'round';
-            ctx.strokeRect(15, 15, W - 30, H - 30);
+// ── FIXED: RECORDING ──────────────────────────────────────────
+let mediaRecorder,recChunks=[],recTimer,isRecording=false;
+function toggleRecording(){isRecording?stopRecording():startRecording();}
+function startRecording(){
+  if(!actx)initAudio();isRecording=true;
+  document.getElementById('btn-record').textContent='⏹ STOP';
+  document.getElementById('btn-record').classList.add('recording');
+  document.getElementById('rec-panel').style.display='block';
+  const vs=canvas.captureStream(60),combined=new MediaStream([...vs.getTracks()]);
+  if(audioDestStream)audioDestStream.getTracks().forEach(t=>combined.addTrack(t));
+  const opts=MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
+    ?{mimeType:'video/webm;codecs=vp9,opus',videoBitsPerSecond:8_000_000}
+    :{mimeType:'video/webm',videoBitsPerSecond:6_000_000};
+  recChunks=[];mediaRecorder=new MediaRecorder(combined,opts);
+  mediaRecorder.ondataavailable=e=>{if(e.data.size>0)recChunks.push(e.data);};
+  mediaRecorder.onstop=()=>{const blob=new Blob(recChunks,{type:'video/webm'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`v4_01_parabola_rays_${Date.now()}.webm`;a.click();};
+  mediaRecorder.start(100);
+  const start=Date.now();
+  recTimer=setInterval(()=>{const s=Math.floor((Date.now()-start)/1000);document.getElementById('rec-time').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;},500);
+}
+function stopRecording(){
+  if(!mediaRecorder)return;mediaRecorder.stop();isRecording=false;clearInterval(recTimer);
+  document.getElementById('btn-record').textContent='⏺ REC';
+  document.getElementById('btn-record').classList.remove('recording');
+  document.getElementById('rec-panel').style.display='none';
+}
+window.forceStopRecording=stopRecording;
 
-            // Inner subtle frame
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
-            ctx.lineWidth = 2;
-            ctx.strokeRect(30, 30, W - 60, H - 60);
-        }
+// ══════════════════════════════════════════════════════════════
+//  T08 PHYSICS — RAY REFLECTION INSIDE PARABOLA
+// ══════════════════════════════════════════════════════════════
 
-        // == HUD TITLE ==
-        window.hudDraw = function (ctx, width, height) {
-            ctx.save();
-            ctx.font = "900 72px 'Courier New', Courier, monospace";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.lineJoin = "round";
-            let text = "PARABOLA RAYS";
-            let textY = 120;
+// Persistent layer for trail
+const layer  = document.createElement('canvas');
+layer.width  = W; layer.height = H;
+const lctx   = layer.getContext('2d');
+lctx.fillStyle='#000';lctx.fillRect(0,0,W,H);
 
-            // V1 Style HUD drawing
-            ctx.fillStyle = STYLE.strokeColor;
-            ctx.fillText(text, width / 2 + 8, textY + 8);
+// Ball state
+const ball = { x:0, y:0, vx:0, vy:0 };
+let hue         = 20;   // start amber
+let totalHits   = 0;
+let lastDrawIdx = 0;
+const trailPts  = [];   // {x,y,hue}
 
-            ctx.lineWidth = 14;
-            ctx.strokeStyle = STYLE.strokeColor;
-            ctx.strokeText(text, width / 2, textY);
+// Cycle state machine
+let cycleState  = 'draw';
+let pauseStart  = 0;
+let fadeAlpha   = 0;
 
-            ctx.fillStyle = color1;
-            ctx.fillText(text, width / 2, textY);
+// ── Init ball inside parabola ─────────────────────────────────
+function initBall(){
+  // Start in the lower-middle of the arch, away from all walls
+  ball.x = CX + (Math.random() - 0.5) * PARA_HW * 0.28;
+  ball.y = (VY - PARA_HT) + PARA_HT * 0.58;  // 58% down inside arch
+  let angle;
+  do { angle = Math.random() * Math.PI * 2; }
+  while (Math.abs(Math.sin(angle)) < 0.18 || Math.abs(Math.cos(angle)) < 0.18);
+  ball.vx = Math.cos(angle) * BALL_SPEED;
+  ball.vy = Math.sin(angle) * BALL_SPEED;
+  hue = 10 + Math.random() * 40;
+  totalHits = 0;
+  lastDrawIdx = 0;
+  trailPts.length = 0;
+}
 
-            ctx.fillStyle = bgColor;
-            ctx.fillText(text, width / 2 - 4, textY - 4);
+// ── ANALYTICAL parabola reflection (replaces broken polygon approach) ────────
+// Arch equation: archY(x) = (VY-PARA_HT) + a_coef*(x-CX)²
+// F(x,y) = y − archY(x)  →  ∇F = (−2·a_coef·(x−CX), 1) = inward normal direction
+// "Inside" the arch: F > 0 (ball.y > archY) AND ball.y < VY
+function reflectBall(){
+  hue = (hue + 0.8) % 360;   // RULE 1: hue advances every frame
+  ball.x += ball.vx;
+  ball.y += ball.vy;
 
-            // Decorative line under title
-            ctx.strokeStyle = color2;
-            ctx.lineWidth = 4;
-            ctx.lineCap = 'round';
-            ctx.beginPath();
-            ctx.moveTo(width / 2 - 250, textY + 60);
-            ctx.lineTo(width / 2 + 250, textY + 60);
-            ctx.stroke();
+  let bounced = false;
 
-            ctx.restore();
-        };
+  // 1 ── ARCH CEILING (analytical) ──────────────────────────────
+  const curveY = archY(ball.x);
+  if (ball.y - BALL_R < curveY) {
+    // Inward normal = ∇F/|∇F|  pointing into arch cavity (downward at center)
+    const gx = -2 * a_coef * (ball.x - CX);
+    const gy = 1;
+    const glen = Math.sqrt(gx * gx + gy * gy);
+    const nx = gx / glen, ny = gy / glen;
+    const dot = ball.vx * nx + ball.vy * ny;
+    if (dot < 0) {   // moving outward (toward arch wall)
+      ball.vx -= 2 * dot * nx;
+      ball.vy -= 2 * dot * ny;
+      normalizeSpeed();   // RULE 2
+      bounced = true;
+    }
+    // Push ball back inside (along normal)
+    const overlap = curveY + BALL_R - ball.y;
+    ball.x += nx * overlap;
+    ball.y += ny * overlap;
+  }
 
-        // == SIMULATION LOGIC ==
-        const segments = 100;
-        const a = 0.0018; // Parabola width factor
-        const focusY = (H - 350) - 1 / (4 * a);
+  // 2 ── OPENING LINE (base at y = VY) ──────────────────────────
+  if (ball.y + BALL_R > VY) {
+    ball.y = VY - BALL_R;
+    if (ball.vy > 0) { ball.vy = -ball.vy; normalizeSpeed(); bounced = true; }
+  }
 
-        let walls = [];
-        let prevX = null, prevY = null;
-        for (let i = 0; i <= segments; i++) {
-            let t = i / segments;
-            let x = W * 0.15 + t * (W * 0.7);
-            let cx = x - W / 2;
-            let y = (H - 350) - a * cx * cx; // Opening downwards
-            if (prevX !== null) {
-                let dx = x - prevX;
-                let dy = y - prevY;
-                let dist = Math.sqrt(dx * dx + dy * dy);
-                let angle = Math.atan2(dy, dx);
-                let midX = (x + prevX) / 2;
-                let midY = (y + prevY) / 2;
-                let wall = Bodies.rectangle(midX, midY, dist + 2, 20, {
-                    isStatic: true,
-                    angle: angle,
-                    restitution: 1, // Perfect bounce
-                    friction: 0,
-                    frictionAir: 0
-                });
-                walls.push(wall);
-            }
-            prevX = x;
-            prevY = y;
-        }
+  // 3 ── SIDE BOUNDS (x outside arch half-width) ────────────────
+  if (ball.x - BALL_R < CX - PARA_HW) {
+    ball.x = CX - PARA_HW + BALL_R;
+    if (ball.vx < 0) { ball.vx = -ball.vx; normalizeSpeed(); bounced = true; }
+  }
+  if (ball.x + BALL_R > CX + PARA_HW) {
+    ball.x = CX + PARA_HW - BALL_R;
+    if (ball.vx > 0) { ball.vx = -ball.vx; normalizeSpeed(); bounced = true; }
+  }
 
-        // Add a straight line closing the bottom
-        let bottomWall = Bodies.rectangle(W / 2, prevY, W * 0.7 + 40, 20, {
-            isStatic: true,
-            restitution: 1,
-            friction: 0,
-            frictionAir: 0
-        });
-        walls.push(bottomWall);
-        Composite.add(engine.world, walls);
+  if (bounced) {
+    totalHits++;
+    ping(160 + (hue % 38) * 13);
+    if (totalHits >= MAX_HITS) {
+      cycleState = 'pause';
+      pauseStart = performance.now();
+    }
+  }
 
-        let rays = [];
-        let trails = [];
+  trailPts.push({x:ball.x, y:ball.y, hue});
+  if(trailPts.length > MAX_TRAIL) trailPts.shift();
+}
 
-        function spawnRay() {
-            if (rays.length >= maxRays) return;
+function normalizeSpeed(){
+  const spd=Math.sqrt(ball.vx*ball.vx+ball.vy*ball.vy)||1;
+  ball.vx=ball.vx/spd*BALL_SPEED;
+  ball.vy=ball.vy/spd*BALL_SPEED;
+}
 
-            let fx = W / 2 + (Math.random() - 0.5) * 50;
-            let fy = focusY + (Math.random() - 0.5) * 50;
+// ── FIXED: TRAIL RENDERING — 3 glow passes ────────────────────
+function drawNewTrailSegs(){
+  for(let i=Math.max(1,lastDrawIdx);i<trailPts.length;i++){
+    const prev=trailPts[i-1], curr=trailPts[i];
+    const col=`hsl(${curr.hue},100%,55%)`;
 
-            let angle = Math.random() * Math.PI * 2;
-            let color = [color1, color2, color3][rays.length % 3];
+    lctx.save();lctx.shadowBlur=22;lctx.shadowColor=col;
+    lctx.strokeStyle=col;lctx.lineWidth=9;lctx.lineCap='round';lctx.globalAlpha=0.35;
+    lctx.beginPath();lctx.moveTo(prev.x,prev.y);lctx.lineTo(curr.x,curr.y);lctx.stroke();lctx.restore();
 
-            let ray = Bodies.circle(fx, fy, 6, {
-                restitution: 1,
-                friction: 0,
-                frictionAir: 0,
-                mass: 0.001,
-                plugin: { color: color }
-            });
-            let speed = 14;
-            Body.setVelocity(ray, { x: Math.cos(angle) * speed, y: Math.sin(angle) * speed });
-            rays.push(ray);
-            trails.push([]);
-            Composite.add(engine.world, ray);
-        }
+    lctx.save();lctx.shadowBlur=10;lctx.shadowColor=col;
+    lctx.strokeStyle=col;lctx.lineWidth=4.5;lctx.lineCap='round';lctx.globalAlpha=0.75;
+    lctx.beginPath();lctx.moveTo(prev.x,prev.y);lctx.lineTo(curr.x,curr.y);lctx.stroke();lctx.restore();
 
-        for (let i = 0; i < 2; i++) spawnRay();
-        setInterval(spawnRay, 1800);
+    lctx.save();lctx.shadowBlur=0;
+    lctx.strokeStyle=col;lctx.lineWidth=1.8;lctx.lineCap='round';lctx.globalAlpha=1.0;
+    lctx.beginPath();lctx.moveTo(prev.x,prev.y);lctx.lineTo(curr.x,curr.y);lctx.stroke();lctx.restore();
+  }
+  lastDrawIdx=trailPts.length;
+}
 
-        function renderScene() {
-            drawRetroBg();
-            ctx.save();
+// ── Draw ball (3-layer glow) ──────────────────────────────────
+function drawBall(){
+  if(cycleState!=='draw')return;
+  const bColor=`hsl(${hue},100%,60%)`;
+  // Radial aura
+  const grad=ctx.createRadialGradient(ball.x,ball.y,0,ball.x,ball.y,BALL_R*4);
+  grad.addColorStop(0,`hsla(${hue},100%,70%,0.55)`);
+  grad.addColorStop(0.4,`hsla(${hue},100%,55%,0.2)`);
+  grad.addColorStop(1,`hsla(${hue},100%,40%,0)`);
+  ctx.save();ctx.fillStyle=grad;
+  ctx.beginPath();ctx.arc(ball.x,ball.y,BALL_R*4,0,Math.PI*2);ctx.fill();ctx.restore();
+  // Glow body
+  ctx.save();ctx.shadowBlur=32;ctx.shadowColor=bColor;ctx.fillStyle=bColor;
+  ctx.beginPath();ctx.arc(ball.x,ball.y,BALL_R,0,Math.PI*2);ctx.fill();ctx.restore();
+  // White core
+  ctx.save();ctx.shadowBlur=14;ctx.shadowColor='#fff';ctx.fillStyle='#fff';
+  ctx.beginPath();ctx.arc(ball.x,ball.y,BALL_R*0.42,0,Math.PI*2);ctx.fill();ctx.restore();
+  // Ghost dots (motion trail)
+  for(let i=1;i<=4;i++){
+    const gx=ball.x-ball.vx*i*1.3,gy=ball.y-ball.vy*i*1.3;
+    const gh=(hue-i*8+360)%360;
+    ctx.save();ctx.globalAlpha=0.28-i*0.055;
+    ctx.shadowBlur=6;ctx.shadowColor=`hsl(${gh},100%,55%)`;ctx.fillStyle=`hsl(${gh},100%,55%)`;
+    ctx.beginPath();ctx.arc(gx,gy,BALL_R*(0.6-i*0.1),0,Math.PI*2);ctx.fill();ctx.restore();
+  }
+}
 
-            // Draw Parabola Boundaries
-            ctx.lineWidth = 6;
-            ctx.strokeStyle = '#333333';
-            ctx.lineJoin = 'round';
-            ctx.lineCap = 'round';
+// ── Draw parabola frame outline ────────────────────────────────
+function drawFrame(){
+  ctx.save();
+  ctx.shadowBlur=16;ctx.shadowColor=`hsl(${hue},50%,35%)`;
+  ctx.strokeStyle='rgba(255,255,255,0.45)';ctx.lineWidth=2.5;
+  ctx.beginPath();
+  ctx.moveTo(paraPts[0].x,paraPts[0].y);
+  for(let i=1;i<paraPts.length;i++)ctx.lineTo(paraPts[i].x,paraPts[i].y);
+  // Close with horizontal line across top
+  ctx.lineTo(paraPts[paraPts.length-1].x,paraPts[paraPts.length-1].y);
+  ctx.stroke();ctx.restore();
+  // Top opening line
+  const openY=VY-PARA_HT;
+  ctx.save();ctx.strokeStyle='rgba(255,255,255,0.12)';ctx.lineWidth=1.5;
+  ctx.setLineDash([14,8]);
+  ctx.beginPath();ctx.moveTo(CX-PARA_HW,openY);ctx.lineTo(CX+PARA_HW,openY);ctx.stroke();
+  ctx.setLineDash([]);ctx.restore();
+  // Focal point marker (parabolic reflector focus = vertex + PARA_HT/4 above vertex)
+  const focusY=VY-PARA_HT/4;
+  ctx.save();ctx.globalAlpha=0.3;ctx.strokeStyle=`hsl(${hue},80%,60%)`;ctx.lineWidth=1;
+  ctx.beginPath();ctx.arc(CX,focusY,8,0,Math.PI*2);ctx.stroke();
+  ctx.moveTo(CX-16,focusY);ctx.lineTo(CX+16,focusY);
+  ctx.moveTo(CX,focusY-16);ctx.lineTo(CX,focusY+16);ctx.stroke();
+  ctx.restore();
+}
 
-            ctx.beginPath();
-            walls.forEach((b, index) => {
-                b.vertices.forEach((v, i) => {
-                    if (index === 0 && i === 0) ctx.moveTo(v.x, v.y);
-                    else ctx.lineTo(v.x, v.y);
-                });
-            });
-            ctx.stroke();
+// ── FIXED: HUD ────────────────────────────────────────────────
+function drawHUD(){
+  const lc=`hsl(${hue},100%,65%)`;
+  ctx.fillStyle=lc;
+  ctx.font=`bold 44px 'Courier New',monospace`;
+  ctx.textAlign='left';ctx.textBaseline='top';
+  ctx.shadowColor=lc;ctx.shadowBlur=12;
+  ctx.fillText(`${HUD_LABEL} : ${String(totalHits).padStart(3,'0')}`,58,58);
+  ctx.shadowBlur=0;
+  // Progress bar
+  const pct=totalHits/MAX_HITS;
+  ctx.fillStyle='rgba(255,255,255,0.08)';ctx.fillRect(58,108,500,6);
+  ctx.fillStyle=`hsl(${hue},100%,55%)`;ctx.fillRect(58,108,500*pct,6);
+  // Bottom label
+  ctx.textAlign='center';ctx.fillStyle='rgba(255,255,255,0.35)';
+  ctx.font=`300 28px 'Courier New',monospace`;ctx.shadowBlur=0;
+  ctx.fillText(SIM_LABEL,W/2,H-105);
+  // V4 badge
+  ctx.textAlign='right';ctx.fillStyle=`hsla(${hue},80%,50%,0.55)`;
+  ctx.font=`28px 'Courier New',monospace`;ctx.fillText('V4',W-58,58);
+  // Resetting notice
+  if(cycleState==='pause'){
+    ctx.textAlign='center';ctx.font=`400 24px 'Courier New',monospace`;
+    ctx.globalAlpha=0.4+0.4*Math.sin(performance.now()*0.005);
+    ctx.fillStyle='#fff';ctx.fillText('RESETTING...',W/2,H-155);
+    ctx.globalAlpha=1;
+  }
+}
 
-            // Inner glow line for the parabola
-            ctx.lineWidth = 2;
-            ctx.strokeStyle = color2;
-            ctx.shadowBlur = 10;
-            ctx.shadowColor = color2;
-            ctx.stroke();
-            ctx.shadowBlur = 0; // Reset
+// ── Reset cycle ───────────────────────────────────────────────
+function resetCycle(){
+  lctx.fillStyle='#000';lctx.fillRect(0,0,W,H);
+  lastDrawIdx=0;fadeAlpha=0;
+  cycleState='draw';
+  initBall();
+}
 
-            // Update & Draw trails
-            ctx.lineWidth = STYLE.strokeW;
-            ctx.lineCap = "round";
-            ctx.lineJoin = "round";
+// ── Clip context to parabola shape ────────────────────────────
+// Clip to arch interior: path traces arch left→right then closes across opening
+function clipToParabola(c){
+  c.beginPath();
+  c.moveTo(paraPts[0].x, paraPts[0].y);          // left opening (CX-PARA_HW, VY)
+  for(let i=1; i<paraPts.length; i++)
+    c.lineTo(paraPts[i].x, paraPts[i].y);         // curve up to vertex, back to right opening
+  c.closePath();   // straight line at y=VY back to left opening = closes the arch shape
+}
 
-            for (let i = 0; i < rays.length; i++) {
-                let r = rays[i];
-                let t = trails[i];
-                t.push({ x: r.position.x, y: r.position.y });
-                if (t.length > 60) t.shift();
+// ── MAIN LOOP ─────────────────────────────────────────────────
+let simStart=null;
+function loop(ts){
+  if(!simStart){simStart=ts;initBall();}
+  const elapsed=ts-simStart;
 
-                if (t.length > 1) {
-                    ctx.beginPath();
-                    ctx.moveTo(t[0].x, t[0].y);
-                    for (let j = 1; j < t.length; j++) ctx.lineTo(t[j].x, t[j].y);
+  if(cycleState==='draw'){
+    reflectBall();
+    drawNewTrailSegs();
+  } else if(cycleState==='pause'){
+    if(ts-pauseStart>3000){cycleState='fade';fadeAlpha=0;}
+  } else if(cycleState==='fade'){
+    fadeAlpha=Math.min(fadeAlpha+0.016,1);
+    if(fadeAlpha>=1)resetCycle();
+  }
 
-                    // V1 Aesthetic: Glow on the trails
-                    ctx.strokeStyle = r.plugin.color;
-                    ctx.shadowColor = r.plugin.color;
-                    ctx.shadowBlur = STYLE.glowBlur;
-                    ctx.globalAlpha = 0.8;
-                    ctx.stroke();
+  // Render
+  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
 
-                    // Core line
-                    ctx.shadowBlur = 0;
-                    ctx.strokeStyle = '#FFFFFF';
-                    ctx.lineWidth = STYLE.strokeW - 3;
-                    ctx.stroke();
-                    ctx.lineWidth = STYLE.strokeW;
-                    ctx.globalAlpha = 1.0;
-                }
+  // Composite trail — RULE 3: clip to parabola
+  ctx.save();
+  clipToParabola(ctx);
+  ctx.clip();
+  ctx.drawImage(layer,0,0);
+  ctx.restore();
 
-                // Keep velocity constant to prevent Energy loss/gain due to engine drift
-                let v = r.velocity;
-                let speed = Math.sqrt(v.x * v.x + v.y * v.y);
-                let targetSpeed = 14;
-                if (speed > 0 && Math.abs(speed - targetSpeed) > 0.05) {
-                    Body.setVelocity(r, { x: (v.x / speed) * targetSpeed, y: (v.y / speed) * targetSpeed });
-                }
-            }
+  // Slow ambient fade on layer
+  if(cycleState==='draw'){lctx.fillStyle='rgba(0,0,0,0.003)';lctx.fillRect(0,0,W,H);}
 
-            // Draw ray heads
-            rays.forEach(r => {
-                ctx.beginPath();
-                ctx.arc(r.position.x, r.position.y, r.circleRadius, 0, Math.PI * 2);
-                ctx.fillStyle = '#FFFFFF';
-                ctx.shadowColor = r.plugin.color;
-                ctx.shadowBlur = 20;
-                ctx.fill();
-                ctx.shadowBlur = 0;
-            });
+  drawFrame();
+  drawBall();
+  drawHUD();
 
-            ctx.restore();
-            if (window.hudDraw) window.hudDraw(ctx, W, H);
+  if(cycleState==='fade'){
+    ctx.fillStyle=`rgba(0,0,0,${fadeAlpha})`;ctx.fillRect(0,0,W,H);
+  }
 
-            // Metric
-            let scoreX = W / 2, scoreY = H - 120;
-            ctx.save();
-            ctx.font = "bold 80px 'Courier New', Courier, monospace";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillStyle = '#222222';
-            ctx.fillText("RAYS: " + rays.length, scoreX + 6, scoreY + 6);
-
-            ctx.fillStyle = color1;
-            ctx.shadowColor = color1;
-            ctx.shadowBlur = 15;
-            ctx.fillText("RAYS: " + rays.length, scoreX, scoreY);
-            ctx.restore();
-
-            Engine.update(engine, 1000 / 60);
-        }
-
-        function loop() {
-            renderScene();
-            requestAnimationFrame(loop);
-        }
-
-        function init() {
-            if (window.HUD) window.HUD.init('01', 'Parabola Rays');
-            if (window.initRecordingStudio) window.initRecordingStudio(canvas);
-
-            Matter.Events.on(engine, 'collisionStart', function (event) {
-                if (window.playTone) {
-                    // Give a satisfying bright ping sound
-                    window.playTone(400 + Math.random() * 400, 'sine', 0.1);
-                }
-            });
-
-            requestAnimationFrame(loop);
-        }
-        init();
-
-    </script>
+  // Duration end
+  const fadeStart2=(window.SIM_DURATION_SEC-2)*1000;
+  if(elapsed>=fadeStart2){
+    const fa=Math.min((elapsed-fadeStart2)/2000,1);
+    ctx.fillStyle=`rgba(0,0,0,${fa})`;ctx.fillRect(0,0,W,H);
+    if(fa>=1&&isRecording)stopRecording();
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
 </body>
-
 </html>

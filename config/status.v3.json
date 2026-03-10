@@ -1,69 +1,63 @@
 {
     "01": {
         "title": "Black Hole",
-        "recorded": true,
+        "recorded": false,
         "uploaded": false,
-        "file": "01_black_hole_v3_20260308_190053.webm",
-        "date": "2026-03-08",
-        "export_path": "D:\\Piyush Dev\\Development\\Python\\Automated Physics\\exports\\v3\\01_black_hole_v3_20260308_190053.webm",
-        "recorded_at": "2026-03-08 19:00:54",
-        "uploaded_at": "",
-        "description": ""
+        "file": "",
+        "date": "",
+        "export_path": "exports/v3/",
+        "recorded_at": "",
+        "uploaded_at": ""
     },
     "02": {
         "title": "Rube Goldberg",
-        "recorded": true,
+        "recorded": false,
         "uploaded": false,
-        "file": "02_rube_goldberg_v3_20260308_190132.webm",
-        "date": "2026-03-08",
-        "export_path": "D:\\Piyush Dev\\Development\\Python\\Automated Physics\\exports\\v3\\02_rube_goldberg_v3_20260308_190132.webm",
-        "recorded_at": "2026-03-08 19:01:33",
-        "uploaded_at": "",
-        "description": ""
+        "file": "",
+        "date": "",
+        "export_path": "exports/v3/",
+        "recorded_at": "",
+        "uploaded_at": ""
     },
     "03": {
         "title": "Spinning Triangles",
-        "recorded": true,
+        "recorded": false,
         "uploaded": false,
-        "file": "03_spinning_triangles_v3_20260308_190212.webm",
-        "date": "2026-03-08",
-        "export_path": "D:\\Piyush Dev\\Development\\Python\\Automated Physics\\exports\\v3\\03_spinning_triangles_v3_20260308_190212.webm",
-        "recorded_at": "2026-03-08 19:02:12",
-        "uploaded_at": "",
-        "description": ""
+        "file": "",
+        "date": "",
+        "export_path": "exports/v3/",
+        "recorded_at": "",
+        "uploaded_at": ""
     },
     "04": {
         "title": "Conways Life",
-        "recorded": true,
+        "recorded": false,
         "uploaded": false,
-        "file": "04_conways_life_v3_20260308_190251.webm",
-        "date": "2026-03-08",
-        "export_path": "D:\\Piyush Dev\\Development\\Python\\Automated Physics\\exports\\v3\\04_conways_life_v3_20260308_190251.webm",
-        "recorded_at": "2026-03-08 19:02:51",
-        "uploaded_at": "",
-        "description": ""
+        "file": "",
+        "date": "",
+        "export_path": "exports/v3/",
+        "recorded_at": "",
+        "uploaded_at": ""
     },
     "05": {
         "title": "Boids Flock",
-        "recorded": true,
+        "recorded": false,
         "uploaded": false,
-        "file": "05_boids_flock_v3_20260308_190330.webm",
-        "date": "2026-03-08",
-        "export_path": "D:\\Piyush Dev\\Development\\Python\\Automated Physics\\exports\\v3\\05_boids_flock_v3_20260308_190330.webm",
-        "recorded_at": "2026-03-08 19:03:30",
-        "uploaded_at": "",
-        "description": ""
+        "file": "",
+        "date": "",
+        "export_path": "exports/v3/",
+        "recorded_at": "",
+        "uploaded_at": ""
     },
     "06": {
         "title": "Sand Pour",
-        "recorded": true,
+        "recorded": false,
         "uploaded": false,
-        "file": "06_sand_pour_v3_20260308_190409.webm",
-        "date": "2026-03-08",
-        "export_path": "D:\\Piyush Dev\\Development\\Python\\Automated Physics\\exports\\v3\\06_sand_pour_v3_20260308_190409.webm",
-        "recorded_at": "2026-03-08 19:04:10",
-        "uploaded_at": "",
-        "description": ""
+        "file": "",
+        "date": "",
+        "export_path": "exports/v3/",
+        "recorded_at": "",
+        "uploaded_at": ""
     },
     "07": {
         "title": "Elastic Bands",
@@ -71,10 +65,9 @@
         "uploaded": false,
         "file": "",
         "date": "",
-        "export_path": "D:\\Piyush Dev\\Development\\Python\\Automated Physics\\exports\\v3\\",
+        "export_path": "exports/v3/",
         "recorded_at": "",
-        "uploaded_at": "",
-        "description": ""
+        "uploaded_at": ""
     },
     "08": {
         "title": "Lissajous Tracer",
@@ -82,10 +75,9 @@
         "uploaded": false,
         "file": "",
         "date": "",
-        "export_path": "D:\\Piyush Dev\\Development\\Python\\Automated Physics\\exports\\v3\\",
+        "export_path": "exports/v3/",
         "recorded_at": "",
-        "uploaded_at": "",
-        "description": ""
+        "uploaded_at": ""
     },
     "09": {
         "title": "Sorting Race",
@@ -93,10 +85,9 @@
         "uploaded": false,
         "file": "",
         "date": "",
-        "export_path": "D:\\Piyush Dev\\Development\\Python\\Automated Physics\\exports\\v3\\",
+        "export_path": "exports/v3/",
         "recorded_at": "",
-        "uploaded_at": "",
-        "description": ""
+        "uploaded_at": ""
     },
     "10": {
         "title": "Fluid Sim",
@@ -104,10 +95,9 @@
         "uploaded": false,
         "file": "",
         "date": "",
-        "export_path": "D:\\Piyush Dev\\Development\\Python\\Automated Physics\\exports\\v3\\",
+        "export_path": "exports/v3/",
         "recorded_at": "",
-        "uploaded_at": "",
-        "description": ""
+        "uploaded_at": ""
     },
     "11": {
         "title": "Catapult Launch",
@@ -115,10 +105,9 @@
         "uploaded": false,
         "file": "",
         "date": "",
-        "export_path": "D:\\Piyush Dev\\Development\\Python\\Automated Physics\\exports\\v3\\",
+        "export_path": "exports/v3/",
         "recorded_at": "",
-        "uploaded_at": "",
-        "description": ""
+        "uploaded_at": ""
     },
     "12": {
         "title": "Wave Machine",
@@ -126,10 +115,9 @@
         "uploaded": false,
         "file": "",
         "date": "",
-        "export_path": "D:\\Piyush Dev\\Development\\Python\\Automated Physics\\exports\\v3\\",
+        "export_path": "exports/v3/",
         "recorded_at": "",
-        "uploaded_at": "",
-        "description": ""
+        "uploaded_at": ""
     },
     "13": {
         "title": "Ragdoll Fall",
@@ -137,10 +125,9 @@
         "uploaded": false,
         "file": "",
         "date": "",
-        "export_path": "D:\\Piyush Dev\\Development\\Python\\Automated Physics\\exports\\v3\\",
+        "export_path": "exports/v3/",
         "recorded_at": "",
-        "uploaded_at": "",
-        "description": ""
+        "uploaded_at": ""
     },
     "14": {
         "title": "Tornado Balls",
@@ -148,10 +135,9 @@
         "uploaded": false,
         "file": "",
         "date": "",
-        "export_path": "D:\\Piyush Dev\\Development\\Python\\Automated Physics\\exports\\v3\\",
+        "export_path": "exports/v3/",
         "recorded_at": "",
-        "uploaded_at": "",
-        "description": ""
+        "uploaded_at": ""
     },
     "15": {
         "title": "Snooker Break",
@@ -159,9 +145,8 @@
         "uploaded": false,
         "file": "",
         "date": "",
-        "export_path": "D:\\Piyush Dev\\Development\\Python\\Automated Physics\\exports\\v3\\",
+        "export_path": "exports/v3/",
         "recorded_at": "",
-        "uploaded_at": "",
-        "description": ""
+        "uploaded_at": ""
     }
 }

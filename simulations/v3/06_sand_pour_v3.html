@@ -1,161 +1,391 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sand Pour</title>
+    <title>V3 — Sand Pour · Paper Sketch</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            background: #FFF0F5;
-            display: flex; justify-content: center; align-items: center;
-            width: 100vw; height: 100vh; overflow: hidden;
-            font-family: 'Courier New', Courier, monospace;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
         }
+
+        body {
+            background: #1a0f05;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: Georgia, 'Times New Roman', serif;
+            gap: 24px
+        }
+
+        #wrapper {
+            position: relative;
+            flex-shrink: 0
+        }
+
         canvas {
             display: block;
-            max-width: 100vw;
-            max-height: 100vh;
-            object-fit: contain;
-            transition: transform 0.4s ease;
+            width: 405px;
+            height: 720px
         }
-        body.rotated canvas {
-            transform: rotate(90deg);
+
+        #studio {
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            z-index: 10
+        }
+
+        #rec-panel {
+            background: rgba(30, 20, 10, 0.93);
+            border: 2px solid #8B5E3C;
+            padding: 10px 14px;
+            font-size: 12px;
+            color: #D4A574;
+            line-height: 1.9;
+            display: none;
+            min-width: 170px
+        }
+
+        #rec-panel .dot {
+            color: #C0392B;
+            animation: blink 1s infinite
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: 0
+            }
+        }
+
+        .btn {
+            background: #2C1810;
+            color: #D4A574;
+            border: 2px solid #8B5E3C;
+            font-family: Georgia, serif;
+            font-weight: 700;
+            font-size: 12px;
+            padding: 8px 16px;
+            cursor: pointer;
+            letter-spacing: 0.5px
+        }
+
+        .btn:hover {
+            background: #3d2215
+        }
+
+        .btn.recording {
+            background: #C0392B;
+            color: #FFF8F0;
+            border-color: #C0392B
         }
     </style>
 </head>
-<body>
-    <canvas id="c"></canvas>
-    
-    <!-- EXTERNAL SCRIPTS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="../ambient.js"></script>
-    <script src="../bg.js"></script>
-    <script src="../hud.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
 
+<body>
+    <div id="wrapper">
+        <canvas id="c"></canvas>
+        <div id="studio">
+            <div id="rec-panel">
+                <span class="dot">●</span> Recording<br>
+                Time&nbsp;<span id="rec-time">00:00</span><br>
+                VP9 · 60fps
+            </div>
+            <button class="btn" id="btn-record" onclick="toggleRecording()">⏺ Start Rec</button>
+        </div>
+    </div>
     <script>
-        const W = 1080; 
-        const H = 1920;
-        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        // ══════════════════════════════════════════════════════════════
+        //  V3 · 06 — SAND POUR
+        //  Shell  : SHELL_V3_paper_sketch   (Georgia · double border · organic pad)
+        //  Physics: Falling sand cellular automata through funnel
+        //  Manifest:
+        //    bgColor #F5EDD6 · color1 #C0392B · color2 #7D6608 · color3 #784212
+        //    inkColor #3D2B1F · pattern M (wavy lines)
+        //    duration 60s · end_behavior fade_black
+        // ══════════════════════════════════════════════════════════════
+
+        window.SIM_DURATION_SEC = 60;
+        window.SIM_END_BEHAVIOR = 'fade_black';
+        const SIM_TITLE = 'Sand Pour';
+        let hudSubtitle = 'GRAINS: 0';
+
+        const bgColor = '#F5EDD6';
+        const inkColor = '#3D2B1F';
+        const color1 = '#C0392B';
+        const color2 = '#7D6608';
+        const color3 = '#784212';
+
+        const SAND_COLS = [
+            '#D4AC0D', '#C9A227', '#B7950B', '#C0392B', '#784212',
+            '#873600', '#7D6608', '#935116', '#9A7D0A', '#A04000',
+        ];
+
+        const W = 1080, H = 1920;
         const canvas = document.getElementById('c');
         const ctx = canvas.getContext('2d');
-        canvas.width = W * DPR; 
-        canvas.height = H * DPR;
-        canvas.style.width = W + 'px'; 
-        canvas.style.height = H + 'px';
-        ctx.scale(DPR, DPR);
+        canvas.width = W; canvas.height = H;
 
-        const color1 = "#C77DFF";
-        const color2 = "#06D6A0";
-        const color3 = "#FF9F1C";
-        const bgColor = "#FFF0F5";
+        const BORDER = 28, PAD = 10;
+        const PX = BORDER + PAD, PY = BORDER + PAD;
+        const PW = W - 2 * (BORDER + PAD), PH = H - 2 * (BORDER + PAD);
 
-        const Engine = Matter.Engine, Render = Matter.Render, Runner = Matter.Runner, Bodies = Matter.Bodies, Composite = Matter.Composite, Body = Matter.Body, Vector = Matter.Vector;
-        
-        const engine = Engine.create();
-        engine.gravity.y = 1;
+        const stipplePts = [];
+        for (let i = 0; i < 1500; i++)stipplePts.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.5 + 0.5, a: Math.random() * 0.06 + 0.02 });
 
-        function drawFlatRect(x, y, w, h, col) { ctx.fillStyle = 'rgba(61,43,31,0.18)'; ctx.fillRect(x+6, y+4, w, h); ctx.fillStyle = col; ctx.fillRect(x, y, w, h); ctx.strokeStyle = '#3D2B1F'; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeRect(x, y, w, h); addSketchTexture(x, y, w, h); }
-        function drawFlatCircle(x, y, r, col) { ctx.fillStyle = 'rgba(61,43,31,0.18)'; ctx.beginPath(); ctx.arc(x+6, y+4, r, 0, Math.PI*2); ctx.fill(); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fill(); ctx.strokeStyle = '#3D2B1F'; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.stroke(); addSketchTexture(x-r, y-r, r*2, r*2); }
-        function addSketchTexture(x, y, w, h) { ctx.fillStyle = 'rgba(61,43,31,0.04)'; const dots = [[0.2,0.3],[0.5,0.6],[0.8,0.2],[0.3,0.7],[0.7,0.4]]; dots.forEach(([dx, dy]) => { ctx.beginPath(); ctx.arc(x + dx*w, y + dy*h, 2, 0, Math.PI*2); ctx.fill(); }); }
-
-
-        function drawRetroBg() {
+        function drawBg() {
             ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
-            ctx.strokeStyle = "rgba(0,0,0,0.05)"; ctx.lineWidth = 2; ctx.lineCap = "round"; ctx.lineJoin = "round";
-            for(let y=0; y<H; y+=70) { ctx.beginPath(); for(let x=0; x<=W; x+=10) { ctx.lineTo(x, y + Math.sin(x/30)*12); } ctx.stroke(); }
-            ctx.strokeStyle = '#3D2B1F'; ctx.lineWidth = 6; ctx.strokeRect(15, 15, W-30, H-30);
-            ctx.strokeStyle = 'rgba(61,43,31,0.25)'; ctx.lineWidth = 2; ctx.strokeRect(25, 25, W-50, H-50);
-        }
-
-        window.hudDraw = function(ctx, width, height) {
-            ctx.save(); ctx.font = "700 64px 'Georgia', 'Times New Roman', serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; let text = "Sand Pour"; let textY = 115; ctx.fillStyle = '#3D2B1F'; ctx.fillText(text, width/2 + 4, textY + 3); ctx.fillStyle = color1; ctx.fillText(text, width/2, textY); ctx.strokeStyle = color2; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(width/2 - 200, textY + 50); ctx.lineTo(width/2 + 200, textY + 52); ctx.stroke(); ctx.restore();
-        };
-
-        
-        let ground = Bodies.rectangle(W/2, H-50, W*2, 100, { isStatic: true, render: {fillStyle: '#3D2B1F'} });
-        let wallL = Bodies.rectangle(-50, H/2, 100, H*2, { isStatic: true, render: {fillStyle: '#3D2B1F'} });
-        let wallR = Bodies.rectangle(W+50, H/2, 100, H*2, { isStatic: true, render: {fillStyle: '#3D2B1F'} });
-        
-        let funnelL = Bodies.rectangle(150, 400, 600, 20, { isStatic: true, angle: Math.PI*0.15, render: {fillStyle: color1} });
-        let funnelR = Bodies.rectangle(W-150, 400, 600, 20, { isStatic: true, angle: -Math.PI*0.15, render: {fillStyle: color1} });
-        
-        let wedge = Body.create({ parts: [Bodies.rectangle(W/2-30, 1000, 100, 20, {angle: Math.PI*0.2}), Bodies.rectangle(W/2+30, 1000, 100, 20, {angle: -Math.PI*0.2})], isStatic: true, render: {fillStyle: color2} });
-        
-        Composite.add(engine.world, [ground, wallL, wallR, funnelL, funnelR, wedge]);
-        
-        let sands = [];
-        let open = true;
-        let count = 0;
-
-        function renderScene() {
-            drawRetroBg();
+            for (const p of stipplePts) { ctx.fillStyle = `rgba(61,43,31,${p.a})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); }
+            // Pattern M — wavy horizontal lines
             ctx.save();
-            
-            Composite.allBodies(engine.world).forEach(b => {
-                if(b === wallL || b === wallR || b === ground) return;
-                ctx.translate(b.position.x, b.position.y);
-                ctx.rotate(b.angle);
-                if(b.circleRadius) drawFlatCircle(0, 0, b.circleRadius, b.render.fillStyle);
-                else {
-                    let w = b.bounds.max.x - b.bounds.min.x, h = b.bounds.max.y - b.bounds.min.y;
-                    if(b === wedge) drawFlatRect(-w/2, -h/2, w, h, b.render.fillStyle);
-                    else drawFlatRect(-w/2, -h/2, w, h, b.render.fillStyle);
+            ctx.strokeStyle = 'rgba(61,43,31,0.04)'; ctx.lineWidth = 1.2;
+            for (let y = PY + 40; y < PY + PH; y += 50) {
+                ctx.beginPath();
+                for (let x = PX; x <= PX + PW; x += 12) {
+                    const wy = y + Math.sin((x - PX) / 60 * Math.PI * 2) * 7;
+                    if (x === PX) ctx.moveTo(x, wy); else ctx.lineTo(x, wy);
                 }
-                ctx.rotate(-b.angle);
-                ctx.translate(-b.position.x, -b.position.y);
+                ctx.stroke();
+            }
+            ctx.restore();
+            ctx.strokeStyle = inkColor; ctx.lineWidth = 6; ctx.strokeRect(PX - PAD, PY - PAD, PW + PAD * 2, PH + PAD * 2);
+            ctx.strokeStyle = inkColor; ctx.lineWidth = 2; ctx.strokeRect(PX, PY, PW, PH);
+        }
+
+        function drawHUD() {
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.save(); ctx.rotate(-0.007); ctx.translate(-8, 5);
+            ctx.font = `700 62px Georgia,serif`; ctx.fillStyle = inkColor; ctx.fillText(SIM_TITLE, W / 2, PY + 185); ctx.restore();
+            ctx.save(); ctx.strokeStyle = inkColor; ctx.lineWidth = 2.5; ctx.setLineDash([14, 6]);
+            ctx.beginPath(); ctx.moveTo(W / 2 - 220, PY + 222); ctx.lineTo(W / 2 + 220, PY + 222); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
+            ctx.font = `400 30px Georgia,serif`; ctx.fillStyle = inkColor + 'AA'; ctx.fillText(hudSubtitle, W / 2, PY + 266);
+            ctx.save(); ctx.rotate(0.035); ctx.font = `700 24px Georgia,serif`; ctx.fillStyle = inkColor + '66'; ctx.textAlign = 'right'; ctx.fillText('V3', W - PX - 10, PY + 30); ctx.restore();
+        }
+
+        let actx, masterGain, audioDestStream;
+        function initAudio() {
+            actx = new (window.AudioContext || window.webkitAudioContext)();
+            masterGain = actx.createGain(); masterGain.gain.value = 0.15;
+            const dest = actx.createMediaStreamDestination();
+            masterGain.connect(actx.destination); masterGain.connect(dest); audioDestStream = dest.stream;
+            const sub = actx.createOscillator(), sg = actx.createGain();
+            sub.type = 'triangle'; sub.frequency.value = 55; sub.connect(sg); sg.connect(masterGain);
+            sg.gain.value = 0; sg.gain.linearRampToValueAtTime(0.1, actx.currentTime + 2.5); sub.start();
+            [110, 138.6, 165, 220].forEach((fr, i) => {
+                const o = actx.createOscillator(), g = actx.createGain(), f = actx.createBiquadFilter();
+                o.type = 'triangle'; o.frequency.value = fr; f.type = 'lowpass'; f.frequency.value = 500;
+                o.connect(f); f.connect(g); g.connect(masterGain);
+                g.gain.value = 0; g.gain.linearRampToValueAtTime(0.05, actx.currentTime + 2 + i * 0.5); o.start();
             });
-            
-            ctx.restore();
-            if (window.hudDraw) window.hudDraw(ctx, W, H);
-            
-            let scoreX = W / 2, scoreY = H - 120;
-            ctx.save(); ctx.font = "bold 120px 'Courier New', Courier, monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-            ctx.fillStyle = '#0D0D0D'; ctx.globalAlpha = 0.15; ctx.fillText("SAND: "+count, scoreX+6, scoreY+6);
-            ctx.globalAlpha = 1.0; ctx.fillStyle = color1; ctx.fillText("SAND: "+count, scoreX, scoreY);
-            ctx.restore();
+            // Sand hiss (gentle noise)
+            const buf = actx.createBuffer(1, actx.sampleRate * 2, actx.sampleRate);
+            const d = buf.getChannelData(0); for (let i = 0; i < d.length; i++)d[i] = Math.random() * 2 - 1;
+            const src = actx.createBufferSource(), gh = actx.createGain(), fh = actx.createBiquadFilter();
+            src.buffer = buf; src.loop = true; fh.type = 'bandpass'; fh.frequency.value = 4000; fh.Q.value = 0.5;
+            src.connect(fh); fh.connect(gh); gh.connect(masterGain);
+            gh.gain.value = 0; gh.gain.linearRampToValueAtTime(0.04, actx.currentTime + 1); src.start();
+        }
+        window.startAmbient = initAudio;
 
-            Engine.update(engine, 1000 / 60);
+        let mediaRecorder, recChunks = [], recTimer, isRecording = false;
+        function toggleRecording() { isRecording ? stopRecording() : startRecording(); }
+        function startRecording() {
+            if (!actx) initAudio(); isRecording = true;
+            document.getElementById('btn-record').textContent = '⏹ Stop';
+            document.getElementById('btn-record').classList.add('recording');
+            document.getElementById('rec-panel').style.display = 'block';
+            const vs = canvas.captureStream(60), combined = new MediaStream([...vs.getTracks()]);
+            if (audioDestStream) audioDestStream.getTracks().forEach(t => combined.addTrack(t));
+            const opts = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus') ? { mimeType: 'video/webm;codecs=vp9,opus', videoBitsPerSecond: 8_000_000 } : { mimeType: 'video/webm', videoBitsPerSecond: 6_000_000 };
+            recChunks = []; mediaRecorder = new MediaRecorder(combined, opts);
+            mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recChunks.push(e.data); };
+            mediaRecorder.onstop = () => { const blob = new Blob(recChunks, { type: 'video/webm' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `v3_06_sand_pour_${Date.now()}.webm`; a.click(); };
+            mediaRecorder.start(100);
+            const start = Date.now();
+            recTimer = setInterval(() => { const s = Math.floor((Date.now() - start) / 1000); document.getElementById('rec-time').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }, 500);
+        }
+        function stopRecording() {
+            if (!mediaRecorder) return; mediaRecorder.stop(); isRecording = false; clearInterval(recTimer);
+            document.getElementById('btn-record').textContent = '⏺ Start Rec';
+            document.getElementById('btn-record').classList.remove('recording');
+            document.getElementById('rec-panel').style.display = 'none';
+        }
+        window.forceStopRecording = stopRecording;
+
+        // ══════════════════════════════════════════════════════════════
+        //  PHYSICS — Falling Sand Cellular Automata
+        //  Grid of cells. Sand falls down, piles up.
+        //  Funnel at top directs sand to center gap.
+        //  Auto-refill when floor fills.
+        // ══════════════════════════════════════════════════════════════
+
+        const CELL = 12;  // px per cell
+        const PLAY_X = PX + 10, PLAY_Y = PY + 310;
+        const PLAY_W = PW - 20, PLAY_H = PH - 330;
+        const GW = Math.floor(PLAY_W / CELL);
+        const GH = Math.floor(PLAY_H / CELL);
+
+        // Grid: 0=air, colour index (1-10)=sand
+        let grid = new Uint8Array(GW * GH);
+        let totalGrains = 0;
+        let spawnTimer = 0;
+
+        function gi(x, y) { return y * GW + x; }
+        function set(x, y, v) { if (x >= 0 && x < GW && y >= 0 && y < GH) grid[gi(x, y)] = v; }
+        function get(x, y) { if (x < 0 || x >= GW || y < 0 || y >= GH) return 255; return grid[gi(x, y)]; }
+
+        // Funnel: static walls narrowing from top to a gap in the center
+        function buildFunnel() {
+            const gapW = 4; // cells gap in center
+            const funnelTop = 0;
+            const funnelBot = Math.floor(GH * 0.30);
+            const gapCX = Math.floor(GW / 2);
+            for (let gy = funnelTop; gy < funnelBot; gy++) {
+                const t = gy / funnelBot;
+                const leftWall = Math.floor(t * (gapCX - gapW));
+                const rightWall = GW - 1 - Math.floor(t * (GW - 1 - (gapCX + gapW)));
+                // Draw walls
+                for (let gx = 0; gx < leftWall; gx++) grid[gi(gx, gy)] = 255; // wall
+                for (let gx = rightWall + 1; gx < GW; gx++) grid[gi(gx, gy)] = 255;
+            }
+        }
+        buildFunnel();
+
+        function spawnSand() {
+            // Spawn a band across the top row (above funnel)
+            const row = 0;
+            for (let i = 0; i < 5; i++) {
+                const gx = Math.floor(Math.random() * GW);
+                if (get(gx, row) === 0) {
+                    set(gx, row, (Math.floor(Math.random() * SAND_COLS.length) + 1));
+                    totalGrains++;
+                }
+            }
         }
 
-        function loop() {
-            renderScene();
+        function stepSand() {
+            // Process from bottom to top so sand can fall multiple rows per frame
+            for (let y = GH - 2; y >= 0; y--) {
+                for (let x = 0; x < GW; x++) {
+                    const v = get(x, y);
+                    if (v === 0 || v === 255) continue;
+                    // Try fall straight down
+                    if (get(x, y + 1) === 0) { set(x, y + 1, v); set(x, y, 0); continue; }
+                    // Try fall diagonal
+                    const dl = get(x - 1, y + 1), dr = get(x + 1, y + 1);
+                    if (dl === 0 && dr === 0) {
+                        const side = Math.random() < 0.5 ? -1 : 1;
+                        set(x + side, y + 1, v); set(x, y, 0);
+                    } else if (dl === 0) { set(x - 1, y + 1, v); set(x, y, 0); }
+                    else if (dr === 0) { set(x + 1, y + 1, v); set(x, y, 0); }
+                }
+            }
+        }
+
+        function clearFull() {
+            // If bottom half 80% full, clear and restart
+            let count = 0;
+            const halfY = Math.floor(GH * 0.7);
+            for (let y = halfY; y < GH; y++) for (let x = 0; x < GW; x++) if (get(x, y) > 0 && get(x, y) !== 255) count++;
+            const capacity = (GH - halfY) * GW;
+            if (count > capacity * 0.8) {
+                // Clear sand (keep walls)
+                for (let i = 0; i < grid.length; i++) if (grid[i] !== 255) grid[i] = 0;
+                totalGrains = 0;
+            }
+        }
+
+        // Off-screen buffer for sand rendering
+        const offscreen = document.createElement('canvas');
+        offscreen.width = W; offscreen.height = H;
+        const octx = offscreen.getContext('2d');
+
+        function renderSand() {
+            octx.clearRect(PLAY_X, PLAY_Y, PLAY_W, PLAY_H);
+            for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) {
+                const v = grid[gi(x, y)];
+                if (v === 0) continue;
+                const px = PLAY_X + x * CELL, py = PLAY_Y + y * CELL;
+                if (v === 255) continue; // walls invisible
+                const col = SAND_COLS[(v - 1) % SAND_COLS.length];
+                // Sketch style: slightly offset, rough texture
+                const jx = (Math.random() - 0.5) * 1.5, jy = (Math.random() - 0.5) * 1.5;
+                octx.fillStyle = col + 'EE';
+                octx.fillRect(px + jx, py + jy, CELL - 1, CELL - 1);
+                octx.strokeStyle = inkColor + '22'; octx.lineWidth = 0.5;
+                octx.strokeRect(px + jx, py + jy, CELL - 1, CELL - 1);
+            }
+            ctx.drawImage(offscreen, 0, 0);
+        }
+
+        function drawFunnelLines() {
+            // Draw sketch funnel outline
+            ctx.save();
+            const gapW = 4;
+            const funnelTop = PLAY_Y;
+            const funnelBot = PLAY_Y + Math.floor(GH * 0.30) * CELL;
+            const gapCX = PLAY_X + Math.floor(GW / 2) * CELL;
+            ctx.strokeStyle = inkColor + 'AA'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+            ctx.setLineDash([8, 4]);
+            // Left wall line
+            ctx.beginPath();
+            ctx.moveTo(PLAY_X, funnelTop);
+            ctx.lineTo(gapCX - gapW * CELL / 2, funnelBot);
+            ctx.stroke();
+            // Right wall line
+            ctx.beginPath();
+            ctx.moveTo(PLAY_X + PLAY_W, funnelTop);
+            ctx.lineTo(gapCX + gapW * CELL / 2, funnelBot);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            // Funnel label
+            ctx.font = `400 22px Georgia,serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillStyle = inkColor + '55';
+            ctx.fillText('funnel', gapCX, funnelTop + (funnelBot - funnelTop) * 0.45);
+            ctx.restore();
+        }
+
+        let sandStep = 0;
+        let simStart = null;
+        function loop(ts) {
+            if (!simStart) simStart = ts;
+            const elapsed = ts - simStart;
+
+            spawnTimer++;
+            if (spawnTimer % 2 === 0) spawnSand();
+            stepSand();
+            if (sandStep++ % 60 === 0) clearFull();
+
+            hudSubtitle = `GRAINS: ${totalGrains}`;
+
+            drawBg();
+            renderSand();
+            drawFunnelLines();
+            drawHUD();
+
+            const fadeStart = (window.SIM_DURATION_SEC - 2) * 1000;
+            if (elapsed >= fadeStart) {
+                const fa = Math.min((elapsed - fadeStart) / 2000, 1);
+                ctx.fillStyle = `rgba(0,0,0,${fa})`; ctx.fillRect(0, 0, W, H);
+                if (fa >= 1 && isRecording) stopRecording();
+            }
             requestAnimationFrame(loop);
         }
-
-        function init() {
-            if (window.HUD) window.HUD.init('36', 'Sand Pour');
-            if (window.initRecordingStudio) window.initRecordingStudio(canvas);
-            
-            setInterval(() => {
-                if(open && count < 200) {
-                    let sand = Bodies.circle(W/2 + (Math.random()-0.5)*50, 50, 10, { restitution: 0.1, friction: 0.8, density: 0.04, render: {fillStyle: color3} });
-                    Composite.add(engine.world, sand);
-                    sands.push(sand);
-                    count++;
-                    if(window.playTone) window.playTone(800-count, 'noise', 0.05);
-                }
-                
-                if(count >= 200 && open) {
-                    open = false; 
-                    if(window.playTone) window.playTone(300, 'square', 0.1); // funnel close click
-                    setTimeout(() => {
-                        sands.forEach(s => Composite.remove(engine.world, s));
-                        sands = [];
-                        count = 0;
-                        open = true;
-                        if(window.playTone) window.playTone(400, 'square', 0.1); // reopen
-                    }, 5000);
-                }
-            }, 50);
-            
-            requestAnimationFrame(loop);
-        }
-        init();
-        
-        
+        requestAnimationFrame(loop);
     </script>
 </body>
+
 </html>

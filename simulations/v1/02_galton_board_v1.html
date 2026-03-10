@@ -1,319 +1,402 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Galton Board</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background: #FFF8F0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100vw;
-            height: 100vh;
-            overflow: hidden;
-            font-family: 'Courier New', Courier, monospace;
-        }
-
-        canvas {
-            display: block;
-            max-width: 100vw;
-            max-height: 100vh;
-            object-fit: contain;
-            transition: transform 0.4s ease;
-        }
-
-        body.rotated canvas {
-            transform: rotate(90deg);
-        }
-    </style>
+<meta charset="UTF-8">
+<title>V1 — Galton Board · Retro Pixel Art</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#0a0a14;display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:'Courier New',monospace;gap:24px}
+  #wrapper{position:relative;flex-shrink:0}
+  canvas{display:block;width:405px;height:720px;image-rendering:pixelated}
+  #studio{position:absolute;bottom:14px;right:14px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:10}
+  #rec-panel{background:rgba(10,10,20,0.93);border:3px solid #FC3A52;padding:10px 14px;font-size:13px;color:#F9B208;line-height:1.8;display:none;box-shadow:4px 4px 0 #1A1A2E;min-width:180px}
+  #rec-panel .dot{color:#FC3A52;animation:blink 1s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+  .btn{background:#FC3A52;color:#FFF8F0;border:4px solid #1A1A2E;font-family:'Courier New',monospace;font-weight:900;font-size:13px;padding:8px 16px;cursor:pointer;box-shadow:5px 5px 0 #1A1A2E;letter-spacing:1px;text-transform:uppercase}
+  .btn:hover{background:#d42a3f}
+  .btn.recording{background:#1A1A2E;color:#FC3A52;border-color:#FC3A52}
+</style>
 </head>
-
 <body>
-    <canvas id="c"></canvas>
+<div id="wrapper">
+  <canvas id="c"></canvas>
+  <div id="studio">
+    <div id="rec-panel">
+      <span class="dot">●</span> RECORDING<br>
+      ⏱ Time&nbsp;&nbsp;<span id="rec-time">00:00</span><br>
+      🎥 VP9+Opus · 🎞 60fps
+    </div>
+    <button class="btn" id="btn-record" onclick="toggleRecording()">⏺ Start Rec</button>
+  </div>
+</div>
+<script>
+// ══════════════════════════════════════════════════════════════
+//  V1 · 02 — GALTON BOARD
+//  Shell  : SHELL_V1_retro_pixel   (Courier 900 · thick border · 128 BPM)
+//  Physics: T02_peg_board          (pure canvas math · triangle peg grid · bins)
+//  Manifest:
+//    bgColor #FFF8F0 · color1 #FC3A52 · color2 #08D9D6 · color3 #F9B208
+//    pattern B (dot grid every 60px) · duration 60s · mood bouncy
+// ══════════════════════════════════════════════════════════════
 
-    <!-- EXTERNAL SCRIPTS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="../ambient.js"></script>
-    <script src="../bg.js"></script>
-    <script src="../hud.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+// ── A · CONFIG ─────────────────────────────────────────────────
+window.SIM_DURATION_SEC = 60;
+window.SIM_END_BEHAVIOR = 'fade_black';
+const SIM_TITLE = 'GALTON BOARD';
+let hudSubtitle = 'BALLS: 0';
 
-    <script>
-        // == CANVAS & SETUP ==
-        const W = 1080;
-        const H = 1920;
-        const DPR = Math.min(window.devicePixelRatio || 1, 2);
-        const canvas = document.getElementById('c');
-        const ctx = canvas.getContext('2d');
-        canvas.width = W * DPR;
-        canvas.height = H * DPR;
-        canvas.style.width = W + 'px';
-        canvas.style.height = H + 'px';
-        ctx.scale(DPR, DPR);
+// ── B · COLORS ─────────────────────────────────────────────────
+const bgColor  = '#FFF8F0';
+const darkNav  = '#1A1A2E';
+const color1   = '#FC3A52';
+const color2   = '#08D9D6';
+const color3   = '#F9B208';
+const BALL_COLS = [color1, color2, color3, '#9B5DE5', '#00B4D8', '#FF006E', '#2DC653', '#FF8C00'];
 
-        // == STYLE SELECTOR ==
-        const VERSION = 'v1';
+// ── CANVAS + PLAY AREA ─────────────────────────────────────────
+const W = 1080, H = 1920;
+const canvas = document.getElementById('c');
+const ctx    = canvas.getContext('2d');
+canvas.width = W; canvas.height = H;
 
-        const STYLE = {
-            v1: { strokeW: 5, shadowX: 8, shadowY: 8, shadowOpacity: 1.0, shadowColor: '#1A1A2E', strokeColor: '#1A1A2E' },
-            v2: { strokeW: 2, shadowX: 4, shadowY: 4, shadowOpacity: 0.15, shadowColor: '#000', strokeColor: '#0D0D0D' },
-            v3: { strokeW: 3, shadowX: 6, shadowY: 4, shadowOpacity: 0.18, shadowColor: '#3D2B1F', strokeColor: '#3D2B1F' },
-            v4: { strokeW: 7, shadowX: 10, shadowY: 10, shadowOpacity: 1.0, shadowColor: '#000000', strokeColor: '#000000' },
-        }[VERSION];
+const BORDER = 30, PAD = 6;
+const PX = BORDER + PAD, PY = BORDER + PAD;
+const PW = W - 2*(BORDER+PAD), PH = H - 2*(BORDER+PAD);
 
-        // == COLOR VARIABLES ==
-        const color1 = "#FC3A52";
-        const color2 = "#08D9D6";
-        const color3 = "#F9B208";
-        const bgColor = "#FFF8F0";
+// ── C · BACKGROUND PATTERN B — dot grid every 60px ────────────
+function drawPattern() {
+  ctx.save();
+  ctx.beginPath(); ctx.rect(PX, PY, PW, PH); ctx.clip();
+  for (let x = PX + 30; x < PX+PW; x += 60) {
+    for (let y = PY + 30; y < PY+PH; y += 60) {
+      ctx.fillStyle = `rgba(8,217,214,0.08)`;
+      ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI*2); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
 
-        // == MATTER.JS SETUP ==
-        const Engine = Matter.Engine,
-            Render = Matter.Render,
-            Runner = Matter.Runner,
-            Bodies = Matter.Bodies,
-            Composite = Matter.Composite,
-            Body = Matter.Body,
-            Vector = Matter.Vector;
+function drawBg() {
+  ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+  drawPattern();
+  ctx.fillStyle = darkNav;
+  ctx.fillRect(0,     0,    PX,  H);
+  ctx.fillRect(PX+PW, 0,    PX,  H);
+  ctx.fillRect(0,     0,    W,   PY);
+  ctx.fillRect(0,  PY+PH,   W,   PY);
+  ctx.strokeStyle = color2; ctx.lineWidth = 4;
+  ctx.strokeRect(PX-2, PY-2, PW+4, PH+4);
+  const cs = 26;
+  [[PX,PY],[PX+PW-cs,PY],[PX,PY+PH-cs],[PX+PW-cs,PY+PH-cs]].forEach(([cx,cy]) => {
+    ctx.fillStyle = color1; ctx.fillRect(cx, cy, cs, cs);
+  });
+}
 
-        const engine = Engine.create();
-        // engine.gravity.y = 1;
+// ── FIXED: drawHUD ─────────────────────────────────────────────
+function drawHUD() {
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const ty = PY + 185;
+  ctx.font = `900 62px 'Courier New',monospace`;
+  ctx.fillStyle = darkNav;       ctx.fillText(SIM_TITLE, W/2+8, ty+8);
+  ctx.strokeStyle = darkNav; ctx.lineWidth = 8; ctx.lineJoin = 'round';
+                                 ctx.strokeText(SIM_TITLE, W/2, ty);
+  ctx.fillStyle = color1;        ctx.fillText(SIM_TITLE, W/2, ty);
+  ctx.save(); ctx.globalAlpha = 0.2; ctx.fillStyle = '#fff';
+                                 ctx.fillText(SIM_TITLE, W/2-4, ty-4);
+  ctx.restore();
+  ctx.font = `700 34px 'Courier New',monospace`;
+  ctx.fillStyle = darkNav;       ctx.fillText(hudSubtitle, W/2+4, PY+262);
+  ctx.fillStyle = color3;        ctx.fillText(hudSubtitle, W/2,   PY+258);
+  ctx.fillStyle = darkNav; ctx.fillRect(PX+PW-96, PY+10, 84, 30);
+  ctx.fillStyle = color3; ctx.font = `900 18px 'Courier New',monospace`;
+  ctx.textAlign = 'center'; ctx.fillText('V1', PX+PW-54, PY+25);
+}
 
-        // == SHAPE DRAWING FUNCTIONS ==
-        function drawFlatRect(x, y, w, h, col) {
-            ctx.fillStyle = STYLE.strokeColor;
-            ctx.fillRect(x + 8, y + 8, w, h);     // hard shadow
-            ctx.fillStyle = col;
-            ctx.fillRect(x, y, w, h);         // fill
-            ctx.strokeStyle = STYLE.strokeColor;
-            ctx.lineWidth = 5;
-            ctx.strokeRect(x, y, w, h);       // border
-        }
-        function drawFlatCircle(x, y, r, col) {
-            ctx.fillStyle = STYLE.strokeColor;
-            ctx.beginPath(); ctx.arc(x + 8, y + 8, r, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = col;
-            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = STYLE.strokeColor;
-            ctx.lineWidth = 5;
-            ctx.stroke();
-        }
+// ── AUDIO — 128 BPM retro beat ─────────────────────────────────
+let actx, masterGain, audioDestStream;
+function initAudio() {
+  actx = new (window.AudioContext||window.webkitAudioContext)();
+  masterGain = actx.createGain(); masterGain.gain.value = 0.22;
+  const dest = actx.createMediaStreamDestination();
+  masterGain.connect(actx.destination); masterGain.connect(dest);
+  audioDestStream = dest.stream;
+  const bpm=128, beat=60/bpm;
+  function noise(d){const b=actx.createBuffer(1,actx.sampleRate*d,actx.sampleRate);const da=b.getChannelData(0);for(let i=0;i<da.length;i++)da[i]=Math.random()*2-1;return b;}
+  function kick(t){const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(masterGain);o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(0.001,t+0.5);g.gain.setValueAtTime(0.9,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.5);o.start(t);o.stop(t+0.5);}
+  function snare(t){const s=actx.createBufferSource(),g=actx.createGain(),f=actx.createBiquadFilter();s.buffer=noise(0.18);f.type='highpass';f.frequency.value=900;s.connect(f);f.connect(g);g.connect(masterGain);g.gain.setValueAtTime(0.4,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.18);s.start(t);s.stop(t+0.18);}
+  function hat(t){const s=actx.createBufferSource(),g=actx.createGain(),f=actx.createBiquadFilter();s.buffer=noise(0.04);f.type='highpass';f.frequency.value=8000;s.connect(f);f.connect(g);g.connect(masterGain);g.gain.setValueAtTime(0.12,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.04);s.start(t);s.stop(t+0.04);}
+  function bass(t,fr){const o=actx.createOscillator(),g=actx.createGain(),fl=actx.createBiquadFilter();o.type='sawtooth';fl.type='lowpass';fl.frequency.value=380;o.connect(fl);fl.connect(g);g.connect(masterGain);o.frequency.value=fr;g.gain.setValueAtTime(0.28,t);g.gain.exponentialRampToValueAtTime(0.001,t+beat);o.start(t);o.stop(t+beat);}
+  const bl=[55,55,65.4,55,49,49,55,65.4]; let st=0;
+  function sched(){const t=actx.currentTime+0.05;if(st%4===0)kick(t);if(st%4===2)snare(t);hat(t);if(st%2===0)bass(t,bl[st%bl.length]);st++;setTimeout(sched,beat*500);}
+  sched();
+}
+window.startAmbient = initAudio;
+function playTink(freq) {
+  if (!actx) return;
+  const o=actx.createOscillator(),g=actx.createGain();
+  o.type='triangle'; o.frequency.value=freq||600;
+  o.connect(g); g.connect(masterGain);
+  g.gain.setValueAtTime(0.1,actx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001,actx.currentTime+0.1);
+  o.start(); o.stop(actx.currentTime+0.1);
+}
 
-        // == BACKGROUND FUNCTION ==
-        function drawRetroBg() {
-            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
-            ctx.fillStyle = "rgba(0,0,0,0.05)";
-            for (let x = 0; x <= W; x += 60) {
-                for (let y = 0; y <= H; y += 60) {
-                    ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.fill();
-                }
-            }
-            // Border
-            ctx.strokeStyle = STYLE.strokeColor;
-            ctx.lineWidth = 20;
-            ctx.strokeRect(10, 10, W - 20, H - 20);
-        }
+// ── RECORDING ──────────────────────────────────────────────────
+let mediaRecorder,recChunks=[],recTimer,isRecording=false;
+function toggleRecording(){isRecording?stopRecording():startRecording();}
+function startRecording(){
+  if(!actx)initAudio(); isRecording=true;
+  document.getElementById('btn-record').textContent='⏹ Stop Rec';
+  document.getElementById('btn-record').classList.add('recording');
+  document.getElementById('rec-panel').style.display='block';
+  const vs=canvas.captureStream(60),combined=new MediaStream([...vs.getTracks()]);
+  if(audioDestStream)audioDestStream.getTracks().forEach(t=>combined.addTrack(t));
+  const opts=MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
+    ?{mimeType:'video/webm;codecs=vp9,opus',videoBitsPerSecond:8_000_000}
+    :{mimeType:'video/webm',videoBitsPerSecond:6_000_000};
+  recChunks=[];mediaRecorder=new MediaRecorder(combined,opts);
+  mediaRecorder.ondataavailable=e=>{if(e.data.size>0)recChunks.push(e.data);};
+  mediaRecorder.onstop=()=>{const blob=new Blob(recChunks,{type:'video/webm'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`v1_02_galton_board_${Date.now()}.webm`;a.click();};
+  mediaRecorder.start(100);
+  const start=Date.now();
+  recTimer=setInterval(()=>{const s=Math.floor((Date.now()-start)/1000);document.getElementById('rec-time').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;},500);
+}
+function stopRecording(){
+  if(!mediaRecorder)return;mediaRecorder.stop();isRecording=false;clearInterval(recTimer);
+  document.getElementById('btn-record').textContent='⏺ Start Rec';
+  document.getElementById('btn-record').classList.remove('recording');
+  document.getElementById('rec-panel').style.display='none';
+}
+window.forceStopRecording = stopRecording;
 
-        // == HUD TITLE ==
-        window.hudDraw = function (ctx, width, height) {
-            ctx.save();
-            ctx.font = "900 72px 'Courier New', Courier, monospace";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.lineJoin = "round";
-            let text = "Galton Board".toUpperCase();
-            let textY = 120;
+// ══════════════════════════════════════════════════════════════
+//  D · PHYSICS — T02_peg_board (Galton Board)
+//
+//  Pure canvas math — no Matter.js.
+//  12 rows of static diamond pegs in triangle formation.
+//  13 bins at bottom (defined as regions, not physics bodies).
+//  Balls spawn from top center every 0.6 seconds.
+//  Each peg deflects ball left or right randomly.
+//  Bell curve naturally emerges.
+// ══════════════════════════════════════════════════════════════
 
-            ctx.fillStyle = STYLE.strokeColor;
-            ctx.fillText(text, width / 2 + 8, textY + 8);
+// ── Layout ──────────────────────────────────────────────────────
+// Physics play area
+const PP_X = PX + 20;
+const PP_Y = PY + 320;
+const PP_W = PW - 40;
+const PP_H = PH - 350;
 
-            ctx.lineWidth = 14;
-            ctx.strokeStyle = STYLE.strokeColor;
-            ctx.strokeText(text, width / 2, textY);
+const PEG_ROWS   = 12;
+const PEG_COLS   = 13;  // max pegs in bottom row
+const PEG_SPACING_X = Math.floor(PP_W / (PEG_COLS));
+const PEG_SPACING_Y = Math.floor((PP_H * 0.55) / PEG_ROWS);
+const PEG_R      = 9;
+const BALL_R     = 10;
+const GRAVITY    = 0.45;
+const DAMPING    = 0.92;
 
-            ctx.fillStyle = color1;
-            ctx.fillText(text, width / 2, textY);
+const N_BINS   = 13;
+const BIN_W    = Math.floor(PP_W / N_BINS);
+const BIN_BASE = PP_Y + PP_H;
 
-            ctx.fillStyle = bgColor;
-            ctx.fillText(text, width / 2 - 4, textY - 4);
+// Build peg positions (triangle formation — row i has i+1 pegs)
+const pegs = [];
+for (let row = 0; row < PEG_ROWS; row++) {
+  const count = row + 1;
+  const totalW = count * PEG_SPACING_X;
+  const startX = PP_X + (PP_W - totalW) / 2 + PEG_SPACING_X / 2;
+  const y = PP_Y + 20 + row * PEG_SPACING_Y;
+  for (let col = 0; col < count; col++) {
+    pegs.push({ x: startX + col * PEG_SPACING_X, y });
+  }
+}
 
-            ctx.restore();
-        };
+// Bin counts
+const binCounts = new Array(N_BINS).fill(0);
+let totalBalls  = 0;
 
-        // == RENDER & LOOP STRUCTURE ==
-        let pegs = [];
-        let dividers = [];
-        let bucketWalls = [];
-        let balls = [];
-        let ballCount = 0;
-        const MAX_BALLS = 60;
-        let playInterval;
+// ── Ball class ──────────────────────────────────────────────────
+class Ball {
+  constructor() {
+    this.x  = PP_X + PP_W / 2 + (Math.random() - 0.5) * 12;
+    this.y  = PP_Y - 10;
+    this.vx = (Math.random() - 0.5) * 0.6;
+    this.vy = 1;
+    this.r  = BALL_R;
+    this.color = BALL_COLS[Math.floor(Math.random()*BALL_COLS.length)];
+    this.settled = false;
+    this.binIdx  = -1;
+    this.flash   = 0;
+  }
 
-        function renderScene() {
-            drawRetroBg();
-            ctx.save();
+  update() {
+    if (this.settled) return;
+    this.vy += GRAVITY;
+    this.x  += this.vx;
+    this.y  += this.vy;
 
-            // Draw Bucket Walls
-            bucketWalls.forEach(w => {
-                ctx.translate(w.position.x, w.position.y);
-                ctx.rotate(w.angle);
-                drawFlatRect(-w.bw / 2, -w.bh / 2, w.bw, w.bh, STYLE.strokeColor);
-                ctx.rotate(-w.angle);
-                ctx.translate(-w.position.x, -w.position.y);
-            });
+    // Peg collision
+    for (const p of pegs) {
+      const dx = this.x - p.x, dy = this.y - p.y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < PEG_R + this.r) {
+        const nx = dx/dist, ny = dy/dist;
+        const dot = this.vx*nx + this.vy*ny;
+        this.vx = (this.vx - 2*dot*nx) * DAMPING;
+        this.vy = (Math.abs(this.vy - 2*dot*ny)) * DAMPING + 0.5;
+        this.x  = p.x + nx*(PEG_R + this.r + 1);
+        this.y  = p.y + ny*(PEG_R + this.r + 1);
+        this.flash = 8;
+        p.flash = 8;
+        playTink(300 + Math.random()*400);
+      }
+    }
 
-            // Draw Pegs (Diamonds)
-            pegs.forEach(p => {
-                ctx.translate(p.position.x, p.position.y);
-                ctx.rotate(p.angle);
-                drawFlatRect(-6, -6, 12, 12, color2);
-                ctx.rotate(-p.angle);
-                ctx.translate(-p.position.x, -p.position.y);
-            });
+    // Bin walls (vertical dividers)
+    for (let i = 1; i < N_BINS; i++) {
+      const wx = PP_X + i * BIN_W;
+      if (Math.abs(this.x - wx) < this.r && this.y > BIN_BASE - PP_H * 0.40) {
+        this.vx = -this.vx * DAMPING;
+        this.x  = this.x < wx ? wx - this.r - 1 : wx + this.r + 1;
+      }
+    }
 
-            // Draw Dividers
-            dividers.forEach(d => {
-                drawFlatRect(d.position.x - 4, d.position.y - 100, 8, 200, STYLE.strokeColor);
-            });
+    // Side walls
+    if (this.x - this.r < PP_X)       { this.x = PP_X + this.r;       this.vx = Math.abs(this.vx)*DAMPING; }
+    if (this.x + this.r > PP_X+PP_W)  { this.x = PP_X+PP_W - this.r;  this.vx = -Math.abs(this.vx)*DAMPING; }
 
-            // Draw Balls
-            balls.forEach(b => {
-                if (!b.col) b.col = color1;
-                // Color changes as they drop past the top of the dividers (approx y=1450)
-                if (b.position.y > 1450 && b.col === color1) {
-                    let colors = [color1, color2, color3, '#E63946', '#F4A261', '#2A9D8F', '#9B5DE5', '#F15BB5'];
-                    b.col = colors[Math.floor(Math.random() * colors.length)];
-                }
-                drawFlatCircle(b.position.x, b.position.y, 14, b.col);
-            });
+    // Bottom — settle into bin
+    const binFloor = BIN_BASE - this.r - binCounts[this._getBin()] * (this.r*2 + 2);
+    if (this.y >= binFloor) {
+      this.y  = binFloor;
+      this.vy = 0; this.vx = 0;
+      this.settled = true;
+      this.binIdx  = this._getBin();
+      binCounts[this.binIdx]++;
+    }
 
-            ctx.restore();
+    if (this.flash > 0) this.flash--;
+  }
 
-            if (window.hudDraw) window.hudDraw(ctx, W, H);
+  _getBin() {
+    return Math.max(0, Math.min(N_BINS-1, Math.floor((this.x - PP_X) / BIN_W)));
+  }
 
-            // Render ball counter
-            ctx.font = "900 40px 'Courier New', Courier, monospace";
-            ctx.fillStyle = STYLE.strokeColor;
-            ctx.textAlign = "center";
-            ctx.fillText(`BALLS: ${ballCount}/${MAX_BALLS}`, W / 2, 220);
+  draw() {
+    ctx.save();
+    ctx.beginPath(); ctx.rect(PP_X, PP_Y-20, PP_W, PP_H+25); ctx.clip();
+    // V1 retro shadow → fill → outline → shine
+    ctx.fillStyle = darkNav;
+    ctx.beginPath(); ctx.arc(this.x+5, this.y+5, this.r, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = this.flash > 0 ? '#FFFFFF' : this.color;
+    ctx.beginPath(); ctx.arc(this.x, this.y, this.r, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = darkNav; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(this.x, this.y, this.r, 0, Math.PI*2); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.4)';
+    ctx.beginPath(); ctx.arc(this.x-this.r*0.38, this.y-this.r*0.38, this.r*0.26, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+}
 
-            Engine.update(engine, 1000 / 60);
-        }
+// ── Draw pegs ─────────────────────────────────────────────────
+pegs.forEach(p => { p.flash = 0; });
+function drawPegs() {
+  ctx.save();
+  ctx.beginPath(); ctx.rect(PP_X, PP_Y-20, PP_W, PP_H+25); ctx.clip();
+  for (const p of pegs) {
+    const col = p.flash > 0 ? color3 : color2;
+    // Diamond peg (rotated square)
+    ctx.save();
+    ctx.translate(p.x, p.y); ctx.rotate(Math.PI/4);
+    ctx.fillStyle = darkNav;
+    ctx.fillRect(-PEG_R-1+4, -PEG_R-1+4, PEG_R*2+2, PEG_R*2+2);
+    ctx.fillStyle = col;
+    ctx.fillRect(-PEG_R-1, -PEG_R-1, PEG_R*2+2, PEG_R*2+2);
+    ctx.strokeStyle = darkNav; ctx.lineWidth = 3;
+    ctx.strokeRect(-PEG_R-1, -PEG_R-1, PEG_R*2+2, PEG_R*2+2);
+    ctx.restore();
+    if (p.flash > 0) p.flash--;
+  }
+  ctx.restore();
+}
 
-        function loop() {
-            renderScene();
-            requestAnimationFrame(loop);
-        }
+// ── Draw bins ─────────────────────────────────────────────────
+function drawBins() {
+  ctx.save();
+  ctx.beginPath(); ctx.rect(PP_X, PP_Y-20, PP_W, PP_H+25); ctx.clip();
+  // Floor
+  ctx.fillStyle = darkNav;
+  ctx.fillRect(PP_X, BIN_BASE, PP_W, 8);
+  // Dividers
+  ctx.strokeStyle = darkNav; ctx.lineWidth = 4;
+  for (let i = 0; i <= N_BINS; i++) {
+    const wx = PP_X + i * BIN_W;
+    const divH = PP_H * 0.40;
+    ctx.beginPath(); ctx.moveTo(wx, BIN_BASE); ctx.lineTo(wx, BIN_BASE - divH); ctx.stroke();
+  }
+  // Bin index labels
+  ctx.font = `700 20px 'Courier New',monospace`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const vLabels = [1,2,4,8,16,32,64,32,16,8,4,2,1]; // binomial-ish
+  for (let i = 0; i < N_BINS; i++) {
+    const bx = PP_X + i * BIN_W + BIN_W/2;
+    ctx.fillStyle = darkNav;
+    ctx.fillText(binCounts[i] > 0 ? binCounts[i] : vLabels[i], bx, BIN_BASE + 25);
+    ctx.fillStyle = color3;
+    ctx.fillText(binCounts[i] > 0 ? binCounts[i] : vLabels[i], bx-2, BIN_BASE + 23);
+  }
+  ctx.restore();
+}
 
-        function spawnBall() {
-            if (ballCount >= MAX_BALLS) {
-                clearInterval(playInterval);
-                setTimeout(resetBoard, 5000); // 5 sec to look at curve then reset
-                return;
-            }
-            ballCount++;
-            let bx = W / 2 + (Math.random() - 0.5) * 4; // slight random offset
-            let ball = Bodies.circle(bx, 200, 14, {
-                restitution: 0.5,
-                friction: 0.001,
-                density: 0.05
-            });
-            balls.push(ball);
-            Composite.add(engine.world, ball);
-        }
+// ── Spawner ───────────────────────────────────────────────────
+let balls = [];
+let lastSpawn = 0;
+const SPAWN_INTERVAL = 600; // ms
 
-        function resetBoard() {
-            balls.forEach(b => Composite.remove(engine.world, b));
-            balls = [];
-            ballCount = 0;
-            if (window.playSound) window.playSound('win');
-            playInterval = setInterval(spawnBall, 500);
-        }
+function maybeSpawn(now) {
+  if (now - lastSpawn > SPAWN_INTERVAL && totalBalls < 60) {
+    balls.push(new Ball());
+    totalBalls++;
+    lastSpawn = now;
+  }
+  // Reset if all settled
+  const settled = balls.filter(b => b.settled).length;
+  if (settled >= 60) {
+    setTimeout(() => {
+      balls = []; binCounts.fill(0); totalBalls = 0; lastSpawn = 0;
+    }, 2000);
+  }
+}
 
-        // == INIT & START ==
-        function init() {
-            // Setup static boundaries
-            const floor = Bodies.rectangle(W / 2, H - 40, W - 40, 40, { isStatic: true });
-            floor.bw = W - 40; floor.bh = 40;
-            const leftWall = Bodies.rectangle(20, H / 2, 40, H, { isStatic: true });
-            leftWall.bw = 40; leftWall.bh = H;
-            const rightWall = Bodies.rectangle(W - 20, H / 2, 40, H, { isStatic: true });
-            rightWall.bw = 40; rightWall.bh = H;
+// ── MAIN LOOP ──────────────────────────────────────────────────
+let simStart = null;
+function loop(ts) {
+  if (!simStart) simStart = ts;
+  const elapsed = ts - simStart;
+  const now = performance.now();
 
-            // Funnels to push balls to bins
-            let funL = Bodies.rectangle(180, 1400, 360, 20, { isStatic: true, angle: Math.PI / 5 });
-            funL.bw = 360; funL.bh = 20;
-            let funR = Bodies.rectangle(W - 180, 1400, 360, 20, { isStatic: true, angle: -Math.PI / 5 });
-            funR.bw = 360; funR.bh = 20;
+  maybeSpawn(now);
+  for (const b of balls) b.update();
 
-            bucketWalls.push(floor, leftWall, rightWall, funL, funR);
+  const alive = balls.filter(b => !b.settled).length;
+  hudSubtitle = `BALLS: ${totalBalls} · FALLING: ${alive}`;
 
-            // Add Pegs (12 rows forming a triangle)
-            let startY = 400;
-            let spacingX = 60;
-            let spacingY = 52;
-            for (let row = 0; row < 12; row++) {
-                let startX = W / 2 - (row * spacingX / 2);
-                for (let col = 0; col <= row; col++) {
-                    let p = Bodies.rectangle(startX + col * spacingX, startY + row * spacingY, 12, 12, {
-                        isStatic: true,
-                        angle: Math.PI / 4 // rotate 45 deg to make diamond
-                    });
-                    pegs.push(p);
-                }
-            }
+  drawBg();
+  drawBins();
+  drawPegs();
+  for (const b of balls) b.draw();
+  drawHUD();
 
-            // Add Dividers (Bins at bottom)
-            let divStartY = H - 250; // Pin to bottom instead of relative to pegs
-            for (let i = 0; i < 14; i++) {
-                let dx = (W / 2 - (13 * spacingX / 2)) + i * spacingX;
-                let d = Bodies.rectangle(dx, divStartY, 8, 200, { isStatic: true });
-                dividers.push(d);
-            }
-
-            // Add an explicit floor just under the bins so balls stack cleanly
-            let binFloor = Bodies.rectangle(W / 2, H - 140, W - 100, 20, { isStatic: true });
-            binFloor.bw = W - 100; binFloor.bh = 20;
-            bucketWalls.push(binFloor);
-
-            Composite.add(engine.world, [...bucketWalls, ...pegs, ...dividers]);
-
-            // Sounds mapping
-            let scale = ['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4', 'C5'];
-            let lastPlay = 0;
-
-            Matter.Events.on(engine, 'collisionStart', function (event) {
-                let now = Date.now();
-                if (now - lastPlay < 30) return; // throttle sounds
-                let pairs = event.pairs;
-                for (let i = 0; i < pairs.length; i++) {
-                    let pair = pairs[i];
-                    let isPegHit = pegs.includes(pair.bodyA) || pegs.includes(pair.bodyB);
-                    if (isPegHit) {
-                        lastPlay = now;
-                        if (window.playSound) window.playSound('hit');
-                        break;
-                    }
-                }
-            });
-
-            playInterval = setInterval(spawnBall, 500);
-            requestAnimationFrame(loop);
-        }
-        init();
-        if (window.HUD) window.HUD.init('02', 'Galton Board');
-        if (window.initRecordingStudio) window.initRecordingStudio(canvas);
-    </script>
+  const fadeStart = (window.SIM_DURATION_SEC - 2) * 1000;
+  if (elapsed >= fadeStart) {
+    const fa = Math.min((elapsed - fadeStart)/2000, 1);
+    ctx.fillStyle = `rgba(0,0,0,${fa})`; ctx.fillRect(0,0,W,H);
+    if (fa >= 1 && isRecording) stopRecording();
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
 </body>
-
 </html>

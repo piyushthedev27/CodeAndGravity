@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>V2 — Avalanche · Clean Modern Minimal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            background: #f5f5f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: 'Helvetica Neue', Helvetica, sans-serif;
+            gap: 24px
+        }
+
+        #wrapper {
+            position: relative;
+            flex-shrink: 0
+        }
+
+        canvas {
+            display: block;
+            width: 405px;
+            height: 720px
+        }
+
+        #studio {
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            z-index: 10
+        }
+
+        #rec-panel {
+            background: rgba(255, 255, 248, 0.96);
+            border: 1px solid #E63946;
+            border-left: 4px solid #E63946;
+            padding: 10px 14px;
+            font-size: 12px;
+            color: #0D0D0D;
+            line-height: 1.9;
+            display: none;
+            min-width: 170px
+        }
+
+        #rec-panel .dot {
+            color: #E63946;
+            animation: blink 1s infinite
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: 0
+            }
+        }
+
+        .btn {
+            background: #FFFFF8;
+            color: #0D0D0D;
+            border: 1px solid #0D0D0D;
+            font-family: 'Helvetica Neue', Helvetica, sans-serif;
+            font-weight: 300;
+            font-size: 12px;
+            padding: 8px 18px;
+            cursor: pointer;
+            box-shadow: 2px 2px 0 rgba(13, 13, 13, 0.15);
+            letter-spacing: 0.5px
+        }
+
+        .btn:hover {
+            background: #fff0f0
+        }
+
+        .btn.recording {
+            background: #E63946;
+            color: #fff;
+            border-color: #E63946
+        }
+    </style>
+</head>
+
+<body>
+    <div id="wrapper">
+        <canvas id="c"></canvas>
+        <div id="studio">
+            <div id="rec-panel">
+                <span class="dot">●</span> Recording<br>
+                Time&nbsp;<span id="rec-time">00:00</span><br>
+                VP9 · 60fps
+            </div>
+            <button class="btn" id="btn-record" onclick="toggleRecording()">⏺ Start Rec</button>
+        </div>
+    </div>
+    <script>
+        // ══════════════════════════════════════════════════════════════
+        //  V2 · 05 (manifest #21) — AVALANCHE
+        //  Shell  : SHELL_V2_clean_minimal  (Helvetica 300 · hairline border · 80 BPM pad)
+        //  Physics: Pure canvas particle physics — slope collision, stacking
+        //  Manifest:
+        //    bgColor #FFFFF8 · color1 #E63946 · color2 #457B9D · color3 #A8DADC
+        //    pattern I (zigzag 40px) · duration 60s · mood cascade
+        // ══════════════════════════════════════════════════════════════
+
+        window.SIM_DURATION_SEC = 60;
+        window.SIM_END_BEHAVIOR = 'fade_black';
+        const SIM_TITLE = 'Avalanche';
+        const SIM_SUBTITLE = 'Cascade Dynamics';
+        let hudSubtitle = SIM_SUBTITLE;
+
+        const bgColor = '#FFFFF8';
+        const nearBlack = '#0D0D0D';
+        const color1 = '#E63946';
+        const color2 = '#457B9D';
+        const color3 = '#A8DADC';
+
+        const W = 1080, H = 1920;
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        canvas.width = W; canvas.height = H;
+
+        function hexToRgb(h) { const r = parseInt(h.slice(1, 3), 16), g = parseInt(h.slice(3, 5), 16), b = parseInt(h.slice(5, 7), 16); return `${r},${g},${b}`; }
+
+        // Pattern I — zigzag
+        function drawPattern() {
+            ctx.save();
+            ctx.strokeStyle = `rgba(${hexToRgb(color3)},0.07)`;
+            ctx.lineWidth = 1.2;
+            const zstep = 60, zheight = 30;
+            for (let y = 0; y < H; y += zstep) {
+                ctx.beginPath();
+                for (let x = 0, phase = 0; x < W; x += zstep / 2, phase++) {
+                    const py = y + (phase % 2 === 0 ? 0 : zheight);
+                    if (x === 0) ctx.moveTo(x, py); else ctx.lineTo(x, py);
+                }
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        function drawBg() {
+            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+            drawPattern();
+            ctx.strokeStyle = 'rgba(13,13,13,0.10)'; ctx.lineWidth = 1;
+            ctx.strokeRect(22, 22, W - 44, H - 44);
+        }
+
+        function drawHUD(elapsed) {
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.font = `300 54px 'Helvetica Neue',Helvetica,sans-serif`;
+            ctx.save();
+            ctx.shadowColor = 'rgba(0,0,0,0.08)'; ctx.shadowOffsetX = 4; ctx.shadowOffsetY = 4; ctx.shadowBlur = 6;
+            ctx.fillStyle = nearBlack; ctx.fillText(SIM_TITLE, W / 2, 245); ctx.restore();
+            const tw = ctx.measureText(SIM_TITLE).width;
+            ctx.strokeStyle = color1; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(W / 2 - tw / 2, 278); ctx.lineTo(W / 2 + tw / 2, 278); ctx.stroke();
+            ctx.font = `300 28px 'Helvetica Neue',Helvetica,sans-serif`;
+            ctx.fillStyle = 'rgba(13,13,13,0.3)'; ctx.fillText(hudSubtitle, W / 2, 315);
+            ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(13,13,13,0.25)';
+            ctx.font = `300 20px 'Helvetica Neue',Helvetica,sans-serif`;
+            ctx.fillText('V2', 50, 50);
+        }
+
+        let actx, masterGain, audioDestStream;
+        function initAudio() {
+            actx = new (window.AudioContext || window.webkitAudioContext)();
+            masterGain = actx.createGain(); masterGain.gain.value = 0.14;
+            const dest = actx.createMediaStreamDestination();
+            masterGain.connect(actx.destination); masterGain.connect(dest);
+            audioDestStream = dest.stream;
+            [110, 164.8, 220, 329.6].forEach((freq, i) => {
+                const o = actx.createOscillator(), g = actx.createGain(), f = actx.createBiquadFilter();
+                o.type = 'sine'; o.frequency.value = freq; f.type = 'lowpass'; f.frequency.value = 600;
+                o.connect(f); f.connect(g); g.connect(masterGain);
+                g.gain.value = 0; g.gain.linearRampToValueAtTime(0.07, actx.currentTime + 3 + i * 0.5); o.start();
+            });
+        }
+        window.startAmbient = initAudio;
+        function rumble() {
+            if (!actx) return;
+            const buf = actx.createBuffer(1, actx.sampleRate * 0.25, actx.sampleRate);
+            const d = buf.getChannelData(0); for (let i = 0; i < d.length; i++)d[i] = Math.random() * 2 - 1;
+            const s = actx.createBufferSource(), g = actx.createGain(), f = actx.createBiquadFilter();
+            f.type = 'lowpass'; f.frequency.value = 200; s.buffer = buf;
+            s.connect(f); f.connect(g); g.connect(masterGain);
+            g.gain.setValueAtTime(0.15, actx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.25);
+            s.start(); s.stop(actx.currentTime + 0.25);
+        }
+
+        let mediaRecorder, recChunks = [], recTimer, isRecording = false;
+        function toggleRecording() { isRecording ? stopRecording() : startRecording(); }
+        function startRecording() {
+            if (!actx) initAudio(); isRecording = true;
+            document.getElementById('btn-record').textContent = '⏹ Stop';
+            document.getElementById('btn-record').classList.add('recording');
+            document.getElementById('rec-panel').style.display = 'block';
+            const vs = canvas.captureStream(60), combined = new MediaStream([...vs.getTracks()]);
+            if (audioDestStream) audioDestStream.getTracks().forEach(t => combined.addTrack(t));
+            const opts = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus') ? { mimeType: 'video/webm;codecs=vp9,opus', videoBitsPerSecond: 8_000_000 } : { mimeType: 'video/webm', videoBitsPerSecond: 6_000_000 };
+            recChunks = []; mediaRecorder = new MediaRecorder(combined, opts);
+            mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recChunks.push(e.data); };
+            mediaRecorder.onstop = () => { const blob = new Blob(recChunks, { type: 'video/webm' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `v2_21_avalanche_${Date.now()}.webm`; a.click(); };
+            mediaRecorder.start(100);
+            const start = Date.now();
+            recTimer = setInterval(() => { const s = Math.floor((Date.now() - start) / 1000); document.getElementById('rec-time').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }, 500);
+        }
+        function stopRecording() {
+            if (!mediaRecorder) return; mediaRecorder.stop(); isRecording = false; clearInterval(recTimer);
+            document.getElementById('btn-record').textContent = '⏺ Start Rec';
+            document.getElementById('btn-record').classList.remove('recording');
+            document.getElementById('rec-panel').style.display = 'none';
+        }
+        window.forceStopRecording = stopRecording;
+
+        // ══════════════════════════════════════════════════════════════
+        //  PHYSICS — Avalanche
+        //  Slope goes from top-left to bottom-right.
+        //  Boulders spawn at top and roll down slope.
+        //  Multiple slope segments, edge collision.
+        // ══════════════════════════════════════════════════════════════
+
+        const GRAVITY = 0.55;
+        const FRIC = 0.88;
+        const ELAS = 0.5;
+        const BOULDER_COLS = [color1, color2, color3, '#E76F51', '#264653', '#2A9D8F'];
+
+        // Slope definition (segments)
+        // All segments: {x1,y1,x2,y2}
+        const PLAY_X = 60, PLAY_Y = 380;
+        const PLAY_W = W - 120, PLAY_H = H - PLAY_Y - 80;
+
+        const SEGMENTS = [
+            // Main slope
+            { x1: PLAY_X, y1: PLAY_Y + PLAY_H * 0.12, x2: PLAY_X + PLAY_W * 0.75, y2: PLAY_Y + PLAY_H * 0.35 },
+            { x1: PLAY_X + PLAY_W * 0.75, y1: PLAY_Y + PLAY_H * 0.35, x2: PLAY_X + PLAY_W * 0.20, y2: PLAY_Y + PLAY_H * 0.55 },
+            { x1: PLAY_X + PLAY_W * 0.20, y1: PLAY_Y + PLAY_H * 0.55, x2: PLAY_X + PLAY_W * 0.88, y2: PLAY_Y + PLAY_H * 0.74 },
+            { x1: PLAY_X + PLAY_W * 0.88, y1: PLAY_Y + PLAY_H * 0.74, x2: PLAY_X + PLAY_W * 0.10, y2: PLAY_Y + PLAY_H * 0.92 },
+            // Floor
+            { x1: PLAY_X, y1: PLAY_Y + PLAY_H, x2: PLAY_X + PLAY_W, y2: PLAY_Y + PLAY_H },
+        ];
+
+        let boulders = [];
+        let spawnTimer = 0;
+        let totalBoulders = 0;
+
+        function spawnBoulder() {
+            const r = 18 + Math.random() * 22;
+            boulders.push({
+                x: PLAY_X + PLAY_W * 0.1 + Math.random() * PLAY_W * 0.2,
+                y: PLAY_Y + PLAY_H * 0.05,
+                vx: 1 + Math.random() * 2,
+                vy: 0.5,
+                r,
+                color: BOULDER_COLS[totalBoulders % BOULDER_COLS.length],
+                settled: false,
+                settleTimer: 0,
+            });
+            totalBoulders++;
+        }
+
+        function segNormal(seg) {
+            const dx = seg.x2 - seg.x1, dy = seg.y2 - seg.y1;
+            const len = Math.sqrt(dx * dx + dy * dy) || 1;
+            return { nx: -dy / len, ny: dx / len };  // left-hand normal = upward for floor
+        }
+
+        function reflectOnSeg(b, seg) {
+            // Project point onto segment, check distance < r
+            const dx = seg.x2 - seg.x1, dy = seg.y2 - seg.y1;
+            const len2 = dx * dx + dy * dy;
+            const t = Math.max(0, Math.min(1, ((b.x - seg.x1) * dx + (b.y - seg.y1) * dy) / len2));
+            const cx = seg.x1 + t * dx, cy = seg.y1 + t * dy;
+            const ex = b.x - cx, ey = b.y - cy;
+            const d = Math.sqrt(ex * ex + ey * ey);
+            if (d < b.r && d > 0.01) {
+                const nx = ex / d, ny = ey / d;
+                // Push out
+                b.x = cx + nx * (b.r + 1);
+                b.y = cy + ny * (b.r + 1);
+                // Reflect
+                const dot = b.vx * nx + b.vy * ny;
+                if (dot < 0) {
+                    b.vx = (b.vx - 2 * dot * nx) * FRIC;
+                    b.vy = (b.vy - 2 * dot * ny) * ELAS;
+                    if (Math.abs(b.vy) < 1) rumble();
+                }
+                return true;
+            }
+            return false;
+        }
+
+        function updateBoulders() {
+            spawnTimer++;
+            if (spawnTimer > 40 && boulders.length < 30) {
+                spawnBoulder();
+                spawnTimer = 0;
+            }
+            for (const b of boulders) {
+                if (b.settled) continue;
+                b.vy += GRAVITY;
+                b.x += b.vx;
+                b.y += b.vy;
+                // Wall bounds
+                if (b.x - b.r < PLAY_X) { b.x = PLAY_X + b.r; b.vx = Math.abs(b.vx) * FRIC; }
+                if (b.x + b.r > PLAY_X + PLAY_W) { b.x = PLAY_X + PLAY_W - b.r; b.vx = -Math.abs(b.vx) * FRIC; }
+                // Slope collision
+                for (const seg of SEGMENTS) reflectOnSeg(b, seg);
+                // Settle detection
+                if (Math.abs(b.vy) < 0.3 && Math.abs(b.vx) < 0.3 && b.y > PLAY_Y + PLAY_H - b.r * 2) {
+                    b.settleTimer++;
+                    if (b.settleTimer > 60) b.settled = true;
+                } else { b.settleTimer = 0; }
+                // Remove if escaped
+                if (b.y > H + 50) { b.settled = true; }
+            }
+            // Remove very old settled boulders
+            if (boulders.length > 60) boulders = boulders.slice(-50);
+        }
+
+        function drawSlope() {
+            ctx.save();
+            for (const seg of SEGMENTS.slice(0, -1)) {
+                // Shadow
+                ctx.strokeStyle = `rgba(13,13,13,0.06)`; ctx.lineWidth = 24;
+                ctx.lineCap = 'round';
+                ctx.beginPath(); ctx.moveTo(seg.x1 + 3, seg.y1 + 5); ctx.lineTo(seg.x2 + 3, seg.y2 + 5); ctx.stroke();
+                // Ledge fill (make it look like a snow shelf)
+                const n = segNormal(seg);
+                ctx.fillStyle = `rgba(${hexToRgb(color3)},0.25)`;
+                ctx.beginPath();
+                ctx.moveTo(seg.x1, seg.y1);
+                ctx.lineTo(seg.x2, seg.y2);
+                ctx.lineTo(seg.x2 + n.nx * 22, seg.y2 + n.ny * 22);
+                ctx.lineTo(seg.x1 + n.nx * 22, seg.y1 + n.ny * 22);
+                ctx.closePath(); ctx.fill();
+                // Edge line
+                ctx.strokeStyle = color2; ctx.lineWidth = 4;
+                ctx.beginPath(); ctx.moveTo(seg.x1, seg.y1); ctx.lineTo(seg.x2, seg.y2); ctx.stroke();
+                ctx.strokeStyle = `rgba(${hexToRgb(nearBlack)},0.12)`; ctx.lineWidth = 1;
+                ctx.beginPath(); ctx.moveTo(seg.x1, seg.y1); ctx.lineTo(seg.x2, seg.y2); ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        function drawBoulders() {
+            ctx.save();
+            for (const b of boulders) {
+                if (b.y > H + 50) continue;
+                // V2 minimal boulder
+                ctx.save();
+                ctx.shadowColor = b.color; ctx.shadowBlur = 10;
+                ctx.fillStyle = b.settled ? b.color + '88' : b.color + 'CC';
+                ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+                ctx.strokeStyle = `rgba(${hexToRgb(b.color)},0.4)`;
+                ctx.lineWidth = 1.5;
+                ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.stroke();
+                ctx.restore();
+                ctx.globalAlpha = 0.25; ctx.fillStyle = '#fff';
+                ctx.beginPath(); ctx.arc(b.x - b.r * 0.28, b.y - b.r * 0.28, b.r * 0.2, 0, Math.PI * 2); ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+            ctx.restore();
+        }
+
+        let simStart = null;
+        function loop(ts) {
+            if (!simStart) simStart = ts;
+            const elapsed = ts - simStart;
+
+            updateBoulders();
+            const moving = boulders.filter(b => !b.settled).length;
+            hudSubtitle = `Boulders: ${boulders.length} · Moving: ${moving}`;
+
+            drawBg();
+            drawSlope();
+            drawBoulders();
+            drawHUD(elapsed);
+
+            const fadeStart = (window.SIM_DURATION_SEC - 2) * 1000;
+            if (elapsed >= fadeStart) {
+                const fa = Math.min((elapsed - fadeStart) / 2000, 1);
+                ctx.fillStyle = `rgba(0,0,0,${fa})`; ctx.fillRect(0, 0, W, H);
+                if (fa >= 1 && isRecording) stopRecording();
+            }
+            requestAnimationFrame(loop);
+        }
+        requestAnimationFrame(loop);
+    </script>
+</body>
+
+</html>

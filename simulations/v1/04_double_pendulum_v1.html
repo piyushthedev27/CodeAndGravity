@@ -3,279 +3,378 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Double Pendulum</title>
+    <title>V1 — Double Pendulum · Retro Pixel Art</title>
     <style>
         * {
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+            box-sizing: border-box
         }
 
         body {
-            background: #FAF0FF;
+            background: #0a0a14;
             display: flex;
-            justify-content: center;
             align-items: center;
-            width: 100vw;
-            height: 100vh;
-            overflow: hidden;
-            font-family: 'Courier New', Courier, monospace;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: 'Courier New', monospace;
+            gap: 24px
+        }
+
+        #wrapper {
+            position: relative;
+            flex-shrink: 0
         }
 
         canvas {
             display: block;
-            max-width: 100vw;
-            max-height: 100vh;
-            object-fit: contain;
-            transition: transform 0.4s ease;
+            width: 405px;
+            height: 720px;
+            image-rendering: pixelated
         }
 
-        body.rotated canvas {
-            transform: rotate(90deg);
+        #studio {
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            z-index: 10
+        }
+
+        #rec-panel {
+            background: rgba(10, 10, 20, 0.93);
+            border: 3px solid #F72585;
+            padding: 10px 14px;
+            font-size: 13px;
+            color: #FFBE0B;
+            line-height: 1.8;
+            display: none;
+            box-shadow: 4px 4px 0 #1A1A2E;
+            min-width: 180px
+        }
+
+        #rec-panel .dot {
+            color: #F72585;
+            animation: blink 1s infinite
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: 0
+            }
+        }
+
+        .btn {
+            background: #F72585;
+            color: #FAF0FF;
+            border: 4px solid #1A1A2E;
+            font-family: 'Courier New', monospace;
+            font-weight: 900;
+            font-size: 13px;
+            padding: 8px 16px;
+            cursor: pointer;
+            box-shadow: 5px 5px 0 #1A1A2E;
+            letter-spacing: 1px;
+            text-transform: uppercase
+        }
+
+        .btn:hover {
+            background: #c0166a
+        }
+
+        .btn.recording {
+            background: #1A1A2E;
+            color: #F72585;
+            border-color: #F72585
         }
     </style>
 </head>
 
 <body>
-    <canvas id="c"></canvas>
-
-    <!-- EXTERNAL SCRIPTS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="../ambient.js"></script>
-    <script src="../bg.js"></script>
-    <script src="../hud.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
-
+    <div id="wrapper">
+        <canvas id="c"></canvas>
+        <div id="studio">
+            <div id="rec-panel">
+                <span class="dot">●</span> RECORDING<br>
+                ⏱ Time&nbsp;&nbsp;<span id="rec-time">00:00</span><br>
+                🎥 VP9+Opus · 🎞 60fps
+            </div>
+            <button class="btn" id="btn-record" onclick="toggleRecording()">⏺ Start Rec</button>
+        </div>
+    </div>
     <script>
-        // == CANVAS & SETUP ==
-        const W = 1080;
-        const H = 1920;
-        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        // ══════════════════════════════════════════════════════════════
+        //  V1 · 04 — DOUBLE PENDULUM
+        //  Shell  : SHELL_V1_retro_pixel   (Courier 900 · thick border · 128 BPM)
+        //  Physics: RK4 double pendulum — 3 systems, slightly different initial angles
+        //  Manifest:
+        //    bgColor #FAF0FF · color1 #F72585 · color2 #4CC9F0 · color3 #FFBE0B
+        //    pattern G (cross-hatch diagonals) · duration 60s · mood chaos
+        // ══════════════════════════════════════════════════════════════
+
+        window.SIM_DURATION_SEC = 60;
+        window.SIM_END_BEHAVIOR = 'fade_black';
+        const SIM_TITLE = 'DOUBLE PENDULUM';
+        let hudSubtitle = 'CHAOS: 0%';
+
+        const bgColor = '#FAF0FF';
+        const darkNav = '#1A1A2E';
+        const color1 = '#F72585';
+        const color2 = '#4CC9F0';
+        const color3 = '#FFBE0B';
+
+        const W = 1080, H = 1920;
         const canvas = document.getElementById('c');
         const ctx = canvas.getContext('2d');
-        canvas.width = W * DPR;
-        canvas.height = H * DPR;
-        canvas.style.width = W + 'px';
-        canvas.style.height = H + 'px';
-        ctx.scale(DPR, DPR);
+        canvas.width = W; canvas.height = H;
 
-        // == STYLE SELECTOR ==
-        const VERSION = 'v1';
+        const BORDER = 30, PAD = 6;
+        const PX = BORDER + PAD, PY = BORDER + PAD;
+        const PW = W - 2 * (BORDER + PAD), PH = H - 2 * (BORDER + PAD);
 
-        const STYLE = {
-            v1: { strokeW: 5, shadowX: 8, shadowY: 8, shadowOpacity: 1.0, shadowColor: '#1A1A2E', strokeColor: '#1A1A2E' },
-            v2: { strokeW: 2, shadowX: 4, shadowY: 4, shadowOpacity: 0.15, shadowColor: '#000', strokeColor: '#0D0D0D' },
-            v3: { strokeW: 3, shadowX: 6, shadowY: 4, shadowOpacity: 0.18, shadowColor: '#3D2B1F', strokeColor: '#3D2B1F' },
-            v4: { strokeW: 7, shadowX: 10, shadowY: 10, shadowOpacity: 1.0, shadowColor: '#000000', strokeColor: '#000000' },
-        }[VERSION];
-
-        // == COLOR VARIABLES ==
-        const color1 = "#F72585";
-        const color2 = "#4CC9F0";
-        const color3 = "#FFBE0B";
-        const bgColor = "#FAF0FF";
-
-        // == MATTER.JS SETUP ==
-        const Engine = Matter.Engine,
-            Render = Matter.Render,
-            Runner = Matter.Runner,
-            Bodies = Matter.Bodies,
-            Composite = Matter.Composite,
-            Body = Matter.Body,
-            Vector = Matter.Vector;
-
-        const engine = Engine.create();
-        // engine.gravity.y = 1;
-
-        // == SHAPE DRAWING FUNCTIONS ==
-        function drawFlatRect(x, y, w, h, col) {
-            ctx.fillStyle = STYLE.strokeColor;
-            ctx.fillRect(x + 8, y + 8, w, h);     // hard shadow
-            ctx.fillStyle = col;
-            ctx.fillRect(x, y, w, h);         // fill
-            ctx.strokeStyle = STYLE.strokeColor;
-            ctx.lineWidth = 5;
-            ctx.strokeRect(x, y, w, h);       // border
-        }
-        function drawFlatCircle(x, y, r, col) {
-            ctx.fillStyle = STYLE.strokeColor;
-            ctx.beginPath(); ctx.arc(x + 8, y + 8, r, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = col;
-            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = STYLE.strokeColor;
-            ctx.lineWidth = 5;
-            ctx.stroke();
+        // Pattern G — cross-hatch both diagonals
+        function drawPattern() {
+            ctx.save();
+            ctx.beginPath(); ctx.rect(PX, PY, PW, PH); ctx.clip();
+            ctx.strokeStyle = `rgba(76,201,240,0.04)`;
+            ctx.lineWidth = 1.2;
+            for (let d = -H; d < W + H; d += 70) {
+                ctx.beginPath(); ctx.moveTo(PX + d, PY); ctx.lineTo(PX + d + H, PY + H); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(PX + d, PY + PH); ctx.lineTo(PX + d + PH, PY); ctx.stroke();
+            }
+            ctx.restore();
         }
 
-        // == BACKGROUND FUNCTION ==
-        function drawRetroBg() {
+        function drawBg() {
             ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
-            ctx.strokeStyle = "rgba(0,0,0,0.05)"; ctx.lineWidth = 2;
-
-            for (let i = -H; i < W + H; i += 80) {
-                ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i - H, H); ctx.stroke();
-                ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + H, H); ctx.stroke();
-            }
-            // Border
-            ctx.strokeStyle = STYLE.strokeColor;
-            ctx.lineWidth = 20;
-            ctx.strokeRect(10, 10, W - 20, H - 20);
+            drawPattern();
+            ctx.fillStyle = darkNav;
+            ctx.fillRect(0, 0, PX, H); ctx.fillRect(PX + PW, 0, PX, H);
+            ctx.fillRect(0, 0, W, PY); ctx.fillRect(0, PY + PH, W, PY);
+            ctx.strokeStyle = color2; ctx.lineWidth = 4;
+            ctx.strokeRect(PX - 2, PY - 2, PW + 4, PH + 4);
+            const cs = 26;
+            [[PX, PY], [PX + PW - cs, PY], [PX, PY + PH - cs], [PX + PW - cs, PY + PH - cs]].forEach(([cx, cy]) => {
+                ctx.fillStyle = color1; ctx.fillRect(cx, cy, cs, cs);
+            });
         }
 
-        // == HUD TITLE ==
-        window.hudDraw = function (ctx, width, height) {
+        function drawHUD() {
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            const ty = PY + 185;
+            ctx.font = `900 54px 'Courier New',monospace`;
+            ctx.fillStyle = darkNav; ctx.fillText(SIM_TITLE, W / 2 + 8, ty + 8);
+            ctx.strokeStyle = darkNav; ctx.lineWidth = 8; ctx.lineJoin = 'round';
+            ctx.strokeText(SIM_TITLE, W / 2, ty);
+            ctx.fillStyle = color1; ctx.fillText(SIM_TITLE, W / 2, ty);
+            ctx.save(); ctx.globalAlpha = 0.2; ctx.fillStyle = '#fff'; ctx.fillText(SIM_TITLE, W / 2 - 4, ty - 4); ctx.restore();
+            ctx.font = `700 34px 'Courier New',monospace`;
+            ctx.fillStyle = darkNav; ctx.fillText(hudSubtitle, W / 2 + 4, PY + 262);
+            ctx.fillStyle = color3; ctx.fillText(hudSubtitle, W / 2, PY + 258);
+            ctx.fillStyle = darkNav; ctx.fillRect(PX + PW - 96, PY + 10, 84, 30);
+            ctx.fillStyle = color3; ctx.font = `900 18px 'Courier New',monospace`;
+            ctx.textAlign = 'center'; ctx.fillText('V1', PX + PW - 54, PY + 25);
+        }
+
+        let actx, masterGain, audioDestStream;
+        function initAudio() {
+            actx = new (window.AudioContext || window.webkitAudioContext)();
+            masterGain = actx.createGain(); masterGain.gain.value = 0.22;
+            const dest = actx.createMediaStreamDestination();
+            masterGain.connect(actx.destination); masterGain.connect(dest);
+            audioDestStream = dest.stream;
+            const bpm = 128, beat = 60 / bpm;
+            function noise(d) { const b = actx.createBuffer(1, actx.sampleRate * d, actx.sampleRate); const da = b.getChannelData(0); for (let i = 0; i < da.length; i++)da[i] = Math.random() * 2 - 1; return b; }
+            function kick(t) { const o = actx.createOscillator(), g = actx.createGain(); o.connect(g); g.connect(masterGain); o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(0.001, t + 0.5); g.gain.setValueAtTime(0.9, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.5); o.start(t); o.stop(t + 0.5); }
+            function snare(t) { const s = actx.createBufferSource(), g = actx.createGain(), f = actx.createBiquadFilter(); s.buffer = noise(0.18); f.type = 'highpass'; f.frequency.value = 900; s.connect(f); f.connect(g); g.connect(masterGain); g.gain.setValueAtTime(0.4, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.18); s.start(t); s.stop(t + 0.18); }
+            function hat(t) { const s = actx.createBufferSource(), g = actx.createGain(), f = actx.createBiquadFilter(); s.buffer = noise(0.04); f.type = 'highpass'; f.frequency.value = 8000; s.connect(f); f.connect(g); g.connect(masterGain); g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.04); s.start(t); s.stop(t + 0.04); }
+            function bass(t, fr) { const o = actx.createOscillator(), g = actx.createGain(), fl = actx.createBiquadFilter(); o.type = 'sawtooth'; fl.type = 'lowpass'; fl.frequency.value = 380; o.connect(fl); fl.connect(g); g.connect(masterGain); o.frequency.value = fr; g.gain.setValueAtTime(0.28, t); g.gain.exponentialRampToValueAtTime(0.001, t + beat); o.start(t); o.stop(t + beat); }
+            const bl = [55, 55, 65.4, 55, 49, 49, 55, 65.4]; let st = 0;
+            function sched() { const t = actx.currentTime + 0.05; if (st % 4 === 0) kick(t); if (st % 4 === 2) snare(t); hat(t); if (st % 2 === 0) bass(t, bl[st % bl.length]); st++; setTimeout(sched, beat * 500); }
+            sched();
+        }
+        window.startAmbient = initAudio;
+
+        let mediaRecorder, recChunks = [], recTimer, isRecording = false;
+        function toggleRecording() { isRecording ? stopRecording() : startRecording(); }
+        function startRecording() {
+            if (!actx) initAudio(); isRecording = true;
+            document.getElementById('btn-record').textContent = '⏹ Stop Rec';
+            document.getElementById('btn-record').classList.add('recording');
+            document.getElementById('rec-panel').style.display = 'block';
+            const vs = canvas.captureStream(60), combined = new MediaStream([...vs.getTracks()]);
+            if (audioDestStream) audioDestStream.getTracks().forEach(t => combined.addTrack(t));
+            const opts = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus') ? { mimeType: 'video/webm;codecs=vp9,opus', videoBitsPerSecond: 8_000_000 } : { mimeType: 'video/webm', videoBitsPerSecond: 6_000_000 };
+            recChunks = []; mediaRecorder = new MediaRecorder(combined, opts);
+            mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recChunks.push(e.data); };
+            mediaRecorder.onstop = () => { const blob = new Blob(recChunks, { type: 'video/webm' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `v1_04_double_pendulum_${Date.now()}.webm`; a.click(); };
+            mediaRecorder.start(100);
+            const start = Date.now();
+            recTimer = setInterval(() => { const s = Math.floor((Date.now() - start) / 1000); document.getElementById('rec-time').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }, 500);
+        }
+        function stopRecording() {
+            if (!mediaRecorder) return; mediaRecorder.stop(); isRecording = false; clearInterval(recTimer);
+            document.getElementById('btn-record').textContent = '⏺ Start Rec';
+            document.getElementById('btn-record').classList.remove('recording');
+            document.getElementById('rec-panel').style.display = 'none';
+        }
+        window.forceStopRecording = stopRecording;
+
+        // ══════════════════════════════════════════════════════════════
+        //  PHYSICS — Double Pendulum (RK4)
+        //  3 double pendulums with slightly different initial angles.
+        //  Anchor at canvas center-top area.
+        // ══════════════════════════════════════════════════════════════
+
+        const G = 9.81;
+        const L1 = 280, L2 = 240;   // arm lengths in px
+        const M1 = 2.5, M2 = 1.5;   // masses
+        const ANCHOR_X = W / 2;
+        const ANCHOR_Y = PY + 380;
+        const TRAIL_MAX = 300;
+        const TRAIL_COLS = [color1, color2, color3];
+
+        // RK4 derivative for double pendulum
+        function deriv(th1, om1, th2, om2) {
+            const dt = th2 - th1;
+            const den1 = (M1 + M2) * L1 - M2 * L1 * Math.cos(dt) * Math.cos(dt);
+            const den2 = (L2 / L1) * den1;
+            const dth1 = om1;
+            const dth2 = om2;
+            const dom1 = (M2 * L1 * om1 * om1 * Math.sin(dt) * Math.cos(dt) +
+                M2 * G * Math.sin(th2) * Math.cos(dt) +
+                M2 * L2 * om2 * om2 * Math.sin(dt) -
+                (M1 + M2) * G * Math.sin(th1)) / den1;
+            const dom2 = (-M2 * L2 * om2 * om2 * Math.sin(dt) * Math.cos(dt) +
+                (M1 + M2) * G * Math.sin(th1) * Math.cos(dt) -
+                (M1 + M2) * L1 * om1 * om1 * Math.sin(dt) -
+                (M1 + M2) * G * Math.sin(th2)) / den2;
+            return [dth1, dom1, dth2, dom2];
+        }
+
+        function rk4Step(s, h) {
+            const [th1, om1, th2, om2] = s;
+            const k1 = deriv(th1, om1, th2, om2);
+            const k2 = deriv(th1 + h / 2 * k1[0], om1 + h / 2 * k1[1], th2 + h / 2 * k1[2], om2 + h / 2 * k1[3]);
+            const k3 = deriv(th1 + h / 2 * k2[0], om1 + h / 2 * k2[1], th2 + h / 2 * k2[2], om2 + h / 2 * k2[3]);
+            const k4 = deriv(th1 + h * k3[0], om1 + h * k3[1], th2 + h * k3[2], om2 + h * k3[3]);
+            return [
+                th1 + h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]),
+                om1 + h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]),
+                th2 + h / 6 * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]),
+                om2 + h / 6 * (k1[3] + 2 * k2[3] + 2 * k3[3] + k4[3]),
+            ];
+        }
+
+        // 3 pendulums with slightly different initial θ1
+        const PENDULUMS = [
+            { state: [Math.PI * 0.72, 0, Math.PI * 0.88, 0], trail: [] },
+            { state: [Math.PI * 0.72 + 0.01, 0, Math.PI * 0.88 + 0.01, 0], trail: [] },
+            { state: [Math.PI * 0.72 + 0.02, 0, Math.PI * 0.88 + 0.02, 0], trail: [] },
+        ];
+
+        const DT = 0.035;   // physics time step per frame
+
+        let divergence = 0;
+
+        function updateAndDraw(elapsed) {
             ctx.save();
-            ctx.font = "900 72px 'Courier New', Courier, monospace";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.lineJoin = "round";
-            let text = "Double Pendulum".toUpperCase();
-            let textY = 120;
+            ctx.beginPath(); ctx.rect(PX, PY, PW, PH); ctx.clip();
 
-            ctx.fillStyle = STYLE.strokeColor;
-            ctx.fillText(text, width / 2 + 8, textY + 8);
+            PENDULUMS.forEach((pend, pi) => {
+                pend.state = rk4Step(pend.state, DT);
+                const [th1, , th2] = pend.state;
 
-            ctx.lineWidth = 14;
-            ctx.strokeStyle = STYLE.strokeColor;
-            ctx.strokeText(text, width / 2, textY);
+                const x1 = ANCHOR_X + L1 * Math.sin(th1);
+                const y1 = ANCHOR_Y + L1 * Math.cos(th1);
+                const x2 = x1 + L2 * Math.sin(th2);
+                const y2 = y1 + L2 * Math.cos(th2);
 
-            ctx.fillStyle = color1;
-            ctx.fillText(text, width / 2, textY);
+                pend.trail.push({ x: x2, y: y2 });
+                if (pend.trail.length > TRAIL_MAX) pend.trail.shift();
 
-            ctx.fillStyle = bgColor;
-            ctx.fillText(text, width / 2 - 4, textY - 4);
+                const col = TRAIL_COLS[pi];
 
-            ctx.restore();
-        };
-
-        // == RENDER & LOOP STRUCTURE ==
-        // == RENDER & LOOP STRUCTURE ==
-        let pendulums = []; // Array of { p1, p2, c1, c2, color, trail: [] }
-
-        function renderScene() {
-            drawRetroBg();
-            ctx.save();
-
-            // Draw Trails
-            pendulums.forEach(p => {
-                if (p.trail.length > 1) {
-                    ctx.beginPath();
-                    ctx.moveTo(p.trail[0].x, p.trail[0].y);
-                    for (let i = 1; i < p.trail.length; i++) {
-                        ctx.lineTo(p.trail[i].x, p.trail[i].y);
-                    }
-                    ctx.strokeStyle = p.color;
-                    ctx.lineWidth = 6;
-                    ctx.lineJoin = 'round';
+                // Trail
+                if (pend.trail.length > 1) {
                     ctx.lineCap = 'round';
-                    ctx.stroke();
+                    for (let i = 1; i < pend.trail.length; i++) {
+                        const t = i / pend.trail.length;
+                        const alpha = Math.floor(t * 180).toString(16).padStart(2, '0');
+                        const lw = Math.max(0.5, t * 3.5);
+                        ctx.strokeStyle = col + alpha;
+                        ctx.lineWidth = lw;
+                        ctx.beginPath();
+                        ctx.moveTo(pend.trail[i - 1].x, pend.trail[i - 1].y);
+                        ctx.lineTo(pend.trail[i].x, pend.trail[i].y);
+                        ctx.stroke();
+                    }
                 }
+
+                // Arms
+                ctx.strokeStyle = darkNav; ctx.lineWidth = 5;
+                ctx.beginPath(); ctx.moveTo(ANCHOR_X, ANCHOR_Y); ctx.lineTo(x1, y1); ctx.stroke();
+                ctx.strokeStyle = col + 'AA'; ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.moveTo(ANCHOR_X, ANCHOR_Y); ctx.lineTo(x1, y1); ctx.stroke();
+
+                ctx.strokeStyle = darkNav; ctx.lineWidth = 5;
+                ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+                ctx.strokeStyle = col + 'AA'; ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+
+                // Bob 1 (retro)
+                ctx.fillStyle = darkNav; ctx.beginPath(); ctx.arc(x1 + 5, y1 + 5, 22, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = color2; ctx.beginPath(); ctx.arc(x1, y1, 22, 0, Math.PI * 2); ctx.fill();
+                ctx.strokeStyle = darkNav; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x1, y1, 22, 0, Math.PI * 2); ctx.stroke();
+                ctx.fillStyle = 'rgba(255,255,255,0.3)'; ctx.beginPath(); ctx.arc(x1 - 8, y1 - 8, 7, 0, Math.PI * 2); ctx.fill();
+
+                // Bob 2
+                ctx.fillStyle = darkNav; ctx.beginPath(); ctx.arc(x2 + 5, y2 + 5, 28, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x2, y2, 28, 0, Math.PI * 2); ctx.fill();
+                ctx.strokeStyle = darkNav; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x2, y2, 28, 0, Math.PI * 2); ctx.stroke();
+                ctx.fillStyle = 'rgba(255,255,255,0.3)'; ctx.beginPath(); ctx.arc(x2 - 10, y2 - 10, 8, 0, Math.PI * 2); ctx.fill();
             });
 
-            // Draw Constraints and Balls
-            pendulums.forEach((p, index) => {
-                // Link 1
-                ctx.beginPath();
-                ctx.moveTo(p.c1.pointA.x, p.c1.pointA.y);
-                ctx.lineTo(p.p1.position.x, p.p1.position.y);
-                ctx.strokeStyle = STYLE.strokeColor;
-                ctx.lineWidth = STYLE.strokeW;
-                ctx.stroke();
-
-                // Link 2
-                ctx.beginPath();
-                ctx.moveTo(p.p1.position.x, p.p1.position.y);
-                ctx.lineTo(p.p2.position.x, p.p2.position.y);
-                ctx.stroke();
-
-                // Balls
-                drawFlatCircle(p.p1.position.x, p.p1.position.y, Number(p.p1.circleRadius), p.color);
-                drawFlatCircle(p.p2.position.x, p.p2.position.y, Number(p.p2.circleRadius), p.color);
-            });
-
-            // Draw Anchor Center
-            drawFlatCircle(W / 2, 400, 15, STYLE.strokeColor);
+            // Anchor
+            ctx.fillStyle = darkNav; ctx.beginPath(); ctx.arc(ANCHOR_X + 4, ANCHOR_Y + 4, 18, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#AAA'; ctx.beginPath(); ctx.arc(ANCHOR_X, ANCHOR_Y, 18, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = darkNav; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(ANCHOR_X, ANCHOR_Y, 18, 0, Math.PI * 2); ctx.stroke();
 
             ctx.restore();
 
-            if (window.hudDraw) window.hudDraw(ctx, W, H);
-
-            Engine.update(engine, 1000 / 60);
-
-            // Update trails
-            pendulums.forEach(p => {
-                p.trail.push({ x: p.p2.position.x, y: p.p2.position.y });
-                if (p.trail.length > 300) p.trail.shift();
-            });
+            // Compute divergence between pendulum 0 and 2
+            const dx = PENDULUMS[0].trail[PENDULUMS[0].trail.length - 1]?.x - PENDULUMS[2].trail[PENDULUMS[2].trail.length - 1]?.x || 0;
+            const dy = PENDULUMS[0].trail[PENDULUMS[0].trail.length - 1]?.y - PENDULUMS[2].trail[PENDULUMS[2].trail.length - 1]?.y || 0;
+            const d = Math.sqrt(dx * dx + dy * dy);
+            divergence = Math.min(100, Math.round(d / 5));
         }
 
-        function loop() {
-            renderScene();
-            requestAnimationFrame(loop);
-        }
-
-        // == INIT & START ==
-        function init() {
-            engine.gravity.y = 1;
-
-            let anchorX = W / 2;
-            let anchorY = 400;
-            let len1 = 350;
-            let len2 = 350;
-            let rad1 = 30;
-            let rad2 = 40;
-
-            let colors = [color1, color2, color3];
-
-            for (let i = 0; i < 3; i++) {
-                // Micro offset in starting angle to seed the chaos
-                let angle = Math.PI - 0.5 + (i * 0.01);
-
-                let p1x = anchorX + Math.sin(angle) * len1;
-                let p1y = anchorY + Math.cos(angle) * len1;
-                let p1 = Bodies.circle(p1x, p1y, rad1, {
-                    restitution: 0, frictionAir: 0.0, density: 0.002,
-                    collisionFilter: { group: -1 } // prevent self-collision
-                });
-
-                let p2x = p1x + Math.sin(angle) * len2;
-                let p2y = p1y + Math.cos(angle) * len2;
-                let p2 = Bodies.circle(p2x, p2y, rad2, {
-                    restitution: 0, frictionAir: 0.0, density: 0.005,
-                    collisionFilter: { group: -1 }
-                });
-
-                let c1 = Matter.Constraint.create({
-                    pointA: { x: anchorX, y: anchorY },
-                    bodyB: p1,
-                    stiffness: 1, length: len1
-                });
-
-                let c2 = Matter.Constraint.create({
-                    bodyA: p1,
-                    bodyB: p2,
-                    stiffness: 1, length: len2
-                });
-
-                pendulums.push({ p1, p2, c1, c2, color: colors[i], trail: [] });
-                Composite.add(engine.world, [p1, p2, c1, c2]);
+        let simStart = null;
+        function loop(ts) {
+            if (!simStart) simStart = ts;
+            const elapsed = ts - simStart;
+            hudSubtitle = `CHAOS: ${divergence}%`;
+            drawBg();
+            updateAndDraw(elapsed);
+            drawHUD();
+            const fadeStart = (window.SIM_DURATION_SEC - 2) * 1000;
+            if (elapsed >= fadeStart) {
+                const fa = Math.min((elapsed - fadeStart) / 2000, 1);
+                ctx.fillStyle = `rgba(0,0,0,${fa})`; ctx.fillRect(0, 0, W, H);
+                if (fa >= 1 && isRecording) stopRecording();
             }
-
-            // Sound trigger on trail crossings approximations
-            setInterval(() => {
-                if (window.playSound && Math.random() > 0.8) {
-                    let d = Matter.Vector.magnitude(Matter.Vector.sub(pendulums[0].p2.position, pendulums[1].p2.position));
-                    if (d < 100) window.playSound('hit');
-                }
-            }, 200);
-
             requestAnimationFrame(loop);
         }
-        init();
-        if (window.HUD) window.HUD.init('04', 'Double Pendulum');
-        if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+        requestAnimationFrame(loop);
     </script>
 </body>
 

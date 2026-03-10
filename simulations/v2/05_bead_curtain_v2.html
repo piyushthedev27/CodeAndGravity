@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>V2 — Bead Curtain · Clean Modern Minimal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            background: #f5f5f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: 'Helvetica Neue', Helvetica, sans-serif;
+            gap: 24px
+        }
+
+        #wrapper {
+            position: relative;
+            flex-shrink: 0
+        }
+
+        canvas {
+            display: block;
+            width: 405px;
+            height: 720px
+        }
+
+        #studio {
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            z-index: 10
+        }
+
+        #rec-panel {
+            background: rgba(250, 250, 255, 0.96);
+            border: 1px solid #7B2D8B;
+            border-left: 4px solid #7B2D8B;
+            padding: 10px 14px;
+            font-size: 12px;
+            color: #0D0D0D;
+            line-height: 1.9;
+            display: none;
+            min-width: 170px
+        }
+
+        #rec-panel .dot {
+            color: #7B2D8B;
+            animation: blink 1s infinite
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: 0
+            }
+        }
+
+        .btn {
+            background: #F8F8FF;
+            color: #0D0D0D;
+            border: 1px solid #0D0D0D;
+            font-family: 'Helvetica Neue', Helvetica, sans-serif;
+            font-weight: 300;
+            font-size: 12px;
+            padding: 8px 18px;
+            cursor: pointer;
+            box-shadow: 2px 2px 0 rgba(13, 13, 13, 0.15);
+            letter-spacing: 0.5px
+        }
+
+        .btn:hover {
+            background: #f0e8ff
+        }
+
+        .btn.recording {
+            background: #7B2D8B;
+            color: #fff;
+            border-color: #7B2D8B
+        }
+    </style>
+</head>
+
+<body>
+    <div id="wrapper">
+        <canvas id="c"></canvas>
+        <div id="studio">
+            <div id="rec-panel">
+                <span class="dot">●</span> Recording<br>
+                Time&nbsp;<span id="rec-time">00:00</span><br>
+                VP9 · 60fps
+            </div>
+            <button class="btn" id="btn-record" onclick="toggleRecording()">⏺ Start Rec</button>
+        </div>
+    </div>
+    <script>
+        // ══════════════════════════════════════════════════════════════
+        //  V2 · 03 (manifest #20) — BEAD CURTAIN
+        //  Shell  : SHELL_V2_clean_minimal  (Helvetica 300 · hairline border · 80 BPM pad)
+        //  Physics: T05 Verlet bead strings — gentle oscillation
+        //  Manifest:
+        //    bgColor #F8F8FF · color1 #7B2D8B · color2 #E040FB · color3 #B2EBF2
+        //    pattern F (vert lines 60px) · duration 60s · mood dreamlike
+        // ══════════════════════════════════════════════════════════════
+
+        window.SIM_DURATION_SEC = 60;
+        window.SIM_END_BEHAVIOR = 'fade_black';
+        const SIM_TITLE = 'Bead Curtain';
+        const SIM_SUBTITLE = 'Verlet Springs';
+        let hudSubtitle = SIM_SUBTITLE;
+
+        const bgColor = '#F8F8FF';
+        const nearBlack = '#0D0D0D';
+        const color1 = '#7B2D8B';
+        const color2 = '#E040FB';
+        const color3 = '#B2EBF2';
+
+        const W = 1080, H = 1920;
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        canvas.width = W; canvas.height = H;
+
+        function hexToRgb(h) { const r = parseInt(h.slice(1, 3), 16), g = parseInt(h.slice(3, 5), 16), b = parseInt(h.slice(5, 7), 16); return `${r},${g},${b}`; }
+
+        // Pattern F — vertical lines 60px
+        function drawPattern() {
+            ctx.save();
+            ctx.strokeStyle = `rgba(${hexToRgb(color2)},0.05)`;
+            ctx.lineWidth = 1;
+            for (let x = 60; x < W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+            ctx.restore();
+        }
+
+        function drawBg() {
+            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+            drawPattern();
+            ctx.strokeStyle = 'rgba(13,13,13,0.10)'; ctx.lineWidth = 1;
+            ctx.strokeRect(22, 22, W - 44, H - 44);
+        }
+
+        function drawHUD(elapsed) {
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.font = `300 54px 'Helvetica Neue',Helvetica,sans-serif`;
+            ctx.save();
+            ctx.shadowColor = 'rgba(0,0,0,0.08)'; ctx.shadowOffsetX = 4; ctx.shadowOffsetY = 4; ctx.shadowBlur = 6;
+            ctx.fillStyle = nearBlack; ctx.fillText(SIM_TITLE, W / 2, 245); ctx.restore();
+            const tw = ctx.measureText(SIM_TITLE).width;
+            ctx.strokeStyle = color1; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(W / 2 - tw / 2, 278); ctx.lineTo(W / 2 + tw / 2, 278); ctx.stroke();
+            ctx.font = `300 28px 'Helvetica Neue',Helvetica,sans-serif`;
+            ctx.fillStyle = 'rgba(13,13,13,0.3)'; ctx.fillText(hudSubtitle, W / 2, 315);
+            ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(13,13,13,0.25)';
+            ctx.font = `300 20px 'Helvetica Neue',Helvetica,sans-serif`;
+            ctx.fillText('V2', 50, 50);
+        }
+
+        let actx, masterGain, audioDestStream;
+        function initAudio() {
+            actx = new (window.AudioContext || window.webkitAudioContext)();
+            masterGain = actx.createGain(); masterGain.gain.value = 0.14;
+            const dest = actx.createMediaStreamDestination();
+            masterGain.connect(actx.destination); masterGain.connect(dest);
+            audioDestStream = dest.stream;
+            [110, 164.8, 220, 329.6, 440].forEach((freq, i) => {
+                const o = actx.createOscillator(), g = actx.createGain(), f = actx.createBiquadFilter();
+                o.type = 'sine'; o.frequency.value = freq; f.type = 'lowpass'; f.frequency.value = 600;
+                o.connect(f); f.connect(g); g.connect(masterGain);
+                g.gain.value = 0; g.gain.linearRampToValueAtTime(0.07, actx.currentTime + 3 + i * 0.5); o.start();
+            });
+        }
+        window.startAmbient = initAudio;
+
+        let mediaRecorder, recChunks = [], recTimer, isRecording = false;
+        function toggleRecording() { isRecording ? stopRecording() : startRecording(); }
+        function startRecording() {
+            if (!actx) initAudio(); isRecording = true;
+            document.getElementById('btn-record').textContent = '⏹ Stop';
+            document.getElementById('btn-record').classList.add('recording');
+            document.getElementById('rec-panel').style.display = 'block';
+            const vs = canvas.captureStream(60), combined = new MediaStream([...vs.getTracks()]);
+            if (audioDestStream) audioDestStream.getTracks().forEach(t => combined.addTrack(t));
+            const opts = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus') ? { mimeType: 'video/webm;codecs=vp9,opus', videoBitsPerSecond: 8_000_000 } : { mimeType: 'video/webm', videoBitsPerSecond: 6_000_000 };
+            recChunks = []; mediaRecorder = new MediaRecorder(combined, opts);
+            mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recChunks.push(e.data); };
+            mediaRecorder.onstop = () => { const blob = new Blob(recChunks, { type: 'video/webm' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `v2_20_bead_curtain_${Date.now()}.webm`; a.click(); };
+            mediaRecorder.start(100);
+            const start = Date.now();
+            recTimer = setInterval(() => { const s = Math.floor((Date.now() - start) / 1000); document.getElementById('rec-time').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }, 500);
+        }
+        function stopRecording() {
+            if (!mediaRecorder) return; mediaRecorder.stop(); isRecording = false; clearInterval(recTimer);
+            document.getElementById('btn-record').textContent = '⏺ Start Rec';
+            document.getElementById('btn-record').classList.remove('recording');
+            document.getElementById('rec-panel').style.display = 'none';
+        }
+        window.forceStopRecording = stopRecording;
+
+        // ══════════════════════════════════════════════════════════════
+        //  PHYSICS — Bead Curtain
+        //  16 vertical bead strings, pinned at top.
+        //  Each string: 12 beads connected by Verlet constraints.
+        //  A gentle sinusoidal wind force nudges the curtain.
+        // ══════════════════════════════════════════════════════════════
+
+        const N_STRINGS = 16;
+        const N_BEADS = 12;
+        const GRAVITY = 0.35;
+        const REST_LEN = 80;
+        const ITER = 6;
+        const WIND_AMP = 0.6;
+        const WIND_FREQ = 0.001;
+        const BEAD_R = 10;
+
+        const CURTAIN_TOP = H * 0.38;
+        const CURTAIN_LEFT = 60;
+        const CURTAIN_RIGHT = W - 60;
+        const CURTAIN_W = CURTAIN_RIGHT - CURTAIN_LEFT;
+        const STR_SPACING = CURTAIN_W / (N_STRINGS - 1);
+
+        const BEAD_COLS = [color1, color2, color3, '#AE52D4', '#CE93D8', '#80DEEA', color1, color2];
+
+        function makeString(sx) {
+            const beads = [];
+            for (let i = 0; i <= N_BEADS; i++) {
+                beads.push({
+                    x: sx, y: CURTAIN_TOP + i * REST_LEN,
+                    ox: sx, oy: CURTAIN_TOP + i * REST_LEN,
+                    pinned: i === 0,
+                });
+            }
+            return beads;
+        }
+
+        const strings = Array.from({ length: N_STRINGS }, (_, i) => makeString(CURTAIN_LEFT + i * STR_SPACING));
+
+        function updateStrings(ts) {
+            const windForce = Math.sin(ts * WIND_FREQ) * WIND_AMP;
+            for (const str of strings) {
+                // Verlet
+                for (const b of str) {
+                    if (b.pinned) continue;
+                    const vx = (b.x - b.ox) * 0.988;
+                    const vy = (b.y - b.oy) * 0.988;
+                    b.ox = b.x; b.oy = b.y;
+                    b.x += vx + windForce;
+                    b.y += vy + GRAVITY;
+                }
+                // Constraints
+                for (let iter = 0; iter < ITER; iter++) {
+                    for (let i = 0; i < str.length - 1; i++) {
+                        const a = str[i], b = str[i + 1];
+                        const dx = b.x - a.x, dy = b.y - a.y;
+                        const d = Math.sqrt(dx * dx + dy * dy) || 1;
+                        const diff = (d - REST_LEN) / d / 2;
+                        if (!a.pinned) { a.x += dx * diff; a.y += dy * diff; }
+                        if (!b.pinned) { b.x -= dx * diff; b.y -= dy * diff; }
+                    }
+                }
+            }
+        }
+
+        function drawCurtain() {
+            ctx.save();
+            // Top bar
+            const grad = ctx.createLinearGradient(CURTAIN_LEFT, 0, CURTAIN_RIGHT, 0);
+            grad.addColorStop(0, `rgba(${hexToRgb(color1)},0.15)`);
+            grad.addColorStop(0.5, `rgba(${hexToRgb(color2)},0.15)`);
+            grad.addColorStop(1, `rgba(${hexToRgb(color1)},0.15)`);
+            ctx.fillStyle = grad;
+            ctx.fillRect(CURTAIN_LEFT - 10, CURTAIN_TOP - 16, CURTAIN_W + 20, 16);
+            ctx.strokeStyle = `rgba(${hexToRgb(nearBlack)},0.15)`; ctx.lineWidth = 1;
+            ctx.strokeRect(CURTAIN_LEFT - 10, CURTAIN_TOP - 16, CURTAIN_W + 20, 16);
+
+            strings.forEach((str, si) => {
+                const beadCol = BEAD_COLS[si % BEAD_COLS.length];
+                // Thread line
+                ctx.strokeStyle = `rgba(${hexToRgb(beadCol)},0.22)`; ctx.lineWidth = 1.5;
+                ctx.beginPath(); ctx.moveTo(str[0].x, str[0].y);
+                for (let i = 1; i < str.length; i++) ctx.lineTo(str[i].x, str[i].y);
+                ctx.stroke();
+                // Beads (every 2nd node is a visible bead)
+                for (let i = 1; i < str.length; i++) {
+                    const b = str[i];
+                    const alpha = 0.6 + 0.4 * (i / N_BEADS);
+                    ctx.save();
+                    ctx.shadowColor = beadCol; ctx.shadowBlur = 8;
+                    ctx.fillStyle = beadCol + Math.round(alpha * 255).toString(16).padStart(2, '0');
+                    ctx.beginPath(); ctx.arc(b.x, b.y, BEAD_R, 0, Math.PI * 2); ctx.fill();
+                    ctx.strokeStyle = `rgba(${hexToRgb(beadCol)},0.4)`; ctx.lineWidth = 1;
+                    ctx.beginPath(); ctx.arc(b.x, b.y, BEAD_R, 0, Math.PI * 2); ctx.stroke();
+                    ctx.restore();
+                    // Shine
+                    ctx.globalAlpha = 0.28; ctx.fillStyle = '#fff';
+                    ctx.beginPath(); ctx.arc(b.x - BEAD_R * 0.3, b.y - BEAD_R * 0.3, BEAD_R * 0.25, 0, Math.PI * 2); ctx.fill();
+                    ctx.globalAlpha = 1;
+                }
+                // Anchor dot
+                ctx.fillStyle = nearBlack + '55';
+                ctx.beginPath(); ctx.arc(str[0].x, str[0].y, 5, 0, Math.PI * 2); ctx.fill();
+            });
+            ctx.restore();
+        }
+
+        let simStart = null;
+        function loop(ts) {
+            if (!simStart) simStart = ts;
+            const elapsed = ts - simStart;
+
+            updateStrings(ts);
+            const windVal = Math.sin(ts * WIND_FREQ) * WIND_AMP;
+            hudSubtitle = `Wind: ${windVal > 0 ? '→' : '←'} ${Math.abs(windVal).toFixed(1)} · ${N_STRINGS} Strings`;
+
+            drawBg();
+            drawCurtain();
+            drawHUD(elapsed);
+
+            const fadeStart = (window.SIM_DURATION_SEC - 2) * 1000;
+            if (elapsed >= fadeStart) {
+                const fa = Math.min((elapsed - fadeStart) / 2000, 1);
+                ctx.fillStyle = `rgba(0,0,0,${fa})`; ctx.fillRect(0, 0, W, H);
+                if (fa >= 1 && isRecording) stopRecording();
+            }
+            requestAnimationFrame(loop);
+        }
+        requestAnimationFrame(loop);
+    </script>
+</body>
+
+</html>

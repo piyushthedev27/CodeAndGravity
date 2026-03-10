@@ -3,264 +3,374 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ball Multiplier</title>
+    <title>V1 — Ball Multiplier · Retro Pixel Art</title>
     <style>
         * {
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+            box-sizing: border-box
         }
 
         body {
-            background: #FFFBF0;
+            background: #0a0a14;
             display: flex;
-            justify-content: center;
             align-items: center;
-            width: 100vw;
-            height: 100vh;
-            overflow: hidden;
-            font-family: 'Courier New', Courier, monospace;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: 'Courier New', monospace;
+            gap: 24px
+        }
+
+        #wrapper {
+            position: relative;
+            flex-shrink: 0
         }
 
         canvas {
             display: block;
-            max-width: 100vw;
-            max-height: 100vh;
-            object-fit: contain;
-            transition: transform 0.4s ease;
+            width: 405px;
+            height: 720px;
+            image-rendering: pixelated
         }
 
-        body.rotated canvas {
-            transform: rotate(90deg);
+        #studio {
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            z-index: 10
+        }
+
+        #rec-panel {
+            background: rgba(10, 10, 20, 0.93);
+            border: 3px solid #FF6B35;
+            padding: 10px 14px;
+            font-size: 13px;
+            color: #45B7D1;
+            line-height: 1.8;
+            display: none;
+            box-shadow: 4px 4px 0 #1A1A2E;
+            min-width: 180px
+        }
+
+        #rec-panel .dot {
+            color: #FF6B35;
+            animation: blink 1s infinite
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: 0
+            }
+        }
+
+        .btn {
+            background: #FF6B35;
+            color: #FFFBF0;
+            border: 4px solid #1A1A2E;
+            font-family: 'Courier New', monospace;
+            font-weight: 900;
+            font-size: 13px;
+            padding: 8px 16px;
+            cursor: pointer;
+            box-shadow: 5px 5px 0 #1A1A2E;
+            letter-spacing: 1px;
+            text-transform: uppercase
+        }
+
+        .btn:hover {
+            background: #d6531e
+        }
+
+        .btn.recording {
+            background: #1A1A2E;
+            color: #FF6B35;
+            border-color: #FF6B35
         }
     </style>
 </head>
 
 <body>
-    <canvas id="c"></canvas>
-
-    <!-- EXTERNAL SCRIPTS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="../ambient.js"></script>
-    <script src="../bg.js"></script>
-    <script src="../hud.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
-
+    <div id="wrapper">
+        <canvas id="c"></canvas>
+        <div id="studio">
+            <div id="rec-panel">
+                <span class="dot">●</span> RECORDING<br>
+                ⏱ Time&nbsp;&nbsp;<span id="rec-time">00:00</span><br>
+                🎥 VP9+Opus · 🎞 60fps
+            </div>
+            <button class="btn" id="btn-record" onclick="toggleRecording()">⏺ Start Rec</button>
+        </div>
+    </div>
     <script>
-        // == CANVAS & SETUP ==
-        const W = 1080;
-        const H = 1920;
-        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        // ══════════════════════════════════════════════════════════════
+        //  V1 · 05 — BALL MULTIPLIER
+        //  Shell  : SHELL_V1_retro_pixel   (Courier 900 · thick border · 128 BPM)
+        //  Physics: Particle container — every 2s each ball splits into 2
+        //  Manifest:
+        //    bgColor #FFFBF0 · color1 #FF6B35 · color2 #4ECDC4 · color3 #45B7D1
+        //    pattern A (square grid 80px) · duration 60s · mood bouncy
+        // ══════════════════════════════════════════════════════════════
+
+        window.SIM_DURATION_SEC = 60;
+        window.SIM_END_BEHAVIOR = 'fade_black';
+        const SIM_TITLE = 'BALL MULTIPLIER';
+        let hudSubtitle = 'COUNT: 1';
+
+        const bgColor = '#FFFBF0';
+        const darkNav = '#1A1A2E';
+        const color1 = '#FF6B35';
+        const color2 = '#4ECDC4';
+        const color3 = '#45B7D1';
+        const BALL_COLS = [color1, color2, color3, '#F72585', '#FFD166', '#9B5DE5', '#06D6A0', '#FFBE0B'];
+
+        const W = 1080, H = 1920;
         const canvas = document.getElementById('c');
         const ctx = canvas.getContext('2d');
-        canvas.width = W * DPR;
-        canvas.height = H * DPR;
-        canvas.style.width = W + 'px';
-        canvas.style.height = H + 'px';
-        ctx.scale(DPR, DPR);
+        canvas.width = W; canvas.height = H;
 
-        // == STYLE SELECTOR ==
-        const VERSION = 'v1';
+        const BORDER = 30, PAD = 6;
+        const PX = BORDER + PAD, PY = BORDER + PAD;
+        const PW = W - 2 * (BORDER + PAD), PH = H - 2 * (BORDER + PAD);
 
-        const STYLE = {
-            v1: { strokeW: 5, shadowX: 8, shadowY: 8, shadowOpacity: 1.0, shadowColor: '#1A1A2E', strokeColor: '#1A1A2E' },
-            v2: { strokeW: 2, shadowX: 4, shadowY: 4, shadowOpacity: 0.15, shadowColor: '#000', strokeColor: '#0D0D0D' },
-            v3: { strokeW: 3, shadowX: 6, shadowY: 4, shadowOpacity: 0.18, shadowColor: '#3D2B1F', strokeColor: '#3D2B1F' },
-            v4: { strokeW: 7, shadowX: 10, shadowY: 10, shadowOpacity: 1.0, shadowColor: '#000000', strokeColor: '#000000' },
-        }[VERSION];
-
-        // == COLOR VARIABLES ==
-        const color1 = "#FF6B35";
-        const color2 = "#4ECDC4";
-        const color3 = "#45B7D1";
-        const bgColor = "#FFFBF0";
-
-        // == MATTER.JS SETUP ==
-        const Engine = Matter.Engine,
-            Render = Matter.Render,
-            Runner = Matter.Runner,
-            Bodies = Matter.Bodies,
-            Composite = Matter.Composite,
-            Body = Matter.Body,
-            Vector = Matter.Vector;
-
-        const engine = Engine.create();
-        // engine.gravity.y = 1;
-
-        // == SHAPE DRAWING FUNCTIONS ==
-        function drawFlatRect(x, y, w, h, col) {
-            ctx.fillStyle = STYLE.strokeColor;
-            ctx.fillRect(x + 8, y + 8, w, h);     // hard shadow
-            ctx.fillStyle = col;
-            ctx.fillRect(x, y, w, h);         // fill
-            ctx.strokeStyle = STYLE.strokeColor;
-            ctx.lineWidth = 5;
-            ctx.strokeRect(x, y, w, h);       // border
-        }
-        function drawFlatCircle(x, y, r, col) {
-            ctx.fillStyle = STYLE.strokeColor;
-            ctx.beginPath(); ctx.arc(x + 8, y + 8, r, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = col;
-            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = STYLE.strokeColor;
-            ctx.lineWidth = 5;
-            ctx.stroke();
-        }
-
-        // == BACKGROUND FUNCTION ==
-        function drawRetroBg() {
-            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
-            ctx.strokeStyle = "rgba(0,0,0,0.05)"; ctx.lineWidth = 2;
-
-            for (let x = 0; x < W; x += 80) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-            for (let y = 0; y < H; y += 80) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-            // Border
-            ctx.strokeStyle = STYLE.strokeColor;
-            ctx.lineWidth = 20;
-            ctx.strokeRect(10, 10, W - 20, H - 20);
-        }
-
-        // == HUD TITLE ==
-        window.hudDraw = function (ctx, width, height) {
+        // Pattern A — square grid 80px
+        function drawPattern() {
             ctx.save();
-            ctx.font = "900 72px 'Courier New', Courier, monospace";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.lineJoin = "round";
-            let text = "Ball Multiplier".toUpperCase();
-            let textY = 120;
-
-            ctx.fillStyle = STYLE.strokeColor;
-            ctx.fillText(text, width / 2 + 8, textY + 8);
-
-            ctx.lineWidth = 14;
-            ctx.strokeStyle = STYLE.strokeColor;
-            ctx.strokeText(text, width / 2, textY);
-
-            ctx.fillStyle = color1;
-            ctx.fillText(text, width / 2, textY);
-
-            ctx.fillStyle = bgColor;
-            ctx.fillText(text, width / 2 - 4, textY - 4);
-
+            ctx.beginPath(); ctx.rect(PX, PY, PW, PH); ctx.clip();
+            ctx.strokeStyle = `rgba(78,205,196,0.07)`;
+            ctx.lineWidth = 1;
+            for (let x = PX; x <= PX + PW; x += 80) {
+                ctx.beginPath(); ctx.moveTo(x, PY); ctx.lineTo(x, PY + PH); ctx.stroke();
+            }
+            for (let y = PY; y <= PY + PH; y += 80) {
+                ctx.beginPath(); ctx.moveTo(PX, y); ctx.lineTo(PX + PW, y); ctx.stroke();
+            }
             ctx.restore();
-        };
+        }
 
-        // == RENDER & LOOP STRUCTURE ==
-        let balls = [];
-        let maxBalls = 1024;
-        let splitInterval;
+        function drawBg() {
+            ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+            drawPattern();
+            ctx.fillStyle = darkNav;
+            ctx.fillRect(0, 0, PX, H); ctx.fillRect(PX + PW, 0, PX, H);
+            ctx.fillRect(0, 0, W, PY); ctx.fillRect(0, PY + PH, W, PY);
+            ctx.strokeStyle = color2; ctx.lineWidth = 4;
+            ctx.strokeRect(PX - 2, PY - 2, PW + 4, PH + 4);
+            const cs = 26;
+            [[PX, PY], [PX + PW - cs, PY], [PX, PY + PH - cs], [PX + PW - cs, PY + PH - cs]].forEach(([cx, cy]) => {
+                ctx.fillStyle = color1; ctx.fillRect(cx, cy, cs, cs);
+            });
+        }
 
-        function splitBalls() {
-            if (balls.length >= maxBalls) {
+        function drawHUD() {
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            const ty = PY + 185;
+            ctx.font = `900 54px 'Courier New',monospace`;
+            ctx.fillStyle = darkNav; ctx.fillText(SIM_TITLE, W / 2 + 8, ty + 8);
+            ctx.strokeStyle = darkNav; ctx.lineWidth = 8; ctx.lineJoin = 'round';
+            ctx.strokeText(SIM_TITLE, W / 2, ty);
+            ctx.fillStyle = color1; ctx.fillText(SIM_TITLE, W / 2, ty);
+            ctx.save(); ctx.globalAlpha = 0.2; ctx.fillStyle = '#fff'; ctx.fillText(SIM_TITLE, W / 2 - 4, ty - 4); ctx.restore();
+            ctx.font = `700 34px 'Courier New',monospace`;
+            ctx.fillStyle = darkNav; ctx.fillText(hudSubtitle, W / 2 + 4, PY + 262);
+            ctx.fillStyle = color3; ctx.fillText(hudSubtitle, W / 2, PY + 258);
+            ctx.fillStyle = darkNav; ctx.fillRect(PX + PW - 96, PY + 10, 84, 30);
+            ctx.fillStyle = color3; ctx.font = `900 18px 'Courier New',monospace`;
+            ctx.textAlign = 'center'; ctx.fillText('V1', PX + PW - 54, PY + 25);
+        }
+
+        // Big generation display
+        function drawBigCount(gen) {
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.font = `900 160px 'Courier New',monospace`;
+            ctx.fillStyle = darkNav + '20';
+            const cnt = balls.length.toString();
+            ctx.fillText('×' + cnt, W / 2 + 6, PY + PH * 0.5 + 6);
+            ctx.fillStyle = color1 + '18';
+            ctx.fillText('×' + cnt, W / 2, PY + PH * 0.5);
+        }
+
+        let actx, masterGain, audioDestStream;
+        function initAudio() {
+            actx = new (window.AudioContext || window.webkitAudioContext)();
+            masterGain = actx.createGain(); masterGain.gain.value = 0.22;
+            const dest = actx.createMediaStreamDestination();
+            masterGain.connect(actx.destination); masterGain.connect(dest);
+            audioDestStream = dest.stream;
+            const bpm = 128, beat = 60 / bpm;
+            function noise(d) { const b = actx.createBuffer(1, actx.sampleRate * d, actx.sampleRate); const da = b.getChannelData(0); for (let i = 0; i < da.length; i++)da[i] = Math.random() * 2 - 1; return b; }
+            function kick(t) { const o = actx.createOscillator(), g = actx.createGain(); o.connect(g); g.connect(masterGain); o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(0.001, t + 0.5); g.gain.setValueAtTime(0.9, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.5); o.start(t); o.stop(t + 0.5); }
+            function snare(t) { const s = actx.createBufferSource(), g = actx.createGain(), f = actx.createBiquadFilter(); s.buffer = noise(0.18); f.type = 'highpass'; f.frequency.value = 900; s.connect(f); f.connect(g); g.connect(masterGain); g.gain.setValueAtTime(0.4, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.18); s.start(t); s.stop(t + 0.18); }
+            function hat(t) { const s = actx.createBufferSource(), g = actx.createGain(), f = actx.createBiquadFilter(); s.buffer = noise(0.04); f.type = 'highpass'; f.frequency.value = 8000; s.connect(f); f.connect(g); g.connect(masterGain); g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.04); s.start(t); s.stop(t + 0.04); }
+            function bass(t, fr) { const o = actx.createOscillator(), g = actx.createGain(), fl = actx.createBiquadFilter(); o.type = 'sawtooth'; fl.type = 'lowpass'; fl.frequency.value = 380; o.connect(fl); fl.connect(g); g.connect(masterGain); o.frequency.value = fr; g.gain.setValueAtTime(0.28, t); g.gain.exponentialRampToValueAtTime(0.001, t + beat); o.start(t); o.stop(t + beat); }
+            const bl = [55, 55, 65.4, 55, 49, 49, 55, 65.4]; let st = 0;
+            function sched() { const t = actx.currentTime + 0.05; if (st % 4 === 0) kick(t); if (st % 4 === 2) snare(t); hat(t); if (st % 2 === 0) bass(t, bl[st % bl.length]); st++; setTimeout(sched, beat * 500); }
+            sched();
+        }
+        window.startAmbient = initAudio;
+        function playPop(freq) {
+            if (!actx) return;
+            const o = actx.createOscillator(), g = actx.createGain();
+            o.type = 'square'; o.frequency.value = freq || 440;
+            o.connect(g); g.connect(masterGain);
+            g.gain.setValueAtTime(0.08, actx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.12);
+            o.start(); o.stop(actx.currentTime + 0.12);
+        }
+
+        let mediaRecorder, recChunks = [], recTimer, isRecording = false;
+        function toggleRecording() { isRecording ? stopRecording() : startRecording(); }
+        function startRecording() {
+            if (!actx) initAudio(); isRecording = true;
+            document.getElementById('btn-record').textContent = '⏹ Stop Rec';
+            document.getElementById('btn-record').classList.add('recording');
+            document.getElementById('rec-panel').style.display = 'block';
+            const vs = canvas.captureStream(60), combined = new MediaStream([...vs.getTracks()]);
+            if (audioDestStream) audioDestStream.getTracks().forEach(t => combined.addTrack(t));
+            const opts = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus') ? { mimeType: 'video/webm;codecs=vp9,opus', videoBitsPerSecond: 8_000_000 } : { mimeType: 'video/webm', videoBitsPerSecond: 6_000_000 };
+            recChunks = []; mediaRecorder = new MediaRecorder(combined, opts);
+            mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recChunks.push(e.data); };
+            mediaRecorder.onstop = () => { const blob = new Blob(recChunks, { type: 'video/webm' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `v1_05_ball_multiplier_${Date.now()}.webm`; a.click(); };
+            mediaRecorder.start(100);
+            const start = Date.now();
+            recTimer = setInterval(() => { const s = Math.floor((Date.now() - start) / 1000); document.getElementById('rec-time').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }, 500);
+        }
+        function stopRecording() {
+            if (!mediaRecorder) return; mediaRecorder.stop(); isRecording = false; clearInterval(recTimer);
+            document.getElementById('btn-record').textContent = '⏺ Start Rec';
+            document.getElementById('btn-record').classList.remove('recording');
+            document.getElementById('rec-panel').style.display = 'none';
+        }
+        window.forceStopRecording = stopRecording;
+
+        // ══════════════════════════════════════════════════════════════
+        //  PHYSICS — Ball Multiplier
+        //  Starts with 1 ball. Every 2 seconds, each ball splits into 2.
+        //  Balls shrink each generation. Cap at 128. Then reset.
+        // ══════════════════════════════════════════════════════════════
+
+        const PLAY_X = PX + 10, PLAY_Y = PY + 310;
+        const PLAY_W = PW - 20, PLAY_H = PH - 330;
+        const MAX_BALLS = 128;
+        const SPLIT_INTERVAL = 2000; // ms
+
+        let generation = 0;
+        let lastSplit = 0;
+
+        function makeRadius(gen) {
+            return Math.max(6, 40 - gen * 4);
+        }
+
+        function makeBall(x, y, vx, vy, gen, colIdx) {
+            return {
+                x: x || PLAY_X + PLAY_W / 2 + (Math.random() - 0.5) * 40,
+                y: y || PLAY_Y + PLAY_H / 2 + (Math.random() - 0.5) * 40,
+                vx: vx !== undefined ? vx : (Math.random() - 0.5) * 8,
+                vy: vy !== undefined ? vy : (Math.random() - 0.5) * 8,
+                r: makeRadius(gen),
+                color: BALL_COLS[colIdx % BALL_COLS.length],
+                gen,
+                flash: 0,
+                colIdx,
+            };
+        }
+
+        let balls = [makeBall(null, null, 4, 3, 0, 0)];
+
+        function splitBalls(now) {
+            if (now - lastSplit < SPLIT_INTERVAL) return;
+            if (balls.length >= MAX_BALLS) {
                 // Reset
-                balls.forEach(b => Composite.remove(engine.world, b));
-                balls = [];
-                if (window.playSound) window.playSound('win');
-                spawnInitialBall();
+                generation = 0;
+                balls = [makeBall(null, null, 4, 3, 0, 0)];
+                lastSplit = now;
                 return;
             }
-
-            if (window.playSound) window.playSound('hit');
-
-            let newBalls = [];
-            let toRemove = [];
-
-            balls.forEach(b => {
-                let r = Math.max(b.circleRadius * 0.8, 6); // shrink
-                let pos = b.position;
-
-                let b1 = Bodies.circle(pos.x - 5, pos.y, r, { restitution: 0.9, friction: 0, frictionAir: 0 });
-                let b2 = Bodies.circle(pos.x + 5, pos.y, r, { restitution: 0.9, friction: 0, frictionAir: 0 });
-
-                Body.setVelocity(b1, { x: (Math.random() - 0.5) * 15, y: (Math.random() - 0.5) * 15 });
-                Body.setVelocity(b2, { x: (Math.random() - 0.5) * 15, y: (Math.random() - 0.5) * 15 });
-
-                newBalls.push(b1, b2);
-                toRemove.push(b);
-            });
-
-            Composite.remove(engine.world, toRemove);
-            Composite.add(engine.world, newBalls);
+            lastSplit = now;
+            generation++;
+            const newBalls = [];
+            for (const b of balls) {
+                if (newBalls.length >= MAX_BALLS) break;
+                // Child A
+                const angle = Math.random() * Math.PI * 2;
+                const spd = 5 + Math.random() * 4;
+                newBalls.push(makeBall(b.x, b.y, Math.cos(angle) * spd, Math.sin(angle) * spd, b.gen + 1, b.colIdx));
+                if (newBalls.length < MAX_BALLS) {
+                    // Child B (opposite direction)
+                    newBalls.push(makeBall(b.x, b.y, -Math.cos(angle) * spd, -Math.sin(angle) * spd, b.gen + 1, (b.colIdx + 1) % BALL_COLS.length));
+                }
+                playPop(200 + generation * 60 + Math.random() * 200);
+            }
             balls = newBalls;
         }
 
-        function spawnInitialBall() {
-            let b = Bodies.circle(W / 2, H / 2 - 200, 60, { restitution: 0.9, friction: 0, frictionAir: 0 });
-            Body.setVelocity(b, { x: 10, y: -10 });
-            balls.push(b);
-            Composite.add(engine.world, b);
+        function updateBalls() {
+            for (const b of balls) {
+                b.x += b.vx;
+                b.y += b.vy;
+                b.vx *= 0.998;
+                b.vy *= 0.998;
+                // Wall bounce
+                if (b.x - b.r < PLAY_X) { b.x = PLAY_X + b.r; b.vx = Math.abs(b.vx) * 0.9; }
+                if (b.x + b.r > PLAY_X + PLAY_W) { b.x = PLAY_X + PLAY_W - b.r; b.vx = -Math.abs(b.vx) * 0.9; }
+                if (b.y - b.r < PLAY_Y) { b.y = PLAY_Y + b.r; b.vy = Math.abs(b.vy) * 0.9; }
+                if (b.y + b.r > PLAY_Y + PLAY_H) { b.y = PLAY_Y + PLAY_H - b.r; b.vy = -Math.abs(b.vy) * 0.9; }
+                if (b.flash > 0) b.flash--;
+            }
         }
 
-        function renderScene() {
-            drawRetroBg();
+        function drawBalls() {
             ctx.save();
-
-            // Draw Box Walls
-            ctx.fillStyle = STYLE.strokeColor;
-            ctx.fillRect(90 + 8, 290 + 8, W - 180, H - 480);
-            ctx.fillStyle = bgColor;
-            ctx.fillRect(90, 290, W - 180, H - 480);
-            ctx.strokeStyle = STYLE.strokeColor;
-            ctx.lineWidth = 15;
-            ctx.strokeRect(90, 290, W - 180, H - 480);
-
-            // Draw Balls
-            balls.forEach((b, i) => {
-                let col = color1;
-                if (i % 3 === 1) col = color2;
-                if (i % 3 === 2) col = color3;
-                drawFlatCircle(b.position.x, b.position.y, Number(b.circleRadius), col);
-            });
-
-            ctx.restore();
-
-            if (window.hudDraw) window.hudDraw(ctx, W, H);
-
-            // Render ball counter HUD
-            ctx.font = "900 60px 'Courier New', Courier, monospace";
-            ctx.fillStyle = STYLE.strokeColor;
-            ctx.textAlign = "center";
-            ctx.fillText(`COUNT: ${balls.length}`, W / 2, H - 100);
-
-            Engine.update(engine, 1000 / 60);
-
-            // Speed limits
-            balls.forEach(b => {
-                if (b.speed > 25) {
-                    Matter.Body.setSpeed(b, 25);
+            ctx.beginPath(); ctx.rect(PLAY_X, PLAY_Y, PLAY_W, PLAY_H); ctx.clip();
+            for (const b of balls) {
+                const col = b.flash > 0 ? '#FFFFFF' : b.color;
+                ctx.fillStyle = darkNav;
+                ctx.beginPath(); ctx.arc(b.x + 4, b.y + 4, b.r, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = col;
+                ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+                ctx.strokeStyle = darkNav; ctx.lineWidth = Math.max(1.5, b.r * 0.15);
+                ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.stroke();
+                if (b.r > 10) {
+                    ctx.fillStyle = 'rgba(255,255,255,0.35)';
+                    ctx.beginPath(); ctx.arc(b.x - b.r * 0.35, b.y - b.r * 0.35, b.r * 0.22, 0, Math.PI * 2); ctx.fill();
                 }
-            });
+            }
+            ctx.restore();
         }
 
-        function loop() {
-            renderScene();
+        let simStart = null;
+        function loop(ts) {
+            if (!simStart) simStart = ts;
+            const elapsed = ts - simStart;
+            const now = performance.now();
+
+            splitBalls(now);
+            updateBalls();
+            hudSubtitle = `COUNT: ${balls.length} · GEN: ${generation}`;
+
+            drawBg();
+            drawBigCount(generation);
+            drawBalls();
+            drawHUD();
+
+            const fadeStart = (window.SIM_DURATION_SEC - 2) * 1000;
+            if (elapsed >= fadeStart) {
+                const fa = Math.min((elapsed - fadeStart) / 2000, 1);
+                ctx.fillStyle = `rgba(0,0,0,${fa})`; ctx.fillRect(0, 0, W, H);
+                if (fa >= 1 && isRecording) stopRecording();
+            }
             requestAnimationFrame(loop);
         }
-
-        // == INIT & START ==
-        function init() {
-            engine.gravity.y = 1;
-
-            // Box boundaries matching visual rect (90, 290, W-180, H-480)
-            let thickness = 60;
-            const top = Bodies.rectangle(W / 2, 290 - thickness / 2, W, thickness, { isStatic: true });
-            const bot = Bodies.rectangle(W / 2, 290 + (H - 480) + thickness / 2, W, thickness, { isStatic: true });
-            const left = Bodies.rectangle(90 - thickness / 2, H / 2, thickness, H, { isStatic: true });
-            const right = Bodies.rectangle(90 + (W - 180) + thickness / 2, H / 2, thickness, H, { isStatic: true });
-
-            Composite.add(engine.world, [top, bot, left, right]);
-
-            spawnInitialBall();
-            splitInterval = setInterval(splitBalls, 2000); // split every 2 seconds
-
-            requestAnimationFrame(loop);
-        }
-        init();
-        if (window.HUD) window.HUD.init('05', 'Ball Multiplier');
-        if (window.initRecordingStudio) window.initRecordingStudio(canvas);
+        requestAnimationFrame(loop);
     </script>
 </body>
 

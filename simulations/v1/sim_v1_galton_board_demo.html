@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>V1 — Galton Board · Retro Pixel Art</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#0a0a14;display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:'Courier New',monospace;gap:24px}
+  #wrapper{position:relative;flex-shrink:0}
+  canvas{display:block;width:405px;height:720px;image-rendering:pixelated}
+  #studio{position:absolute;bottom:14px;right:14px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:10}
+  #rec-panel{background:rgba(10,10,20,0.93);border:3px solid #D62828;padding:10px 14px;font-size:13px;color:#F4A261;line-height:1.8;display:none;box-shadow:4px 4px 0 #1A1A2E;min-width:180px}
+  #rec-panel .dot{color:#D62828;animation:blink 1s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+  .btn{background:#D62828;color:#F0F7FF;border:4px solid #1A1A2E;font-family:'Courier New',monospace;font-weight:900;font-size:13px;padding:8px 16px;cursor:pointer;box-shadow:5px 5px 0 #1A1A2E;letter-spacing:1px;text-transform:uppercase}
+  .btn:hover{background:#b01e1e}
+  .btn.recording{background:#1A1A2E;color:#D62828;border-color:#D62828}
+  #info{color:#457B9D;font-size:12px;line-height:2;max-width:180px}
+  #info h3{color:#F4A261;font-size:14px;margin-bottom:8px;letter-spacing:2px;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div id="info">
+  <h3>V1 · Retro Pixel</h3>
+  ● Matter.js Physics<br>● Web Audio 128 BPM<br>● Canvas 1080×1920<br>● All inside border<br>● Concentric rings<br>● Clipped ball draw
+</div>
+<div id="wrapper">
+  <canvas id="c"></canvas>
+  <div id="studio">
+    <div id="rec-panel"><span class="dot">●</span> RECORDING<br>⏱ Time&nbsp;&nbsp;<span id="rec-time">00:00</span><br>🎥 VP9+Opus<br>🎞 60fps</div>
+    <button class="btn" id="btn-record" onclick="toggleRecording()">⏺ Start Rec</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+<script>
+window.SIM_DURATION_SEC=75; window.SIM_END_BEHAVIOR='fade_black';
+
+const W=1080,H=1920;
+const canvas=document.getElementById('c');
+const ctx=canvas.getContext('2d');
+canvas.width=W; canvas.height=H;
+
+// Play area — everything must stay inside this
+const BORDER=30, PAD=6;
+const PX=BORDER+PAD, PY=BORDER+PAD, PW=W-2*(BORDER+PAD), PH=H-2*(BORDER+PAD);
+const bgColor='#F0F7FF', darkNav='#1A1A2E', color1='#D62828', color2='#457B9D', color3='#F4A261';
+const BALL_COLS=['#D62828','#457B9D','#F4A261','#2DC653','#9B5DE5','#FF006E','#FFBE0B'];
+
+// ── AUDIO ──
+let actx,masterGain,audioDestStream;
+function initAudio(){
+  actx=new(window.AudioContext||window.webkitAudioContext)();
+  masterGain=actx.createGain(); masterGain.gain.value=0.22;
+  const dest=actx.createMediaStreamDestination();
+  masterGain.connect(actx.destination); masterGain.connect(dest);
+  audioDestStream=dest.stream; window._audioDestStream=audioDestStream;
+  const bpm=128,beat=60/bpm;
+  function noise(d){const b=actx.createBuffer(1,actx.sampleRate*d,actx.sampleRate);const da=b.getChannelData(0);for(let i=0;i<da.length;i++)da[i]=Math.random()*2-1;return b;}
+  function kick(t){const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(masterGain);o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(0.001,t+0.5);g.gain.setValueAtTime(1.0,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.5);o.start(t);o.stop(t+0.5);}
+  function snare(t){const s=actx.createBufferSource(),g=actx.createGain(),f=actx.createBiquadFilter();s.buffer=noise(0.18);f.type='highpass';f.frequency.value=900;s.connect(f);f.connect(g);g.connect(masterGain);g.gain.setValueAtTime(0.45,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.18);s.start(t);s.stop(t+0.18);}
+  function hat(t){const s=actx.createBufferSource(),g=actx.createGain(),f=actx.createBiquadFilter();s.buffer=noise(0.04);f.type='highpass';f.frequency.value=8000;s.connect(f);f.connect(g);g.connect(masterGain);g.gain.setValueAtTime(0.16,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.04);s.start(t);s.stop(t+0.04);}
+  function bass(t,fr){const o=actx.createOscillator(),g=actx.createGain(),fl=actx.createBiquadFilter();o.type='sawtooth';fl.type='lowpass';fl.frequency.value=380;o.connect(fl);fl.connect(g);g.connect(masterGain);o.frequency.value=fr;g.gain.setValueAtTime(0.32,t);g.gain.exponentialRampToValueAtTime(0.001,t+beat);o.start(t);o.stop(t+beat);}
+  const bl=[55,55,65.4,55,49,49,55,65.4]; let st=0;
+  function sched(){const t=actx.currentTime+0.05;if(st%4===0)kick(t);if(st%4===2)snare(t);hat(t);if(st%2===0)bass(t,bl[st%bl.length]);st++;setTimeout(sched,beat*500);}
+  sched();
+}
+window.startAmbient=initAudio;
+function playBounce(f){if(!actx)return;const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.value=f;o.connect(g);g.connect(masterGain);g.gain.setValueAtTime(0.16,actx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,actx.currentTime+0.1);o.start();o.stop(actx.currentTime+0.1);}
+
+// ── RECORDING ──
+let mediaRecorder,recChunks=[],recTimer,isRecording=false;
+function toggleRecording(){isRecording?stopRecording():startRecording();}
+function startRecording(){
+  if(!actx)initAudio(); isRecording=true;
+  document.getElementById('btn-record').textContent='⏹ Stop Rec';
+  document.getElementById('btn-record').classList.add('recording');
+  document.getElementById('rec-panel').style.display='block';
+  const vs=canvas.captureStream(60),combined=new MediaStream([...vs.getTracks()]);
+  if(audioDestStream)audioDestStream.getTracks().forEach(t=>combined.addTrack(t));
+  const opts=MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')?{mimeType:'video/webm;codecs=vp9,opus',videoBitsPerSecond:8000000}:{mimeType:'video/webm',videoBitsPerSecond:6000000};
+  recChunks=[];mediaRecorder=new MediaRecorder(combined,opts);
+  mediaRecorder.ondataavailable=e=>{if(e.data.size>0)recChunks.push(e.data);};
+  mediaRecorder.onstop=()=>{const blob=new Blob(recChunks,{type:'video/webm'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`v1_galton_${Date.now()}.webm`;a.click();};
+  mediaRecorder.start(100);
+  const start=Date.now();
+  recTimer=setInterval(()=>{const s=Math.floor((Date.now()-start)/1000);document.getElementById('rec-time').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;},500);
+}
+function stopRecording(){if(!mediaRecorder)return;mediaRecorder.stop();isRecording=false;clearInterval(recTimer);document.getElementById('btn-record').textContent='⏺ Start Rec';document.getElementById('btn-record').classList.remove('recording');document.getElementById('rec-panel').style.display='none';}
+window.forceStopRecording=stopRecording;
+
+// ── MATTER PHYSICS ──
+const {Engine,Bodies,Composite,Events}=Matter;
+const engine=Engine.create({gravity:{y:1.8}});
+const world=engine.world;
+
+// Play area bounds
+const floorY = PY+PH;   // physics floor exactly at bottom of play area
+
+// WALLS — thick invisible static blocks aligned to play area
+const wo={isStatic:true,restitution:0.15,friction:0.2,label:'wall'};
+Composite.add(world,[
+  Bodies.rectangle(W/2, floorY+50,     W*3, 100,  wo),  // floor
+  Bodies.rectangle(PX-50, H/2,         100, H*3,  wo),  // left
+  Bodies.rectangle(PX+PW+50, H/2,      100, H*3,  wo),  // right
+  Bodies.rectangle(W/2, PY-50,         W*3, 100,  wo),  // ceiling
+]);
+
+// PEGS — arranged inside play area with margin
+const PEG_R=13, PEG_ROWS=12, GAP_X=76, GAP_Y=80;
+const PEGS_TOP = PY + 440;  // starts well below HUD
+const pegs=[];
+for(let row=0;row<PEG_ROWS;row++){
+  const cols=row+4;
+  const rowW=(cols-1)*GAP_X;
+  const x0=W/2-rowW/2;
+  for(let col=0;col<cols;col++){
+    const px=x0+col*GAP_X, py=PEGS_TOP+row*GAP_Y;
+    // Strict margin so pegs don't touch walls
+    if(px>PX+GAP_X*0.5 && px<PX+PW-GAP_X*0.5 && py<floorY-360){
+      const peg=Bodies.circle(px,py,PEG_R,{isStatic:true,restitution:0.38,friction:0.04,label:'peg'});
+      pegs.push({body:peg,px,py});
+      Composite.add(world,peg);
+    }
+  }
+}
+
+// BIN DIVIDERS
+const NUM_BINS=13;
+const binW=PW/NUM_BINS;
+const BIN_TOP=floorY-320;
+const binDividers=[];
+for(let i=1;i<NUM_BINS;i++){
+  const dx=PX+i*binW;
+  const div=Bodies.rectangle(dx,floorY-160,7,320,{isStatic:true,restitution:0.05,friction:0.9,label:'div'});
+  binDividers.push({body:div,dx});
+  Composite.add(world,div);
+}
+
+// BALLS
+const balls=[]; let ballCount=0, spawnAcc=0;
+const MAX_BALLS=75;
+function spawnBall(){
+  if(ballCount>=MAX_BALLS)return;
+  const sx=W/2+(Math.random()-0.5)*16, sy=PY+80;
+  const color=BALL_COLS[ballCount%BALL_COLS.length];
+  const ball=Bodies.circle(sx,sy,17,{restitution:0.28,friction:0.04,frictionAir:0.008,label:'ball'});
+  ball._color=color; balls.push(ball); Composite.add(world,ball); ballCount++;
+}
+
+Events.on(engine,'collisionStart',e=>{
+  e.pairs.forEach(p=>{
+    const{bodyA:a,bodyB:b}=p;
+    if((a.label==='ball'||b.label==='ball')&&(a.label==='peg'||b.label==='peg'))
+      playBounce(180+Math.random()*360);
+  });
+});
+
+const binCounts=new Array(NUM_BINS).fill(0);
+function countBins(){
+  binCounts.fill(0);
+  balls.forEach(b=>{
+    const{x,y}=b.position;
+    if(y>BIN_TOP){const idx=Math.floor((x-PX)/binW);binCounts[Math.max(0,Math.min(NUM_BINS-1,idx))]++;}
+  });
+}
+
+// ── DRAW ──
+function drawBg(){
+  // Full fill
+  ctx.fillStyle=bgColor; ctx.fillRect(0,0,W,H);
+
+  // Pattern clipped to play area
+  ctx.save();
+  ctx.beginPath(); ctx.rect(PX,PY,PW,PH); ctx.clip();
+  for(let r=80;r<1300;r+=78){
+    ctx.strokeStyle=`rgba(69,123,157,${0.05+0.015*Math.sin(r*0.05)})`;
+    ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(W/2,H/2,r,0,Math.PI*2); ctx.stroke();
+  }
+  ctx.restore();
+
+  // Draw border OVER everything — this masks any physics leakage visually
+  // Left panel
+  ctx.fillStyle=darkNav;
+  ctx.fillRect(0,0,PX,H);         // left
+  ctx.fillRect(PX+PW,0,PX,H);    // right
+  ctx.fillRect(0,0,W,PY);         // top
+  ctx.fillRect(0,PY+PH,W,PY);    // bottom
+
+  // Colored inner border stripe
+  ctx.strokeStyle=color2; ctx.lineWidth=4;
+  ctx.strokeRect(PX-2,PY-2,PW+4,PH+4);
+
+  // Corner decorations
+  const cs=26;
+  [[PX,PY],[PX+PW-cs,PY],[PX,PY+PH-cs],[PX+PW-cs,PY+PH-cs]].forEach(([cx,cy])=>{
+    ctx.fillStyle=color1; ctx.fillRect(cx,cy,cs,cs);
+  });
+}
+
+function drawHUD(){
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.font=`900 62px 'Courier New',monospace`;
+  ctx.fillStyle=darkNav; ctx.fillText('GALTON BOARD',W/2+8,PY+185);
+  ctx.strokeStyle=darkNav; ctx.lineWidth=8; ctx.lineJoin='round'; ctx.strokeText('GALTON BOARD',W/2,PY+178);
+  ctx.fillStyle=color1; ctx.fillText('GALTON BOARD',W/2,PY+178);
+  ctx.save(); ctx.globalAlpha=0.2; ctx.fillStyle='#fff'; ctx.fillText('GALTON BOARD',W/2-4,PY+174); ctx.restore();
+  ctx.font=`700 34px 'Courier New',monospace`;
+  ctx.fillStyle=darkNav; ctx.fillText(`BALLS: ${ballCount}`,W/2+4,PY+260);
+  ctx.fillStyle=color3; ctx.fillText(`BALLS: ${ballCount}`,W/2,PY+256);
+  // V1 badge
+  ctx.fillStyle=darkNav; ctx.fillRect(PX+PW-96,PY+10,84,30);
+  ctx.fillStyle=color3; ctx.font=`900 18px 'Courier New',monospace`;
+  ctx.textAlign='center'; ctx.fillText('V1',PX+PW-54,PY+25);
+}
+
+function drawPegs(){
+  pegs.forEach(({px,py})=>{
+    ctx.fillStyle=darkNav; ctx.beginPath(); ctx.arc(px+5,py+5,PEG_R+4,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle=color2; ctx.beginPath(); ctx.arc(px,py,PEG_R+4,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle=darkNav; ctx.lineWidth=5; ctx.beginPath(); ctx.arc(px,py,PEG_R+4,0,Math.PI*2); ctx.stroke();
+    ctx.fillStyle='rgba(255,255,255,0.4)'; ctx.beginPath(); ctx.arc(px-5,py-5,5,0,Math.PI*2); ctx.fill();
+  });
+}
+
+function drawBins(){
+  ctx.fillStyle=darkNav; ctx.fillRect(PX,floorY-14,PW,18);
+  ctx.fillStyle=color2; ctx.fillRect(PX,floorY-20,PW,7);
+  binDividers.forEach(({dx})=>{
+    ctx.fillStyle=darkNav; ctx.fillRect(dx-4,BIN_TOP,8,320);
+    ctx.fillStyle=color2; ctx.fillRect(dx-2,BIN_TOP,4,320);
+  });
+  for(let i=0;i<NUM_BINS;i++){
+    const count=binCounts[i]; if(count<1)continue;
+    const barH=Math.min(count*18,290);
+    ctx.globalAlpha=0.36; ctx.fillStyle=BALL_COLS[i%BALL_COLS.length];
+    ctx.fillRect(PX+i*binW+3,floorY-16-barH,binW-6,barH);
+    ctx.globalAlpha=1;
+  }
+}
+
+function drawBalls(){
+  // CLIPPED to play area — balls cannot visually exit
+  ctx.save();
+  ctx.beginPath(); ctx.rect(PX,PY,PW,PH); ctx.clip();
+  balls.forEach(ball=>{
+    const{x,y}=ball.position;
+    ctx.fillStyle=darkNav; ctx.beginPath(); ctx.arc(x+6,y+6,17,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle=ball._color; ctx.beginPath(); ctx.arc(x,y,17,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle=darkNav; ctx.lineWidth=5; ctx.beginPath(); ctx.arc(x,y,17,0,Math.PI*2); ctx.stroke();
+    ctx.fillStyle='rgba(255,255,255,0.46)'; ctx.beginPath(); ctx.arc(x-6,y-6,5,0,Math.PI*2); ctx.fill();
+  });
+  ctx.restore();
+}
+
+let simStart=null,lastTs=0;
+function loop(ts){
+  if(!simStart)simStart=ts;
+  const elapsed=ts-simStart;
+  const dt=Math.min(ts-lastTs,48); lastTs=ts;
+
+  spawnAcc+=dt;
+  if(spawnAcc>420&&ballCount<MAX_BALLS){spawnBall();spawnAcc=0;}
+
+  // Remove balls that somehow fell below physics floor (shouldn't happen)
+  for(let i=balls.length-1;i>=0;i--){
+    if(balls[i].position.y>floorY+120){Composite.remove(world,balls[i]);balls.splice(i,1);ballCount--;}
+  }
+
+  Engine.update(engine,1000/60);
+  countBins();
+
+  drawBg();
+  drawBins();
+  drawPegs();
+  drawBalls();
+  drawHUD();
+
+  // Fade to black
+  const dur=window.SIM_DURATION_SEC*1000, fadeStart=(window.SIM_DURATION_SEC-2)*1000;
+  if(elapsed>=fadeStart){
+    const fa=Math.min((elapsed-fadeStart)/2000,1);
+    ctx.fillStyle=`rgba(0,0,0,${fa})`; ctx.fillRect(0,0,W,H);
+    if(fa>=1&&isRecording)stopRecording();
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

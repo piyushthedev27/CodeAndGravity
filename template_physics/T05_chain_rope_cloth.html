@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="c"></canvas>
+  <script>
+    // ============================================================
+    // TEMPLATE T05 — CHAIN / ROPE / CLOTH (Verlet soft body)
+    // ============================================================
+    // WHAT THIS TEMPLATE DOES:
+    //   Simulates chains, ropes, cloth using Verlet integration
+    //   with distance constraints. Nodes connected by links.
+    //   Works for: Chain, Wrecking Ball, Rope Bridge, Bead Curtain,
+    //              Cloth Drop, Elastic Bands, Pendulum Chain, etc.
+    //
+    // IMPORTANT FOR WRECKING BALL:
+    //   WALL_TOP calculation: Do NOT use RAIL_Y + chain * 0.6.
+    //   Use: WALL_TOP = (RAIL_Y + chain_length) - (BRICK_ROWS * BRICK_H * 0.55)
+    //
+    // HOW TO GENERATE A NEW SIMULATION — only change the CONFIG:
+    // ============================================================
+
+    const CONFIG = {
+      title: "Bead Curtain",
+      bgColor: "#080810",
+      color1: "#FF4D6D",
+      color2: "#06D6A0",
+      color3: "#FFD166",
+
+      // --- STRUCTURE MODE ---
+      // "chain"    = single chain hanging from anchor
+      // "curtain"  = N vertical chains side by side
+      // "bridge"   = horizontal chain pinned at both ends
+      // "cloth"    = 2D grid of nodes (WxH cloth mesh)
+      // "rope"     = chain with a heavy ball at end
+      mode: "curtain",
+
+      // --- CHAIN / ROPE SETTINGS ---
+      chain_segments: 12,       // number of links per chain
+      chain_link_len: 100,      // resting length of each link (px)
+      chain_stiffness: 3,        // constraint iterations (higher = stiffer)
+      node_radius: 10,       // visual radius of each node
+      node_mass: 1.0,      // mass of each node
+      ball_radius: 25,       // heavy ball at chain end (rope mode)
+      ball_mass: 8.0,      // heavy ball mass
+
+      // --- CURTAIN SETTINGS (mode="curtain") ---
+      curtain_count: 14,       // number of vertical strings
+      curtain_spread: 860,      // total width across screen
+      curtain_anchor_y: 120,     // Y of top anchor bar
+      curtain_bead_r: 8,       // bead radius
+
+      // --- BRIDGE SETTINGS ---
+      bridge_segments: 22,       // planks in bridge
+      bridge_left_x: 100,      // left anchor X
+      bridge_right_x: 980,      // right anchor X
+      bridge_anchor_y: 700,      // Y of both anchors
+      bridge_plank_h: 18,       // visual height of plank rectangles
+
+      // --- CLOTH SETTINGS ---
+      cloth_cols: 18,       // columns of cloth mesh
+      cloth_rows: 14,       // rows of cloth mesh
+      cloth_spacing: 50,       // distance between nodes (px)
+      cloth_anchor_y: 150,      // Y of pinned top row
+      cloth_center_x: 540,      // X center of cloth
+
+      // --- PHYSICS ---
+      gravity: 0.45,        // downward pull per frame
+      damping: 0.98,        // velocity retention (1=no loss, 0.9=heavy damping)
+      wind_x: 0,           // constant horizontal force
+      wind_oscillate: false,     // oscillate wind sinusoidally
+      wind_amplitude: 0.3,       // wind oscillation amplitude
+      wind_frequency: 0.4,       // wind oscillation frequency (Hz)
+      floor_y: 1820,        // floor Y position
+
+      // --- EXTERNAL INTERACTION ---
+      // A ball or anchor that moves and disturbs the structure
+      disruptor: {
+        enabled: true,        // enable a moving ball that hits structure
+        radius: 30,
+        mass: 5.0,
+        start_x: -60,
+        start_y: 700,
+        velocity_x: 8,           // initial horizontal velocity
+        velocity_y: 0,
+        gravity: true,        // affected by gravity?
+        bounce_walls: true,      // bounce off left/right walls
+        pendulum: true,        // swing like pendulum (overrides velocity)
+        pendulum_len: 600,       // pendulum string length
+        pendulum_anchor_x: 540,
+        pendulum_anchor_y: 60
+      },
+
+      // --- VISUALS ---
+      draw_links: true,      // draw connecting lines
+      link_width: 3,
+      link_color: null,      // null = use color2
+      draw_nodes: true,      // draw dots at each node
+      node_color: null,      // null = use gradient
+      node_glow: true,
+      cloth_draw_mesh: true,     // draw cloth as mesh lines
+      cloth_draw_nodes: false,   // draw cloth nodes as dots
+
+      // --- TIMING ---
+      duration_sec: 60,
+      fade_out_sec: 2
+    };
+
+    // ============================================================
+    // VERLET NODE
+    // ============================================================
+    const W = 1080, H = 1920;
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+    canvas.width = W; canvas.height = H;
+
+    let startTime = performance.now();
+    let lastTime = performance.now();
+    let animId;
+    let frameCount = 0;
+
+    class Node {
+      constructor(x, y, pinned = false, mass = 1) {
+        this.x = x; this.y = y;
+        this.px = x; this.py = y; // previous position (Verlet)
+        this.pinned = pinned;
+        this.mass = mass;
+        this.r = CONFIG.node_radius;
+      }
+
+      update(dt) {
+        if (this.pinned) return;
+        const vx = (this.x - this.px) * CONFIG.damping;
+        const vy = (this.y - this.py) * CONFIG.damping;
+
+        let ax = CONFIG.wind_x;
+        let ay = CONFIG.gravity;
+
+        if (CONFIG.wind_oscillate) {
+          const t = frameCount / 60;
+          ax += Math.sin(t * CONFIG.wind_frequency * Math.PI * 2) * CONFIG.wind_amplitude;
+        }
+
+        this.px = this.x; this.py = this.y;
+        this.x += vx + ax * dt * dt;
+        this.y += vy + ay * dt * dt;
+
+        // Floor
+        if (this.y > CONFIG.floor_y) {
+          this.y = CONFIG.floor_y;
+          this.py = this.y + vy * 0.3;
+        }
+        // Side walls
+        if (this.x < 10) { this.x = 10; this.px = this.x - vx * 0.5; }
+        if (this.x > W - 10) { this.x = W - 10; this.px = this.x - vx * 0.5; }
+      }
+    }
+
+    class Constraint {
+      constructor(nodeA, nodeB, restLen) {
+        this.a = nodeA;
+        this.b = nodeB;
+        this.rest = restLen;
+      }
+
+      solve() {
+        const dx = this.b.x - this.a.x;
+        const dy = this.b.y - this.a.y;
+        const dist = Math.sqrt(dx * dx + dy * dy) || 0.001;
+        const diff = (dist - this.rest) / dist / 2;
+        if (!this.a.pinned) { this.a.x += dx * diff; this.a.y += dy * diff; }
+        if (!this.b.pinned) { this.b.x -= dx * diff; this.b.y -= dy * diff; }
+      }
+    }
+
+    // ============================================================
+    // STRUCTURE BUILDERS
+    // ============================================================
+    let allNodes = [];
+    let allConstraints = [];
+    let chains = []; // array of node arrays
+    let disruptorNode = null;
+
+    function buildCurtain() {
+      const startX = (W - CONFIG.curtain_spread) / 2;
+      const stepX = CONFIG.curtain_spread / (CONFIG.curtain_count - 1);
+      for (let c = 0; c < CONFIG.curtain_count; c++) {
+        const ax = startX + c * stepX;
+        const chain = [];
+        for (let i = 0; i <= CONFIG.chain_segments; i++) {
+          const n = new Node(ax, CONFIG.curtain_anchor_y + i * CONFIG.chain_link_len, i === 0);
+          n.r = CONFIG.curtain_bead_r;
+          n.colorT = c / (CONFIG.curtain_count - 1);
+          allNodes.push(n);
+          chain.push(n);
+          if (i > 0) allConstraints.push(new Constraint(chain[i - 1], chain[i], CONFIG.chain_link_len));
+        }
+        chains.push(chain);
+      }
+    }
+
+    function buildBridge() {
+      const chain = [];
+      const totalLen = CONFIG.bridge_right_x - CONFIG.bridge_left_x;
+      const segLen = totalLen / CONFIG.bridge_segments;
+      for (let i = 0; i <= CONFIG.bridge_segments; i++) {
+        const t = i / CONFIG.bridge_segments;
+        const pinned = i === 0 || i === CONFIG.bridge_segments;
+        const n = new Node(
+          CONFIG.bridge_left_x + t * totalLen,
+          CONFIG.bridge_anchor_y,
+          pinned
+        );
+        n.colorT = t;
+        allNodes.push(n);
+        chain.push(n);
+        if (i > 0) allConstraints.push(new Constraint(chain[i - 1], chain[i], segLen));
+      }
+      chains.push(chain);
+    }
+
+    function buildChain() {
+      const cx = W / 2;
+      const ay = 120;
+      const chain = [];
+      for (let i = 0; i <= CONFIG.chain_segments; i++) {
+        const pinned = i === 0;
+        const mass = (i === CONFIG.chain_segments && CONFIG.mode === 'rope') ? CONFIG.ball_mass : CONFIG.node_mass;
+        const n = new Node(cx, ay + i * CONFIG.chain_link_len, pinned, mass);
+        if (i === CONFIG.chain_segments && CONFIG.mode === 'rope') n.r = CONFIG.ball_radius;
+        n.colorT = i / CONFIG.chain_segments;
+        allNodes.push(n);
+        chain.push(n);
+        if (i > 0) allConstraints.push(new Constraint(chain[i - 1], chain[i], CONFIG.chain_link_len));
+      }
+      chains.push(chain);
+    }
+
+    function buildCloth() {
+      const startX = CONFIG.cloth_center_x - (CONFIG.cloth_cols - 1) * CONFIG.cloth_spacing / 2;
+      const grid = [];
+      for (let r = 0; r < CONFIG.cloth_rows; r++) {
+        grid[r] = [];
+        for (let c = 0; c < CONFIG.cloth_cols; c++) {
+          const pinned = r === 0; // pin top row
+          const n = new Node(
+            startX + c * CONFIG.cloth_spacing,
+            CONFIG.cloth_anchor_y + r * CONFIG.cloth_spacing,
+            pinned
+          );
+          n.colorT = r / CONFIG.cloth_rows;
+          allNodes.push(n);
+          grid[r][c] = n;
+        }
+      }
+      // Horizontal constraints
+      for (let r = 0; r < CONFIG.cloth_rows; r++)
+        for (let c = 0; c < CONFIG.cloth_cols - 1; c++)
+          allConstraints.push(new Constraint(grid[r][c], grid[r][c + 1], CONFIG.cloth_spacing));
+      // Vertical constraints
+      for (let r = 0; r < CONFIG.cloth_rows - 1; r++)
+        for (let c = 0; c < CONFIG.cloth_cols; c++)
+          allConstraints.push(new Constraint(grid[r][c], grid[r + 1][c], CONFIG.cloth_spacing));
+      chains = grid; // store as grid for drawing
+    }
+
+    function buildDisruptor() {
+      if (!CONFIG.disruptor.enabled) return;
+      const d = CONFIG.disruptor;
+      disruptorNode = new Node(d.start_x, d.start_y, false, d.mass);
+      disruptorNode.r = d.radius;
+      disruptorNode.px = d.start_x - d.velocity_x;
+      disruptorNode.py = d.start_y - d.velocity_y;
+      allNodes.push(disruptorNode);
+    }
+
+    // ============================================================
+    // COLLISION: disruptor vs chain nodes
+    // ============================================================
+    function resolveDisruptorCollisions() {
+      if (!disruptorNode) return;
+      const d = disruptorNode;
+      // Wall bounce
+      if (CONFIG.disruptor.bounce_walls) {
+        if (d.x < d.r) { const vx = d.x - d.px; d.x = d.r; d.px = d.x + vx * 0.8; }
+        if (d.x > W - d.r) { const vx = d.x - d.px; d.x = W - d.r; d.px = d.x + vx * 0.8; }
+      }
+      // Pendulum anchor
+      if (CONFIG.disruptor.pendulum) {
+        const dax = CONFIG.disruptor.pendulum_anchor_x;
+        const day = CONFIG.disruptor.pendulum_anchor_y;
+        const dx = d.x - dax, dy = d.y - day;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        const maxLen = CONFIG.disruptor.pendulum_len;
+        if (dist > maxLen) {
+          const nx = dx / dist, ny = dy / dist;
+          d.x = dax + nx * maxLen;
+          d.y = day + ny * maxLen;
+        }
+      }
+      // Push chain nodes
+      for (const n of allNodes) {
+        if (n === disruptorNode || n.pinned) continue;
+        const dx = n.x - d.x, dy = n.y - d.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        const minD = d.r + n.r;
+        if (dist < minD && dist > 0) {
+          const nx = dx / dist, ny = dy / dist;
+          const overlap = minD - dist;
+          n.x += nx * overlap * 0.8;
+          n.y += ny * overlap * 0.8;
+          d.x -= nx * overlap * 0.2;
+          d.y -= ny * overlap * 0.2;
+        }
+      }
+    }
+
+    // ============================================================
+    // DRAW
+    // ============================================================
+    function lerpColor(a, b, t) {
+      const ar = parseInt(a.slice(1, 3), 16), ag = parseInt(a.slice(3, 5), 16), ab = parseInt(a.slice(5, 7), 16);
+      const br = parseInt(b.slice(1, 3), 16), bg = parseInt(b.slice(3, 5), 16), bb = parseInt(b.slice(5, 7), 16);
+      return '#' +
+        Math.round(ar + (br - ar) * t).toString(16).padStart(2, '0') +
+        Math.round(ag + (bg - ag) * t).toString(16).padStart(2, '0') +
+        Math.round(ab + (bb - ab) * t).toString(16).padStart(2, '0');
+    }
+
+    function getNodeColor(t) {
+      return t < 0.5 ? lerpColor(CONFIG.color1, CONFIG.color2, t * 2)
+        : lerpColor(CONFIG.color2, CONFIG.color3, (t - 0.5) * 2);
+    }
+
+    function drawStructures() {
+      // For curtain / chains
+      if (CONFIG.mode !== 'cloth') {
+        for (const chain of chains) {
+          // Links
+          if (CONFIG.draw_links && chain.length > 1) {
+            const arr = Array.isArray(chain) ? chain : [chain];
+            for (let i = 1; i < arr.length; i++) {
+              const a = arr[i - 1], b = arr[i];
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.strokeStyle = CONFIG.link_color || (CONFIG.color2 + 'AA');
+              ctx.lineWidth = CONFIG.link_width;
+              ctx.stroke();
+            }
+          }
+          // Nodes
+          if (CONFIG.draw_nodes) {
+            const arr = Array.isArray(chain) ? chain : [chain];
+            for (const n of arr) {
+              if (n === disruptorNode) continue;
+              const col = getNodeColor(n.colorT || 0);
+              if (CONFIG.node_glow) { ctx.shadowColor = col; ctx.shadowBlur = 10; }
+              ctx.beginPath();
+              ctx.arc(n.x, n.y, n.r || CONFIG.node_radius, 0, Math.PI * 2);
+              ctx.fillStyle = col;
+              ctx.fill();
+              ctx.shadowBlur = 0;
+            }
+          }
+        }
+      }
+
+      // Cloth
+      if (CONFIG.mode === 'cloth') {
+        const grid = chains;
+        const rows = grid.length, cols = grid[0].length;
+        if (CONFIG.cloth_draw_mesh) {
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols - 1; c++) {
+              const t = r / rows;
+              ctx.beginPath();
+              ctx.moveTo(grid[r][c].x, grid[r][c].y);
+              ctx.lineTo(grid[r][c + 1].x, grid[r][c + 1].y);
+              ctx.strokeStyle = getNodeColor(t) + 'CC';
+              ctx.lineWidth = 1.5;
+              ctx.stroke();
+            }
+            if (r < rows - 1) {
+              for (let c = 0; c < cols; c++) {
+                const t = r / rows;
+                ctx.beginPath();
+                ctx.moveTo(grid[r][c].x, grid[r][c].y);
+                ctx.lineTo(grid[r + 1][c].x, grid[r + 1][c].y);
+                ctx.strokeStyle = getNodeColor(t) + '88';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              }
+            }
+          }
+        }
+      }
+
+      // Disruptor
+      if (disruptorNode) {
+        if (CONFIG.disruptor.pendulum) {
+          ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(CONFIG.disruptor.pendulum_anchor_x, CONFIG.disruptor.pendulum_anchor_y);
+          ctx.lineTo(disruptorNode.x, disruptorNode.y);
+          ctx.stroke();
+        }
+        ctx.shadowColor = CONFIG.color3;
+        ctx.shadowBlur = 20;
+        ctx.beginPath();
+        ctx.arc(disruptorNode.x, disruptorNode.y, disruptorNode.r, 0, Math.PI * 2);
+        ctx.fillStyle = CONFIG.color3;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+
+      // Anchor bar
+      if (CONFIG.mode === 'curtain' || CONFIG.mode === 'cloth') {
+        ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(60, CONFIG.curtain_anchor_y);
+        ctx.lineTo(W - 60, CONFIG.curtain_anchor_y);
+        ctx.stroke();
+      }
+    }
+
+    function drawHUD() {
+      ctx.fillStyle = CONFIG.color1;
+      ctx.font = 'bold 52px monospace';
+      ctx.textAlign = 'left';
+      ctx.shadowColor = CONFIG.color1;
+      ctx.shadowBlur = 12;
+      ctx.fillText(CONFIG.title.toUpperCase(), 60, 80);
+      ctx.shadowBlur = 0;
+    }
+
+    function drawFade(elapsed) {
+      const fadeStart = (CONFIG.duration_sec - CONFIG.fade_out_sec) * 1000;
+      if (elapsed > fadeStart) {
+        const alpha = Math.min((elapsed - fadeStart) / (CONFIG.fade_out_sec * 1000), 1);
+        ctx.fillStyle = `rgba(0,0,0,${alpha})`;
+        ctx.fillRect(0, 0, W, H);
+        if (alpha >= 1) { cancelAnimationFrame(animId); return true; }
+      }
+      return false;
+    }
+
+    // ---- Init ----
+    if (CONFIG.mode === 'curtain') buildCurtain();
+    else if (CONFIG.mode === 'bridge') buildBridge();
+    else if (CONFIG.mode === 'cloth') buildCloth();
+    else buildChain(); // chain or rope
+    buildDisruptor();
+
+    // ---- Main loop ----
+    function loop() {
+      const now = performance.now();
+      const dtMs = Math.min(now - lastTime, 50);
+      lastTime = now;
+      const dt = Math.sqrt(dtMs / 16.67); // Verlet uses sqrt scaling
+      const elapsed = now - startTime;
+      frameCount++;
+
+      ctx.fillStyle = CONFIG.bgColor;
+      ctx.fillRect(0, 0, W, H);
+
+      // Update all nodes
+      for (const n of allNodes) n.update(dt);
+
+      // Solve constraints multiple times for stiffness
+      for (let iter = 0; iter < CONFIG.chain_stiffness; iter++)
+        for (const c of allConstraints) c.solve();
+
+      resolveDisruptorCollisions();
+      drawStructures();
+      drawHUD();
+      if (drawFade(elapsed)) return;
+      animId = requestAnimationFrame(loop);
+    }
+
+    loop();
+  </script>
+</body>
+
+</html>

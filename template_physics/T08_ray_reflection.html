@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="c"></canvas>
+  <script>
+    // ============================================================
+    // TEMPLATE T08 — RAY REFLECTION INSIDE SHAPES
+    // ============================================================
+    // WHAT THIS TEMPLATE DOES:
+    //   A ball bounces inside a geometric shape, leaving a
+    //   persistent glowing trail. Perfect elastic reflections
+    //   off polygon walls and curved boundaries.
+    //   Works for: ALL v4 simulations, Spinning Hexagon,
+    //              Spinning Triangles, Circle Mirror, etc.
+    //
+    // HOW TO GENERATE A NEW SIMULATION — only change the CONFIG:
+    // ============================================================
+
+    const CONFIG = {
+      title: "Circle Bounce",
+      bgColor: "#000000",
+      color1: "#00F5FF",
+      color2: "#FFFFFF",
+      color3: "#BF00FF",
+
+      // --- SHAPE ---
+      // "circle" | "triangle" | "square" | "hexagon" | "pentagon"
+      // "octagon" | "diamond" | "star5" | "ellipse" | "semicircle"
+      // "arch" | "rounded_rect" | "infinity" | "parabola" | "lens"
+      shape: "circle",
+      cx: 540,          // shape center X
+      cy: 960,          // shape center Y
+      size: 460,          // shape radius / half-size (px)
+      size_y: 300,          // secondary size for ellipse, arch, etc.
+      rotation: 0,            // shape rotation in radians (for spinning shapes)
+      spin_speed: 0,            // radians per second (spin the shape)
+
+      // --- BALL ---
+      ball_radius: 18,
+      ball_speed: 6.5,          // pixels per frame — DO NOT set too high (tunneling)
+      start_x: null,         // null = random inside shape
+      start_y: null,
+      start_angle: null,         // null = random (avoids near-axis directions)
+
+      // --- MULTI-BALL ---
+      ball_count: 1,            // number of simultaneous balls
+      ball_hue_offset: 120,      // hue separation between balls
+
+      // --- TRAIL ---
+      max_trail: 4000,         // maximum trail points
+      trail_glow: [              // glow passes: { width, blur, alpha }
+        { width: 9, blur: 22, alpha: 0.35 },
+        { width: 4.5, blur: 10, alpha: 0.75 },
+        { width: 1.8, blur: 0, alpha: 1.0 }
+      ],
+      trail_fade_per_frame: 0,   // per-frame alpha decay (0 = no fade, 0.003 = slow fade)
+      hue_per_frame: 0.8,        // hue shift per frame (not per bounce)
+
+      // --- CYCLE ---
+      // "infinite"  = never resets
+      // "count"     = reset after N bounces
+      // "time"      = reset after N seconds
+      cycle_mode: "count",
+      cycle_count: 280,          // bounces before pause/reset (cycle_mode="count")
+      cycle_sec: 15,           // seconds before reset (cycle_mode="time")
+      pause_sec: 3.0,          // seconds to display completed pattern
+      fade_sec: 1.2,          // seconds to fade to black before reset
+
+      // --- HUD ---
+      hud_label: "HITS",       // counter label
+      hud_color_matches_hue: true, // HUD color follows ball hue
+
+      // --- TIMING ---
+      duration_sec: 60,
+      end_behavior: "loop"       // "loop" | "fade_black"
+    };
+
+    // ============================================================
+    // ENGINE
+    // ============================================================
+    const W = 1080, H = 1920;
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+    canvas.width = W; canvas.height = H;
+
+    const layer = document.createElement('canvas');
+    layer.width = W; layer.height = H;
+    const lctx = layer.getContext('2d');
+
+    let startTime = performance.now();
+    let lastTime = performance.now();
+    let animId;
+    let frameCount = 0;
+    let shapeRotation = CONFIG.rotation;
+
+    // ---- Build shape boundary as polygon ----
+    function buildPolygon() {
+      const { cx, cy, size } = CONFIG;
+      const pts = [];
+
+      switch (CONFIG.shape) {
+        case 'circle':
+          // Approximated as 128-sided polygon for ray math
+          for (let i = 0; i < 128; i++) {
+            const a = (i / 128) * Math.PI * 2;
+            pts.push({ x: cx + Math.cos(a) * size, y: cy + Math.sin(a) * size });
+          }
+          break;
+        case 'ellipse': {
+          const rx = size, ry = CONFIG.size_y || size * 0.6;
+          for (let i = 0; i < 128; i++) {
+            const a = (i / 128) * Math.PI * 2;
+            pts.push({ x: cx + Math.cos(a) * rx, y: cy + Math.sin(a) * ry });
+          }
+          break;
+        }
+        case 'triangle': buildNgon(pts, 3); break;
+        case 'square': buildNgon(pts, 4, Math.PI / 4); break;
+        case 'diamond': buildNgon(pts, 4, 0); break;
+        case 'pentagon': buildNgon(pts, 5); break;
+        case 'hexagon': buildNgon(pts, 6, 0); break;
+        case 'octagon': buildNgon(pts, 8, Math.PI / 8); break;
+        case 'star5': buildStar(pts, 5, size, size * 0.45); break;
+        case 'semicircle': {
+          pts.push({ x: cx - size, y: cy });
+          for (let i = 0; i <= 64; i++) {
+            const a = Math.PI + (i / 64) * Math.PI;
+            pts.push({ x: cx + Math.cos(a) * size, y: cy + Math.sin(a) * size });
+          }
+          pts.push({ x: cx + size, y: cy });
+          break;
+        }
+        case 'arch': {
+          const w = size, h = CONFIG.size_y || size * 0.7;
+          pts.push({ x: cx - w, y: cy + h });
+          pts.push({ x: cx - w, y: cy });
+          for (let i = 0; i <= 64; i++) {
+            const a = Math.PI + (i / 64) * Math.PI;
+            pts.push({ x: cx + Math.cos(a) * w, y: cy + Math.sin(a) * h });
+          }
+          pts.push({ x: cx + w, y: cy });
+          pts.push({ x: cx + w, y: cy + h });
+          break;
+        }
+        case 'parabola': {
+          const steps = 60;
+          pts.push({ x: cx - size, y: cy + size });
+          for (let i = 0; i <= steps; i++) {
+            const t = (i / steps) * 2 - 1; // -1..1
+            pts.push({ x: cx + t * size, y: cy - t * t * size });
+          }
+          pts.push({ x: cx + size, y: cy + size });
+          break;
+        }
+        default: buildNgon(pts, 6, 0); break;
+      }
+
+      return pts;
+    }
+
+    function buildNgon(pts, n, offset = 0) {
+      const { cx, cy, size } = CONFIG;
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2 + offset;
+        pts.push({ x: cx + Math.cos(a) * size, y: cy + Math.sin(a) * size });
+      }
+    }
+
+    function buildStar(pts, n, R, r) {
+      const { cx, cy } = CONFIG;
+      for (let i = 0; i < n * 2; i++) {
+        const a = (i / (n * 2)) * Math.PI * 2 - Math.PI / 2;
+        const rad = i % 2 === 0 ? R : r;
+        pts.push({ x: cx + Math.cos(a) * rad, y: cy + Math.sin(a) * rad });
+      }
+    }
+
+    // ---- Rotate polygon around center ----
+    function rotatePoly(pts, angle) {
+      const { cx, cy } = CONFIG;
+      const cos = Math.cos(angle), sin = Math.sin(angle);
+      return pts.map(p => ({
+        x: cx + (p.x - cx) * cos - (p.y - cy) * sin,
+        y: cy + (p.x - cx) * sin + (p.y - cy) * cos
+      }));
+    }
+
+    // ---- Reflect velocity off segment ----
+    function reflect(vx, vy, nx, ny) {
+      const dot = vx * nx + vy * ny;
+      return { vx: vx - 2 * dot * nx, vy: vy - 2 * dot * ny };
+    }
+
+    // ---- Ball class ----
+    class Ball {
+      constructor(hueOffset = 0) {
+        this.hue = (frameCount + hueOffset) % 360;
+        this.hueOffset = hueOffset;
+        this.bounces = 0;
+        this.trail = [];
+        this.init();
+      }
+
+      init() {
+        // Start at random position inside shape
+        const { cx, cy, size } = CONFIG;
+        if (CONFIG.start_x !== null && CONFIG.start_y !== null) {
+          this.x = CONFIG.start_x;
+          this.y = CONFIG.start_y;
+        } else {
+          this.x = cx + (Math.random() - 0.5) * size * 0.6;
+          this.y = cy + (Math.random() - 0.5) * size * 0.6;
+        }
+
+        // Random direction avoiding near-axis
+        let angle;
+        if (CONFIG.start_angle !== null) {
+          angle = CONFIG.start_angle;
+        } else {
+          do { angle = Math.random() * Math.PI * 2; }
+          while (Math.abs(Math.sin(angle)) < 0.18 || Math.abs(Math.cos(angle)) < 0.18);
+        }
+        this.vx = Math.cos(angle) * CONFIG.ball_speed;
+        this.vy = Math.sin(angle) * CONFIG.ball_speed;
+        this.bounces = 0;
+        this.trail = [];
+      }
+
+      update(poly) {
+        this.hue = (this.hue + CONFIG.hue_per_frame) % 360;
+
+        this.x += this.vx;
+        this.y += this.vy;
+
+        if (CONFIG.shape === 'circle' || CONFIG.shape === 'ellipse') {
+          // Analytical reflection for conics (∇F gradient reflection)
+          let rx = Math.max(1, CONFIG.size - CONFIG.ball_radius);
+          let ry = Math.max(1, (CONFIG.shape === 'ellipse' ? (CONFIG.size_y || CONFIG.size * 0.6) : CONFIG.size) - CONFIG.ball_radius);
+
+          // Transform ball position into the shape's local unrotated space
+          const cosR = Math.cos(-shapeRotation);
+          const sinR = Math.sin(-shapeRotation);
+          const dx = this.x - CONFIG.cx;
+          const dy = this.y - CONFIG.cy;
+          const localX = dx * cosR - dy * sinR;
+          const localY = dx * sinR + dy * cosR;
+
+          // F(x,y) = (x/rx)^2 + (y/ry)^2
+          const val = (localX * localX) / (rx * rx) + (localY * localY) / (ry * ry);
+
+          if (val >= 1) {
+            // Gradient of F in local space: [2x/rx^2, 2y/ry^2]
+            // This vector points OUTWARD. Normal (inward) is [-2x/rx^2, -2y/ry^2] (normalized later)
+            const gxLocal = -localX / (rx * rx);
+            const gyLocal = -localY / (ry * ry);
+
+            // Rotate the gradient normal back to global space
+            const cosGlobal = Math.cos(shapeRotation);
+            const sinGlobal = Math.sin(shapeRotation);
+            const gx = gxLocal * cosGlobal - gyLocal * sinGlobal;
+            const gy = gxLocal * sinGlobal + gyLocal * cosGlobal;
+
+            const glen = Math.sqrt(gx * gx + gy * gy) || 1;
+            const nx = gx / glen;
+            const ny = gy / glen;
+
+            // Velocity reflection
+            const dot = this.vx * nx + this.vy * ny;
+            if (dot < 0) {
+              const ref = reflect(this.vx, this.vy, nx, ny);
+              this.vx = ref.vx; this.vy = ref.vy;
+
+              // Push ball perfectly onto the inside boundary to prevent sticking
+              let push = 0;
+              while (push < 10) {
+                this.x += nx;
+                this.y += ny;
+                const ndx = this.x - CONFIG.cx;
+                const ndy = this.y - CONFIG.cy;
+                const nLocalX = ndx * cosR - ndy * sinR;
+                const nLocalY = ndx * sinR + ndy * cosR;
+                if ((nLocalX * nLocalX) / (rx * rx) + (nLocalY * nLocalY) / (ry * ry) < 1) break;
+                push++;
+              }
+
+              // Renormalize speed
+              const spd = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+              this.vx = (this.vx / spd) * CONFIG.ball_speed;
+              this.vy = (this.vy / spd) * CONFIG.ball_speed;
+              this.bounces++;
+            }
+          }
+        } else {
+          // Check against each polygon segment
+          for (let i = 0; i < poly.length; i++) {
+            const a = poly[i];
+            const b = poly[(i + 1) % poly.length];
+
+            // Segment normal
+            const edgeX = b.x - a.x, edgeY = b.y - a.y;
+            const len = Math.sqrt(edgeX * edgeX + edgeY * edgeY);
+            if (len < 0.001) continue;
+            let nx = -edgeY / len, ny = edgeX / len;
+
+            // Project ball onto normal
+            const dx = this.x - a.x, dy = this.y - a.y;
+            const dist = dx * nx + dy * ny;
+
+            if (dist < CONFIG.ball_radius && dist > -CONFIG.ball_radius * 2) {
+              // Parametric check: is ball within segment bounds?
+              const edgeLen = len;
+              const t = (dx * (edgeX / edgeLen) + dy * (edgeY / edgeLen));
+              if (t >= -CONFIG.ball_radius && t <= edgeLen + CONFIG.ball_radius) {
+                const dot = this.vx * nx + this.vy * ny;
+                if (dot < 0) {
+                  // Reflect
+                  const ref = reflect(this.vx, this.vy, nx, ny);
+                  this.vx = ref.vx; this.vy = ref.vy;
+                  // Push out of wall
+                  this.x += nx * (CONFIG.ball_radius - dist + 1);
+                  this.y += ny * (CONFIG.ball_radius - dist + 1);
+                  // Renormalise speed
+                  const spd = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+                  this.vx = this.vx / spd * CONFIG.ball_speed;
+                  this.vy = this.vy / spd * CONFIG.ball_speed;
+                  this.bounces++;
+                }
+              }
+            }
+          }
+        }
+
+        // Trail
+        this.trail.push({ x: this.x, y: this.y, hue: this.hue });
+        if (this.trail.length > CONFIG.max_trail) this.trail.shift();
+      }
+
+      drawTrail() {
+        if (this.trail.length < 2) return;
+        lctx.save();
+        lctx.beginPath();
+        lctx.arc(CONFIG.cx, CONFIG.cy, CONFIG.size + 2, 0, Math.PI * 2);
+        lctx.clip();
+
+        for (let i = 1; i < this.trail.length; i++) {
+          const prev = this.trail[i - 1];
+          const curr = this.trail[i];
+          for (const pass of CONFIG.trail_glow) {
+            lctx.beginPath();
+            lctx.moveTo(prev.x, prev.y);
+            lctx.lineTo(curr.x, curr.y);
+            lctx.strokeStyle = `hsla(${curr.hue}, 100%, 60%, ${pass.alpha})`;
+            lctx.lineWidth = pass.width;
+            lctx.shadowBlur = pass.blur;
+            lctx.shadowColor = `hsl(${curr.hue}, 100%, 60%)`;
+            lctx.stroke();
+          }
+        }
+        lctx.shadowBlur = 0;
+        lctx.restore();
+      }
+
+      drawBall() {
+        const hsl = `hsl(${this.hue}, 100%, 60%)`;
+        // Aura
+        const grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, CONFIG.ball_radius * 4);
+        grad.addColorStop(0, `hsla(${this.hue}, 100%, 70%, 0.4)`);
+        grad.addColorStop(1, `hsla(${this.hue}, 100%, 60%, 0)`);
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, CONFIG.ball_radius * 4, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        // Body
+        ctx.shadowColor = hsl;
+        ctx.shadowBlur = 32;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, CONFIG.ball_radius, 0, Math.PI * 2);
+        ctx.fillStyle = hsl;
+        ctx.fill();
+        // Core
+        ctx.shadowBlur = 0;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, CONFIG.ball_radius * 0.42, 0, Math.PI * 2);
+        ctx.fillStyle = 'white';
+        ctx.fill();
+      }
+    }
+
+    // ---- Draw shape outline ----
+    function drawShape(poly) {
+      if (poly.length < 2) return;
+      ctx.beginPath();
+      ctx.moveTo(poly[0].x, poly[0].y);
+      for (let i = 1; i < poly.length; i++) ctx.lineTo(poly[i].x, poly[i].y);
+      ctx.closePath();
+      ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+    }
+
+    // ---- HUD ----
+    let totalBounces = 0;
+    function drawHUD(hue) {
+      const labelColor = CONFIG.hud_color_matches_hue
+        ? `hsl(${hue}, 100%, 65%)`
+        : CONFIG.color1;
+
+      ctx.fillStyle = labelColor;
+      ctx.font = 'bold 52px monospace';
+      ctx.textAlign = 'left';
+      ctx.shadowColor = labelColor;
+      ctx.shadowBlur = 12;
+      ctx.fillText(CONFIG.title.toUpperCase(), 60, 90);
+      ctx.fillText(`${CONFIG.hud_label} : ${totalBounces}`, 60, 150);
+      ctx.shadowBlur = 0;
+
+      // Version badge
+      ctx.fillStyle = `hsla(${hue}, 80%, 50%, 0.6)`;
+      ctx.font = '28px monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText('V4', W - 60, 90);
+    }
+
+    // ---- Cycle state machine ----
+    let state = 'draw'; // 'draw' | 'pause' | 'fade'
+    let pauseStart = 0;
+    let fadeStart = 0;
+    let fadeAlpha = 0;
+
+    function checkCycle(balls) {
+      totalBounces = balls.reduce((s, b) => s + b.bounces, 0);
+      if (state === 'draw') {
+        const limit = CONFIG.cycle_mode === 'count' ? CONFIG.cycle_count
+          : CONFIG.cycle_mode === 'time' ? Infinity
+            : Infinity;
+        if (totalBounces >= limit) {
+          state = 'pause';
+          pauseStart = performance.now();
+        }
+      } else if (state === 'pause') {
+        if (performance.now() - pauseStart > CONFIG.pause_sec * 1000) {
+          state = 'fade';
+          fadeStart = performance.now();
+          fadeAlpha = 0;
+        }
+      } else if (state === 'fade') {
+        fadeAlpha = Math.min((performance.now() - fadeStart) / (CONFIG.fade_sec * 1000), 1);
+        ctx.fillStyle = `rgba(0,0,0,${fadeAlpha})`;
+        ctx.fillRect(0, 0, W, H);
+        if (fadeAlpha >= 1) {
+          // Reset
+          lctx.clearRect(0, 0, W, H);
+          for (const b of balls) b.init();
+          state = 'draw';
+        }
+      }
+    }
+
+    // ---- Fade to black at end ----
+    function drawFade(elapsed) {
+      if (CONFIG.end_behavior !== 'fade_black') return false;
+      const fadeStart = (CONFIG.duration_sec - 2) * 1000;
+      if (elapsed > fadeStart) {
+        const alpha = Math.min((elapsed - fadeStart) / 2000, 1);
+        ctx.fillStyle = `rgba(0,0,0,${alpha})`;
+        ctx.fillRect(0, 0, W, H);
+        if (alpha >= 1) { cancelAnimationFrame(animId); return true; }
+      }
+      return false;
+    }
+
+    // ---- Init ----
+    let poly = buildPolygon();
+    let balls = [];
+    for (let i = 0; i < CONFIG.ball_count; i++) {
+      balls.push(new Ball(i * CONFIG.ball_hue_offset));
+    }
+
+    // ---- Main loop ----
+    function loop() {
+      const now = performance.now();
+      const dtMs = Math.min(now - lastTime, 50);
+      lastTime = now;
+      const elapsed = now - startTime;
+      frameCount++;
+
+      // Spin shape
+      if (CONFIG.spin_speed !== 0) {
+        shapeRotation += CONFIG.spin_speed * dtMs / 1000;
+        poly = rotatePoly(buildPolygon(), shapeRotation - CONFIG.rotation);
+      }
+
+      ctx.fillStyle = CONFIG.bgColor;
+      ctx.fillRect(0, 0, W, H);
+
+      // Trail fade
+      if (CONFIG.trail_fade_per_frame > 0) {
+        lctx.globalCompositeOperation = 'destination-out';
+        lctx.fillStyle = `rgba(0,0,0,${CONFIG.trail_fade_per_frame})`;
+        lctx.fillRect(0, 0, W, H);
+        lctx.globalCompositeOperation = 'source-over';
+      }
+
+      // Only move ball in draw state
+      if (state === 'draw') {
+        for (const b of balls) {
+          b.drawTrail();
+          b.update(poly);
+        }
+      }
+
+      // Composite layer
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(CONFIG.cx, CONFIG.cy, CONFIG.size + 2, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.drawImage(layer, 0, 0);
+      ctx.restore();
+
+      drawShape(poly);
+      for (const b of balls) b.drawBall();
+      drawHUD(balls[0].hue);
+      checkCycle(balls);
+
+      if (drawFade(elapsed)) return;
+      animId = requestAnimationFrame(loop);
+    }
+
+    loop();
+  </script>
+</body>
+
+</html>

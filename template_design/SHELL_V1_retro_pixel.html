@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>V1 — [TITLE] · Retro Pixel Art</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#0a0a14;display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:'Courier New',monospace;gap:24px}
+  #wrapper{position:relative;flex-shrink:0}
+  canvas{display:block;width:405px;height:720px;image-rendering:pixelated}
+  #studio{position:absolute;bottom:14px;right:14px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:10}
+  #rec-panel{background:rgba(10,10,20,0.93);border:3px solid #D62828;padding:10px 14px;font-size:13px;color:#F4A261;line-height:1.8;display:none;box-shadow:4px 4px 0 #1A1A2E;min-width:180px}
+  #rec-panel .dot{color:#D62828;animation:blink 1s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+  .btn{background:#D62828;color:#F0F7FF;border:4px solid #1A1A2E;font-family:'Courier New',monospace;font-weight:900;font-size:13px;padding:8px 16px;cursor:pointer;box-shadow:5px 5px 0 #1A1A2E;letter-spacing:1px;text-transform:uppercase}
+  .btn:hover{background:#b01e1e}
+  .btn.recording{background:#1A1A2E;color:#D62828;border-color:#D62828}
+</style>
+</head>
+<body>
+<div id="wrapper">
+  <canvas id="c"></canvas>
+  <div id="studio">
+    <div id="rec-panel">
+      <span class="dot">●</span> RECORDING<br>
+      ⏱ Time&nbsp;&nbsp;<span id="rec-time">00:00</span><br>
+      🎥 VP9+Opus · 🎞 60fps
+    </div>
+    <button class="btn" id="btn-record" onclick="toggleRecording()">⏺ Start Rec</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script> -->
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script> -->
+
+<script>
+// ══════════════════════════════════════════════════════════════
+//  V1 SHELL · RETRO PIXEL ART
+//  Style: Courier New 900wt · 5px strokes · 8px navy drop shadows
+//         4-layer title stack · Corner accent squares · 128 BPM beat
+//
+//  TO USE: fill in sections A–E, leave everything else untouched
+// ══════════════════════════════════════════════════════════════
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  A · CONFIG  — change every new sim                         │
+// └─────────────────────────────────────────────────────────────┘
+window.SIM_DURATION_SEC = 60;
+window.SIM_END_BEHAVIOR = 'fade_black';
+
+const SIM_TITLE = 'YOUR TITLE';   // ALL CAPS · ~12 chars max
+let   hudSubtitle = 'READY';      // update each frame e.g. `BALLS: ${n}`
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  B · COLORS — change per manifest entry                     │
+// └─────────────────────────────────────────────────────────────┘
+const bgColor = '#F0F7FF';  // canvas background
+const darkNav = '#1A1A2E';  // border panels, shadows, outlines
+const color1  = '#D62828';  // primary   — title, corner squares
+const color2  = '#457B9D';  // secondary — border stripe, pegs
+const color3  = '#F4A261';  // highlight — subtitle, badge
+const BALL_COLORS = ['#D62828','#457B9D','#F4A261','#2DC653','#9B5DE5','#FF006E','#FFBE0B'];
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  CANVAS + PLAY AREA                                         │
+// └─────────────────────────────────────────────────────────────┘
+const W = 1080, H = 1920;
+const canvas = document.getElementById('c');
+const ctx    = canvas.getContext('2d');
+canvas.width = W; canvas.height = H;
+
+// Physics must stay inside PX/PY/PW/PH — border panels mask anything outside
+const BORDER = 30, PAD = 6;
+const PX = BORDER + PAD;             // 36    left edge
+const PY = BORDER + PAD;             // 36    top edge
+const PW = W - 2 * (BORDER + PAD);  // 1008  width
+const PH = H - 2 * (BORDER + PAD);  // 1848  height
+// right = PX+PW = 1044   bottom = PY+PH = 1884
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  C · BACKGROUND PATTERN — swap the body of drawPattern()   │
+// │                                                             │
+// │  A  Square grid 80px          J  Concentric squares        │
+// │  B  Dot grid 60px             K  Triangle isometric grid   │
+// │  D  Concentric rings (↓now)   L  Plus symbols 70px         │
+// │  E  Horizontal lines 60px     M  Wavy horizontal lines     │
+// │  F  Vertical lines 60px       N  Sunburst 24 radial lines  │
+// │  G  Cross-hatch diagonals     O  200 scattered fixed dots  │
+// │  H  Hexagonal grid 50px       I  Zigzag rows 20px amp      │
+// └─────────────────────────────────────────────────────────────┘
+function drawPattern() {
+  ctx.save();
+  ctx.beginPath(); ctx.rect(PX, PY, PW, PH); ctx.clip(); // always clip to play area
+
+  // Pattern D — concentric rings
+  for (let r = 80; r < 1300; r += 78) {
+    ctx.strokeStyle = `rgba(69,123,157,${0.05 + 0.015 * Math.sin(r * 0.05)})`;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(W/2, H/2, r, 0, Math.PI * 2); ctx.stroke();
+  }
+
+  ctx.restore();
+}
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  FIXED: drawBg() — do not modify                           │
+// └─────────────────────────────────────────────────────────────┘
+function drawBg() {
+  ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);  // base fill
+  drawPattern();                                        // pattern inside play area
+
+  // Border panels drawn LAST — mask any physics body that leaks outside
+  ctx.fillStyle = darkNav;
+  ctx.fillRect(0,        0,        PX,    H );   // left
+  ctx.fillRect(PX + PW,  0,        PX,    H );   // right
+  ctx.fillRect(0,        0,        W,     PY);   // top
+  ctx.fillRect(0,        PY + PH,  W,     PY);   // bottom
+
+  ctx.strokeStyle = color2; ctx.lineWidth = 4;   // colored inner stripe
+  ctx.strokeRect(PX - 2, PY - 2, PW + 4, PH + 4);
+
+  const cs = 26;                                 // corner accent squares
+  [[PX,PY],[PX+PW-cs,PY],[PX,PY+PH-cs],[PX+PW-cs,PY+PH-cs]].forEach(([cx,cy]) => {
+    ctx.fillStyle = color1; ctx.fillRect(cx, cy, cs, cs);
+  });
+}
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  FIXED: drawHUD() — do not modify                          │
+// └─────────────────────────────────────────────────────────────┘
+function drawHUD() {
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const ty = PY + 185;
+  ctx.font = `900 62px 'Courier New', monospace`;
+
+  ctx.fillStyle = darkNav;            ctx.fillText(SIM_TITLE, W/2+8, ty+8);      // shadow
+  ctx.strokeStyle = darkNav; ctx.lineWidth = 8; ctx.lineJoin = 'round';
+                                      ctx.strokeText(SIM_TITLE, W/2, ty);        // outline
+  ctx.fillStyle = color1;             ctx.fillText(SIM_TITLE, W/2, ty);          // fill
+  ctx.save(); ctx.globalAlpha = 0.2; ctx.fillStyle = '#fff';
+                                      ctx.fillText(SIM_TITLE, W/2-4, ty-4);     // highlight
+  ctx.restore();
+
+  ctx.font = `700 34px 'Courier New', monospace`;
+  ctx.fillStyle = darkNav;            ctx.fillText(hudSubtitle, W/2+4, PY+262);
+  ctx.fillStyle = color3;             ctx.fillText(hudSubtitle, W/2,   PY+258);
+
+  ctx.fillStyle = darkNav;            ctx.fillRect(PX+PW-96, PY+10, 84, 30);    // V1 badge
+  ctx.fillStyle = color3; ctx.font = `900 18px 'Courier New', monospace`;
+  ctx.textAlign = 'center';           ctx.fillText('V1', PX+PW-54, PY+25);
+}
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  FIXED: AUDIO — 128 BPM retro beat — do not modify         │
+// └─────────────────────────────────────────────────────────────┘
+let actx, masterGain, audioDestStream;
+function initAudio() {
+  actx = new (window.AudioContext || window.webkitAudioContext)();
+  masterGain = actx.createGain(); masterGain.gain.value = 0.22;
+  const dest = actx.createMediaStreamDestination();
+  masterGain.connect(actx.destination); masterGain.connect(dest);
+  audioDestStream = dest.stream; window._audioDestStream = audioDestStream;
+  const bpm = 128, beat = 60/bpm;
+  function noise(d){const b=actx.createBuffer(1,actx.sampleRate*d,actx.sampleRate);const da=b.getChannelData(0);for(let i=0;i<da.length;i++)da[i]=Math.random()*2-1;return b;}
+  function kick(t){const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(masterGain);o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(0.001,t+0.5);g.gain.setValueAtTime(1.0,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.5);o.start(t);o.stop(t+0.5);}
+  function snare(t){const s=actx.createBufferSource(),g=actx.createGain(),f=actx.createBiquadFilter();s.buffer=noise(0.18);f.type='highpass';f.frequency.value=900;s.connect(f);f.connect(g);g.connect(masterGain);g.gain.setValueAtTime(0.45,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.18);s.start(t);s.stop(t+0.18);}
+  function hat(t){const s=actx.createBufferSource(),g=actx.createGain(),f=actx.createBiquadFilter();s.buffer=noise(0.04);f.type='highpass';f.frequency.value=8000;s.connect(f);f.connect(g);g.connect(masterGain);g.gain.setValueAtTime(0.16,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.04);s.start(t);s.stop(t+0.04);}
+  function bass(t,fr){const o=actx.createOscillator(),g=actx.createGain(),fl=actx.createBiquadFilter();o.type='sawtooth';fl.type='lowpass';fl.frequency.value=380;o.connect(fl);fl.connect(g);g.connect(masterGain);o.frequency.value=fr;g.gain.setValueAtTime(0.32,t);g.gain.exponentialRampToValueAtTime(0.001,t+beat);o.start(t);o.stop(t+beat);}
+  const bl=[55,55,65.4,55,49,49,55,65.4]; let st=0;
+  function sched(){const t=actx.currentTime+0.05;if(st%4===0)kick(t);if(st%4===2)snare(t);hat(t);if(st%2===0)bass(t,bl[st%bl.length]);st++;setTimeout(sched,beat*500);}
+  sched();
+}
+window.startAmbient = initAudio;
+
+// Call on any collision/bounce — freq 180–800hz
+function playBounce(freq) {
+  if (!actx) return;
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.type = 'triangle'; o.frequency.value = freq || 300;
+  o.connect(g); g.connect(masterGain);
+  g.gain.setValueAtTime(0.16, actx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.1);
+  o.start(); o.stop(actx.currentTime + 0.1);
+}
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  FIXED: RECORDING — do not modify                          │
+// └─────────────────────────────────────────────────────────────┘
+let mediaRecorder, recChunks = [], recTimer, isRecording = false;
+function toggleRecording(){ isRecording ? stopRecording() : startRecording(); }
+function startRecording(){
+  if(!actx) initAudio(); isRecording=true;
+  document.getElementById('btn-record').textContent='⏹ Stop Rec';
+  document.getElementById('btn-record').classList.add('recording');
+  document.getElementById('rec-panel').style.display='block';
+  const vs=canvas.captureStream(60),combined=new MediaStream([...vs.getTracks()]);
+  if(audioDestStream) audioDestStream.getTracks().forEach(t=>combined.addTrack(t));
+  const opts=MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')?{mimeType:'video/webm;codecs=vp9,opus',videoBitsPerSecond:8_000_000}:{mimeType:'video/webm',videoBitsPerSecond:6_000_000};
+  recChunks=[]; mediaRecorder=new MediaRecorder(combined,opts);
+  mediaRecorder.ondataavailable=e=>{if(e.data.size>0)recChunks.push(e.data);};
+  mediaRecorder.onstop=()=>{const blob=new Blob(recChunks,{type:'video/webm'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`v1_sim_${Date.now()}.webm`;a.click();};
+  mediaRecorder.start(100);
+  const start=Date.now();
+  recTimer=setInterval(()=>{const s=Math.floor((Date.now()-start)/1000);document.getElementById('rec-time').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;},500);
+}
+function stopRecording(){
+  if(!mediaRecorder)return; mediaRecorder.stop(); isRecording=false; clearInterval(recTimer);
+  document.getElementById('btn-record').textContent='⏺ Start Rec';
+  document.getElementById('btn-record').classList.remove('recording');
+  document.getElementById('rec-panel').style.display='none';
+}
+window.forceStopRecording = stopRecording;
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  D · YOUR PHYSICS SETUP                                     │
+// │  ─ Keep the 4 boundary walls (already here)                 │
+// │  ─ Add your Matter.js bodies below them                     │
+// │  ─ Wire collisions to playBounce()                          │
+// └─────────────────────────────────────────────────────────────┘
+const { Engine, Bodies, Body, Composite, Events } = Matter;
+const engine = Engine.create({ gravity: { y: 1.8 } });
+const world  = engine.world;
+
+// Boundary walls — thick (100px) so fast bodies can't tunnel through
+const wo = { isStatic: true, restitution: 0.15, friction: 0.2 };
+Composite.add(world, [
+  Bodies.rectangle(W/2,      PY - 50,    W*3, 100, wo),  // ceiling
+  Bodies.rectangle(W/2,      PY+PH + 50, W*3, 100, wo),  // floor
+  Bodies.rectangle(PX - 50,  H/2,        100, H*3, wo),  // left wall
+  Bodies.rectangle(PX+PW+50, H/2,        100, H*3, wo),  // right wall
+]);
+
+// ── ADD YOUR BODIES HERE ──────────────────────────────────────
+
+// ── COLLISION AUDIO ──────────────────────────────────────────
+Events.on(engine, 'collisionStart', e => {
+  e.pairs.forEach(({ bodyA, bodyB }) => {
+    playBounce(200 + Math.random() * 400);
+  });
+});
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  E · YOUR DRAW FUNCTION                                     │
+// │  ─ Always wrap in ctx.save() / clip(PX,PY,PW,PH) / restore │
+// │  ─ V1 circle style: shadow offset → color fill →           │
+// │    darkNav stroke 5px → white shine dot                     │
+// └─────────────────────────────────────────────────────────────┘
+function drawSimulation() {
+  ctx.save();
+  ctx.beginPath(); ctx.rect(PX, PY, PW, PH); ctx.clip();
+
+  // ── DRAW YOUR BODIES HERE ─────────────────────────────────────
+  // Example circle (delete this):
+  // const {x, y} = myBall.position;
+  // ctx.fillStyle = darkNav;
+  // ctx.beginPath(); ctx.arc(x+6, y+6, R, 0, Math.PI*2); ctx.fill();   // shadow
+  // ctx.fillStyle = myBall._color;
+  // ctx.beginPath(); ctx.arc(x, y, R, 0, Math.PI*2);     ctx.fill();   // body
+  // ctx.strokeStyle = darkNav; ctx.lineWidth = 5;
+  // ctx.beginPath(); ctx.arc(x, y, R, 0, Math.PI*2);     ctx.stroke(); // outline
+  // ctx.fillStyle = 'rgba(255,255,255,0.46)';
+  // ctx.beginPath(); ctx.arc(x-8, y-8, 7, 0, Math.PI*2); ctx.fill();   // shine
+
+  ctx.restore();
+}
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  MAIN LOOP — only edit the 2 marked lines                   │
+// └─────────────────────────────────────────────────────────────┘
+let simStart = null, lastTs = 0;
+function loop(ts) {
+  if (!simStart) simStart = ts;
+  const elapsed = ts - simStart;
+  lastTs = ts;
+
+  Engine.update(engine, 1000/60);
+
+  hudSubtitle = `READY`;                   // ← update with your counter
+
+  drawBg();                                // 1. background + masking border
+  drawSimulation();                        // 2. ← swap your draw function name
+  drawHUD();                               // 3. title + subtitle (always on top)
+
+  const fadeStart = (window.SIM_DURATION_SEC - 2) * 1000;
+  if (elapsed >= fadeStart) {
+    const fa = Math.min((elapsed - fadeStart) / 2000, 1);
+    ctx.fillStyle = `rgba(0,0,0,${fa})`; ctx.fillRect(0, 0, W, H);
+    if (fa >= 1 && isRecording) stopRecording();
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

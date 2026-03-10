@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#000; display:flex; justify-content:center; align-items:center; width:1080px; height:1920px; overflow:hidden; }
+canvas { display:block; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+// ============================================================
+// TEMPLATE T04 — PARTICLE CONTAINER
+// ============================================================
+// WHAT THIS TEMPLATE DOES:
+//   Many small particles inside a container with configurable
+//   forces. Each particle has position, velocity, radius, mass.
+//   Collisions are resolved with impulse-based physics.
+//   Works for: Sand/Hourglass, Bouncing Balls, Fluid Balls,
+//              Lava Lamp, Tornado, Gyro Spinner, Magnetic, etc.
+//
+// HOW TO GENERATE A NEW SIMULATION — only change the CONFIG:
+// ============================================================
+
+const CONFIG = {
+  title:       "Sand Hourglass",
+  bgColor:     "#0a0808",
+  color1:      "#C77DFF",
+  color2:      "#06D6A0",
+  color3:      "#FF9F1C",
+
+  // --- CONTAINER SHAPE ---
+  // "rect"       = simple box (walls on all 4 sides)
+  // "circle"     = circular boundary
+  // "hourglass"  = two triangles connected at center
+  // "funnel"     = wide top, narrow bottom
+  container:   "hourglass",
+  container_x: 540,          // center X
+  container_y: 960,          // center Y
+  container_w: 700,          // width (rect / hourglass)
+  container_h: 1400,         // height (rect / hourglass)
+  container_r: 460,          // radius (circle mode)
+  container_neck: 50,        // neck width (hourglass/funnel)
+
+  // --- PARTICLES ---
+  count:       120,           // total particle count
+  radius_min:  6,             // smallest particle radius
+  radius_max:  8,             // largest particle radius
+  mass_mode:   "by_radius",   // "by_radius" | "uniform"
+  color_mode:  "gradient",    // "gradient" | "uniform" | "random" | "by_speed" | "by_height"
+
+  // --- SPAWN ---
+  spawn_mode:  "top_half",    // "top_half" | "top" | "fill" | "random" | "center"
+  spawn_staggered: true,      // spawn one at a time (true) or all at once (false)
+  spawn_interval_ms: 80,      // ms between spawns if staggered
+
+  // --- PHYSICS ---
+  gravity_y:   0.55,          // downward gravity (0 = zero G, 0.55 = hourglass sand feel)
+  gravity_x:   0,             // sideways gravity (for tilt effects)
+  restitution: 0.2,           // bounce (0=dead stop, 1=perfect elastic)
+  friction:    0.85,          // velocity kept after wall hit (0=freeze, 1=no friction)
+  p_restitution: 0.3,         // particle-particle bounce
+
+  // --- CUSTOM FORCES (applied every frame) ---
+  // Each force: { type, ...params }
+  // "none"         = no custom force
+  // "buoyancy"     = push up in bottom half (lava lamp)
+  // "vortex"       = circular spinning force (tornado)
+  // "magnetic"     = attract/repel by color group
+  // "wind"         = oscillating horizontal force
+  forces: [
+    // { type: "buoyancy", strength: 0.08 }  // lava lamp
+    // { type: "vortex", cx: 540, cy: 960, strength: 0.15 }  // tornado
+    // { type: "wind", amplitude: 0.3, frequency: 0.5 }  // gentle breeze
+  ],
+
+  // --- SPECIAL MECHANICS ---
+  // "none"         = nothing special
+  // "hourglass_flip" = flip gravity when top is empty
+  // "split_spawn"  = particles split when they hit floor
+  // "color_shift"  = particles slowly shift color over time
+  special:     "hourglass_flip",
+  flip_delay_ms: 1500,        // pause before hourglass flips
+
+  // --- VISUALS ---
+  particle_style: "circle",   // "circle" | "square" | "dot" | "glow"
+  show_count:     true,
+  container_stroke: "rgba(255,255,255,0.3)",
+  container_stroke_w: 3,
+
+  // --- TIMING ---
+  duration_sec:  60,
+  fade_out_sec:  2
+};
+
+// ============================================================
+// ENGINE
+// ============================================================
+const W = 1080, H = 1920;
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+canvas.width = W; canvas.height = H;
+
+let particles = [];
+let startTime = performance.now();
+let lastTime = performance.now();
+let animId;
+let spawnQueue = 0;
+let spawnTimer = 0;
+let spawnedTotal = 0;
+let flipState = 'normal'; // 'normal' | 'waiting_flip' | 'flipped'
+let flipTimer = 0;
+let gravityMult = 1;
+let frameCount = 0;
+
+// ---- Color helper ----
+function hexToRgb(hex) {
+  const r = parseInt(hex.slice(1,3),16);
+  const g = parseInt(hex.slice(3,5),16);
+  const b = parseInt(hex.slice(5,7),16);
+  return {r,g,b};
+}
+
+function lerpHex(a, b, t) {
+  const A = hexToRgb(a), B = hexToRgb(b);
+  const r = Math.round(A.r + (B.r-A.r)*t).toString(16).padStart(2,'0');
+  const g = Math.round(A.g + (B.g-A.g)*t).toString(16).padStart(2,'0');
+  const bl= Math.round(A.b + (B.b-A.b)*t).toString(16).padStart(2,'0');
+  return '#'+r+g+bl;
+}
+
+// ---- Particle class ----
+class Particle {
+  constructor(x, y) {
+    this.x = x; this.y = y;
+    this.vx = (Math.random() - 0.5) * 2;
+    this.vy = (Math.random() - 0.5) * 2;
+    this.r = CONFIG.radius_min + Math.random() * (CONFIG.radius_max - CONFIG.radius_min);
+    this.mass = CONFIG.mass_mode === 'by_radius' ? this.r * this.r : 1;
+    this.hue = Math.random() * 360;
+    this.baseColor = [CONFIG.color1, CONFIG.color2, CONFIG.color3][Math.floor(Math.random()*3)];
+    this.colorT = Math.random(); // 0..1 position in gradient
+  }
+
+  getColor() {
+    if (CONFIG.color_mode === 'uniform') return CONFIG.color1;
+    if (CONFIG.color_mode === 'random') return this.baseColor;
+    if (CONFIG.color_mode === 'gradient') {
+      return this.colorT < 0.5
+        ? lerpHex(CONFIG.color1, CONFIG.color2, this.colorT * 2)
+        : lerpHex(CONFIG.color2, CONFIG.color3, (this.colorT-0.5)*2);
+    }
+    if (CONFIG.color_mode === 'by_height') {
+      const t = Math.max(0, Math.min(1, (this.y - (CONFIG.container_y - CONFIG.container_h/2)) / CONFIG.container_h));
+      return lerpHex(CONFIG.color1, CONFIG.color3, t);
+    }
+    if (CONFIG.color_mode === 'by_speed') {
+      const spd = Math.sqrt(this.vx*this.vx + this.vy*this.vy);
+      const t = Math.min(spd / 15, 1);
+      return lerpHex(CONFIG.color2, CONFIG.color1, t);
+    }
+    return CONFIG.color1;
+  }
+
+  update(dt) {
+    const t = frameCount / 60;
+    // Apply gravity
+    this.vy += CONFIG.gravity_y * gravityMult * dt;
+    this.vx += CONFIG.gravity_x * dt;
+
+    // Apply custom forces
+    for (const f of CONFIG.forces) {
+      if (f.type === 'buoyancy') {
+        const midY = CONFIG.container_y;
+        if (this.y > midY) this.vy -= f.strength * dt * 2;
+        else this.vy += f.strength * dt;
+      } else if (f.type === 'vortex') {
+        const dx = this.x - f.cx, dy = this.y - f.cy;
+        const dist = Math.sqrt(dx*dx+dy*dy) || 1;
+        const eyeR = 80;
+        if (dist > eyeR) {
+          // Tangential force
+          this.vx += (-dy/dist) * f.strength * dt;
+          this.vy += (dx/dist)  * f.strength * dt;
+          // Inward suction
+          this.vx -= (dx/dist) * f.strength * 0.3 * dt;
+          this.vy -= (dy/dist) * f.strength * 0.3 * dt;
+        } else {
+          // Eye repulsion
+          this.vx += (dx/dist) * f.strength * 2 * dt;
+          this.vy += (dy/dist) * f.strength * 2 * dt;
+        }
+      } else if (f.type === 'wind') {
+        this.vx += Math.sin(t * f.frequency * Math.PI * 2) * f.amplitude * dt;
+      }
+    }
+
+    // Move
+    this.x += this.vx * dt;
+    this.y += this.vy * dt;
+
+    // Color shift
+    if (CONFIG.special === 'color_shift') {
+      this.colorT = (this.colorT + 0.001) % 1;
+    }
+  }
+
+  // Container collision resolution
+  collideContainer() {
+    const cx = CONFIG.container_x, cy = CONFIG.container_y;
+    const hw = CONFIG.container_w / 2, hh = CONFIG.container_h / 2;
+
+    if (CONFIG.container === 'rect') {
+      const left = cx - hw, right = cx + hw;
+      const top = cy - hh, bottom = cy + hh;
+      if (this.x - this.r < left)   { this.x = left   + this.r; this.vx =  Math.abs(this.vx) * CONFIG.friction; }
+      if (this.x + this.r > right)  { this.x = right  - this.r; this.vx = -Math.abs(this.vx) * CONFIG.friction; }
+      if (this.y - this.r < top)    { this.y = top    + this.r; this.vy =  Math.abs(this.vy) * CONFIG.friction; }
+      if (this.y + this.r > bottom) { this.y = bottom - this.r; this.vy = -Math.abs(this.vy) * CONFIG.restitution; }
+
+    } else if (CONFIG.container === 'circle') {
+      const dx = this.x - cx, dy = this.y - cy;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      const maxR = CONFIG.container_r - this.r;
+      if (dist > maxR) {
+        const nx = dx/dist, ny = dy/dist;
+        this.x = cx + nx * maxR;
+        this.y = cy + ny * maxR;
+        const dot = this.vx*nx + this.vy*ny;
+        this.vx = (this.vx - 2*dot*nx) * CONFIG.restitution;
+        this.vy = (this.vy - 2*dot*ny) * CONFIG.restitution;
+      }
+
+    } else if (CONFIG.container === 'hourglass') {
+      // Hourglass: two triangles. Top half narrows downward, bottom half narrows upward.
+      const neck = CONFIG.container_neck / 2;
+      const topY = cy - hh, botY = cy + hh;
+      const midY = cy;
+
+      // Get max X width at this Y position
+      let maxXHalf;
+      if (this.y < midY) {
+        // Top half: wide at top, narrows to neck at center
+        const tFrac = (this.y - topY) / (midY - topY);
+        maxXHalf = hw - tFrac * (hw - neck);
+      } else {
+        // Bottom half: neck at center, widens at bottom
+        const tFrac = (this.y - midY) / (botY - midY);
+        maxXHalf = neck + tFrac * (hw - neck);
+      }
+
+      // Clamp to hourglass walls
+      if (this.x - this.r < cx - maxXHalf) {
+        this.x = cx - maxXHalf + this.r;
+        this.vx = Math.abs(this.vx) * CONFIG.friction;
+      }
+      if (this.x + this.r > cx + maxXHalf) {
+        this.x = cx + maxXHalf - this.r;
+        this.vx = -Math.abs(this.vx) * CONFIG.friction;
+      }
+      // Top/bottom walls
+      if (this.y - this.r < topY) { this.y = topY + this.r; this.vy = Math.abs(this.vy) * CONFIG.restitution; }
+      if (this.y + this.r > botY) { this.y = botY - this.r; this.vy = -Math.abs(this.vy) * CONFIG.restitution; }
+    }
+  }
+
+  draw() {
+    const col = this.getColor();
+    if (CONFIG.particle_style === 'glow') {
+      ctx.shadowColor = col;
+      ctx.shadowBlur = 10;
+    }
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    ctx.fillStyle = col;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+}
+
+// ---- Particle-particle collision ----
+function resolveCollisions() {
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i+1; j < particles.length; j++) {
+      const a = particles[i], b = particles[j];
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const distSq = dx*dx + dy*dy;
+      const minDist = a.r + b.r;
+      if (distSq < minDist * minDist && distSq > 0) {
+        const dist = Math.sqrt(distSq);
+        const nx = dx/dist, ny = dy/dist;
+        const overlap = (minDist - dist) / 2;
+        a.x -= nx * overlap; a.y -= ny * overlap;
+        b.x += nx * overlap; b.y += ny * overlap;
+        // Impulse
+        const dvx = b.vx - a.vx, dvy = b.vy - a.vy;
+        const dot = dvx*nx + dvy*ny;
+        if (dot < 0) {
+          const impulse = -(1 + CONFIG.p_restitution) * dot / (1/a.mass + 1/b.mass);
+          a.vx -= impulse/a.mass * nx; a.vy -= impulse/a.mass * ny;
+          b.vx += impulse/b.mass * nx; b.vy += impulse/b.mass * ny;
+        }
+      }
+    }
+  }
+}
+
+// ---- Draw container ----
+function drawContainer() {
+  const cx = CONFIG.container_x, cy = CONFIG.container_y;
+  const hw = CONFIG.container_w / 2, hh = CONFIG.container_h / 2;
+  const neck = CONFIG.container_neck / 2;
+
+  ctx.strokeStyle = CONFIG.container_stroke;
+  ctx.lineWidth = CONFIG.container_stroke_w;
+  ctx.shadowColor = CONFIG.color2;
+  ctx.shadowBlur = 8;
+
+  if (CONFIG.container === 'rect') {
+    ctx.strokeRect(cx - hw, cy - hh, CONFIG.container_w, CONFIG.container_h);
+
+  } else if (CONFIG.container === 'circle') {
+    ctx.beginPath();
+    ctx.arc(cx, cy, CONFIG.container_r, 0, Math.PI * 2);
+    ctx.stroke();
+
+  } else if (CONFIG.container === 'hourglass') {
+    ctx.beginPath();
+    ctx.moveTo(cx - hw, cy - hh);  // top-left
+    ctx.lineTo(cx - neck, cy);       // neck-left
+    ctx.lineTo(cx - hw, cy + hh);  // bottom-left
+    ctx.moveTo(cx + hw, cy - hh);  // top-right
+    ctx.lineTo(cx + neck, cy);       // neck-right
+    ctx.lineTo(cx + hw, cy + hh);  // bottom-right
+    ctx.moveTo(cx - hw, cy - hh); ctx.lineTo(cx + hw, cy - hh); // top
+    ctx.moveTo(cx - hw, cy + hh); ctx.lineTo(cx + hw, cy + hh); // bottom
+    ctx.stroke();
+  }
+  ctx.shadowBlur = 0;
+}
+
+// ---- Hourglass flip logic ----
+function checkHourglassFlip() {
+  if (CONFIG.special !== 'hourglass_flip') return;
+  const midY = CONFIG.container_y;
+  const inTop = particles.filter(p => p.y < midY).length;
+
+  if (flipState === 'normal' && inTop === 0) {
+    flipState = 'waiting_flip';
+    flipTimer = performance.now();
+  }
+
+  if (flipState === 'waiting_flip' && performance.now() - flipTimer > CONFIG.flip_delay_ms) {
+    // Flip all particles
+    for (const p of particles) {
+      p.y = 2 * CONFIG.container_y - p.y;
+      p.vy *= -0.5;
+    }
+    gravityMult *= -1;
+    // Actually re-flip gravity so it's always downward visually but particles are mirrored
+    gravityMult = 1;
+    flipState = 'normal';
+  }
+}
+
+// ---- Spawn particles ----
+function spawnParticle() {
+  const cx = CONFIG.container_x;
+  const cy = CONFIG.container_y;
+  const hw = CONFIG.container_w / 2 * 0.7;
+  const topY = cy - CONFIG.container_h / 2 + 50;
+
+  let x, y;
+  if (CONFIG.spawn_mode === 'top_half') {
+    x = cx + (Math.random() - 0.5) * hw * 1.4;
+    y = topY + Math.random() * (CONFIG.container_h * 0.4);
+  } else if (CONFIG.spawn_mode === 'top') {
+    x = cx + (Math.random() - 0.5) * CONFIG.container_neck;
+    y = topY;
+  } else if (CONFIG.spawn_mode === 'fill') {
+    x = cx + (Math.random() - 0.5) * hw * 1.6;
+    y = cy + (Math.random() - 0.5) * CONFIG.container_h * 0.8;
+  } else if (CONFIG.spawn_mode === 'center') {
+    x = cx + (Math.random() - 0.5) * 80;
+    y = cy + (Math.random() - 0.5) * 80;
+  } else {
+    x = cx + (Math.random() - 0.5) * hw * 2;
+    y = cy + (Math.random() - 0.5) * CONFIG.container_h;
+  }
+  particles.push(new Particle(x, y));
+}
+
+// ---- HUD ----
+function drawHUD() {
+  ctx.fillStyle = CONFIG.color1;
+  ctx.font = 'bold 52px monospace';
+  ctx.textAlign = 'left';
+  ctx.shadowColor = CONFIG.color1;
+  ctx.shadowBlur = 15;
+  ctx.fillText(CONFIG.title.toUpperCase(), 60, 100);
+  ctx.shadowBlur = 0;
+  if (CONFIG.show_count) {
+    ctx.fillStyle = CONFIG.color3;
+    ctx.font = '36px monospace';
+    ctx.fillText(`PARTICLES: ${particles.length}`, 60, 150);
+  }
+}
+
+function drawFade(elapsed) {
+  const fadeStart = (CONFIG.duration_sec - CONFIG.fade_out_sec) * 1000;
+  if (elapsed > fadeStart) {
+    const alpha = Math.min((elapsed - fadeStart) / (CONFIG.fade_out_sec * 1000), 1);
+    ctx.fillStyle = `rgba(0,0,0,${alpha})`;
+    ctx.fillRect(0, 0, W, H);
+    if (alpha >= 1) { cancelAnimationFrame(animId); return true; }
+  }
+  return false;
+}
+
+// ---- Init ----
+if (!CONFIG.spawn_staggered) {
+  for (let i = 0; i < CONFIG.count; i++) spawnParticle();
+} else {
+  spawnQueue = CONFIG.count;
+}
+
+// ---- Main loop ----
+function loop() {
+  const now = performance.now();
+  const dtMs = Math.min(now - lastTime, 50);
+  lastTime = now;
+  const dt = dtMs / 16.67;
+  const elapsed = now - startTime;
+  frameCount++;
+
+  // Staggered spawn
+  if (spawnQueue > 0) {
+    spawnTimer += dtMs;
+    while (spawnTimer >= CONFIG.spawn_interval_ms && spawnQueue > 0) {
+      spawnParticle();
+      spawnQueue--;
+      spawnTimer -= CONFIG.spawn_interval_ms;
+    }
+  }
+
+  ctx.fillStyle = CONFIG.bgColor;
+  ctx.fillRect(0, 0, W, H);
+
+  drawContainer();
+
+  for (const p of particles) {
+    p.update(dt);
+    p.collideContainer();
+  }
+  resolveCollisions();
+
+  for (const p of particles) p.draw();
+
+  checkHourglassFlip();
+  drawHUD();
+  if (drawFade(elapsed)) return;
+  animId = requestAnimationFrame(loop);
+}
+
+loop();
+</script>
+</body>
+</html>

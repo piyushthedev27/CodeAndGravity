@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>V4 — Circle Bounce · Ray Geometry Dark</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: 'Courier New', monospace;
+            gap: 24px
+        }
+
+        #wrapper {
+            position: relative;
+            flex-shrink: 0
+        }
+
+        canvas {
+            display: block;
+            width: 405px;
+            height: 720px
+        }
+
+        #studio {
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            z-index: 10
+        }
+
+        #rec-panel {
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid #00BFFF;
+            padding: 10px 14px;
+            font-size: 12px;
+            color: #00BFFF;
+            line-height: 1.9;
+            display: none;
+            min-width: 160px
+        }
+
+        #rec-panel .dot {
+            color: #00BFFF;
+            animation: blink 1s infinite
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: 0
+            }
+        }
+
+        .btn {
+            background: #000;
+            color: #00BFFF;
+            border: 1px solid #00BFFF;
+            font-family: 'Courier New', monospace;
+            font-weight: 400;
+            font-size: 12px;
+            padding: 8px 16px;
+            cursor: pointer;
+            letter-spacing: 1px
+        }
+
+        .btn:hover {
+            background: #00BFFF22
+        }
+
+        .btn.recording {
+            color: #FF4080;
+            border-color: #FF4080
+        }
+    </style>
+</head>
+
+<body>
+    <div id="wrapper">
+        <canvas id="c"></canvas>
+        <div id="studio">
+            <div id="rec-panel">
+                <span class="dot">●</span> REC<br>
+                <span id="rec-time">00:00</span> · VP9
+            </div>
+            <button class="btn" id="btn-record" onclick="toggleRecording()">⏺ REC</button>
+        </div>
+    </div>
+    <script>
+        // ══════════════════════════════════════════════════════════════
+        //  V4 · 02 — CIRCLE BOUNCE
+        //  Shell  : SHELL_V4_ray_dark       (black bg · glow trails · cycle state machine)
+        //  Physics: Ball bouncing inside a large circle — analytical reflection
+        //  Manifest:
+        //    bgColor #000000 · color1 #00BFFF · color2 #FFFFFF · color3 #FF4080
+        //    shape circle · hud_label BOUNCE · max_rays 150 · duration 60s · end_behavior loop
+        //
+        //  V4 Rules:
+        //    1. hue += 0.8 every frame
+        //    2. Re-normalise velocity to BALL_SPEED after bounce
+        //    3. Clip layer to circle before drawImage
+        //    4. Starting angle rejects near-axis dir |sin|<0.18 || |cos|<0.18
+        //    5. Cycle states: 'draw' → 'pause' → 'fade'
+        // ══════════════════════════════════════════════════════════════
+
+        window.SIM_DURATION_SEC = 60;
+        window.SIM_END_BEHAVIOR = 'loop';
+
+        const HUD_LABEL = 'BOUNCE';
+        const SIM_LABEL = 'CIRCLE BOUNCE';
+        const MAX_HITS = 150;
+        const BALL_SPEED = 7.5;
+        const BALL_R = 18;
+        const MAX_TRAIL = 4000;
+
+        const W = 1080, H = 1920;
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        canvas.width = W; canvas.height = H;
+
+        // Circle boundary
+        const CX = W / 2, CY = H / 2 + 60;
+        const CIRCLE_R = 480;
+
+        // Audio — bass drone + ping
+        let actx, masterGain, audioDestStream;
+        function initAudio() {
+            actx = new (window.AudioContext || window.webkitAudioContext)();
+            masterGain = actx.createGain(); masterGain.gain.value = 0.18;
+            const dest = actx.createMediaStreamDestination();
+            masterGain.connect(actx.destination); masterGain.connect(dest); audioDestStream = dest.stream;
+            const drone = actx.createOscillator(), dg = actx.createGain(), df = actx.createBiquadFilter();
+            drone.type = 'sawtooth'; drone.frequency.value = 55; df.type = 'lowpass'; df.frequency.value = 200;
+            drone.connect(df); df.connect(dg); dg.connect(masterGain);
+            dg.gain.value = 0; dg.gain.linearRampToValueAtTime(0.3, actx.currentTime + 2); drone.start();
+            const sub = actx.createOscillator(), sg = actx.createGain();
+            sub.type = 'sine'; sub.frequency.value = 27.5; sub.connect(sg); sg.connect(masterGain);
+            sg.gain.value = 0; sg.gain.linearRampToValueAtTime(0.25, actx.currentTime + 3); sub.start();
+        }
+        window.startAmbient = initAudio;
+        function ping(freq) {
+            if (!actx) return;
+            const o = actx.createOscillator(), g = actx.createGain();
+            o.type = 'sine'; o.frequency.value = freq || 880; o.connect(g); g.connect(masterGain);
+            g.gain.setValueAtTime(0.06, actx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.8);
+            o.start(); o.stop(actx.currentTime + 0.8);
+        }
+
+        let mediaRecorder, recChunks = [], recTimer, isRecording = false;
+        function toggleRecording() { isRecording ? stopRecording() : startRecording(); }
+        function startRecording() {
+            if (!actx) initAudio(); isRecording = true;
+            document.getElementById('btn-record').textContent = '⏹ STOP';
+            document.getElementById('btn-record').classList.add('recording');
+            document.getElementById('rec-panel').style.display = 'block';
+            const vs = canvas.captureStream(60), combined = new MediaStream([...vs.getTracks()]);
+            if (audioDestStream) audioDestStream.getTracks().forEach(t => combined.addTrack(t));
+            const opts = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus') ? { mimeType: 'video/webm;codecs=vp9,opus', videoBitsPerSecond: 8_000_000 } : { mimeType: 'video/webm', videoBitsPerSecond: 6_000_000 };
+            recChunks = []; mediaRecorder = new MediaRecorder(combined, opts);
+            mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recChunks.push(e.data); };
+            mediaRecorder.onstop = () => { const blob = new Blob(recChunks, { type: 'video/webm' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `v4_02_circle_bounce_${Date.now()}.webm`; a.click(); };
+            mediaRecorder.start(100);
+            const start = Date.now();
+            recTimer = setInterval(() => { const s = Math.floor((Date.now() - start) / 1000); document.getElementById('rec-time').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }, 500);
+        }
+        function stopRecording() {
+            if (!mediaRecorder) return; mediaRecorder.stop(); isRecording = false; clearInterval(recTimer);
+            document.getElementById('btn-record').textContent = '⏺ REC';
+            document.getElementById('btn-record').classList.remove('recording');
+            document.getElementById('rec-panel').style.display = 'none';
+        }
+        window.forceStopRecording = stopRecording;
+
+        // Persistent trail layer
+        const layer = document.createElement('canvas');
+        layer.width = W; layer.height = H;
+        const lctx = layer.getContext('2d');
+        lctx.fillStyle = '#000'; lctx.fillRect(0, 0, W, H);
+
+        const ball = { x: 0, y: 0, vx: 0, vy: 0 };
+        let hue = 200, totalHits = 0, lastDrawIdx = 0;
+        const trailPts = [];
+        let cycleState = 'draw', pauseStart = 0, fadeAlpha = 0;
+
+        function initBall() {
+            // Start slightly off-center
+            ball.x = CX + (Math.random() - 0.5) * CIRCLE_R * 0.3;
+            ball.y = CY + (Math.random() - 0.5) * CIRCLE_R * 0.3;
+            let angle;
+            do { angle = Math.random() * Math.PI * 2; }
+            while (Math.abs(Math.sin(angle)) < 0.18 || Math.abs(Math.cos(angle)) < 0.18);
+            ball.vx = Math.cos(angle) * BALL_SPEED;
+            ball.vy = Math.sin(angle) * BALL_SPEED;
+            hue = 180 + Math.random() * 60; totalHits = 0; lastDrawIdx = 0; trailPts.length = 0;
+        }
+
+        function normalizeSpeed() {
+            const s = Math.sqrt(ball.vx * ball.vx + ball.vy * ball.vy) || 1;
+            ball.vx = ball.vx / s * BALL_SPEED; ball.vy = ball.vy / s * BALL_SPEED;
+        }
+
+        function reflectBall() {
+            hue = (hue + 0.8) % 360;
+            ball.x += ball.vx; ball.y += ball.vy;
+            let bounced = false;
+            // Circle boundary — inward normal = (CX-ball.x, CY-ball.y)/r
+            const dx = ball.x - CX, dy = ball.y - CY;
+            const d = Math.sqrt(dx * dx + dy * dy);
+            if (d + BALL_R > CIRCLE_R) {
+                const nx = dx / d, ny = dy / d;
+                // Push back inside
+                ball.x = CX + nx * (CIRCLE_R - BALL_R - 1);
+                ball.y = CY + ny * (CIRCLE_R - BALL_R - 1);
+                const dot = ball.vx * nx + ball.vy * ny;
+                if (dot > 0) { ball.vx -= 2 * dot * nx; ball.vy -= 2 * dot * ny; normalizeSpeed(); bounced = true; }
+            }
+            if (bounced) {
+                totalHits++;
+                ping(160 + (hue % 38) * 13);
+                if (totalHits >= MAX_HITS) { cycleState = 'pause'; pauseStart = performance.now(); }
+            }
+            trailPts.push({ x: ball.x, y: ball.y, hue });
+            if (trailPts.length > MAX_TRAIL) trailPts.shift();
+        }
+
+        function drawNewTrailSegs() {
+            for (let i = Math.max(1, lastDrawIdx); i < trailPts.length; i++) {
+                const prev = trailPts[i - 1], curr = trailPts[i];
+                const col = `hsl(${curr.hue},100%,55%)`;
+                lctx.save(); lctx.shadowBlur = 22; lctx.shadowColor = col; lctx.strokeStyle = col; lctx.lineWidth = 9; lctx.lineCap = 'round'; lctx.globalAlpha = 0.35;
+                lctx.beginPath(); lctx.moveTo(prev.x, prev.y); lctx.lineTo(curr.x, curr.y); lctx.stroke(); lctx.restore();
+                lctx.save(); lctx.shadowBlur = 10; lctx.shadowColor = col; lctx.strokeStyle = col; lctx.lineWidth = 4.5; lctx.lineCap = 'round'; lctx.globalAlpha = 0.75;
+                lctx.beginPath(); lctx.moveTo(prev.x, prev.y); lctx.lineTo(curr.x, curr.y); lctx.stroke(); lctx.restore();
+                lctx.save(); lctx.shadowBlur = 0; lctx.strokeStyle = col; lctx.lineWidth = 1.8; lctx.lineCap = 'round'; lctx.globalAlpha = 1.0;
+                lctx.beginPath(); lctx.moveTo(prev.x, prev.y); lctx.lineTo(curr.x, curr.y); lctx.stroke(); lctx.restore();
+            }
+            lastDrawIdx = trailPts.length;
+        }
+
+        function drawBall() {
+            if (cycleState !== 'draw') return;
+            const bColor = `hsl(${hue},100%,60%)`;
+            const grad = ctx.createRadialGradient(ball.x, ball.y, 0, ball.x, ball.y, BALL_R * 4);
+            grad.addColorStop(0, `hsla(${hue},100%,70%,0.55)`); grad.addColorStop(0.4, `hsla(${hue},100%,55%,0.2)`); grad.addColorStop(1, `hsla(${hue},100%,40%,0)`);
+            ctx.save(); ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(ball.x, ball.y, BALL_R * 4, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+            ctx.save(); ctx.shadowBlur = 32; ctx.shadowColor = bColor; ctx.fillStyle = bColor; ctx.beginPath(); ctx.arc(ball.x, ball.y, BALL_R, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+            ctx.save(); ctx.shadowBlur = 14; ctx.shadowColor = '#fff'; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ball.x, ball.y, BALL_R * 0.42, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+            for (let i = 1; i <= 4; i++) { const gx = ball.x - ball.vx * i * 1.3, gy = ball.y - ball.vy * i * 1.3, gh = (hue - i * 8 + 360) % 360; ctx.save(); ctx.globalAlpha = 0.28 - i * 0.055; ctx.shadowBlur = 6; ctx.shadowColor = `hsl(${gh},100%,55%)`; ctx.fillStyle = `hsl(${gh},100%,55%)`; ctx.beginPath(); ctx.arc(gx, gy, BALL_R * (0.6 - i * 0.1), 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+        }
+
+        function drawFrame() {
+            ctx.save();
+            ctx.shadowBlur = 16; ctx.shadowColor = `hsl(${hue},50%,35%)`;
+            ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.arc(CX, CY, CIRCLE_R, 0, Math.PI * 2); ctx.stroke();
+            ctx.restore();
+            // Tick marks every 30°
+            for (let i = 0; i < 12; i++) {
+                const a = i / 12 * Math.PI * 2;
+                const isMain = i % 3 === 0;
+                const r1 = CIRCLE_R - 6, r2 = CIRCLE_R + (isMain ? 14 : 8);
+                ctx.save(); ctx.strokeStyle = isMain ? `hsl(${hue},80%,55%)` : 'rgba(255,255,255,0.15)'; ctx.lineWidth = isMain ? 2 : 1;
+                ctx.beginPath(); ctx.moveTo(CX + Math.cos(a) * r1, CY + Math.sin(a) * r1); ctx.lineTo(CX + Math.cos(a) * r2, CY + Math.sin(a) * r2); ctx.stroke(); ctx.restore();
+            }
+            // Center dot
+            ctx.save(); ctx.fillStyle = 'rgba(255,255,255,0.2)'; ctx.beginPath(); ctx.arc(CX, CY, 4, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        }
+
+        function drawHUD() {
+            const lc = `hsl(${hue},100%,65%)`;
+            ctx.fillStyle = lc; ctx.font = `bold 44px 'Courier New',monospace`; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+            ctx.shadowColor = lc; ctx.shadowBlur = 12;
+            ctx.fillText(`${HUD_LABEL} : ${String(totalHits).padStart(3, '0')}`, 58, 58); ctx.shadowBlur = 0;
+            const pct = totalHits / MAX_HITS;
+            ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fillRect(58, 108, 500, 6);
+            ctx.fillStyle = `hsl(${hue},100%,55%)`; ctx.fillRect(58, 108, 500 * pct, 6);
+            ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.font = `300 28px 'Courier New',monospace`; ctx.shadowBlur = 0;
+            ctx.fillText(SIM_LABEL, W / 2, H - 105);
+            ctx.textAlign = 'right'; ctx.fillStyle = `hsla(${hue},80%,50%,0.55)`; ctx.font = `28px 'Courier New',monospace`; ctx.fillText('V4', W - 58, 58);
+            if (cycleState === 'pause') { ctx.textAlign = 'center'; ctx.font = `400 24px 'Courier New',monospace`; ctx.globalAlpha = 0.4 + 0.4 * Math.sin(performance.now() * 0.005); ctx.fillStyle = '#fff'; ctx.fillText('RESETTING...', W / 2, H - 155); ctx.globalAlpha = 1; }
+        }
+
+        function resetCycle() { lctx.fillStyle = '#000'; lctx.fillRect(0, 0, W, H); lastDrawIdx = 0; fadeAlpha = 0; cycleState = 'draw'; initBall(); }
+
+        let simStart = null;
+        function loop(ts) {
+            if (!simStart) { simStart = ts; initBall(); }
+            const elapsed = ts - simStart;
+            if (cycleState === 'draw') { reflectBall(); drawNewTrailSegs(); }
+            else if (cycleState === 'pause') { if (ts - pauseStart > 3000) { cycleState = 'fade'; fadeAlpha = 0; } }
+            else if (cycleState === 'fade') { fadeAlpha = Math.min(fadeAlpha + 0.016, 1); if (fadeAlpha >= 1) resetCycle(); }
+            ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+            ctx.save(); ctx.beginPath(); ctx.arc(CX, CY, CIRCLE_R, 0, Math.PI * 2); ctx.clip(); ctx.drawImage(layer, 0, 0); ctx.restore();
+            if (cycleState === 'draw') { lctx.fillStyle = 'rgba(0,0,0,0.003)'; lctx.fillRect(0, 0, W, H); }
+            drawFrame(); drawBall(); drawHUD();
+            if (cycleState === 'fade') { ctx.fillStyle = `rgba(0,0,0,${fadeAlpha})`; ctx.fillRect(0, 0, W, H); }
+            const fadeStart2 = (window.SIM_DURATION_SEC - 2) * 1000;
+            if (elapsed >= fadeStart2) { const fa = Math.min((elapsed - fadeStart2) / 2000, 1); ctx.fillStyle = `rgba(0,0,0,${fa})`; ctx.fillRect(0, 0, W, H); if (fa >= 1 && isRecording) stopRecording(); }
+            requestAnimationFrame(loop);
+        }
+        requestAnimationFrame(loop);
+    </script>
+</body>
+
+</html>
