@@ -1,4 +1,7 @@
 .venv/
 __pycache__/
 automation_profile/
+.agents/
+.agents/workflows/
+recorded_videos
 
