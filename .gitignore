@@ -3,5 +3,7 @@ __pycache__/
 automation_profile/
 .agents/
 .agents/workflows/
-recorded_videos
+recorded_videos/
+exports/
+
 
