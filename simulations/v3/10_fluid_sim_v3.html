@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>V3 — FLUID SIM · Paper Sketch</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#1a0f05;display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:Georgia,'Times New Roman',serif;gap:24px}
+  #wrapper{position:relative;flex-shrink:0}
+  canvas{display:block;width:405px;height:720px}
+  #studio{position:absolute;bottom:14px;right:14px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;z-index:10}
+  #rec-panel{background:rgba(253,246,236,0.95);border:2px solid #CA6702;border-left:6px solid #CA6702;padding:10px 14px;font-size:12px;color:#3D2B1F;line-height:1.9;display:none;min-width:170px;font-family:Georgia,serif}
+  #rec-panel .dot{color:#CA6702;animation:blink 1.2s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.1}}
+  .btn{background:#FDF6EC;color:#3D2B1F;border:2px solid #3D2B1F;font-family:Georgia,serif;font-weight:700;font-size:12px;padding:8px 16px;cursor:pointer;box-shadow:3px 4px 0 #3D2B1F;transition:all .1s}
+  .btn:hover{background:#f0e8d5}
+  .btn:active{box-shadow:1px 2px 0 #3D2B1F;transform:translate(2px,2px)}
+  .btn.recording{background:#CA6702;color:#FDF6EC}
+</style>
+</head>
+<body>
+<div id="wrapper">
+  <canvas id="c"></canvas>
+  <div id="studio">
+    <div id="rec-panel">
+      <span class="dot">●</span> Recording...<br>
+      Time &nbsp;<span id="rec-time">00:00</span><br>
+      Codec VP9
+    </div>
+    <button class="btn" id="btn-record" onclick="toggleRecording()">⏺ Start Rec</button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+//  V3 SHELL · PAPER SKETCH
+// ══════════════════════════════════════════════════════════════
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  A · CONFIG                                                 │
+// └─────────────────────────────────────────────────────────────┘
+window.SIM_DURATION_SEC = 60;
+window.SIM_END_BEHAVIOR = 'fade_black';
+
+const SIM_TITLE    = 'FLUID SIM';
+const SIM_SUBTITLE = 'SPH PARTICLES';
+let   hudSubtitle  = SIM_SUBTITLE;
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  B · COLORS                                                 │
+// └─────────────────────────────────────────────────────────────┘
+const bgColor  = '#FDF6EC';
+const inkColor = '#3D2B1F';
+const color1   = '#E76F51';
+const color2   = '#2EC4B6';
+const color3   = '#FFBF69';
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  CANVAS                                                     │
+// └─────────────────────────────────────────────────────────────┘
+const W = 1080, H = 1920;
+const canvas = document.getElementById('c');
+const ctx    = canvas.getContext('2d');
+canvas.width = W; canvas.height = H;
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  STIPPLE TEXTURE                                            │
+// └─────────────────────────────────────────────────────────────┘
+const STIPPLE = [];
+for (let i = 0; i < 6000; i++) {
+  STIPPLE.push({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    r: 0.5 + Math.random() * 1.5,
+    a: 0.03 + Math.random() * 0.06
+  });
+}
+function addSketchTexture() {
+  ctx.save();
+  STIPPLE.forEach(s => {
+    ctx.globalAlpha = s.a; ctx.fillStyle = inkColor;
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+  });
+  ctx.restore();
+}
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  C · BACKGROUND PATTERN (E - Horizontal lines 60px)         │
+// └─────────────────────────────────────────────────────────────┘
+function drawPattern() {
+  ctx.save();
+  ctx.strokeStyle = 'rgba(61,43,31,0.05)';
+  ctx.lineWidth = 1.5;
+  for (let y = 0; y < H; y += 60) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawBg() {
+  ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+  addSketchTexture();
+  drawPattern();
+  ctx.strokeStyle = inkColor; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.lineWidth = 6; ctx.strokeRect(15, 15, W-30, H-30);
+  ctx.lineWidth = 2; ctx.strokeRect(26, 26, W-52, H-52);
+}
+
+function drawHUD() {
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `700 64px Georgia, serif`;
+  ctx.fillStyle = `rgba(61,43,31,0.18)`; ctx.fillText(SIM_TITLE, W/2 + 6, 238);
+  ctx.fillStyle = inkColor; ctx.fillText(SIM_TITLE, W/2, 235);
+  ctx.strokeStyle = color1; ctx.lineWidth = 4; ctx.lineCap = 'round';
+  ctx.setLineDash([8, 6]);
+  ctx.beginPath(); ctx.moveTo(W/2 - 280, 275); ctx.lineTo(W/2 + 280, 275); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.font = `700 32px Georgia, serif`; ctx.fillStyle = `rgba(61,43,31,0.5)`;
+  ctx.fillText(hudSubtitle, W/2, 320);
+  ctx.font = `700 22px Georgia, serif`; ctx.fillStyle = inkColor; ctx.textAlign = 'left';
+  ctx.save(); ctx.translate(46, 46); ctx.rotate(-0.05);
+  ctx.fillText('V3 ·', 0, 0); ctx.restore();
+  ctx.textAlign = 'center';
+}
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  AUDIO                                                      │
+// └─────────────────────────────────────────────────────────────┘
+let actx, masterGain, audioDestStream;
+function initAudio() {
+  actx = new (window.AudioContext || window.webkitAudioContext)();
+  masterGain = actx.createGain(); masterGain.gain.value = 0.15;
+  const dest = actx.createMediaStreamDestination();
+  masterGain.connect(actx.destination); masterGain.connect(dest);
+  audioDestStream = dest.stream; window._audioDestStream = audioDestStream;
+  [[130.8,0.1],[196,0.08],[261.6,0.06],[329.6,0.05],[392,0.04]].forEach(([f,g],i)=>{
+    const o=actx.createOscillator(),l=actx.createOscillator(),lg=actx.createGain(),gain=actx.createGain();
+    l.frequency.value=0.8+i*0.2; lg.gain.value=3; l.connect(lg); lg.connect(o.frequency);
+    o.type='triangle'; o.frequency.value=f; o.connect(gain); gain.connect(masterGain);
+    gain.gain.value=0; gain.gain.linearRampToValueAtTime(g, actx.currentTime+3+i*0.5);
+    l.start(); o.start();
+  });
+}
+window.startAmbient = initAudio;
+function playPluck(f) {
+  if(!actx) return; const t=actx.currentTime, o=actx.createOscillator(), g=actx.createGain();
+  o.type='triangle'; o.frequency.value=f||440; o.connect(g); g.connect(masterGain);
+  g.gain.setValueAtTime(0.18,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.6);
+  o.start(t); o.stop(t+0.6);
+}
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  RECORDING                                                  │
+// └─────────────────────────────────────────────────────────────┘
+let mediaRecorder, recChunks = [], recTimer, isRecording = false;
+function toggleRecording(){ isRecording ? stopRecording() : startRecording(); }
+function startRecording(){
+  if(!actx) initAudio(); isRecording=true;
+  document.getElementById('btn-record').textContent='⏹ Stop';
+  document.getElementById('btn-record').classList.add('recording');
+  document.getElementById('rec-panel').style.display='block';
+  const vs=canvas.captureStream(60),combined=new MediaStream([...vs.getTracks()]);
+  if(audioDestStream) audioDestStream.getTracks().forEach(t=>combined.addTrack(t));
+  const opts=MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')?{mimeType:'video/webm;codecs=vp9,opus',videoBitsPerSecond:8_000_000}:{mimeType:'video/webm',videoBitsPerSecond:6_000_000};
+  recChunks=[]; mediaRecorder=new MediaRecorder(combined,opts);
+  mediaRecorder.ondataavailable=e=>{if(e.data.size>0)recChunks.push(e.data);};
+  mediaRecorder.onstop=()=>{const blob=new Blob(recChunks,{type:'video/webm'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`v3_40_fluid_sim_${Date.now()}.webm`;a.click();};
+  mediaRecorder.start(100);
+  const start=Date.now();
+  recTimer=setInterval(()=>{const s=Math.floor((Date.now()-start)/1000);document.getElementById('rec-time').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;},500);
+}
+function stopRecording(){
+  if(!mediaRecorder)return; mediaRecorder.stop(); isRecording=false; clearInterval(recTimer);
+  document.getElementById('btn-record').textContent='⏺ Start Rec';
+  document.getElementById('btn-record').classList.remove('recording');
+  document.getElementById('rec-panel').style.display='none';
+}
+window.forceStopRecording = stopRecording;
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  D · SIMULATION SETUP (Template T04 - Fluid)                │
+// └─────────────────────────────────────────────────────────────┘
+class Particle {
+  constructor(x, y) {
+    this.x = x; this.y = y;
+    this.vx = (Math.random()-0.5)*2; this.vy = (Math.random()-0.5)*2;
+    this.r = 12;
+    this.color = [color1, color2, color3][Math.floor(Math.random()*3)];
+  }
+  update() {
+    this.vy += 0.35; // gravity
+    this.vx *= 0.99; this.vy *= 0.99;
+    this.x += this.vx; this.y += this.vy;
+    
+    // Bounds
+    if(this.y > H-60) { this.y = H-60; this.vy *= -0.5; }
+    if(this.x < 60) { this.x = 60; this.vx *= -0.5; }
+    if(this.x > W-60) { this.x = W-60; this.vx *= -0.5; }
+  }
+}
+
+const particles = [];
+for(let i=0; i<120; i++) {
+    particles.push(new Particle(W/2 + (Math.random()-0.5)*300, 400 + Math.random()*500));
+}
+
+function drawSimulation() {
+  // Simple particle interaction (pressure-like)
+  for(let i=0; i<particles.length; i++) {
+    for(let j=i+1; j<particles.length; j++) {
+        const p1 = particles[i], p2 = particles[j];
+        const dx = p2.x - p1.x, dy = p2.y - p1.y;
+        const distSq = dx*dx + dy*dy + 0.1;
+        if(distSq < 900) {
+            const dist = Math.sqrt(distSq);
+            const force = (30 - dist) * 0.05;
+            const fx = (dx/dist)*force, fy = (dy/dist)*force;
+            p1.vx -= fx; p1.vy -= fy;
+            p2.vx += fx; p2.vy += fy;
+        }
+    }
+  }
+
+  particles.forEach(p => {
+    p.update();
+    ctx.save();
+    // Shadow
+    ctx.save(); ctx.translate(6,4); ctx.globalAlpha=0.18;
+    ctx.fillStyle=inkColor; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill(); ctx.restore();
+    // Particle
+    ctx.fillStyle = p.color + '28'; ctx.strokeStyle = p.color; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  });
+}
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  MAIN LOOP                                                  │
+// └─────────────────────────────────────────────────────────────┘
+let simStart = null;
+function loop(ts) {
+  if (!simStart) simStart = ts;
+  const elapsed = ts - simStart;
+
+  drawBg();
+  drawSimulation();
+  drawHUD();
+
+  const fadeStart = (window.SIM_DURATION_SEC - 2) * 1000;
+  if (elapsed >= fadeStart) {
+    const fa = Math.min((elapsed - fadeStart) / 2000, 1);
+    ctx.fillStyle = `rgba(0,0,0,${fa})`; ctx.fillRect(0, 0, W, H);
+    if (fa >= 1 && isRecording) stopRecording();
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

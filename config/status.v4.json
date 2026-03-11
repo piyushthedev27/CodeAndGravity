@@ -1,152 +1,177 @@
 {
-    "01": {
-        "title": "Parabola Rays",
-        "recorded": false,
-        "uploaded": false,
-        "file": "",
-        "date": "",
-        "export_path": "exports/v4/",
-        "recorded_at": "",
-        "uploaded_at": ""
-    },
-    "02": {
-        "title": "Circle Bounce",
-        "recorded": false,
-        "uploaded": false,
-        "file": "",
-        "date": "",
-        "export_path": "exports/v4/",
-        "recorded_at": "",
-        "uploaded_at": ""
-    },
-    "03": {
-        "title": "Triangle Reflect",
-        "recorded": false,
-        "uploaded": false,
-        "file": "",
-        "date": "",
-        "export_path": "exports/v4/",
-        "recorded_at": "",
-        "uploaded_at": ""
-    },
-    "04": {
-        "title": "Square Ping",
-        "recorded": false,
-        "uploaded": false,
-        "file": "",
-        "date": "",
-        "export_path": "exports/v4/",
-        "recorded_at": "",
-        "uploaded_at": ""
-    },
-    "05": {
-        "title": "Ellipse Trace",
-        "recorded": false,
-        "uploaded": false,
-        "file": "",
-        "date": "",
-        "export_path": "exports/v4/",
-        "recorded_at": "",
-        "uploaded_at": ""
-    },
-    "06": {
-        "title": "Hexagon Rays",
-        "recorded": false,
-        "uploaded": false,
-        "file": "",
-        "date": "",
-        "export_path": "exports/v4/",
-        "recorded_at": "",
-        "uploaded_at": ""
-    },
-    "07": {
-        "title": "Pentagon Refract",
-        "recorded": false,
-        "uploaded": false,
-        "file": "",
-        "date": "",
-        "export_path": "exports/v4/",
-        "recorded_at": "",
-        "uploaded_at": ""
-    },
-    "08": {
-        "title": "Diamond Trace",
-        "recorded": false,
-        "uploaded": false,
-        "file": "",
-        "date": "",
-        "export_path": "exports/v4/",
-        "recorded_at": "",
-        "uploaded_at": ""
-    },
-    "09": {
-        "title": "Star Rays",
-        "recorded": false,
-        "uploaded": false,
-        "file": "",
-        "date": "",
-        "export_path": "exports/v4/",
-        "recorded_at": "",
-        "uploaded_at": ""
-    },
-    "10": {
-        "title": "Dome Reflect",
-        "recorded": false,
-        "uploaded": false,
-        "file": "",
-        "date": "",
-        "export_path": "exports/v4/",
-        "recorded_at": "",
-        "uploaded_at": ""
-    },
-    "11": {
-        "title": "Arch Bounce",
-        "recorded": false,
-        "uploaded": false,
-        "file": "",
-        "date": "",
-        "export_path": "exports/v4/",
-        "recorded_at": "",
-        "uploaded_at": ""
-    },
-    "12": {
-        "title": "Octagon Angles",
-        "recorded": false,
-        "uploaded": false,
-        "file": "",
-        "date": "",
-        "export_path": "exports/v4/",
-        "recorded_at": "",
-        "uploaded_at": ""
-    },
-    "13": {
-        "title": "Lens Focus",
-        "recorded": false,
-        "uploaded": false,
-        "file": "",
-        "date": "",
-        "export_path": "exports/v4/",
-        "recorded_at": "",
-        "uploaded_at": ""
-    },
-    "14": {
-        "title": "Round Room",
-        "recorded": false,
-        "uploaded": false,
-        "file": "",
-        "date": "",
-        "export_path": "exports/v4/",
-        "recorded_at": "",
-        "uploaded_at": ""
-    },
-    "15": {
-        "title": "Infinity Loop",
-        "recorded": false,
-        "uploaded": false,
-        "file": "",
-        "date": "",
-        "export_path": "exports/v4/",
-        "recorded_at": "",
-        "uploaded_at": ""
-    }
+  "01": {
+    "title": "Parabola Rays",
+    "recorded": true,
+    "uploaded": true,
+    "file": "01_parabola_rays_v4_20260310_231900.webm",
+    "date": "2026-03-10",
+    "export_path": "exports/v4/01_parabola_rays_v4_20260310_231900.webm",
+    "recorded_at": "2026-03-10 23:19:00",
+    "uploaded_at": "",
+    "description": "Watch this minimal physics simulation: Parabola Rays. Rays accumulate and reflect off parabola walls\n\n#shorts #physics #trending #simulation #codeandgravity #science"
+  },
+  "02": {
+    "title": "Circle Bounce",
+    "recorded": true,
+    "uploaded": true,
+    "file": "02_circle_bounce_v4_20260310_231939.webm",
+    "date": "2026-03-10",
+    "export_path": "exports/v4/02_circle_bounce_v4_20260310_231939.webm",
+    "recorded_at": "2026-03-10 23:19:39",
+    "uploaded_at": "",
+    "description": "Watch this minimal physics simulation: Circle Bounce. Rays accumulate and reflect off circle walls\n\n#shorts #physics #trending #simulation #codeandgravity #science",
+    "scheduled": true,
+    "scheduled_at": "2026-03-11 17:00"
+  },
+  "03": {
+    "title": "Triangle Reflect",
+    "recorded": true,
+    "uploaded": true,
+    "file": "03_triangle_reflect_v4_20260310_232017.webm",
+    "date": "2026-03-10",
+    "export_path": "exports/v4/03_triangle_reflect_v4_20260310_232017.webm",
+    "recorded_at": "2026-03-10 23:20:17",
+    "uploaded_at": "",
+    "description": "Watch this minimal physics simulation: Triangle Reflect. Rays accumulate and reflect off triangle walls\n\n#shorts #physics #trending #simulation #codeandgravity #science",
+    "scheduled": true,
+    "scheduled_at": "2026-03-12 09:00"
+  },
+  "04": {
+    "title": "Square Ping",
+    "recorded": true,
+    "uploaded": true,
+    "file": "04_square_ping_v4_20260310_232056.webm",
+    "date": "2026-03-10",
+    "export_path": "exports/v4/04_square_ping_v4_20260310_232056.webm",
+    "recorded_at": "2026-03-10 23:20:56",
+    "uploaded_at": "",
+    "description": "Watch this minimal physics simulation: Square Ping. Rays accumulate and reflect off square walls\n\n#shorts #physics #trending #simulation #codeandgravity #science",
+    "scheduled": true,
+    "scheduled_at": "2026-03-12 17:00"
+  },
+  "05": {
+    "title": "Ellipse Trace",
+    "recorded": true,
+    "uploaded": true,
+    "file": "05_ellipse_trace_v4_20260310_232134.webm",
+    "date": "2026-03-10",
+    "export_path": "exports/v4/05_ellipse_trace_v4_20260310_232134.webm",
+    "recorded_at": "2026-03-10 23:21:34",
+    "uploaded_at": "",
+    "description": "Watch this minimal physics simulation: Ellipse Trace. Rays accumulate and reflect off ellipse walls\n\n#shorts #physics #trending #simulation #codeandgravity #science",
+    "scheduled": true,
+    "scheduled_at": "2026-03-13 09:00"
+  },
+  "06": {
+    "title": "Hexagon Rays",
+    "recorded": true,
+    "uploaded": true,
+    "file": "06_hexagon_rays_v4_20260310_232213.webm",
+    "date": "2026-03-10",
+    "export_path": "exports/v4/06_hexagon_rays_v4_20260310_232213.webm",
+    "recorded_at": "2026-03-10 23:22:13",
+    "uploaded_at": "",
+    "description": "Watch this minimal physics simulation: Hexagon Rays. Rays accumulate and reflect off hexagon walls\n\n#shorts #physics #trending #simulation #codeandgravity #science",
+    "scheduled": true,
+    "scheduled_at": "2026-03-13 17:00"
+  },
+  "07": {
+    "title": "Pentagon Refract",
+    "recorded": false,
+    "uploaded": false,
+    "file": "",
+    "date": "",
+    "export_path": "exports/v4/",
+    "recorded_at": "",
+    "uploaded_at": "",
+    "description": "Watch this minimal physics simulation: Pentagon Refract. Rays accumulate and reflect off pentagon walls\n\n#shorts #physics #trending #simulation #codeandgravity #science"
+  },
+  "08": {
+    "title": "Diamond Trace",
+    "recorded": false,
+    "uploaded": false,
+    "file": "",
+    "date": "",
+    "export_path": "exports/v4/",
+    "recorded_at": "",
+    "uploaded_at": "",
+    "description": "Watch this minimal physics simulation: Diamond Trace. Rays accumulate and reflect off diamond walls\n\n#shorts #physics #trending #simulation #codeandgravity #science"
+  },
+  "09": {
+    "title": "Star Rays",
+    "recorded": false,
+    "uploaded": false,
+    "file": "",
+    "date": "",
+    "export_path": "exports/v4/",
+    "recorded_at": "",
+    "uploaded_at": "",
+    "description": "Watch this minimal physics simulation: Star Rays. Rays accumulate and reflect off star5 walls\n\n#shorts #physics #trending #simulation #codeandgravity #science"
+  },
+  "10": {
+    "title": "Dome Reflect",
+    "recorded": false,
+    "uploaded": false,
+    "file": "",
+    "date": "",
+    "export_path": "exports/v4/",
+    "recorded_at": "",
+    "uploaded_at": "",
+    "description": "Watch this minimal physics simulation: Dome Reflect. Rays accumulate and reflect off semicircle walls\n\n#shorts #physics #trending #simulation #codeandgravity #science"
+  },
+  "11": {
+    "title": "Arch Bounce",
+    "recorded": false,
+    "uploaded": false,
+    "file": "",
+    "date": "",
+    "export_path": "exports/v4/",
+    "recorded_at": "",
+    "uploaded_at": "",
+    "description": "Watch this minimal physics simulation: Arch Bounce. Rays accumulate and reflect off arch walls\n\n#shorts #physics #trending #simulation #codeandgravity #science"
+  },
+  "12": {
+    "title": "Octagon Angles",
+    "recorded": false,
+    "uploaded": false,
+    "file": "",
+    "date": "",
+    "export_path": "exports/v4/",
+    "recorded_at": "",
+    "uploaded_at": "",
+    "description": "Watch this minimal physics simulation: Octagon Angles. Rays accumulate and reflect off octagon walls\n\n#shorts #physics #trending #simulation #codeandgravity #science"
+  },
+  "13": {
+    "title": "Lens Focus",
+    "recorded": false,
+    "uploaded": false,
+    "file": "",
+    "date": "",
+    "export_path": "exports/v4/",
+    "recorded_at": "",
+    "uploaded_at": "",
+    "description": "Watch this minimal physics simulation: Lens Focus. Rays accumulate and reflect off lens walls\n\n#shorts #physics #trending #simulation #codeandgravity #science"
+  },
+  "14": {
+    "title": "Round Room",
+    "recorded": false,
+    "uploaded": false,
+    "file": "",
+    "date": "",
+    "export_path": "exports/v4/",
+    "recorded_at": "",
+    "uploaded_at": "",
+    "description": "Watch this minimal physics simulation: Round Room. Rays accumulate and reflect off rounded_rect walls\n\n#shorts #physics #trending #simulation #codeandgravity #science"
+  },
+  "15": {
+    "title": "Infinity Loop",
+    "recorded": false,
+    "uploaded": false,
+    "file": "",
+    "date": "",
+    "export_path": "exports/v4/",
+    "recorded_at": "",
+    "uploaded_at": "",
+    "description": "Watch this minimal physics simulation: Infinity Loop. Rays accumulate and reflect off infinity walls\n\n#shorts #physics #trending #simulation #codeandgravity #science"
+  }
 }

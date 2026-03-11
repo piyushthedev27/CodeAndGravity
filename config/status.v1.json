@@ -1,65 +1,71 @@
 {
     "01": {
         "title": "Orbital Slingshot",
-        "recorded": false,
+        "recorded": true,
         "uploaded": false,
-        "file": "",
-        "date": "",
-        "export_path": "exports/v1/",
-        "recorded_at": "",
-        "uploaded_at": ""
+        "file": "01_orbital_slingshot_v1_20260310_230449.webm",
+        "date": "2026-03-10",
+        "export_path": "exports/v1/01_orbital_slingshot_v1_20260310_230449.webm",
+        "recorded_at": "2026-03-10 23:04:49",
+        "uploaded_at": "",
+        "description": "Watch this epic physics simulation: Orbital Slingshot. Comets slingshot around the sun leaving bright trails. Impacts with the sun or each other burst into particles. Continuous dynamic system.\n\n#shorts #physics #trending #simulation #codeandgravity #science"
     },
-  "02": {
+    "02": {
         "title": "Galton Board",
-        "recorded": false,
+        "recorded": true,
         "uploaded": false,
-        "file": "",
-        "date": "",
-        "export_path": "exports/v1/",
-        "recorded_at": "",
-        "uploaded_at": ""
+        "file": "02_galton_board_v1_20260310_230528.webm",
+        "date": "2026-03-10",
+        "export_path": "exports/v1/02_galton_board_v1_20260310_230528.webm",
+        "recorded_at": "2026-03-10 23:05:28",
+        "uploaded_at": "",
+        "description": "Watch this bouncy physics simulation: Galton Board. Each ball plays peg hit sound on every peg bounce. Bins fill up forming a perfect bell curve. Counter shows total balls per bin. Resets and replays when all 60 balls settled.\n\n#shorts #physics #trending #simulation #codeandgravity #science"
     },
-  "03": {
+    "03": {
         "title": "Newton's Cradle",
-        "recorded": false,
+        "recorded": true,
         "uploaded": false,
-        "file": "",
-        "date": "",
-        "export_path": "exports/v1/",
-        "recorded_at": "",
-        "uploaded_at": ""
+        "file": "03_newtons_cradle_v1_20260310_230606.webm",
+        "date": "2026-03-10",
+        "export_path": "exports/v1/03_newtons_cradle_v1_20260310_230606.webm",
+        "recorded_at": "2026-03-10 23:06:06",
+        "uploaded_at": "",
+        "description": "Watch this minimal physics simulation: Newton's Cradle. Perfect elastic collision transfers momentum through the chain. High-pitched metallic tink plays on each collision. After 30 seconds pulls 2 balls instead of 1 for visual variety. Loops forever.\n\n#shorts #physics #trending #simulation #codeandgravity #science"
     },
-  "04": {
+    "04": {
         "title": "Double Pendulum",
-        "recorded": false,
+        "recorded": true,
         "uploaded": false,
-        "file": "",
-        "date": "",
-        "export_path": "exports/v1/",
-        "recorded_at": "",
-        "uploaded_at": ""
+        "file": "04_double_pendulum_v1_20260310_230645.webm",
+        "date": "2026-03-10",
+        "export_path": "exports/v1/04_double_pendulum_v1_20260310_230645.webm",
+        "recorded_at": "2026-03-10 23:06:45",
+        "uploaded_at": "",
+        "description": "Watch this chaos physics simulation: Double Pendulum. Chaos butterfly effect — 3 pendulums start nearly identical but diverge completely. Each pendulum end leaves a colored trail (last 300 points). Trail colors are color1, color2, color3. Soft tone plays when trails cross.\n\n#shorts #physics #trending #simulation #codeandgravity #science"
     },
-  "05": {
+    "05": {
         "title": "Ball Multiplier",
-        "recorded": false,
+        "recorded": true,
         "uploaded": false,
-        "file": "",
-        "date": "",
-        "export_path": "exports/v1/",
-        "recorded_at": "",
-        "uploaded_at": ""
+        "file": "05_ball_multiplier_v1_20260310_230723.webm",
+        "date": "2026-03-10",
+        "export_path": "exports/v1/05_ball_multiplier_v1_20260310_230723.webm",
+        "recorded_at": "2026-03-10 23:07:23",
+        "uploaded_at": "",
+        "description": "Watch this bouncy physics simulation: Ball Multiplier. Each split plays a bright 'pop' sound pitched higher each generation. Balls shrink slightly each generation so screen never gets too crowded. Ball count displayed as large text. At 128 balls resets to 1.\n\n#shorts #physics #trending #simulation #codeandgravity #science"
     },
-  "06": {
+    "06": {
         "title": "Marble Race",
-        "recorded": false,
+        "recorded": true,
         "uploaded": false,
-        "file": "",
-        "date": "",
-        "export_path": "exports/v1/",
-        "recorded_at": "",
-        "uploaded_at": ""
+        "file": "06_marble_race_v1_20260310_230802.webm",
+        "date": "2026-03-10",
+        "export_path": "exports/v1/06_marble_race_v1_20260310_230802.webm",
+        "recorded_at": "2026-03-10 23:08:02",
+        "uploaded_at": "",
+        "description": "Watch this bouncy physics simulation: Marble Race. Race timer shown. Each marble plays a unique musical note when hitting obstacles. First marble to cross finish line triggers a fanfare chord. Leaderboard shows finish order. Auto-restarts after all finish.\n\n#shorts #physics #trending #simulation #codeandgravity #science"
     },
-  "07": {
+    "07": {
         "title": "Gyro Spinner",
         "recorded": false,
         "uploaded": false,
@@ -67,9 +73,10 @@
         "date": "",
         "export_path": "exports/v1/",
         "recorded_at": "",
-        "uploaded_at": ""
+        "uploaded_at": "",
+        "description": "Watch this chaos physics simulation: Gyro Spinner. Spinner violently bats balls around the circular enclosure like a washing machine. Hits play clack sounds. Spinner speed ramps up.\n\n#shorts #physics #trending #simulation #codeandgravity #science"
     },
-  "08": {
+    "08": {
         "title": "Spinning Hexagon",
         "recorded": false,
         "uploaded": false,
@@ -77,9 +84,10 @@
         "date": "",
         "export_path": "exports/v1/",
         "recorded_at": "",
-        "uploaded_at": ""
+        "uploaded_at": "",
+        "description": "Watch this minimal physics simulation: Spinning Hexagon. Every wall bounce changes ball color and plays a musical note mapped to the wall index (6 different notes). As hexagon spins faster the music tempo increases. At max speed hexagon briefly flashes then resets speed.\n\n#shorts #physics #trending #simulation #codeandgravity #science"
     },
-  "09": {
+    "09": {
         "title": "Sand Hourglass",
         "recorded": false,
         "uploaded": false,
@@ -87,9 +95,10 @@
         "date": "",
         "export_path": "exports/v1/",
         "recorded_at": "",
-        "uploaded_at": ""
+        "uploaded_at": "",
+        "description": "Watch this relaxed physics simulation: Sand Hourglass. Sand falls through neck one by one making soft sand hiss sounds. Pile builds naturally at bottom. When top is empty a soft chime plays and entire sim flips (all particle positions mirrored vertically). Repeats forever.\n\n#shorts #physics #trending #simulation #codeandgravity #science"
     },
-  "10": {
+    "10": {
         "title": "Polygon Collisions",
         "recorded": false,
         "uploaded": false,
@@ -97,9 +106,10 @@
         "date": "",
         "export_path": "exports/v1/",
         "recorded_at": "",
-        "uploaded_at": ""
+        "uploaded_at": "",
+        "description": "Watch this chaos physics simulation: Polygon Collisions. Polygon-to-polygon collision plays a short tone pitched by combined mass. Polygons slowly rotate as they move. Every 5 seconds a new random polygon spawns at top. When count hits 20 the oldest polygon disappears.\n\n#shorts #physics #trending #simulation #codeandgravity #science"
     },
-  "11": {
+    "11": {
         "title": "Plinko Board",
         "recorded": false,
         "uploaded": false,
@@ -107,9 +117,10 @@
         "date": "",
         "export_path": "exports/v1/",
         "recorded_at": "",
-        "uploaded_at": ""
+        "uploaded_at": "",
+        "description": "Watch this bouncy physics simulation: Plinko Board. Each peg hit plays a randomised short tink. Landing in bin plays chord based on score value. Running total score displayed prominently. High score shown separately. New ball drops every 3 seconds.\n\n#shorts #physics #trending #simulation #codeandgravity #science"
     },
-  "12": {
+    "12": {
         "title": "Spring Galaxy",
         "recorded": false,
         "uploaded": false,
@@ -117,9 +128,10 @@
         "date": "",
         "export_path": "exports/v1/",
         "recorded_at": "",
-        "uploaded_at": ""
+        "uploaded_at": "",
+        "description": "Watch this relaxed physics simulation: Spring Galaxy. Every 2 seconds a random ball gets a velocity impulse. Ripple wave travels through the spring network. Each spring oscillation triggers subtle harmonic tones. System slowly finds equilibrium then gets disturbed again.\n\n#shorts #physics #trending #simulation #codeandgravity #science"
     },
-  "13": {
+    "13": {
         "title": "Stacked Tower",
         "recorded": false,
         "uploaded": false,
@@ -127,9 +139,10 @@
         "date": "",
         "export_path": "exports/v1/",
         "recorded_at": "",
-        "uploaded_at": ""
+        "uploaded_at": "",
+        "description": "Watch this epic physics simulation: Stacked Tower. Cannonball smashes through tower causing epic collapse. Each box collision plays a thud sound. Boxes settle with realistic stacking. Destruction score counts flying boxes. After all settle cannonball resets and fires again.\n\n#shorts #physics #trending #simulation #codeandgravity #science"
     },
-  "14": {
+    "14": {
         "title": "Cloth Drop",
         "recorded": false,
         "uploaded": false,
@@ -137,9 +150,10 @@
         "date": "",
         "export_path": "exports/v1/",
         "recorded_at": "",
-        "uploaded_at": ""
+        "uploaded_at": "",
+        "description": "Watch this relaxed physics simulation: Cloth Drop. Cloth drapes realistically over sphere. Wind force applied sinusoidally causing gentle wave motion. Fabric swish sound plays proportional to cloth velocity. Every 8 seconds cloth is released (unpinned) and falls then resets.\n\n#shorts #physics #trending #simulation #codeandgravity #science"
     },
-  "15": {
+    "15": {
         "title": "Bouncing Ball Song",
         "recorded": false,
         "uploaded": false,
@@ -147,6 +161,7 @@
         "date": "",
         "export_path": "exports/v1/",
         "recorded_at": "",
-        "uploaded_at": ""
+        "uploaded_at": "",
+        "description": "Watch this bouncy physics simulation: Bouncing Ball Song. Ball plays a pentatonic scale note when hitting each platform — top=high note, bottom=low note. Notes form a random melody that loops. Platforms briefly flash color on hit. Click to add more balls creating harmony.\n\n#shorts #physics #trending #simulation #codeandgravity #science"
     }
 }

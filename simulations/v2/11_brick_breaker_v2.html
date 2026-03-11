@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>V2 — BRICK BREAKER · Clean Modern Minimal</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#111;display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;gap:24px}
+  #wrapper{position:relative;flex-shrink:0}
+  canvas{display:block;width:405px;height:720px}
+  #studio{position:absolute;bottom:14px;right:14px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;z-index:10}
+  #rec-panel{background:rgba(250,250,250,0.95);border:1px solid #00BBF9;padding:10px 14px;font-size:11px;color:#0D0D0D;line-height:2;display:none;min-width:170px;letter-spacing:.5px}
+  #rec-panel .dot{color:#00BBF9;animation:blink 1s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+  .btn{background:transparent;color:#0D0D0D;border:1px solid #0D0D0D;font-family:'Helvetica Neue',Helvetica,sans-serif;font-weight:300;font-size:11px;padding:7px 14px;cursor:pointer;letter-spacing:2px;text-transform:uppercase;transition:all .15s}
+  .btn:hover{background:#0D0D0D;color:#FAFAFA}
+  .btn.recording{background:#00BBF9;color:white;border-color:#00BBF9}
+</style>
+</head>
+<body>
+<div id="wrapper">
+  <canvas id="c"></canvas>
+  <div id="studio">
+    <div id="rec-panel">
+      <span class="dot">●</span> RECORDING<br>
+      Time &nbsp;<span id="rec-time">00:00</span><br>
+      Codec VP9+Opus
+    </div>
+    <button class="btn" id="btn-record" onclick="toggleRecording()">⏺ Start Rec</button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+//  V2 SHELL · CLEAN MODERN MINIMAL
+// ══════════════════════════════════════════════════════════════
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  A · CONFIG                                                 │
+// └─────────────────────────────────────────────────────────────┘
+window.SIM_DURATION_SEC = 60;
+window.SIM_END_BEHAVIOR = 'fade_black';
+
+const SIM_TITLE    = 'BRICK BREAKER';
+const SIM_SUBTITLE = 'VERLET KINETICS';
+let   hudSubtitle  = SIM_SUBTITLE;
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  B · COLORS                                                 │
+// └─────────────────────────────────────────────────────────────┘
+const bgColor   = '#FFF8F0';
+const nearBlack = '#0D0D0D';
+const color1    = '#00BBF9';
+const color2    = '#F15BB5';
+const color3    = '#FEE440';
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  CANVAS                                                     │
+// └─────────────────────────────────────────────────────────────┘
+const W = 1080, H = 1920;
+const canvas = document.getElementById('c');
+const ctx    = canvas.getContext('2d');
+canvas.width = W; canvas.height = H;
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  C · BACKGROUND PATTERN (B - Dot grid 80px)                 │
+// └─────────────────────────────────────────────────────────────┘
+function drawPattern() {
+  ctx.fillStyle = 'rgba(13,13,13,0.06)';
+  const step = 80;
+  for (let x = step; x < W; x += step) {
+    for (let y = step; y < H; y += step) {
+      ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI*2); ctx.fill();
+    }
+  }
+}
+
+function drawBg() {
+  ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+  drawPattern();
+  ctx.strokeStyle = 'rgba(13,13,13,0.12)'; ctx.lineWidth = 1;
+  ctx.strokeRect(22, 22, W - 44, H - 44);
+}
+
+function hexToRgb(hex) {
+  const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+  return `${r},${g},${b}`;
+}
+
+function drawHUD(elapsed) {
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `300 54px 'Helvetica Neue', Helvetica, sans-serif`;
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.08)';
+  ctx.shadowOffsetX = 4; ctx.shadowOffsetY = 4; ctx.shadowBlur = 6;
+  ctx.fillStyle = nearBlack;
+  ctx.fillText(SIM_TITLE, W/2, 245);
+  ctx.restore();
+
+  const tw = ctx.measureText(SIM_TITLE).width;
+  ctx.strokeStyle = color1; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(W/2 - tw/2, 278); ctx.lineTo(W/2 + tw/2, 278); ctx.stroke();
+
+  ctx.font = `300 28px 'Helvetica Neue', Helvetica, sans-serif`;
+  ctx.fillStyle = 'rgba(13,13,13,0.3)';
+  ctx.fillText(hudSubtitle, W/2, 315);
+
+  if (elapsed !== undefined) {
+    const sec = Math.floor(elapsed / 1000);
+    ctx.font = `300 22px 'Helvetica Neue', Helvetica, sans-serif`;
+    ctx.fillStyle = `rgba(${hexToRgb(color1)},0.45)`;
+    ctx.textAlign = 'right';
+    ctx.fillText(`${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`, W - 50, 50);
+  }
+
+  ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(13,13,13,0.45)';
+  ctx.font = `300 20px 'Helvetica Neue', Helvetica, sans-serif`;
+  ctx.fillText('V2', W-50, 50);
+}
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  AUDIO                                                      │
+// └─────────────────────────────────────────────────────────────┘
+let actx, masterGain, audioDestStream;
+function initAudio() {
+  actx = new (window.AudioContext || window.webkitAudioContext)();
+  masterGain = actx.createGain(); masterGain.gain.value = 0.16;
+  const dest = actx.createMediaStreamDestination();
+  masterGain.connect(actx.destination); masterGain.connect(dest);
+  audioDestStream = dest.stream; window._audioDestStream = audioDestStream;
+}
+window.startAmbient = initAudio;
+
+function soundImpact() {
+  if(!actx) return;
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.type = 'square'; o.frequency.setValueAtTime(150, actx.currentTime);
+  o.frequency.exponentialRampToValueAtTime(40, actx.currentTime + 0.1);
+  o.connect(g); g.connect(masterGain);
+  g.gain.setValueAtTime(0.1, actx.currentTime);
+  g.gain.linearRampToValueAtTime(0, actx.currentTime + 0.1);
+  o.start(); o.stop(actx.currentTime + 0.1);
+}
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  RECORDING                                                  │
+// └─────────────────────────────────────────────────────────────┘
+let mediaRecorder, recChunks = [], recTimer, isRecording = false;
+function toggleRecording(){ isRecording ? stopRecording() : startRecording(); }
+function startRecording(){
+  if(!actx) initAudio(); isRecording=true;
+  document.getElementById('btn-record').textContent='⏹ Stop';
+  document.getElementById('btn-record').classList.add('recording');
+  document.getElementById('rec-panel').style.display='block';
+  const vs=canvas.captureStream(60),combined=new MediaStream([...vs.getTracks()]);
+  if(audioDestStream) audioDestStream.getTracks().forEach(t=>combined.addTrack(t));
+  const opts=MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')?{mimeType:'video/webm;codecs=vp9,opus',videoBitsPerSecond:8_000_000}:{mimeType:'video/webm',videoBitsPerSecond:6_000_000};
+  recChunks=[]; mediaRecorder=new MediaRecorder(combined,opts);
+  mediaRecorder.ondataavailable=e=>{if(e.data.size>0)recChunks.push(e.data);};
+  mediaRecorder.onstop=()=>{const blob=new Blob(recChunks,{type:'video/webm'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`v2_26_brick_breaker_${Date.now()}.webm`;a.click();};
+  mediaRecorder.start(100);
+  const start=Date.now();
+  recTimer=setInterval(()=>{const s=Math.floor((Date.now()-start)/1000);document.getElementById('rec-time').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;},500);
+}
+function stopRecording(){
+  if(!mediaRecorder)return; mediaRecorder.stop(); isRecording=false; clearInterval(recTimer);
+  document.getElementById('btn-record').textContent='⏺ Start Rec';
+  document.getElementById('btn-record').classList.remove('recording');
+  document.getElementById('rec-panel').style.display='none';
+}
+window.forceStopRecording = stopRecording;
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  D · PHYSICS ENGINE (Template T05 - Verlet)                 │
+// └─────────────────────────────────────────────────────────────┘
+class Node {
+  constructor(x, y, locked = false) {
+    this.x = x; this.y = y; this.ox = x; this.oy = y; this.locked = locked;
+  }
+}
+class Constraint {
+  constructor(p1, p2, len) {
+    this.p1 = p1; this.p2 = p2; this.len = len;
+  }
+}
+
+const nodes = [];
+const constraints = [];
+const gravity = 0.5;
+const friction = 0.99;
+
+// Create Rope
+const ropeAnchor = new Node(W/2, 400, true);
+nodes.push(ropeAnchor);
+let prev = ropeAnchor;
+const segmentLen = 40;
+for (let i = 1; i <= 15; i++) {
+    let n = new Node(W/2 + i*segmentLen, 400);
+    nodes.push(n);
+    constraints.push(new Constraint(prev, n, segmentLen));
+    prev = n;
+}
+const ballNode = prev;
+const ballR = 60;
+
+// Create Brick Wall
+const bricks = [];
+const rows=12, cols=8, bw=100, bh=50;
+const wallStartX = W/2 - (cols*bw)/2;
+const wallStartY = 1200;
+for(let r=0; r<rows; r++) {
+    for(let c=0; c<cols; c++) {
+        bricks.push({
+            x: wallStartX + c*bw + bw/2,
+            y: wallStartY + r*bh + bh/2,
+            w: bw-4, h: bh-4,
+            active: true,
+            vx: 0, vy: 0
+        });
+    }
+}
+
+function updateVerlet() {
+  nodes.forEach(n => {
+    if(!n.locked) {
+        let vx = (n.x - n.ox) * friction;
+        let vy = (n.y - n.oy) * friction;
+        n.ox = n.x; n.oy = n.y;
+        n.x += vx;
+        n.y += vy + gravity;
+    }
+  });
+  for(let i=0; i<5; i++) {
+    constraints.forEach(c => {
+        let dx = c.p2.x - c.p1.x, dy = c.p2.y - c.p1.y;
+        let dist = Math.sqrt(dx*dx + dy*dy);
+        let diff = (c.len - dist) / dist;
+        let ox = dx * diff * 0.5, oy = dy * diff * 0.5;
+        if(!c.p1.locked) { c.p1.x -= ox; c.p1.y -= oy; }
+        if(!c.p2.locked) { c.p2.x += ox; c.p2.y += oy; }
+    });
+  }
+}
+
+function drawSimulation() {
+  // Rope
+  ctx.strokeStyle = '#333'; ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(nodes[0].x, nodes[0].y);
+  nodes.forEach(n => ctx.lineTo(n.x, n.y));
+  ctx.stroke();
+
+  // Wrecking Ball
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.1)'; ctx.shadowOffsetX=4; ctx.shadowOffsetY=4; ctx.shadowBlur=6;
+  ctx.fillStyle = color1; ctx.beginPath(); ctx.arc(ballNode.x, ballNode.y, ballR, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = nearBlack; ctx.lineWidth = 2; ctx.stroke();
+  ctx.restore();
+
+  // Bricks
+  bricks.forEach(b => {
+    if(b.active) {
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.fillStyle = color2;
+        ctx.fillRect(-b.w/2, -b.h/2, b.w, b.h);
+        ctx.strokeStyle = 'rgba(0,0,0,0.1)'; ctx.strokeRect(-b.w/2, -b.h/2, b.w, b.h);
+        ctx.restore();
+    }
+  });
+}
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  MAIN LOOP                                                  │
+// └─────────────────────────────────────────────────────────────┘
+let simStart = null;
+function loop(ts) {
+  if (!simStart) simStart = ts;
+  const elapsed = ts - simStart;
+
+  updateVerlet();
+
+  // Ball vs Bricks
+  bricks.forEach(b => {
+      if(b.active) {
+          const dx = ballNode.x - b.x, dy = ballNode.y - b.y;
+          const dist = Math.sqrt(dx*dx + dy*dy);
+          if(dist < ballR + 40) {
+              b.active = false;
+              soundImpact();
+          }
+      }
+  });
+
+  drawBg();
+  drawSimulation();
+  drawHUD(elapsed);
+
+  const fadeStart = (window.SIM_DURATION_SEC - 2) * 1000;
+  if (elapsed >= fadeStart) {
+    const fa = Math.min((elapsed - fadeStart) / 2000, 1);
+    ctx.fillStyle = `rgba(0,0,0,${fa})`; ctx.fillRect(0, 0, W, H);
+    if (fa >= 1 && isRecording) stopRecording();
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

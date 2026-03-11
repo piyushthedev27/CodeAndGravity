@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>V3 — WAVE MACHINE · Paper Sketch</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#1a0f05;display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:Georgia,'Times New Roman',serif;gap:24px}
+  #wrapper{position:relative;flex-shrink:0}
+  canvas{display:block;width:405px;height:720px}
+  #studio{position:absolute;bottom:14px;right:14px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;z-index:10}
+  #rec-panel{background:rgba(253,246,236,0.95);border:2px solid #CA6702;border-left:6px solid #CA6702;padding:10px 14px;font-size:12px;color:#3D2B1F;line-height:1.9;display:none;min-width:170px;font-family:Georgia,serif}
+  #rec-panel .dot{color:#CA6702;animation:blink 1.2s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.1}}
+  .btn{background:#FDF6EC;color:#3D2B1F;border:2px solid #3D2B1F;font-family:Georgia,serif;font-weight:700;font-size:12px;padding:8px 16px;cursor:pointer;box-shadow:3px 4px 0 #3D2B1F;transition:all .1s}
+  .btn:hover{background:#f0e8d5}
+  .btn:active{box-shadow:1px 2px 0 #3D2B1F;transform:translate(2px,2px)}
+  .btn.recording{background:#CA6702;color:#FDF6EC}
+</style>
+</head>
+<body>
+<div id="wrapper">
+  <canvas id="c"></canvas>
+  <div id="studio">
+    <div id="rec-panel">
+      <span class="dot">●</span> Recording...<br>
+      Time &nbsp;<span id="rec-time">00:00</span><br>
+      Codec VP9
+    </div>
+    <button class="btn" id="btn-record" onclick="toggleRecording()">⏺ Start Rec</button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+//  V3 SHELL · PAPER SKETCH
+// ══════════════════════════════════════════════════════════════
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  A · CONFIG                                                 │
+// └─────────────────────────────────────────────────────────────┘
+window.SIM_DURATION_SEC = 90;
+window.SIM_END_BEHAVIOR = 'fade_black';
+
+const SIM_TITLE    = 'WAVE MACHINE';
+const SIM_SUBTITLE = 'PENDULUM ARRAY';
+let   hudSubtitle  = SIM_SUBTITLE;
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  B · COLORS                                                 │
+// └─────────────────────────────────────────────────────────────┘
+const bgColor  = '#FDF6EC';
+const inkColor = '#3D2B1F';
+const color1   = '#E63946';
+const color2   = '#2A9D8F';
+const color3   = '#E9C46A';
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  CANVAS                                                     │
+// └─────────────────────────────────────────────────────────────┘
+const W = 1080, H = 1920;
+const canvas = document.getElementById('c');
+const ctx    = canvas.getContext('2d');
+canvas.width = W; canvas.height = H;
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  STIPPLE TEXTURE                                            │
+// └─────────────────────────────────────────────────────────────┘
+const STIPPLE = [];
+for (let i = 0; i < 6000; i++) {
+  STIPPLE.push({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    r: 0.5 + Math.random() * 1.5,
+    a: 0.03 + Math.random() * 0.06
+  });
+}
+function addSketchTexture() {
+  ctx.save();
+  STIPPLE.forEach(s => {
+    ctx.globalAlpha = s.a; ctx.fillStyle = inkColor;
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+  });
+  ctx.restore();
+}
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  C · BACKGROUND PATTERN (C - Diagonal lines 45°)            │
+// └─────────────────────────────────────────────────────────────┘
+function drawPattern() {
+  ctx.save();
+  ctx.strokeStyle = 'rgba(61,43,31,0.05)';
+  ctx.lineWidth = 1.2;
+  const step = 60;
+  for (let i = -H; i < W; i += step) {
+    ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + H, H); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawBg() {
+  ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+  addSketchTexture();
+  drawPattern();
+  ctx.strokeStyle = inkColor; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.lineWidth = 6; ctx.strokeRect(15, 15, W-30, H-30);
+  ctx.lineWidth = 2; ctx.strokeRect(26, 26, W-52, H-52);
+}
+
+function drawHUD() {
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `700 64px Georgia, serif`;
+  ctx.fillStyle = `rgba(61,43,31,0.18)`; ctx.fillText(SIM_TITLE, W/2 + 6, 238);
+  ctx.fillStyle = inkColor; ctx.fillText(SIM_TITLE, W/2, 235);
+  ctx.strokeStyle = color1; ctx.lineWidth = 4; ctx.lineCap = 'round';
+  ctx.setLineDash([8, 6]);
+  ctx.beginPath(); ctx.moveTo(W/2 - 280, 275); ctx.lineTo(W/2 + 280, 275); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.font = `700 32px Georgia, serif`; ctx.fillStyle = `rgba(61,43,31,0.5)`;
+  ctx.fillText(hudSubtitle, W/2, 320);
+  ctx.font = `700 22px Georgia, serif`; ctx.fillStyle = inkColor; ctx.textAlign = 'left';
+  ctx.save(); ctx.translate(46, 46); ctx.rotate(-0.05);
+  ctx.fillText('V3 ·', 0, 0); ctx.restore();
+  ctx.textAlign = 'center';
+}
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  AUDIO                                                      │
+// └─────────────────────────────────────────────────────────────┘
+let actx, masterGain, audioDestStream;
+function initAudio() {
+  actx = new (window.AudioContext || window.webkitAudioContext)();
+  masterGain = actx.createGain(); masterGain.gain.value = 0.15;
+  const dest = actx.createMediaStreamDestination();
+  masterGain.connect(actx.destination); masterGain.connect(dest);
+  audioDestStream = dest.stream; window._audioDestStream = audioDestStream;
+  [[130.8,0.1],[196,0.08],[261.6,0.06],[329.6,0.05],[392,0.04]].forEach(([f,g],i)=>{
+    const o=actx.createOscillator(),l=actx.createOscillator(),lg=actx.createGain(),gain=actx.createGain();
+    l.frequency.value=0.8+i*0.2; lg.gain.value=3; l.connect(lg); lg.connect(o.frequency);
+    o.type='triangle'; o.frequency.value=f; o.connect(gain); gain.connect(masterGain);
+    gain.gain.value=0; gain.gain.linearRampToValueAtTime(g, actx.currentTime+3+i*0.5);
+    l.start(); o.start();
+  });
+}
+window.startAmbient = initAudio;
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  RECORDING                                                  │
+// └─────────────────────────────────────────────────────────────┘
+let mediaRecorder, recChunks = [], recTimer, isRecording = false;
+function toggleRecording(){ isRecording ? stopRecording() : startRecording(); }
+function startRecording(){
+  if(!actx) initAudio(); isRecording=true;
+  document.getElementById('btn-record').textContent='⏹ Stop';
+  document.getElementById('btn-record').classList.add('recording');
+  document.getElementById('rec-panel').style.display='block';
+  const vs=canvas.captureStream(60),combined=new MediaStream([...vs.getTracks()]);
+  if(audioDestStream) audioDestStream.getTracks().forEach(t=>combined.addTrack(t));
+  const opts=MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')?{mimeType:'video/webm;codecs=vp9,opus',videoBitsPerSecond:8_000_000}:{mimeType:'video/webm',videoBitsPerSecond:6_000_000};
+  recChunks=[]; mediaRecorder=new MediaRecorder(combined,opts);
+  mediaRecorder.ondataavailable=e=>{if(e.data.size>0)recChunks.push(e.data);};
+  mediaRecorder.onstop=()=>{const blob=new Blob(recChunks,{type:'video/webm'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`v3_42_wave_machine_${Date.now()}.webm`;a.click();};
+  mediaRecorder.start(100);
+  const start=Date.now();
+  recTimer=setInterval(()=>{const s=Math.floor((Date.now()-start)/1000);document.getElementById('rec-time').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;},500);
+}
+function stopRecording(){
+  if(!mediaRecorder)return; mediaRecorder.stop(); isRecording=false; clearInterval(recTimer);
+  document.getElementById('btn-record').textContent='⏺ Start Rec';
+  document.getElementById('btn-record').classList.remove('recording');
+  document.getElementById('rec-panel').style.display='none';
+}
+window.forceStopRecording = stopRecording;
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  D · SIMULATION SETUP (Template T03 - Pendulum Wave)        │
+// └─────────────────────────────────────────────────────────────┘
+const nPendulums = 15;
+const pendulums = [];
+const railY = 400;
+const MAX_ANGLE = 0.45;
+
+for(let i=0; i<nPendulums; i++) {
+    // T = 2pi * sqrt(L/g) -> f = 1/T
+    // Wave period Twave = 60s
+    // Frequency f_i = (N + i) / Twave
+    const cycles = 45 + i; 
+    const Twave = 60;
+    const g = 980;
+    const L = g * Math.pow(Twave / (2 * Math.PI * cycles), 2) * 10000; // scaling
+    pendulums.push({
+        len: 400 + i*40,
+        angle: MAX_ANGLE,
+        omega: 0,
+        x: W/2 - (nPendulums-1)*30/2 + i*30,
+        color: [color1, color2, color3][i % 3]
+    });
+}
+
+function drawSimulation() {
+  const t = performance.now() / 1000;
+  
+  pendulums.forEach((p, i) => {
+    const cycles = 45 + i;
+    const Twave = 60;
+    const freq = cycles / Twave;
+    const theta = MAX_ANGLE * Math.cos(2 * Math.PI * freq * t);
+    
+    const x = p.x + p.len * Math.sin(theta);
+    const y = railY + p.len * Math.cos(theta);
+    
+    // Draw string
+    ctx.strokeStyle = inkColor + '44'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(p.x, railY); ctx.lineTo(x, y); ctx.stroke();
+    
+    // Draw bob
+    ctx.save();
+    // Shadow
+    ctx.save(); ctx.translate(6,4); ctx.globalAlpha=0.18;
+    ctx.fillStyle=inkColor; ctx.beginPath(); ctx.arc(x, y, 14, 0, Math.PI*2); ctx.fill(); ctx.restore();
+    // Bob
+    ctx.fillStyle = p.color + '28'; ctx.strokeStyle = p.color; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(x, y, 14, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  });
+}
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  MAIN LOOP                                                  │
+// └─────────────────────────────────────────────────────────────┘
+let simStart = null;
+function loop(ts) {
+  if (!simStart) simStart = ts;
+  const elapsed = ts - simStart;
+
+  drawBg();
+  drawSimulation();
+  drawHUD();
+
+  const fadeStart = (window.SIM_DURATION_SEC - 2) * 1000;
+  if (elapsed >= fadeStart) {
+    const fa = Math.min((elapsed - fadeStart) / 2000, 1);
+    ctx.fillStyle = `rgba(0,0,0,${fa})`; ctx.fillRect(0, 0, W, H);
+    if (fa >= 1 && isRecording) stopRecording();
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

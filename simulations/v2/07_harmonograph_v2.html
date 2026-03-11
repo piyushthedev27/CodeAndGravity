@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>V2 — HARMONOGRAPH · Clean Modern Minimal</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#111;display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;gap:24px}
+  #wrapper{position:relative;flex-shrink:0}
+  canvas{display:block;width:405px;height:720px}
+  #studio{position:absolute;bottom:14px;right:14px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;z-index:10}
+  #rec-panel{background:rgba(250,250,250,0.95);border:1px solid #E76F51;padding:10px 14px;font-size:11px;color:#0D0D0D;line-height:2;display:none;min-width:170px;letter-spacing:.5px}
+  #rec-panel .dot{color:#E76F51;animation:blink 1s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+  .btn{background:transparent;color:#0D0D0D;border:1px solid #0D0D0D;font-family:'Helvetica Neue',Helvetica,sans-serif;font-weight:300;font-size:11px;padding:7px 14px;cursor:pointer;letter-spacing:2px;text-transform:uppercase;transition:all .15s}
+  .btn:hover{background:#0D0D0D;color:#FAFAFA}
+  .btn.recording{background:#E76F51;color:white;border-color:#E76F51}
+</style>
+</head>
+<body>
+<div id="wrapper">
+  <canvas id="c"></canvas>
+  <div id="studio">
+    <div id="rec-panel">
+      <span class="dot">●</span> RECORDING<br>
+      Time &nbsp;<span id="rec-time">00:00</span><br>
+      Codec VP9+Opus
+    </div>
+    <button class="btn" id="btn-record" onclick="toggleRecording()">⏺ Start Rec</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+//  V2 SHELL · CLEAN MODERN MINIMAL
+// ══════════════════════════════════════════════════════════════
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  A · CONFIG                                                 │
+// └─────────────────────────────────────────────────────────────┘
+window.SIM_DURATION_SEC = 90;
+window.SIM_END_BEHAVIOR = 'fade_black';
+
+const SIM_TITLE    = 'HARMONOGRAPH';
+const SIM_SUBTITLE = 'HARMONIC VECTORS';
+let   hudSubtitle  = SIM_SUBTITLE;
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  B · COLORS                                                 │
+// └─────────────────────────────────────────────────────────────┘
+const bgColor   = '#F0FFFC';
+const nearBlack = '#0D0D0D';
+const color1    = '#E76F51';
+const color2    = '#2EC4B6';
+const color3    = '#FFBF69';
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  CANVAS                                                     │
+// └─────────────────────────────────────────────────────────────┘
+const W = 1080, H = 1920;
+const canvas = document.getElementById('c');
+const ctx    = canvas.getContext('2d');
+canvas.width = W; canvas.height = H;
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  C · BACKGROUND PATTERN (L - Plus symbols 70px)             │
+// └─────────────────────────────────────────────────────────────┘
+function drawPattern() {
+  ctx.strokeStyle = 'rgba(13,13,13,0.06)';
+  ctx.lineWidth = 1.5;
+  const step = 70;
+  for (let x = step/2; x < W; x += step) {
+    for (let y = step/2; y < H; y += step) {
+      ctx.beginPath();
+      ctx.moveTo(x - 6, y); ctx.lineTo(x + 6, y);
+      ctx.moveTo(x, y - 6); ctx.lineTo(x, y + 6);
+      ctx.stroke();
+    }
+  }
+}
+
+function drawBg() {
+  ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+  drawPattern();
+  ctx.strokeStyle = 'rgba(13,13,13,0.12)'; ctx.lineWidth = 1;
+  ctx.strokeRect(22, 22, W - 44, H - 44);
+  ctx.strokeStyle = `rgba(${hexToRgb(color1)},0.05)`; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(W/2, 0); ctx.lineTo(W/2, H); ctx.stroke();
+}
+
+function hexToRgb(hex) {
+  const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+  return `${r},${g},${b}`;
+}
+
+function drawHUD(elapsed) {
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `300 54px 'Helvetica Neue', Helvetica, sans-serif`;
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.08)';
+  ctx.shadowOffsetX = 4; ctx.shadowOffsetY = 4; ctx.shadowBlur = 6;
+  ctx.fillStyle = nearBlack;
+  ctx.fillText(SIM_TITLE, W/2, 245);
+  ctx.restore();
+
+  const tw = ctx.measureText(SIM_TITLE).width;
+  ctx.strokeStyle = color1; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(W/2 - tw/2, 278); ctx.lineTo(W/2 + tw/2, 278); ctx.stroke();
+
+  ctx.font = `300 28px 'Helvetica Neue', Helvetica, sans-serif`;
+  ctx.fillStyle = 'rgba(13,13,13,0.3)';
+  ctx.fillText(hudSubtitle, W/2, 315);
+
+  if (elapsed !== undefined) {
+    const sec = Math.floor(elapsed / 1000);
+    ctx.font = `300 22px 'Helvetica Neue', Helvetica, sans-serif`;
+    ctx.fillStyle = `rgba(${hexToRgb(color1)},0.45)`;
+    ctx.textAlign = 'right';
+    ctx.fillText(`${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`, W - 50, 50);
+  }
+
+  ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(13,13,13,0.45)';
+  ctx.font = `300 20px 'Helvetica Neue', Helvetica, sans-serif`;
+  ctx.fillText('V2', W-50, 50);
+}
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  AUDIO                                                      │
+// └─────────────────────────────────────────────────────────────┘
+let actx, masterGain, audioDestStream;
+function initAudio() {
+  actx = new (window.AudioContext || window.webkitAudioContext)();
+  masterGain = actx.createGain(); masterGain.gain.value = 0.16;
+  const dest = actx.createMediaStreamDestination();
+  masterGain.connect(actx.destination); masterGain.connect(dest);
+  audioDestStream = dest.stream; window._audioDestStream = audioDestStream;
+  [130.8,196,261.6,329.6,392].forEach((freq, i) => {
+    const o = actx.createOscillator(), g = actx.createGain(), f = actx.createBiquadFilter();
+    o.type='sine'; o.frequency.value=freq; f.type='lowpass'; f.frequency.value=700;
+    o.connect(f); f.connect(g); g.connect(masterGain);
+    g.gain.value = 0; g.gain.linearRampToValueAtTime(0.1, actx.currentTime + 3 + i * 0.4);
+    o.start();
+  });
+  const beat = 60/80; let st = 0;
+  function hatTick() {
+    const t = actx.currentTime + 0.02;
+    const buf = actx.createBuffer(1, actx.sampleRate*0.04, actx.sampleRate);
+    const d = buf.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+    const s=actx.createBufferSource(),g=actx.createGain(),f=actx.createBiquadFilter();
+    f.type='highpass'; f.frequency.value=10000; s.buffer=buf;
+    s.connect(f); f.connect(g); g.connect(masterGain);
+    g.gain.setValueAtTime(st%4===0?0.1:0.04, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t+0.04);
+    s.start(t); s.stop(t+0.04); st++;
+    setTimeout(hatTick, beat*500);
+  }
+  hatTick();
+}
+window.startAmbient = initAudio;
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  RECORDING                                                  │
+// └─────────────────────────────────────────────────────────────┘
+let mediaRecorder, recChunks = [], recTimer, isRecording = false;
+function toggleRecording(){ isRecording ? stopRecording() : startRecording(); }
+function startRecording(){
+  if(!actx) initAudio(); isRecording=true;
+  document.getElementById('btn-record').textContent='⏹ Stop';
+  document.getElementById('btn-record').classList.add('recording');
+  document.getElementById('rec-panel').style.display='block';
+  const vs=canvas.captureStream(60),combined=new MediaStream([...vs.getTracks()]);
+  if(audioDestStream) audioDestStream.getTracks().forEach(t=>combined.addTrack(t));
+  const opts=MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')?{mimeType:'video/webm;codecs=vp9,opus',videoBitsPerSecond:8_000_000}:{mimeType:'video/webm',videoBitsPerSecond:6_000_000};
+  recChunks=[]; mediaRecorder=new MediaRecorder(combined,opts);
+  mediaRecorder.ondataavailable=e=>{if(e.data.size>0)recChunks.push(e.data);};
+  mediaRecorder.onstop=()=>{const blob=new Blob(recChunks,{type:'video/webm'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`v2_22_harmonograph_${Date.now()}.webm`;a.click();};
+  mediaRecorder.start(100);
+  const start=Date.now();
+  recTimer=setInterval(()=>{const s=Math.floor((Date.now()-start)/1000);document.getElementById('rec-time').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;},500);
+}
+function stopRecording(){
+  if(!mediaRecorder)return; mediaRecorder.stop(); isRecording=false; clearInterval(recTimer);
+  document.getElementById('btn-record').textContent='⏺ Start Rec';
+  document.getElementById('btn-record').classList.remove('recording');
+  document.getElementById('rec-panel').style.display='none';
+}
+window.forceStopRecording = stopRecording;
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  D · PHYSICS ENGINE SETUP (Template T07 - Harmonograph)     │
+// └─────────────────────────────────────────────────────────────┘
+const points = [];
+const damping = 0.0008;
+
+// f1, f2 for X; f3 for Y
+const f1 = 3.00, f2 = 3.99, f3 = 4.01;
+const a1 = 400, a2 = 40;
+const a3 = 600;
+
+function drawSimulation() {
+  if (points.length < 2) return;
+  
+  ctx.save();
+  ctx.translate(W/2, H/2 + 200);
+  
+  // Clean thin line style (V2)
+  ctx.strokeStyle = color2 + '66'; // semi-transparent
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(points[0].x, points[0].y);
+  for (let i = 1; i < points.length; i++) {
+    ctx.lineTo(points[i].x, points[i].y);
+  }
+  ctx.stroke();
+
+  // Current pen position
+  const last = points[points.length - 1];
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.1)'; ctx.shadowOffsetX=4; ctx.shadowOffsetY=4; ctx.shadowBlur=6;
+  ctx.fillStyle = color1; ctx.strokeStyle = nearBlack; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(last.x, last.y, 12, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.globalAlpha = 0.45; ctx.fillStyle = '#fff';
+  ctx.beginPath(); ctx.arc(last.x - 4, last.y - 4, 4, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+
+  ctx.restore();
+}
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  MAIN LOOP                                                  │
+// └─────────────────────────────────────────────────────────────┘
+let simStart = null, lastTs = 0, physTime = 0;
+function loop(ts) {
+  if (!simStart) simStart = ts;
+  const elapsed = ts - simStart;
+  const dt = Math.min(ts - lastTs, 32) / 1000;
+  lastTs = ts;
+  physTime += dt;
+
+  // Harmonograph math: t is physTime
+  const t = physTime;
+  const damp = Math.exp(-damping * t);
+  const x = a1 * Math.sin(f1 * t) * damp + a2 * Math.sin(f2 * t) * damp;
+  const y = a3 * Math.sin(f3 * t) * damp;
+  
+  points.push({ x, y });
+  if (points.length > 5000) points.shift();
+
+  hudSubtitle = `VECTORS: ${points.length}`;
+
+  drawBg();
+  drawSimulation();
+  drawHUD(elapsed);
+
+  const fadeStart = (window.SIM_DURATION_SEC - 2) * 1000;
+  if (elapsed >= fadeStart) {
+    const fa = Math.min((elapsed - fadeStart) / 2000, 1);
+    ctx.fillStyle = `rgba(0,0,0,${fa})`; ctx.fillRect(0, 0, W, H);
+    if (fa >= 1 && isRecording) stopRecording();
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

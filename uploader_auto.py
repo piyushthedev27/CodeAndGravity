@@ -12,7 +12,7 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.keys import Keys
 from webdriver_manager.chrome import ChromeDriverManager
 # --- CONFIGURATION ---
-VERSION = "v1" # <--- CHANGE THIS TO v1, v2, OR v3
+VERSION = "v4" # <--- CHANGE THIS TO v1, v2, OR v3
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CHROME_PROFILE_PATH = os.path.join(SCRIPT_DIR, "automation_profile")
 PROFILE_NAME = "AutomatedUpload"
@@ -326,13 +326,35 @@ def upload_video(driver, video_path, title, description, schedule_dt=None):
     for i in range(3):
         print(f"Clicking 'Next' ({i+1}/3)...")
         try:
-            next_btn = WebDriverWait(driver, 10).until(
+            # Wait for next button and click it
+            next_btn = WebDriverWait(driver, 15).until(
                 EC.element_to_be_clickable((By.ID, "next-button"))
             )
+            driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", next_btn)
+            time.sleep(1)
             next_btn.click()
-            time.sleep(2)
+            
+            # Brief wait for UI transition
+            time.sleep(3)
+            
+            # Handle potential "Check" or "Video elements" delay
+            if i == 2: # After 3rd click, we should be headed to Visibility
+                print("Checking if we reached Visibility tab...")
+                try:
+                    WebDriverWait(driver, 10).until(
+                        EC.presence_of_element_located((By.XPATH, "//div[contains(text(), 'Visibility') or contains(text(), 'Save or publish')]"))
+                    )
+                except:
+                    print("Visibility header not found yet, waiting a bit longer...")
+                    time.sleep(3)
         except Exception as e:
-            print(f"Error clicking Next: {str(e)}")
+            print(f"Error clicking Next ({i+1}): {str(e)}")
+            # Try a click via JS as fallback
+            try:
+                driver.execute_script("document.getElementById('next-button').click();")
+                time.sleep(2)
+            except:
+                pass
     
     # Visibility / Scheduling
     if schedule_dt:
@@ -343,19 +365,29 @@ def upload_video(driver, video_path, title, description, schedule_dt=None):
             # STEP 1: Click the "Schedule" radio button to expand the date/time pickers
             print("Clicking 'Schedule' radio button...")
             schedule_radio_xpaths = [
+                "//tp-yt-paper-radio-button[@name='SCHEDULE']",
                 "//tp-yt-paper-radio-button[@name='SCHEDULED']",
                 "//tp-yt-paper-radio-button[contains(., 'Schedule')]",
                 "//ytcp-visibility-radio-button[@value='SCHEDULED']",
+                "//*[@id='schedule-radio-button']",
+                "//div[@id='schedule-section']//tp-yt-paper-radio-button"
             ]
             schedule_radio = None
             for xpath in schedule_radio_xpaths:
                 try:
-                    schedule_radio = WebDriverWait(driver, 10).until(
+                    schedule_radio = WebDriverWait(driver, 5).until(
                         EC.presence_of_element_located((By.XPATH, xpath))
                     )
                     driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", schedule_radio)
                     time.sleep(1)
-                    driver.execute_script("arguments[0].click();", schedule_radio)
+                    
+                    # Try clicking the label or container if direct click fails
+                    try:
+                        radio_label = schedule_radio.find_element(By.ID, "radioLabel")
+                        driver.execute_script("arguments[0].click();", radio_label)
+                    except:
+                        driver.execute_script("arguments[0].click();", schedule_radio)
+                        
                     print(f"  Clicked Schedule radio via: {xpath}")
                     time.sleep(2)
                     break
@@ -423,12 +455,20 @@ def upload_video(driver, video_path, title, description, schedule_dt=None):
                     continue
 
             if time_input:
+                # Type the time (Youtube usually wants exact format like "5:00 PM")
+                driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", time_input)
                 time_input.click()
-                time.sleep(0.5)
+                time.sleep(1)
+                
+                # Clear and type
                 time_input.send_keys(Keys.CONTROL + "a")
                 time_input.send_keys(Keys.BACKSPACE)
                 time_input.send_keys(time_str_12h)
                 time_input.send_keys(Keys.ENTER)
+                time.sleep(1)
+                
+                # Double check - sometimes needed to close the dropdown
+                driver.execute_script("document.body.click();")
                 time.sleep(1)
                 print(f"  Time entered: {time_str_12h}")
             else:
@@ -444,11 +484,33 @@ def upload_video(driver, video_path, title, description, schedule_dt=None):
         # Set Visibility to Public (Direct Upload)
         print("Setting visibility to Public...")
         try:
-            public_radio = WebDriverWait(driver, 15).until(
-                EC.element_to_be_clickable((By.XPATH, "//tp-yt-paper-radio-button[@name='PUBLIC']"))
-            )
-            public_radio.click()
-            print("Visibility set to Public.")
+            # First ensure "Save or publish" is selected if it's a separate top-level radio
+            try:
+                save_publish_radio = driver.find_element(By.XPATH, "//tp-yt-paper-radio-button[@name='SAVE_OR_PUBLISH']")
+                if save_publish_radio.get_attribute("aria-checked") != "true":
+                    driver.execute_script("arguments[0].click();", save_publish_radio)
+                    time.sleep(1)
+            except:
+                pass
+
+            public_radio_xpaths = [
+                "//tp-yt-paper-radio-button[@name='PUBLIC']",
+                "//tp-yt-paper-radio-button[contains(., 'Public')]",
+                "//*[@id='public-radio-button']"
+            ]
+            
+            public_radio = None
+            for xpath in public_radio_xpaths:
+                try:
+                    public_radio = WebDriverWait(driver, 10).until(
+                        EC.element_to_be_clickable((By.XPATH, xpath))
+                    )
+                    # Click via JS for reliability
+                    driver.execute_script("arguments[0].click();", public_radio)
+                    print(f"Visibility set to Public via: {xpath}")
+                    break
+                except:
+                    continue
         except Exception as e:
             print(f"Error setting visibility: {str(e)}")
     

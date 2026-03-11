@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>V1 — STACKED TOWER · Retro Pixel Art</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#0a0a14;display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:'Courier New',monospace;gap:24px}
+  #wrapper{position:relative;flex-shrink:0}
+  canvas{display:block;width:405px;height:720px;image-rendering:pixelated}
+  #studio{position:absolute;bottom:14px;right:14px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:10}
+  #rec-panel{background:rgba(10,10,20,0.93);border:3px solid #D62828;padding:10px 14px;font-size:13px;color:#F4A261;line-height:1.8;display:none;box-shadow:4px 4px 0 #1A1A2E;min-width:180px}
+  #rec-panel .dot{color:#D62828;animation:blink 1s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+  .btn{background:#D62828;color:#F0F7FF;border:4px solid #1A1A2E;font-family:'Courier New',monospace;font-weight:900;font-size:13px;padding:8px 16px;cursor:pointer;box-shadow:5px 5px 0 #1A1A2E;letter-spacing:1px;text-transform:uppercase}
+  .btn:hover{background:#b01e1e}
+  .btn.recording{background:#1A1A2E;color:#D62828;border-color:#D62828}
+</style>
+</head>
+<body>
+<div id="wrapper">
+  <canvas id="c"></canvas>
+  <div id="studio">
+    <div id="rec-panel">
+      <span class="dot">●</span> RECORDING<br>
+      ⏱ Time&nbsp;&nbsp;<span id="rec-time">00:00</span><br>
+      🎥 VP9+Opus · 🎞 60fps
+    </div>
+    <button class="btn" id="btn-record" onclick="toggleRecording()">⏺ Start Rec</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+//  V1 SHELL · RETRO PIXEL ART
+// ══════════════════════════════════════════════════════════════
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  A · CONFIG                                                 │
+// └─────────────────────────────────────────────────────────────┘
+window.SIM_DURATION_SEC = 60;
+window.SIM_END_BEHAVIOR = 'fade_black';
+
+const SIM_TITLE = 'STACKED TOWER';
+let   hudSubtitle = 'READY';
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  B · COLORS                                                 │
+// └─────────────────────────────────────────────────────────────┘
+const bgColor = '#F0EEFF';
+const darkNav = '#1A1A2E';
+const color1  = '#3A86FF';
+const color2  = '#8338EC';
+const color3  = '#FF006E';
+const BLOCK_COLORS = ['#3A86FF','#8338EC','#FF006E'];
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  CANVAS + PLAY AREA                                         │
+// └─────────────────────────────────────────────────────────────┘
+const W = 1080, H = 1920;
+const canvas = document.getElementById('c');
+const ctx    = canvas.getContext('2d');
+canvas.width = W; canvas.height = H;
+
+const BORDER = 30, PAD = 6;
+const PX = BORDER + PAD;
+const PY = BORDER + PAD;
+const PW = W - 2 * (BORDER + PAD);
+const PH = H - 2 * (BORDER + PAD);
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  C · BACKGROUND PATTERN (I - Zigzag rows)                   │
+// └─────────────────────────────────────────────────────────────┘
+function drawPattern() {
+  ctx.save();
+  ctx.beginPath(); ctx.rect(PX, PY, PW, PH); ctx.clip();
+  ctx.strokeStyle = "rgba(0,0,0,0.05)"; ctx.lineWidth = 2;
+  for(let y=0; y<H; y+=80) {
+      ctx.beginPath();
+      for(let x=0; x<=W; x+=40) {
+          ctx.lineTo(x, y + ((x/40)%2==0 ? 20 : -20));
+      }
+      ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawBg() {
+  ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+  drawPattern();
+
+  ctx.fillStyle = darkNav;
+  ctx.fillRect(0,        0,        PX,    H );
+  ctx.fillRect(PX + PW,  0,        PX,    H );
+  ctx.fillRect(0,        0,        W,     PY);
+  ctx.fillRect(0,        PY + PH,  W,     PY);
+
+  ctx.strokeStyle = color2; ctx.lineWidth = 4;
+  ctx.strokeRect(PX - 2, PY - 2, PW + 4, PH + 4);
+
+  const cs = 26;
+  [[PX,PY],[PX+PW-cs,PY],[PX,PY+PH-cs],[PX+PW-cs,PY+PH-cs]].forEach(([cx,cy]) => {
+    ctx.fillStyle = color3; ctx.fillRect(cx, cy, cs, cs);
+  });
+}
+
+function drawHUD() {
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const ty = PY + 185;
+  ctx.font = `900 62px 'Courier New', monospace`;
+
+  ctx.fillStyle = darkNav;            ctx.fillText(SIM_TITLE, W/2+8, ty+8);
+  ctx.strokeStyle = darkNav; ctx.lineWidth = 8; ctx.lineJoin = 'round';
+                                      ctx.strokeText(SIM_TITLE, W/2, ty);
+  ctx.fillStyle = color1;             ctx.fillText(SIM_TITLE, W/2, ty);
+  ctx.save(); ctx.globalAlpha = 0.2; ctx.fillStyle = '#fff';
+                                      ctx.fillText(SIM_TITLE, W/2-4, ty-4);
+  ctx.restore();
+
+  ctx.font = `700 34px 'Courier New', monospace`;
+  ctx.fillStyle = darkNav;            ctx.fillText(hudSubtitle, W/2+4, PY+262);
+  ctx.fillStyle = color2;             ctx.fillText(hudSubtitle, W/2,   PY+258);
+
+  ctx.fillStyle = darkNav;            ctx.fillRect(PX+PW-96, PY+10, 84, 30);
+  ctx.fillStyle = color1; ctx.font = `900 18px 'Courier New', monospace`;
+  ctx.textAlign = 'center';           ctx.fillText('V1', PX+PW-54, PY+25);
+}
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  AUDIO                                                      │
+// └─────────────────────────────────────────────────────────────┘
+let actx, masterGain, audioDestStream;
+function initAudio() {
+  actx = new (window.AudioContext || window.webkitAudioContext)();
+  masterGain = actx.createGain(); masterGain.gain.value = 0.22;
+  const dest = actx.createMediaStreamDestination();
+  masterGain.connect(actx.destination); masterGain.connect(dest);
+  audioDestStream = dest.stream; window._audioDestStream = audioDestStream;
+  const bpm = 128, beat = 60/bpm;
+  function noise(d){const b=actx.createBuffer(1,actx.sampleRate*d,actx.sampleRate);const da=b.getChannelData(0);for(let i=0;i<da.length;i++)da[i]=Math.random()*2-1;return b;}
+  function kick(t){const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(masterGain);o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(0.001,t+0.5);g.gain.setValueAtTime(1.0,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.5);o.start(t);o.stop(t+0.5);}
+  function snare(t){const s=actx.createBufferSource(),g=actx.createGain(),f=actx.createBiquadFilter();s.buffer=noise(0.18);f.type='highpass';f.frequency.value=900;s.connect(f);f.connect(g);g.connect(masterGain);g.gain.setValueAtTime(0.45,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.18);s.start(t);s.stop(t+0.18);}
+  function hat(t){const s=actx.createBufferSource(),g=actx.createGain(),f=actx.createBiquadFilter();s.buffer=noise(0.04);f.type='highpass';f.frequency.value=8000;s.connect(f);f.connect(g);g.connect(masterGain);g.gain.setValueAtTime(0.16,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.04);s.start(t);s.stop(t+0.04);}
+  const bl=[55,55,65,49]; let st=0;
+  function sched(){const t=actx.currentTime+0.05;if(st%4===0)kick(t);if(st%4===2)snare(t);hat(t);st++;setTimeout(sched,beat*500);}
+  sched();
+}
+window.startAmbient = initAudio;
+
+function playBounce(freq) {
+  if (!actx) return;
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.type = 'triangle'; o.frequency.value = freq || 300;
+  o.connect(g); g.connect(masterGain);
+  g.gain.setValueAtTime(0.16, actx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.1);
+  o.start(); o.stop(actx.currentTime + 0.1);
+}
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  RECORDING                                                  │
+// └─────────────────────────────────────────────────────────────┘
+let mediaRecorder, recChunks = [], recTimer, isRecording = false;
+function toggleRecording(){ isRecording ? stopRecording() : startRecording(); }
+function startRecording(){
+  if(!actx) initAudio(); isRecording=true;
+  document.getElementById('btn-record').textContent='⏹ Stop Rec';
+  document.getElementById('btn-record').classList.add('recording');
+  document.getElementById('rec-panel').style.display='block';
+  const vs=canvas.captureStream(60),combined=new MediaStream([...vs.getTracks()]);
+  if(audioDestStream) audioDestStream.getTracks().forEach(t=>combined.addTrack(t));
+  const opts=MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')?{mimeType:'video/webm;codecs=vp9,opus',videoBitsPerSecond:8_000_000}:{mimeType:'video/webm',videoBitsPerSecond:6_000_000};
+  recChunks=[]; mediaRecorder=new MediaRecorder(combined,opts);
+  mediaRecorder.ondataavailable=e=>{if(e.data.size>0)recChunks.push(e.data);};
+  mediaRecorder.onstop=()=>{const blob=new Blob(recChunks,{type:'video/webm'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`v1_13_stacked_tower_${Date.now()}.webm`;a.click();};
+  mediaRecorder.start(100);
+  const start=Date.now();
+  recTimer=setInterval(()=>{const s=Math.floor((Date.now()-start)/1000);document.getElementById('rec-time').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;},500);
+}
+function stopRecording(){
+  if(!mediaRecorder)return; mediaRecorder.stop(); isRecording=false; clearInterval(recTimer);
+  document.getElementById('btn-record').textContent='⏺ Start Rec';
+  document.getElementById('btn-record').classList.remove('recording');
+  document.getElementById('rec-panel').style.display='none';
+}
+window.forceStopRecording = stopRecording;
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  D · PHYSICS ENGINE SETUP (Matter.js + T06)                 │
+// └─────────────────────────────────────────────────────────────┘
+const { Engine, Bodies, Composite, Events, Vector } = Matter;
+const engine = Engine.create({ gravity: { y: 1.2 } });
+const world  = engine.world;
+
+const wo = { isStatic: true, restitution: 0.1, friction: 0.5 };
+Composite.add(world, [
+  Bodies.rectangle(W/2,      PY+PH + 100, W*3, 200, wo), // Floor
+  Bodies.rectangle(PX - 100,  H/2,        200, H*3, wo), // Walls
+  Bodies.rectangle(PX+PW+100, H/2,        200, H*3, wo),
+]);
+
+const blocks = [];
+const rows = 18;
+const bw = 120, bh = 55;
+const startX = W/2, startY = PY+PH - bh/2;
+
+function buildTower() {
+  for (let r = 0; r < rows; r++) {
+    const y = startY - r * bh;
+    const count = (r % 2 === 0) ? 3 : 2;
+    const totalW = count * bw;
+    for (let c = 0; c < count; c++) {
+      const x = (r % 2 === 0)
+        ? (startX - bw) + c * bw
+        : (startX - bw/2) + c * bw - bw/2;
+      const b = Bodies.rectangle(x, y, bw-4, bh-4, {
+        restitution: 0.1,
+        friction: 0.5,
+        render: { fillStyle: BLOCK_COLORS[r % 3] }
+      });
+      blocks.push(b);
+      Composite.add(world, b);
+    }
+  }
+}
+buildTower();
+
+// Projectile
+let projectile;
+function spawnProjectile() {
+    projectile = Bodies.circle(PX + 100, PY + 200, 40, {
+        restitution: 0.5,
+        density: 0.05,
+        render: { fillStyle: color3 }
+    });
+    Matter.Body.setVelocity(projectile, { x: 20 + Math.random()*10, y: 15 });
+    Composite.add(world, projectile);
+}
+
+setTimeout(spawnProjectile, 5000);
+
+Events.on(engine, 'collisionStart', e => {
+  e.pairs.forEach(({ bodyA, bodyB }) => {
+    const spd = Vector.magnitude(Vector.sub(bodyA.velocity, bodyB.velocity));
+    if (spd > 2) playBounce(150 + Math.min(spd * 40, 500));
+  });
+});
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  E · DRAW FUNCTION                                          │
+// └─────────────────────────────────────────────────────────────┘
+function drawSimulation() {
+  ctx.save();
+  ctx.beginPath(); ctx.rect(PX, PY, PW, PH); ctx.clip();
+
+  blocks.forEach(b => {
+    const { x, y } = b.position;
+    const angle = b.angle;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    
+    // V1 Shadow
+    ctx.fillStyle = darkNav;
+    ctx.fillRect(-bw/2+6, -bh/2+6, bw-4, bh-4);
+    
+    // V1 Rect
+    ctx.fillStyle = b.render.fillStyle;
+    ctx.fillRect(-bw/2, -bh/2, bw-4, bh-4);
+    ctx.strokeStyle = darkNav; ctx.lineWidth = 5;
+    ctx.strokeRect(-bw/2, -bh/2, bw-4, bh-4);
+    
+    ctx.restore();
+  });
+
+  if (projectile) {
+      const { x, y } = projectile.position;
+      ctx.fillStyle = darkNav;
+      ctx.beginPath(); ctx.arc(x+6, y+6, 40, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = color3;
+      ctx.beginPath(); ctx.arc(x, y, 40, 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle = darkNav; ctx.lineWidth = 6; ctx.stroke();
+  }
+
+  ctx.restore();
+}
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  MAIN LOOP                                                  │
+// └─────────────────────────────────────────────────────────────┘
+let simStart = null, lastTs = 0;
+function loop(ts) {
+  if (!simStart) simStart = ts;
+  const elapsed = ts - simStart;
+  lastTs = ts;
+
+  Engine.update(engine, 1000/60);
+
+  hudSubtitle = `BLOCKS: ${blocks.length}`;
+
+  drawBg();
+  drawSimulation();
+  drawHUD();
+
+  const fadeStart = (window.SIM_DURATION_SEC - 2) * 1000;
+  if (elapsed >= fadeStart) {
+    const fa = Math.min((elapsed - fadeStart) / 2000, 1);
+    ctx.fillStyle = `rgba(0,0,0,${fa})`; ctx.fillRect(0, 0, W, H);
+    if (fa >= 1 && isRecording) stopRecording();
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

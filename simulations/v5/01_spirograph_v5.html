@@ -1,313 +1,416 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<title>V5 — Spirograph · Neon Wire Dark</title>
-<style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{background:#030305;display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:'Courier New',monospace;gap:24px}
-  #wrapper{position:relative;flex-shrink:0}
-  canvas{display:block;width:405px;height:720px}
-  #studio{position:absolute;bottom:14px;right:14px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:10}
-  #rec-panel{background:rgba(8,8,8,0.9);border:1px solid #00F5FF;padding:10px 14px;font-size:12px;color:#00F5FF;line-height:1.9;display:none;min-width:160px}
-  #rec-panel .dot{color:#00F5FF;animation:blink 1s infinite}
-  @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-  .btn{background:#080808;color:#00F5FF;border:1px solid #00F5FF;font-family:'Courier New',monospace;font-weight:400;font-size:12px;padding:8px 16px;cursor:pointer;letter-spacing:1px}
-  .btn:hover{background:#00F5FF18}
-  .btn.recording{color:#FF006E;border-color:#FF006E}
-</style>
-</head>
-<body>
-<div id="wrapper">
-  <canvas id="c"></canvas>
-  <div id="studio">
-    <div id="rec-panel">
-      <span class="dot">●</span> REC<br>
-      <span id="rec-time">00:00</span> · VP9
-    </div>
-    <button class="btn" id="btn-record" onclick="toggleRecording()">⏺ REC</button>
-  </div>
-</div>
-<script>
-// ══════════════════════════════════════════════════════════════
-//  V5 · 01 — SPIROGRAPH
-//  Shell  : SHELL_V5_neon_wire      (near-black · glow lines · persistent layer · frame ring)
-//  Physics: T07_mathematical_tracer (hypotrochoid + epitrochoid curves)
-//  Manifest:
-//    bgColor #080808 · color1 #00F5FF · color2 #FF006E · color3 #FFE600
-//    duration 90s · end_behavior fade_black
-//
-//  V5 Shell Rules:
-//    1. ALL curve points: dist(pt, FRAME_CENTER) <= FRAME_R
-//    2. Clip layer to circle arc before compositing
-//    3. Slow fade: lctx.fillStyle='rgba(8,8,8,0.003)' per frame
-//    4. FRAME_R = 460 hard boundary
-// ══════════════════════════════════════════════════════════════
-
-// ── A · CONFIG ──────────────────────────────────────────────────
-window.SIM_DURATION_SEC = 90;
-window.SIM_END_BEHAVIOR = 'fade_black';
-const SIM_TITLE = 'SPIROGRAPH';
-
-// ── B · COLORS ──────────────────────────────────────────────────
-const bgColor = '#080808';
-const NEON = [
-  '#00F5FF',   // cyan   — color1
-  '#FF006E',   // pink   — color2
-  '#FFE600',   // gold   — color3
-  '#39FF14',   // neon green
-  '#BF00FF',   // violet
-  '#FF4500',   // orange
-];
-
-// ── CANVAS ──────────────────────────────────────────────────────
-const W = 1080, H = 1920;
-const canvas = document.getElementById('c');
-const ctx    = canvas.getContext('2d');
-canvas.width = W; canvas.height = H;
-
-// ── FRAME (hard boundary) ─────────────────────────────────────
-const FRAME_CX = W/2;
-const FRAME_CY = H/2 + 60;
-const FRAME_R  = 460;   // RULE 4: hard maximum
-
-// Persistent off-screen layer (T07 style)
-const layer  = document.createElement('canvas');
-layer.width  = W; layer.height = H;
-const lctx   = layer.getContext('2d');
-lctx.fillStyle = bgColor; lctx.fillRect(0,0,W,H);
-
-// ── FIXED: GLOW LINE HELPER ───────────────────────────────────
-// RULE 1: skip if point is outside FRAME_R
-function drawGlowSeg(x1,y1,x2,y2,color,lw){
-  if(Math.sqrt((x1-FRAME_CX)**2+(y1-FRAME_CY)**2)>FRAME_R)return;
-  if(Math.sqrt((x2-FRAME_CX)**2+(y2-FRAME_CY)**2)>FRAME_R)return;
-  const passes=[
-    {w:lw*4.5, blur:lw*5, alpha:0.22},
-    {w:lw*2,   blur:lw*2, alpha:0.55},
-    {w:lw,     blur:0,    alpha:0.92},
-  ];
-  for(const p of passes){
-    lctx.save();
-    lctx.shadowBlur=p.blur; lctx.shadowColor=color;
-    lctx.strokeStyle=color; lctx.lineWidth=p.w;
-    lctx.globalAlpha=p.alpha; lctx.lineCap='round';
-    lctx.beginPath(); lctx.moveTo(x1,y1); lctx.lineTo(x2,y2); lctx.stroke();
-    lctx.restore();
-  }
-}
-
-// ── FIXED: FRAME RING + TICK MARKS ───────────────────────────
-function drawFrame(){
-  ctx.save();
-  ctx.shadowBlur=12; ctx.shadowColor='rgba(0,245,255,0.3)';
-  ctx.strokeStyle='rgba(255,255,255,0.18)'; ctx.lineWidth=1.5;
-  ctx.beginPath(); ctx.arc(FRAME_CX,FRAME_CY,FRAME_R+8,0,Math.PI*2); ctx.stroke();
-  ctx.restore();
-  for(let i=0;i<72;i++){
-    const a=(i/72)*Math.PI*2, isMain=i%6===0;
-    const inner=FRAME_R+10, outer=FRAME_R+18+(isMain?8:0);
-    const h=(thetas[0]*(180/Math.PI)+i*5)%360;
-    ctx.save();
-    ctx.strokeStyle=isMain?`hsla(${h},85%,65%,0.65)`:'rgba(255,255,255,0.12)';
-    ctx.lineWidth=isMain?2:1;
-    ctx.beginPath();
-    ctx.moveTo(FRAME_CX+Math.cos(a)*inner, FRAME_CY+Math.sin(a)*inner);
-    ctx.lineTo(FRAME_CX+Math.cos(a)*outer, FRAME_CY+Math.sin(a)*outer);
-    ctx.stroke(); ctx.restore();
-  }
-  // Center dot
-  ctx.save(); ctx.fillStyle='rgba(255,255,255,0.35)';
-  ctx.beginPath(); ctx.arc(FRAME_CX,FRAME_CY,4,0,Math.PI*2); ctx.fill();
-  ctx.restore();
-}
-
-// ── FIXED: HUD ────────────────────────────────────────────────
-function drawHUD(){
-  ctx.font=`300 38px 'Courier New',monospace`;
-  ctx.textAlign='left'; ctx.textBaseline='top';
-  ctx.fillStyle='rgba(255,255,255,0.22)';
-  ctx.shadowColor='rgba(0,245,255,0.4)'; ctx.shadowBlur=8;
-  ctx.fillText(SIM_TITLE,62,72);
-  ctx.shadowBlur=0;
-  // Colored curve dots legend
-  CURVES.forEach((c,i)=>{
-    ctx.save();
-    ctx.shadowColor=c.color; ctx.shadowBlur=10;
-    ctx.fillStyle=c.color;
-    ctx.beginPath();ctx.arc(62+i*34,126,8,0,Math.PI*2);ctx.fill();
-    ctx.restore();
-  });
-  // V5 badge
-  ctx.textAlign='right';ctx.fillStyle='rgba(0,245,255,0.3)';
-  ctx.font=`300 24px 'Courier New',monospace`;
-  ctx.fillText('V5',W-62,72);
-}
-
-// ── FIXED: AUDIO — bass drone + arp synth ────────────────────
-let actx,masterGain,audioDestStream;
-function initAudio(){
-  actx=new(window.AudioContext||window.webkitAudioContext)();
-  masterGain=actx.createGain();masterGain.gain.value=0.14;
-  const dest=actx.createMediaStreamDestination();
-  masterGain.connect(actx.destination);masterGain.connect(dest);
-  audioDestStream=dest.stream;
-  // Sub-bass
-  const sub=actx.createOscillator(),sg=actx.createGain();
-  sub.type='sine';sub.frequency.value=41.2;
-  sub.connect(sg);sg.connect(masterGain);
-  sg.gain.value=0;sg.gain.linearRampToValueAtTime(0.22,actx.currentTime+2);sub.start();
-  // Warm pad layers
-  [82.4,110,164.8,220,329.6].forEach((fr,i)=>{
-    const o=actx.createOscillator(),g=actx.createGain(),f=actx.createBiquadFilter();
-    o.type='sine';o.frequency.value=fr;f.type='lowpass';f.frequency.value=600;
-    o.connect(f);f.connect(g);g.connect(masterGain);
-    g.gain.value=0;g.gain.linearRampToValueAtTime(0.06-i*0.01,actx.currentTime+2+i*0.6);o.start();
-  });
-  // Arp synth
-  const arp=[261.6,329.6,392,523.3,659.3,784,1046.5];let ai=0;
-  function arpTick(){
-    if(!actx)return;
-    const t=actx.currentTime;
-    const o=actx.createOscillator(),g=actx.createGain();
-    o.type='triangle';o.frequency.value=arp[ai%arp.length];
-    o.connect(g);g.connect(masterGain);
-    g.gain.setValueAtTime(0.04,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.35);
-    o.start(t);o.stop(t+0.35);ai++;
-    setTimeout(arpTick,180+Math.random()*120);
-  }
-  setTimeout(arpTick,1800);
-}
-window.startAmbient=initAudio;
-
-// ── FIXED: RECORDING ──────────────────────────────────────────
-let mediaRecorder,recChunks=[],recTimer,isRecording=false;
-function toggleRecording(){isRecording?stopRecording():startRecording();}
-function startRecording(){
-  if(!actx)initAudio();isRecording=true;
-  document.getElementById('btn-record').textContent='⏹ STOP';
-  document.getElementById('btn-record').classList.add('recording');
-  document.getElementById('rec-panel').style.display='block';
-  const vs=canvas.captureStream(60),combined=new MediaStream([...vs.getTracks()]);
-  if(audioDestStream)audioDestStream.getTracks().forEach(t=>combined.addTrack(t));
-  const opts=MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
-    ?{mimeType:'video/webm;codecs=vp9,opus',videoBitsPerSecond:8_000_000}
-    :{mimeType:'video/webm',videoBitsPerSecond:6_000_000};
-  recChunks=[];mediaRecorder=new MediaRecorder(combined,opts);
-  mediaRecorder.ondataavailable=e=>{if(e.data.size>0)recChunks.push(e.data);};
-  mediaRecorder.onstop=()=>{const blob=new Blob(recChunks,{type:'video/webm'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`v5_01_spirograph_${Date.now()}.webm`;a.click();};
-  mediaRecorder.start(100);
-  const start=Date.now();
-  recTimer=setInterval(()=>{const s=Math.floor((Date.now()-start)/1000);document.getElementById('rec-time').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;},500);
-}
-function stopRecording(){
-  if(!mediaRecorder)return;mediaRecorder.stop();isRecording=false;clearInterval(recTimer);
-  document.getElementById('btn-record').textContent='⏺ REC';
-  document.getElementById('btn-record').classList.remove('recording');
-  document.getElementById('rec-panel').style.display='none';
-}
-window.forceStopRecording=stopRecording;
-
-// ══════════════════════════════════════════════════════════════
-//  D · T07 PHYSICS — SPIROGRAPH
-//
-//  6 simultaneous curves (hypotrochoid + epitrochoid).
-//  All max reach verified ≤ FRAME_R=460.
-//  Hypotrochoid: x = (R−r)cosθ + d·cos((R−r)/r·θ)
-//                y = (R−r)sinθ − d·sin((R−r)/r·θ)
-//                max reach = (R−r) + d
-//  Epitrochoid:  x = (R+r)cosθ − d·cos((R+r)/r·θ)
-//                y = (R+r)sinθ − d·sin((R+r)/r·θ)
-//                max reach = (R+r) + d
-// ══════════════════════════════════════════════════════════════
-
-// RULE: all max reach values MUST be ≤ FRAME_R=460
-const CURVES = [
-  // type  R    r    d    color    speed  lw    max=(R-r)+d or (R+r)+d
-  { type:'hypo', R:300, r:113, d:150, color:NEON[0], speed:0.016, lw:1.8 }, // (300-113)+150=337 ✓
-  { type:'epi',  R:200, r: 60, d: 90, color:NEON[1], speed:0.021, lw:1.5 }, // (200+60)+90=350  ✓
-  { type:'hypo', R:260, r: 80, d:180, color:NEON[2], speed:0.013, lw:1.3 }, // (260-80)+180=360 ✓
-  { type:'hypo', R:350, r:150, d:110, color:NEON[3], speed:0.019, lw:1.0 }, // (350-150)+110=310✓
-  { type:'epi',  R:160, r: 40, d: 70, color:NEON[4], speed:0.028, lw:0.9 }, // (160+40)+70=270  ✓
-  { type:'hypo', R:220, r: 88, d:130, color:NEON[5], speed:0.024, lw:0.8 }, // (220-88)+130=262 ✓
-];
-
-const thetas  = CURVES.map(() => 0);
-const prevPts = CURVES.map(() => null);
-
-// Evaluate curve position at angle theta
-function evalCurve(c, theta) {
-  let x, y;
-  if (c.type==='hypo') {
-    x=(c.R-c.r)*Math.cos(theta) + c.d*Math.cos((c.R-c.r)/c.r*theta);
-    y=(c.R-c.r)*Math.sin(theta) - c.d*Math.sin((c.R-c.r)/c.r*theta);
-  } else {
-    x=(c.R+c.r)*Math.cos(theta) - c.d*Math.cos((c.R+c.r)/c.r*theta);
-    y=(c.R+c.r)*Math.sin(theta) - c.d*Math.sin((c.R+c.r)/c.r*theta);
-  }
-  return { x: FRAME_CX+x, y: FRAME_CY+y };
-}
-
-// ── E · UPDATE + DRAW CURVES (called each frame) ──────────────
-function updateAndDraw() {
-  CURVES.forEach((c,i) => {
-    thetas[i] += c.speed;
-    const pt = evalCurve(c, thetas[i]);
-    if (prevPts[i]) {
-      drawGlowSeg(prevPts[i].x, prevPts[i].y, pt.x, pt.y, c.color, c.lw);
+  <meta charset="UTF-8">
+  <title>V5 — Spirograph · Neon Wire Dark</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
     }
-    prevPts[i] = pt;
-  });
-}
 
-// Draw tracer dots (current position of each curve's pen)
-function drawTracerDots() {
-  CURVES.forEach((c,i) => {
-    if (!prevPts[i]) return;
-    const {x,y} = prevPts[i];
-    if (Math.sqrt((x-FRAME_CX)**2+(y-FRAME_CY)**2) > FRAME_R) return;
-    ctx.save();
-    ctx.shadowColor=c.color; ctx.shadowBlur=18;
-    ctx.fillStyle=c.color;
-    ctx.beginPath(); ctx.arc(x,y,4+c.lw,0,Math.PI*2); ctx.fill();
-    ctx.restore();
-  });
-}
+    body {
+      background: #030305;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Courier New', monospace;
+      gap: 24px
+    }
 
-// ── MAIN LOOP ────────────────────────────────────────────────
-let simStart=null;
-function loop(ts){
-  if(!simStart)simStart=ts;
-  const elapsed=ts-simStart;
+    #wrapper {
+      position: relative;
+      flex-shrink: 0
+    }
 
-  updateAndDraw();
+    canvas {
+      display: block;
+      width: 405px;
+      height: 720px
+    }
 
-  // Render to screen
-  ctx.fillStyle=bgColor; ctx.fillRect(0,0,W,H);
+    #studio {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      z-index: 10
+    }
 
-  // RULE 2: composite layer clipped to frame circle
-  ctx.save();
-  ctx.beginPath(); ctx.arc(FRAME_CX,FRAME_CY,FRAME_R,0,Math.PI*2); ctx.clip();
-  ctx.drawImage(layer,0,0);
-  ctx.restore();
+    #rec-panel {
+      background: rgba(8, 8, 8, 0.9);
+      border: 1px solid #00F5FF;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: #00F5FF;
+      line-height: 1.9;
+      display: none;
+      min-width: 160px
+    }
 
-  // RULE 3: slow fade on layer
-  lctx.save(); lctx.fillStyle='rgba(8,8,8,0.003)'; lctx.fillRect(0,0,W,H); lctx.restore();
+    #rec-panel .dot {
+      color: #00F5FF;
+      animation: blink 1s infinite
+    }
 
-  drawFrame();
-  drawTracerDots();
-  drawHUD();
+    @keyframes blink {
 
-  // Fade to black
-  const fadeStart=(window.SIM_DURATION_SEC-2)*1000;
-  if(elapsed>=fadeStart){
-    const fa=Math.min((elapsed-fadeStart)/2000,1);
-    ctx.fillStyle=`rgba(0,0,0,${fa})`; ctx.fillRect(0,0,W,H);
-    if(fa>=1&&isRecording)stopRecording();
-  }
-  requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);
-</script>
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0
+      }
+    }
+
+    .btn {
+      background: #080808;
+      color: #00F5FF;
+      border: 1px solid #00F5FF;
+      font-family: 'Courier New', monospace;
+      font-weight: 400;
+      font-size: 12px;
+      padding: 8px 16px;
+      cursor: pointer;
+      letter-spacing: 1px
+    }
+
+    .btn:hover {
+      background: #00F5FF18
+    }
+
+    .btn.recording {
+      color: #FF006E;
+      border-color: #FF006E
+    }
+  </style>
+</head>
+
+<body>
+  <div id="wrapper">
+    <canvas id="c"></canvas>
+    <div id="studio">
+      <div id="rec-panel">
+        <span class="dot">●</span> REC<br>
+        <span id="rec-time">00:00</span> · VP9
+      </div>
+      <button class="btn" id="btn-record" onclick="toggleRecording()">⏺ REC</button>
+    </div>
+  </div>
+  <script>
+    // ══════════════════════════════════════════════════════════════
+    //  V5 · 01 — SPIROGRAPH
+    //  Shell  : SHELL_V5_neon_wire      (near-black · glow lines · persistent layer · frame ring)
+    //  Physics: T07_mathematical_tracer (hypotrochoid + epitrochoid curves)
+    //  Manifest:
+    //    bgColor #080808 · color1 #00F5FF · color2 #FF006E · color3 #FFE600
+    //    duration 90s · end_behavior fade_black
+    //
+    //  V5 Shell Rules:
+    //    1. ALL curve points: dist(pt, FRAME_CENTER) <= FRAME_R
+    //    2. Clip layer to circle arc before compositing
+    //    3. Slow fade: lctx.fillStyle='rgba(8,8,8,0.003)' per frame
+    //    4. FRAME_R = 460 hard boundary
+    // ══════════════════════════════════════════════════════════════
+
+    // ── A · CONFIG ──────────────────────────────────────────────────
+    window.SIM_DURATION_SEC = 90;
+    window.SIM_END_BEHAVIOR = 'fade_black';
+    const SIM_TITLE = 'SPIROGRAPH';
+
+    // ── B · COLORS ──────────────────────────────────────────────────
+    const bgColor = '#080808';
+    const NEON = [
+      '#00F5FF',   // cyan   — color1
+      '#FF006E',   // pink   — color2
+      '#FFE600',   // gold   — color3
+      '#39FF14',   // neon green
+      '#BF00FF',   // violet
+      '#FF4500',   // orange
+    ];
+
+    // ── CANVAS ──────────────────────────────────────────────────────
+    const W = 1080, H = 1920;
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+    canvas.width = W; canvas.height = H;
+
+    // ── FRAME (hard boundary) ─────────────────────────────────────
+    const FRAME_CX = W / 2;
+    const FRAME_CY = H / 2 + 60;
+    const FRAME_R = 460;   // RULE 4: hard maximum
+
+    // Persistent off-screen layer (T07 style)
+    const layer = document.createElement('canvas');
+    layer.width = W; layer.height = H;
+    const lctx = layer.getContext('2d');
+    lctx.fillStyle = bgColor; lctx.fillRect(0, 0, W, H);
+
+    // ── FIXED: GLOW LINE HELPER ───────────────────────────────────
+    // RULE 1: skip if point is outside FRAME_R
+    function drawGlowSeg(x1, y1, x2, y2, color, lw) {
+      if (Math.sqrt((x1 - FRAME_CX) ** 2 + (y1 - FRAME_CY) ** 2) > FRAME_R) return;
+      if (Math.sqrt((x2 - FRAME_CX) ** 2 + (y2 - FRAME_CY) ** 2) > FRAME_R) return;
+      const passes = [
+        { w: lw * 4.5, blur: lw * 5, alpha: 0.22 },
+        { w: lw * 2, blur: lw * 2, alpha: 0.55 },
+        { w: lw, blur: 0, alpha: 0.92 },
+      ];
+      for (const p of passes) {
+        lctx.save();
+        lctx.shadowBlur = p.blur; lctx.shadowColor = color;
+        lctx.strokeStyle = color; lctx.lineWidth = p.w;
+        lctx.globalAlpha = p.alpha; lctx.lineCap = 'round';
+        lctx.beginPath(); lctx.moveTo(x1, y1); lctx.lineTo(x2, y2); lctx.stroke();
+        lctx.restore();
+      }
+    }
+
+    // ── FIXED: FRAME RING + TICK MARKS ───────────────────────────
+    function drawFrame() {
+      ctx.save();
+      ctx.shadowBlur = 12; ctx.shadowColor = 'rgba(0,245,255,0.3)';
+      ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(FRAME_CX, FRAME_CY, FRAME_R + 8, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+      for (let i = 0; i < 72; i++) {
+        const a = (i / 72) * Math.PI * 2, isMain = i % 6 === 0;
+        const inner = FRAME_R + 10, outer = FRAME_R + 18 + (isMain ? 8 : 0);
+        const h = (thetas[0] * (180 / Math.PI) + i * 5) % 360;
+        ctx.save();
+        ctx.strokeStyle = isMain ? `hsla(${h},85%,65%,0.65)` : 'rgba(255,255,255,0.12)';
+        ctx.lineWidth = isMain ? 2 : 1;
+        ctx.beginPath();
+        ctx.moveTo(FRAME_CX + Math.cos(a) * inner, FRAME_CY + Math.sin(a) * inner);
+        ctx.lineTo(FRAME_CX + Math.cos(a) * outer, FRAME_CY + Math.sin(a) * outer);
+        ctx.stroke(); ctx.restore();
+      }
+      // Center dot
+      ctx.save(); ctx.fillStyle = 'rgba(255,255,255,0.35)';
+      ctx.beginPath(); ctx.arc(FRAME_CX, FRAME_CY, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    // ── FIXED: HUD ────────────────────────────────────────────────
+    function drawHUD() {
+      ctx.font = `300 38px 'Courier New',monospace`;
+      ctx.textBaseline = 'top';
+
+      // Title (Neon glow two-pass)
+      ctx.textAlign = 'center';
+      ctx.fillStyle = NEON[0];
+      ctx.shadowColor = NEON[0]; ctx.shadowBlur = 28;
+      ctx.fillText(SIM_TITLE, W / 2, 72);
+
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(SIM_TITLE, W / 2, 72);
+
+      // Neon underline
+      ctx.shadowColor = NEON[0]; ctx.shadowBlur = 15;
+      ctx.strokeStyle = NEON[0]; ctx.lineWidth = 2;
+      const metrics = ctx.measureText(SIM_TITLE);
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - metrics.width / 2 - 20, 118);
+      ctx.lineTo(W / 2 + metrics.width / 2 + 20, 118);
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // Centered color dots
+      const dotsW = (CURVES.length - 1) * 34;
+      const startX = W / 2 - dotsW / 2;
+      CURVES.forEach((c, i) => {
+        ctx.save();
+        ctx.shadowColor = c.color; ctx.shadowBlur = 10;
+        ctx.fillStyle = c.color;
+        ctx.beginPath(); ctx.arc(startX + i * 34, 142, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
+
+      // V5 badge
+      ctx.textAlign = 'right';
+      ctx.globalAlpha = 0.6;
+      ctx.shadowColor = NEON[0]; ctx.shadowBlur = 12;
+      ctx.fillStyle = NEON[0];
+      ctx.font = `300 24px 'Courier New',monospace`;
+      ctx.fillText('V5', W - 62, 72);
+      ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0;
+    }
+
+    // ── FIXED: AUDIO — bass drone + arp synth ────────────────────
+    let actx, masterGain, audioDestStream;
+    function initAudio() {
+      actx = new (window.AudioContext || window.webkitAudioContext)();
+      masterGain = actx.createGain(); masterGain.gain.value = 0.14;
+      const dest = actx.createMediaStreamDestination();
+      masterGain.connect(actx.destination); masterGain.connect(dest);
+      audioDestStream = dest.stream;
+      // Sub-bass
+      const sub = actx.createOscillator(), sg = actx.createGain();
+      sub.type = 'sine'; sub.frequency.value = 41.2;
+      sub.connect(sg); sg.connect(masterGain);
+      sg.gain.value = 0; sg.gain.linearRampToValueAtTime(0.22, actx.currentTime + 2); sub.start();
+      // Warm pad layers
+      [82.4, 110, 164.8, 220, 329.6].forEach((fr, i) => {
+        const o = actx.createOscillator(), g = actx.createGain(), f = actx.createBiquadFilter();
+        o.type = 'sine'; o.frequency.value = fr; f.type = 'lowpass'; f.frequency.value = 600;
+        o.connect(f); f.connect(g); g.connect(masterGain);
+        g.gain.value = 0; g.gain.linearRampToValueAtTime(0.06 - i * 0.01, actx.currentTime + 2 + i * 0.6); o.start();
+      });
+      // Arp synth
+      const arp = [261.6, 329.6, 392, 523.3, 659.3, 784, 1046.5]; let ai = 0;
+      function arpTick() {
+        if (!actx) return;
+        const t = actx.currentTime;
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = 'triangle'; o.frequency.value = arp[ai % arp.length];
+        o.connect(g); g.connect(masterGain);
+        g.gain.setValueAtTime(0.04, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+        o.start(t); o.stop(t + 0.35); ai++;
+        setTimeout(arpTick, 180 + Math.random() * 120);
+      }
+      setTimeout(arpTick, 1800);
+    }
+    window.startAmbient = initAudio;
+
+    // ── FIXED: RECORDING ──────────────────────────────────────────
+    let mediaRecorder, recChunks = [], recTimer, isRecording = false;
+    function toggleRecording() { isRecording ? stopRecording() : startRecording(); }
+    function startRecording() {
+      if (!actx) initAudio(); isRecording = true;
+      document.getElementById('btn-record').textContent = '⏹ STOP';
+      document.getElementById('btn-record').classList.add('recording');
+      document.getElementById('rec-panel').style.display = 'block';
+      const vs = canvas.captureStream(60), combined = new MediaStream([...vs.getTracks()]);
+      if (audioDestStream) audioDestStream.getTracks().forEach(t => combined.addTrack(t));
+      const opts = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
+        ? { mimeType: 'video/webm;codecs=vp9,opus', videoBitsPerSecond: 8_000_000 }
+        : { mimeType: 'video/webm', videoBitsPerSecond: 6_000_000 };
+      recChunks = []; mediaRecorder = new MediaRecorder(combined, opts);
+      mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recChunks.push(e.data); };
+      mediaRecorder.onstop = () => { const blob = new Blob(recChunks, { type: 'video/webm' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `v5_01_spirograph_${Date.now()}.webm`; a.click(); };
+      mediaRecorder.start(100);
+      const start = Date.now();
+      recTimer = setInterval(() => { const s = Math.floor((Date.now() - start) / 1000); document.getElementById('rec-time').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }, 500);
+    }
+    function stopRecording() {
+      if (!mediaRecorder) return; mediaRecorder.stop(); isRecording = false; clearInterval(recTimer);
+      document.getElementById('btn-record').textContent = '⏺ REC';
+      document.getElementById('btn-record').classList.remove('recording');
+      document.getElementById('rec-panel').style.display = 'none';
+    }
+    window.forceStopRecording = stopRecording;
+
+    // ══════════════════════════════════════════════════════════════
+    //  D · T07 PHYSICS — SPIROGRAPH
+    //
+    //  6 simultaneous curves (hypotrochoid + epitrochoid).
+    //  All max reach verified ≤ FRAME_R=460.
+    //  Hypotrochoid: x = (R−r)cosθ + d·cos((R−r)/r·θ)
+    //                y = (R−r)sinθ − d·sin((R−r)/r·θ)
+    //                max reach = (R−r) + d
+    //  Epitrochoid:  x = (R+r)cosθ − d·cos((R+r)/r·θ)
+    //                y = (R+r)sinθ − d·sin((R+r)/r·θ)
+    //                max reach = (R+r) + d
+    // ══════════════════════════════════════════════════════════════
+
+    // RULE: all max reach values MUST be ≤ FRAME_R=460
+    const CURVES = [
+      // type  R    r    d    color    speed  lw    max=(R-r)+d or (R+r)+d
+      { type: 'hypo', R: 300, r: 113, d: 150, color: NEON[0], speed: 0.016, lw: 1.8 }, // (300-113)+150=337 ✓
+      { type: 'epi', R: 200, r: 60, d: 90, color: NEON[1], speed: 0.021, lw: 1.5 }, // (200+60)+90=350  ✓
+      { type: 'hypo', R: 260, r: 80, d: 180, color: NEON[2], speed: 0.013, lw: 1.3 }, // (260-80)+180=360 ✓
+      { type: 'hypo', R: 350, r: 150, d: 110, color: NEON[3], speed: 0.019, lw: 1.0 }, // (350-150)+110=310✓
+      { type: 'epi', R: 160, r: 40, d: 70, color: NEON[4], speed: 0.028, lw: 0.9 }, // (160+40)+70=270  ✓
+      { type: 'hypo', R: 220, r: 88, d: 130, color: NEON[5], speed: 0.024, lw: 0.8 }, // (220-88)+130=262 ✓
+    ];
+
+    const thetas = CURVES.map(() => 0);
+    const prevPts = CURVES.map(() => null);
+
+    // Evaluate curve position at angle theta
+    function evalCurve(c, theta) {
+      let x, y;
+      if (c.type === 'hypo') {
+        x = (c.R - c.r) * Math.cos(theta) + c.d * Math.cos((c.R - c.r) / c.r * theta);
+        y = (c.R - c.r) * Math.sin(theta) - c.d * Math.sin((c.R - c.r) / c.r * theta);
+      } else {
+        x = (c.R + c.r) * Math.cos(theta) - c.d * Math.cos((c.R + c.r) / c.r * theta);
+        y = (c.R + c.r) * Math.sin(theta) - c.d * Math.sin((c.R + c.r) / c.r * theta);
+      }
+      return { x: FRAME_CX + x, y: FRAME_CY + y };
+    }
+
+    // ── E · UPDATE + DRAW CURVES (called each frame) ──────────────
+    function updateAndDraw() {
+      CURVES.forEach((c, i) => {
+        thetas[i] += c.speed;
+        const pt = evalCurve(c, thetas[i]);
+        if (prevPts[i]) {
+          drawGlowSeg(prevPts[i].x, prevPts[i].y, pt.x, pt.y, c.color, c.lw);
+        }
+        prevPts[i] = pt;
+      });
+    }
+
+    // Draw tracer dots (current position of each curve's pen)
+    function drawTracerDots() {
+      CURVES.forEach((c, i) => {
+        if (!prevPts[i]) return;
+        const { x, y } = prevPts[i];
+        if (Math.sqrt((x - FRAME_CX) ** 2 + (y - FRAME_CY) ** 2) > FRAME_R) return;
+        ctx.save();
+        ctx.shadowColor = c.color; ctx.shadowBlur = 18;
+        ctx.fillStyle = c.color;
+        ctx.beginPath(); ctx.arc(x, y, 4 + c.lw, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
+    }
+
+    // ── MAIN LOOP ────────────────────────────────────────────────
+    let simStart = null;
+    function loop(ts) {
+      if (!simStart) simStart = ts;
+      const elapsed = ts - simStart;
+
+      updateAndDraw();
+
+      // Render to screen
+      ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+
+      // RULE 2: composite layer clipped to frame circle
+      ctx.save();
+      ctx.beginPath(); ctx.arc(FRAME_CX, FRAME_CY, FRAME_R, 0, Math.PI * 2); ctx.clip();
+      ctx.drawImage(layer, 0, 0);
+      ctx.restore();
+
+      // RULE 3: slow fade on layer
+      lctx.save(); lctx.fillStyle = 'rgba(8,8,8,0.003)'; lctx.fillRect(0, 0, W, H); lctx.restore();
+
+      drawFrame();
+      drawTracerDots();
+      drawHUD();
+
+      // Fade to black
+      const fadeStart = (window.SIM_DURATION_SEC - 2) * 1000;
+      if (elapsed >= fadeStart) {
+        const fa = Math.min((elapsed - fadeStart) / 2000, 1);
+        ctx.fillStyle = `rgba(0,0,0,${fa})`; ctx.fillRect(0, 0, W, H);
+        if (fa >= 1 && isRecording) stopRecording();
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  </script>
 </body>
+
 </html>

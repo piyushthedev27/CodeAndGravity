@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>V1 — PLINKO BOARD · Retro Pixel Art</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#0a0a14;display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:'Courier New',monospace;gap:24px}
+  #wrapper{position:relative;flex-shrink:0}
+  canvas{display:block;width:405px;height:720px;image-rendering:pixelated}
+  #studio{position:absolute;bottom:14px;right:14px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:10}
+  #rec-panel{background:rgba(10,10,20,0.93);border:3px solid #D62828;padding:10px 14px;font-size:13px;color:#F4A261;line-height:1.8;display:none;box-shadow:4px 4px 0 #1A1A2E;min-width:180px}
+  #rec-panel .dot{color:#D62828;animation:blink 1s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+  .btn{background:#D62828;color:#F0F7FF;border:4px solid #1A1A2E;font-family:'Courier New',monospace;font-weight:900;font-size:13px;padding:8px 16px;cursor:pointer;box-shadow:5px 5px 0 #1A1A2E;letter-spacing:1px;text-transform:uppercase}
+  .btn:hover{background:#b01e1e}
+  .btn.recording{background:#1A1A2E;color:#D62828;border-color:#D62828}
+</style>
+</head>
+<body>
+<div id="wrapper">
+  <canvas id="c"></canvas>
+  <div id="studio">
+    <div id="rec-panel">
+      <span class="dot">●</span> RECORDING<br>
+      ⏱ Time&nbsp;&nbsp;<span id="rec-time">00:00</span><br>
+      🎥 VP9+Opus · 🎞 60fps
+    </div>
+    <button class="btn" id="btn-record" onclick="toggleRecording()">⏺ Start Rec</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+//  V1 SHELL · RETRO PIXEL ART
+// ══════════════════════════════════════════════════════════════
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  A · CONFIG                                                 │
+// └─────────────────────────────────────────────────────────────┘
+window.SIM_DURATION_SEC = 60;
+window.SIM_END_BEHAVIOR = 'fade_black';
+
+const SIM_TITLE = 'PLINKO BOARD';
+let   hudSubtitle = 'READY';
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  B · COLORS                                                 │
+// └─────────────────────────────────────────────────────────────┘
+const bgColor = '#F5F5FF';
+const darkNav = '#1A1A2E';
+const color1  = '#FFB703';
+const color2  = '#219EBC';
+const color3  = '#FB8500';
+const BALL_COLORS = ['#FFB703','#219EBC','#FB8500'];
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  CANVAS + PLAY AREA                                         │
+// └─────────────────────────────────────────────────────────────┘
+const W = 1080, H = 1920;
+const canvas = document.getElementById('c');
+const ctx    = canvas.getContext('2d');
+canvas.width = W; canvas.height = H;
+
+const BORDER = 30, PAD = 6;
+const PX = BORDER + PAD;
+const PY = BORDER + PAD;
+const PW = W - 2 * (BORDER + PAD);
+const PH = H - 2 * (BORDER + PAD);
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  C · BACKGROUND PATTERN (J - Concentric squares)            │
+// └─────────────────────────────────────────────────────────────┘
+function drawPattern() {
+  ctx.save();
+  ctx.beginPath(); ctx.rect(PX, PY, PW, PH); ctx.clip();
+  ctx.strokeStyle = "rgba(0,0,0,0.05)"; ctx.lineWidth = 2;
+  for(let r=80; r<W; r+=80) {
+      ctx.strokeRect(W/2 - r, H/2 - r + 100, r*2, r*2);
+  }
+  ctx.restore();
+}
+
+function drawBg() {
+  ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, H);
+  drawPattern();
+
+  ctx.fillStyle = darkNav;
+  ctx.fillRect(0,        0,        PX,    H );
+  ctx.fillRect(PX + PW,  0,        PX,    H );
+  ctx.fillRect(0,        0,        W,     PY);
+  ctx.fillRect(0,        PY + PH,  W,     PY);
+
+  ctx.strokeStyle = color2; ctx.lineWidth = 4;
+  ctx.strokeRect(PX - 2, PY - 2, PW + 4, PH + 4);
+
+  const cs = 26;
+  [[PX,PY],[PX+PW-cs,PY],[PX,PY+PH-cs],[PX+PW-cs,PY+PH-cs]].forEach(([cx,cy]) => {
+    ctx.fillStyle = color1; ctx.fillRect(cx, cy, cs, cs);
+  });
+}
+
+function drawHUD() {
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const ty = PY + 185;
+  ctx.font = `900 62px 'Courier New', monospace`;
+
+  ctx.fillStyle = darkNav;            ctx.fillText(SIM_TITLE, W/2+8, ty+8);
+  ctx.strokeStyle = darkNav; ctx.lineWidth = 8; ctx.lineJoin = 'round';
+                                      ctx.strokeText(SIM_TITLE, W/2, ty);
+  ctx.fillStyle = color1;             ctx.fillText(SIM_TITLE, W/2, ty);
+  ctx.save(); ctx.globalAlpha = 0.2; ctx.fillStyle = '#fff';
+                                      ctx.fillText(SIM_TITLE, W/2-4, ty-4);
+  ctx.restore();
+
+  ctx.font = `700 34px 'Courier New', monospace`;
+  ctx.fillStyle = darkNav;            ctx.fillText(hudSubtitle, W/2+4, PY+262);
+  ctx.fillStyle = color3;             ctx.fillText(hudSubtitle, W/2,   PY+258);
+
+  ctx.fillStyle = darkNav;            ctx.fillRect(PX+PW-96, PY+10, 84, 30);
+  ctx.fillStyle = color3; ctx.font = `900 18px 'Courier New', monospace`;
+  ctx.textAlign = 'center';           ctx.fillText('V1', PX+PW-54, PY+25);
+}
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  AUDIO                                                      │
+// └─────────────────────────────────────────────────────────────┘
+let actx, masterGain, audioDestStream;
+function initAudio() {
+  actx = new (window.AudioContext || window.webkitAudioContext)();
+  masterGain = actx.createGain(); masterGain.gain.value = 0.22;
+  const dest = actx.createMediaStreamDestination();
+  masterGain.connect(actx.destination); masterGain.connect(dest);
+  audioDestStream = dest.stream; window._audioDestStream = audioDestStream;
+  const bpm = 128, beat = 60/bpm;
+  function noise(d){const b=actx.createBuffer(1,actx.sampleRate*d,actx.sampleRate);const da=b.getChannelData(0);for(let i=0;i<da.length;i++)da[i]=Math.random()*2-1;return b;}
+  function kick(t){const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(masterGain);o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(0.001,t+0.5);g.gain.setValueAtTime(1.0,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.5);o.start(t);o.stop(t+0.5);}
+  function snare(t){const s=actx.createBufferSource(),g=actx.createGain(),f=actx.createBiquadFilter();s.buffer=noise(0.18);f.type='highpass';f.frequency.value=900;s.connect(f);f.connect(g);g.connect(masterGain);g.gain.setValueAtTime(0.45,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.18);s.start(t);s.stop(t+0.18);}
+  function hat(t){const s=actx.createBufferSource(),g=actx.createGain(),f=actx.createBiquadFilter();s.buffer=noise(0.04);f.type='highpass';f.frequency.value=8000;s.connect(f);f.connect(g);g.connect(masterGain);g.gain.setValueAtTime(0.16,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.04);s.start(t);s.stop(t+0.04);}
+  function bass(t,fr){const o=actx.createOscillator(),g=actx.createGain(),fl=actx.createBiquadFilter();o.type='sawtooth';fl.type='lowpass';fl.frequency.value=380;o.connect(fl);fl.connect(g);g.connect(masterGain);o.frequency.value=fr;g.gain.setValueAtTime(0.32,t);g.gain.exponentialRampToValueAtTime(0.001,t+beat);o.start(t);o.stop(t+beat);}
+  const bl=[55,55,65.4,55,49,49,55,65.4]; let st=0;
+  function sched(){const t=actx.currentTime+0.05;if(st%4===0)kick(t);if(st%4===2)snare(t);hat(t);if(st%2===0)bass(t,bl[st%bl.length]);st++;setTimeout(sched,beat*500);}
+  sched();
+}
+window.startAmbient = initAudio;
+
+function playBounce(freq) {
+  if (!actx) return;
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.type = 'triangle'; o.frequency.value = freq || 300;
+  o.connect(g); g.connect(masterGain);
+  g.gain.setValueAtTime(0.16, actx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.1);
+  o.start(); o.stop(actx.currentTime + 0.1);
+}
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  RECORDING                                                  │
+// └─────────────────────────────────────────────────────────────┘
+let mediaRecorder, recChunks = [], recTimer, isRecording = false;
+function toggleRecording(){ isRecording ? stopRecording() : startRecording(); }
+function startRecording(){
+  if(!actx) initAudio(); isRecording=true;
+  document.getElementById('btn-record').textContent='⏹ Stop Rec';
+  document.getElementById('btn-record').classList.add('recording');
+  document.getElementById('rec-panel').style.display='block';
+  const vs=canvas.captureStream(60),combined=new MediaStream([...vs.getTracks()]);
+  if(audioDestStream) audioDestStream.getTracks().forEach(t=>combined.addTrack(t));
+  const opts=MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')?{mimeType:'video/webm;codecs=vp9,opus',videoBitsPerSecond:8_000_000}:{mimeType:'video/webm',videoBitsPerSecond:6_000_000};
+  recChunks=[]; mediaRecorder=new MediaRecorder(combined,opts);
+  mediaRecorder.ondataavailable=e=>{if(e.data.size>0)recChunks.push(e.data);};
+  mediaRecorder.onstop=()=>{const blob=new Blob(recChunks,{type:'video/webm'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`v1_11_plinko_board_${Date.now()}.webm`;a.click();};
+  mediaRecorder.start(100);
+  const start=Date.now();
+  recTimer=setInterval(()=>{const s=Math.floor((Date.now()-start)/1000);document.getElementById('rec-time').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;},500);
+}
+function stopRecording(){
+  if(!mediaRecorder)return; mediaRecorder.stop(); isRecording=false; clearInterval(recTimer);
+  document.getElementById('btn-record').textContent='⏺ Start Rec';
+  document.getElementById('btn-record').classList.remove('recording');
+  document.getElementById('rec-panel').style.display='none';
+}
+window.forceStopRecording = stopRecording;
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  D · PHYSICS ENGINE SETUP (Matter.js + T02)                 │
+// └─────────────────────────────────────────────────────────────┘
+const { Engine, Bodies, Composite, Events, Vector } = Matter;
+const engine = Engine.create({ gravity: { y: 1.0 } });
+const world  = engine.world;
+
+const wo = { isStatic: true, restitution: 0.15, friction: 0.1 };
+Composite.add(world, [
+  Bodies.rectangle(W/2,      H + 100,     W*3, 200, wo),
+  Bodies.rectangle(PX - 10,   H/2,        20,  H*3, wo),
+  Bodies.rectangle(PX+PW+10,  H/2,        20,  H*3, wo),
+]);
+
+// Pegs
+const PEGS = [];
+const rows = 12;
+const spacingX = PW / 10;
+const spacingY = 100;
+const startY = PY + 500;
+
+for (let r = 0; r < rows; r++) {
+  const count = (r % 2 === 0) ? 10 : 9;
+  const offX = (r % 2 === 0) ? spacingX/2 : spacingX;
+  for (let c = 0; c < count; c++) {
+    const x = PX + offX + c * spacingX;
+    const y = startY + r * spacingY;
+    const peg = Bodies.circle(x, y, 10, { isStatic: true, restitution: 0.8 });
+    PEGS.push(peg);
+    Composite.add(world, peg);
+  }
+}
+
+// Bins
+const binCount = 9;
+const binW = PW / binCount;
+for (let i = 1; i < binCount; i++) {
+  Composite.add(world, Bodies.rectangle(PX + i * binW, PY + PH - 150, 10, 300, wo));
+}
+
+const BALLS = [];
+function spawnBall() {
+  const x = PX + PW/2 + (Math.random()-0.5)*100;
+  const b = Bodies.circle(x, PY + 200, 18, {
+    restitution: 0.5,
+    friction: 0.05,
+    render: { fillStyle: BALL_COLORS[Math.floor(Math.random()*3)] }
+  });
+  BALLS.push(b);
+  Composite.add(world, b);
+}
+
+Events.on(engine, 'collisionStart', e => {
+  e.pairs.forEach(({ bodyA, bodyB }) => {
+    if (bodyA.circleRadius && bodyB.circleRadius) {
+        playBounce(300 + Math.random()*200);
+    }
+  });
+});
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  E · DRAW FUNCTION                                          │
+// └─────────────────────────────────────────────────────────────┘
+function drawSimulation() {
+  ctx.save();
+  ctx.beginPath(); ctx.rect(PX, PY, PW, PH); ctx.clip();
+
+  // Draw Pegs (V1 style)
+  PEGS.forEach(p => {
+    const { x, y } = p.position;
+    ctx.fillStyle = darkNav; ctx.beginPath(); ctx.arc(x+4, y+4, 10, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = color2;  ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = darkNav; ctx.lineWidth = 4; ctx.stroke();
+  });
+
+  // Draw Bins
+  ctx.fillStyle = darkNav;
+  for (let i = 1; i < binCount; i++) {
+    ctx.fillRect(PX + i*binW - 5 + 4, PY + PH - 300 + 4, 10, 300);
+    ctx.fillStyle = color2; ctx.fillRect(PX + i*binW - 5, PY + PH - 300, 10, 300);
+    ctx.strokeStyle = darkNav; ctx.strokeRect(PX + i*binW - 5, PY+PH-300, 10, 300);
+    ctx.fillStyle = darkNav;
+  }
+
+  // Draw Balls
+  BALLS.forEach(b => {
+    const { x, y } = b.position;
+    const r = 18;
+    ctx.fillStyle = darkNav;
+    ctx.beginPath(); ctx.arc(x+6, y+6, r, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = b.render.fillStyle;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = darkNav; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.4)';
+    ctx.beginPath(); ctx.arc(x-r*0.4, y-r*0.4, r*0.28, 0, Math.PI*2); ctx.fill();
+  });
+
+  ctx.restore();
+}
+
+// ┌─────────────────────────────────────────────────────────────┐
+// │  MAIN LOOP                                                  │
+// └─────────────────────────────────────────────────────────────┘
+let simStart = null, lastTs = 0, spawnTimer = 0;
+function loop(ts) {
+  if (!simStart) simStart = ts;
+  const elapsed = ts - simStart;
+  const dtMs = ts - (lastTs || ts);
+  lastTs = ts;
+
+  Engine.update(engine, 1000/60);
+
+  spawnTimer += dtMs;
+  if (spawnTimer > 1200 && BALLS.length < 25) {
+    spawnBall();
+    spawnTimer = 0;
+  }
+
+  hudSubtitle = `BALLS: ${BALLS.length}`;
+
+  drawBg();
+  drawSimulation();
+  drawHUD();
+
+  const fadeStart = (window.SIM_DURATION_SEC - 2) * 1000;
+  if (elapsed >= fadeStart) {
+    const fa = Math.min((elapsed - fadeStart) / 2000, 1);
+    ctx.fillStyle = `rgba(0,0,0,${fa})`; ctx.fillRect(0, 0, W, H);
+    if (fa >= 1 && isRecording) stopRecording();
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
