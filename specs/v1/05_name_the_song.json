@@ -1,0 +1,109 @@
+{
+  "title": "Name this song from the bounces",
+  "theme": "loop",
+  "physics": "ray",
+  "seed": 36,
+  "duration": 24.55,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "c1": "#B388FF",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "shape": "hexagon",
+    "size": 300,
+    "cy": 950,
+    "ballSpeed": 12,
+    "ballR": 16,
+    "maxHits": 35,
+    "banner": "FUR ELISE",
+    "hudLabel": "NOTE",
+    "melody": [
+      76,
+      75,
+      76,
+      75,
+      76,
+      71,
+      74,
+      72,
+      69,
+      60,
+      64,
+      69,
+      71,
+      64,
+      68,
+      71,
+      72,
+      64,
+      76,
+      75,
+      76,
+      75,
+      76,
+      71,
+      74,
+      72,
+      69,
+      60,
+      64,
+      69,
+      71,
+      64,
+      72,
+      71,
+      69
+    ]
+  },
+  "qa": {
+    "winSec": [
+      18,
+      45
+    ]
+  },
+  "music": {
+    "bpm": 76,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+      "Am",
+      "E",
+      "Am",
+      "Am",
+      "C",
+      "G",
+      "Am",
+      "E"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "snap": false
+  },
+  "meta": {
+    "title": "Guess the Song: Bouncing Ball Music Game 🎹",
+    "description": "Guess the song: every bounce of the ball plays one note of a famous melody. Can you name it before the end? Comment your answer!\n\nNew satisfying physics loops on CodeAndGravity — subscribe so you don't miss the next one.",
+    "tags": [
+      "guess the song",
+      "music game",
+      "bouncing ball",
+      "ball physics",
+      "satisfying",
+      "quiz"
+    ],
+    "hashtags": [
+      "guessthesong",
+      "musicquiz",
+      "satisfying",
+      "shorts",
+      "ballphysics"
+    ]
+  }
+}

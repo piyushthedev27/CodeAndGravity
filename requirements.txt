@@ -1,0 +1,6 @@
+playwright
+selenium
+webdriver-manager
+imageio-ffmpeg
+requests
+pillow

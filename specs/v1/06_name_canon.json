@@ -1,0 +1,105 @@
+{
+  "title": "Name this classical piece from the bounces",
+  "theme": "loop",
+  "physics": "ray",
+  "seed": 20,
+  "duration": 23.08,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ],
+    "c1": "#4CC9F0"
+  },
+  "params": {
+    "shape": "pentagon",
+    "size": 300,
+    "cy": 950,
+    "ballSpeed": 12,
+    "ballR": 16,
+    "maxHits": 32,
+    "banner": "CANON IN D",
+    "hudLabel": "NOTE",
+    "melody": [
+      78,
+      76,
+      74,
+      73,
+      71,
+      69,
+      71,
+      73,
+      74,
+      73,
+      71,
+      69,
+      67,
+      66,
+      67,
+      64,
+      78,
+      76,
+      74,
+      73,
+      71,
+      69,
+      71,
+      73,
+      74,
+      73,
+      71,
+      69,
+      67,
+      66,
+      67,
+      64
+    ]
+  },
+  "music": {
+    "bpm": 72,
+    "key": "D",
+    "mode": "major",
+    "prog": [
+      "D",
+      "A",
+      "Bm",
+      "F#m",
+      "G",
+      "D",
+      "G",
+      "A"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "snap": false
+  },
+  "meta": {
+    "title": "Guess the Classical Song: Bouncing Ball Melody 🎻",
+    "description": "Guess the classical song: every bounce plays one note of a famous piece of classical music. Can you name it before the end? Drop your guess in the comments!\n\nNew satisfying physics loops on CodeAndGravity — subscribe so you don't miss the next one.",
+    "tags": [
+      "guess the song",
+      "classical music",
+      "music quiz",
+      "bouncing ball",
+      "satisfying"
+    ],
+    "hashtags": [
+      "guessthesong",
+      "classicalmusic",
+      "musicquiz",
+      "shorts",
+      "satisfying"
+    ]
+  },
+  "qa": {
+    "winSec": [
+      14,
+      48
+    ]
+  }
+}

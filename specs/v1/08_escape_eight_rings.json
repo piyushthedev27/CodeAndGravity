@@ -1,0 +1,86 @@
+{
+  "title": "8 rings. 1 ball. Can it escape?",
+  "theme": "loop",
+  "physics": "rings",
+  "seed": 20,
+  "duration": 41.98,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "rings": 8,
+    "r0": 110,
+    "dr": 48,
+    "thick": 8,
+    "ballR": 15,
+    "gapDeg": [
+      100,
+      92,
+      85,
+      78,
+      72,
+      66,
+      62,
+      58
+    ],
+    "spin": [
+      0.01,
+      -0.012,
+      0.014,
+      -0.016,
+      0.018,
+      -0.02,
+      0.022,
+      -0.024
+    ],
+    "transpose": 2
+  },
+  "music": {
+    "bpm": 100,
+    "key": "D",
+    "mode": "major",
+    "prog": [
+      "D",
+      "Bm",
+      "G",
+      "A"
+    ],
+    "drums": "lofi",
+    "arp": true,
+    "swing": 0.1,
+    "snap": false
+  },
+  "meta": {
+    "title": "Ball Escape: 1 Ball vs 8 Spinning Rings (Satisfying) 😳",
+    "description": "Satisfying ball escape: one ball vs eight spinning rings. Every bounce plays a note of Ode to Joy. Can it break out of all 8 rings, and how long will it take?\n\nNew satisfying physics loops on CodeAndGravity — subscribe so you don't miss the next one.",
+    "tags": [
+      "ball escape",
+      "satisfying",
+      "ball physics",
+      "spinning rings",
+      "oddly satisfying",
+      "asmr"
+    ],
+    "hashtags": [
+      "satisfying",
+      "ballescape",
+      "ballphysics",
+      "shorts",
+      "asmr"
+    ]
+  },
+  "qa": {
+    "winSec": [
+      20,
+      52
+    ]
+  }
+}

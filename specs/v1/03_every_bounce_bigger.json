@@ -1,0 +1,71 @@
+{
+  "title": "Every bounce makes the ball bigger",
+  "theme": "loop",
+  "physics": "ray",
+  "seed": 17,
+  "duration": 33.8,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "c1": "#4CC9F0",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "shape": "circle",
+    "size": 430,
+    "cy": 950,
+    "ballSpeed": 18,
+    "ballR": 8,
+    "growth": 1.07,
+    "maxBallR": 320,
+    "maxHits": 9999,
+    "melody": "rise",
+    "banner": "FULL!",
+    "hudLabel": "SIZE"
+  },
+  "qa": {
+    "winSec": [
+      18,
+      40
+    ]
+  },
+  "music": {
+    "bpm": 108,
+    "key": "D",
+    "mode": "minor",
+    "prog": [
+      "Dm",
+      "Bb",
+      "F",
+      "C"
+    ],
+    "drums": "bounce",
+    "arp": true,
+    "build": true
+  },
+  "meta": {
+    "title": "Growing Ball Physics: Gets Bigger Every Bounce 🔵",
+    "description": "Growing ball physics: it starts tiny and gets bigger with every bounce while the music climbs higher. When does it fill the whole circle?\n\nNew satisfying physics loops on CodeAndGravity — subscribe so you don't miss the next one.",
+    "tags": [
+      "growing ball",
+      "ball physics",
+      "satisfying",
+      "bouncing ball",
+      "oddly satisfying",
+      "asmr"
+    ],
+    "hashtags": [
+      "satisfying",
+      "bouncingball",
+      "ballphysics",
+      "shorts",
+      "asmr"
+    ]
+  }
+}

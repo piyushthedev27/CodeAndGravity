@@ -1,0 +1,99 @@
+{
+  "title": "Name this song. It's easy… right?",
+  "theme": "loop",
+  "physics": "ray",
+  "seed": 11,
+  "duration": 17.9,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ],
+    "c1": "#FF6BCB"
+  },
+  "params": {
+    "shape": "diamond",
+    "cy": 950,
+    "w": 560,
+    "h": 700,
+    "ballSpeed": 12,
+    "ballR": 16,
+    "maxHits": 25,
+    "banner": "HAPPY BIRTHDAY",
+    "hudLabel": "NOTE",
+    "melody": [
+      67,
+      67,
+      69,
+      67,
+      72,
+      71,
+      67,
+      67,
+      69,
+      67,
+      74,
+      72,
+      67,
+      67,
+      79,
+      76,
+      72,
+      71,
+      69,
+      77,
+      77,
+      76,
+      72,
+      74,
+      72
+    ]
+  },
+  "music": {
+    "bpm": 84,
+    "key": "C",
+    "mode": "major",
+    "prog": [
+      "C",
+      "C",
+      "G",
+      "G",
+      "G",
+      "C",
+      "F",
+      "C"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "snap": false
+  },
+  "meta": {
+    "title": "Easy Guess the Song: Bouncing Ball Music 🎂",
+    "description": "Easy guess the song: every bounce of the ball plays one note of a very famous tune. This one should be easy — can you name it? Comment your answer!\n\nNew satisfying physics loops on CodeAndGravity — subscribe so you don't miss the next one.",
+    "tags": [
+      "guess the song",
+      "easy music quiz",
+      "bouncing ball",
+      "ball physics",
+      "satisfying"
+    ],
+    "hashtags": [
+      "guessthesong",
+      "musicquiz",
+      "satisfying",
+      "shorts",
+      "ballphysics"
+    ]
+  },
+  "qa": {
+    "winSec": [
+      10,
+      48
+    ]
+  }
+}

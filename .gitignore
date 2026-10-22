@@ -1,9 +1,16 @@
+# environment / caches
 .venv/
 __pycache__/
-automation_profile/
 .agents/
-.agents/workflows/
-recorded_videos/
+
+# browser login for YouTube upload, rendered videos, QA screenshots
+automation_profile/
 exports/
+qa_out/
 
+# secrets: never commit
+config/instagram.json
+config/instagram_setup.json
 
+# retired v1-v5 work (also zipped outside the repo)
+_archive/
