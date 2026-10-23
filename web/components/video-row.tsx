@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { topicOf, type Video } from '@/lib/videos';
 
-const COLOR: Record<string, string> = { mint: 'text-mint', sky: 'text-sky', pink: 'text-pink', gold: 'text-gold' };
+const COLOR: Record<string, string> = { mint: 'text-mint', sky: 'text-sky', pink: 'text-pink', gold: 'text-gold', violet: 'text-violet' };
 export function VideoList({ videos }: { videos: Video[] }) {
   return (
     <ul className="divide-y divide-border border-y border-border">

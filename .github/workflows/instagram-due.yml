@@ -1,0 +1,64 @@
+# Posts the next due Instagram Reel from the cloud (replaces the Windows Task Scheduler timer).
+# Needs (see INSTAGRAM_SETUP.md, "Cloud posting"): repo secrets IG_USER_ID + IG_ACCESS_TOKEN, and a release tagged `ig-videos`
+# holding the ig_v1_*.mp4 files. Posts at most ONE video per run; state is saved by committing config/status.v1.json to main.
+name: Instagram due
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'     # GitHub may start a run 5-30 min late; fine for posting
+  workflow_dispatch:           # "Run workflow" button, for testing
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-due
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Kolkata             # ig_slot times in config/status.v1.json are India time; the runner clock is UTC
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install requests imageio-ffmpeg
+
+      - name: Which video is due?
+        id: next
+        run: echo "file=$(python tools/instagram_publish.py next)" >> "$GITHUB_OUTPUT"
+
+      - name: Download it from the ig-videos release
+        if: steps.next.outputs.file != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download ig-videos --pattern "${{ steps.next.outputs.file }}" --dir exports
+
+      - name: Post to Instagram
+        if: steps.next.outputs.file != ''
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python tools/instagram_publish.py due
+
+      # always() so a post that succeeded is never forgotten (a forgotten post would be posted twice)
+      - name: Save status
+        if: always() && steps.next.outputs.file != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add config/status.v1.json
+          if git diff --cached --quiet; then echo "no status change"; exit 0; fi
+          git commit -m "Instagram: status after cloud post [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          echo "::error::could not push status - fix by hand before the next run or the video may post twice"; exit 1

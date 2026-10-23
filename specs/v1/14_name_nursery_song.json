@@ -1,0 +1,101 @@
+{
+  "title": "Name this nursery song",
+  "hook": "EASY, RIGHT?",
+  "theme": "loop",
+  "physics": "ray",
+  "seed": 11,
+  "duration": 18.97,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ],
+    "c1": "#FF6BCB"
+  },
+  "params": {
+    "shape": "octagon",
+    "cy": 950,
+    "ballSpeed": 12,
+    "ballR": 16,
+    "maxHits": 26,
+    "banner": "MARY HAD A LITTLE LAMB",
+    "hudLabel": "NOTE",
+    "melody": [
+      64,
+      62,
+      60,
+      62,
+      64,
+      64,
+      64,
+      62,
+      62,
+      62,
+      64,
+      67,
+      67,
+      64,
+      62,
+      60,
+      62,
+      64,
+      64,
+      64,
+      64,
+      62,
+      62,
+      64,
+      62,
+      60
+    ],
+    "size": 300
+  },
+  "music": {
+    "bpm": 100,
+    "key": "C",
+    "mode": "major",
+    "prog": [
+      "C",
+      "C",
+      "G",
+      "C",
+      "F",
+      "C",
+      "G",
+      "C"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "snap": false
+  },
+  "meta": {
+    "title": "Guess the Nursery Rhyme: Bouncing Ball Music Game \ud83d\udc11",
+    "description": "Guess the nursery rhyme: every bounce of the ball plays one note of a song you learned as a kid. Can you name it? Comment your answer!\n\nNew satisfying physics loops on CodeAndGravity \u2014 subscribe so you don't miss the next one.",
+    "tags": [
+      "guess the song",
+      "nursery rhyme",
+      "music game",
+      "bouncing ball",
+      "satisfying",
+      "quiz"
+    ],
+    "hashtags": [
+      "guessthesong",
+      "nurseryrhymes",
+      "satisfying",
+      "shorts",
+      "ballphysics"
+    ]
+  },
+  "qa": {
+    "winSec": [
+      12,
+      30
+    ]
+  }
+}
