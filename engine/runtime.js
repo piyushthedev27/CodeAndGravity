@@ -201,6 +201,8 @@
     if (!specName) throw new Error('missing ?spec=<ver>/<name>');
     const spec = await (await fetch(`specs/${specName}.json`)).json();
     if (q.get('seed')) spec.seed = +q.get('seed');           // tools/seed_search.py
+    try { const o = JSON.parse(q.get('params') || '{}'); spec.params = spec.params || {};           // website sandbox: numeric param overrides only
+      Object.keys(o).forEach(k => { if (typeof o[k] === 'number' && isFinite(o[k])) spec.params[k] = o[k]; }); } catch (e) { /* ignore bad params */ }
     E.spec = spec; window.SIM_DURATION_SEC = spec.duration; window.SIM_END_BEHAVIOR = spec.end || 'loop';
     await load(`engine/themes/${spec.theme}.js`);
     await load(`engine/physics/${spec.physics}.js`);

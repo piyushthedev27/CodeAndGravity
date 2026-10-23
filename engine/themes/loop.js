@@ -47,6 +47,20 @@
       });
       ctx.restore();
 
+      const spec = E.spec, t = E.frame / 60;
+      if (spec.hook && t < 3) {                               // question hook for the first 3 s: pulses, then fades
+        ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+        ctx.globalAlpha = Math.min(1, (3 - t) * 2) * Math.min(1, t * 8 + 0.3);
+        const s = 1 + 0.04 * Math.sin(t * 9); ctx.translate(W / 2, 400); ctx.scale(s, s);
+        ctx.font = `900 56px ${FONT}`; ctx.lineWidth = 14; ctx.strokeStyle = '#04060d'; ctx.strokeText(spec.hook, 0, 0);
+        ctx.fillStyle = info.accent; ctx.shadowBlur = 20; ctx.shadowColor = info.accent; ctx.fillText(spec.hook, 0, 0);
+        ctx.restore();
+      }
+      if (spec.hook) {                                        // progress bar: gives a reason to wait for the payoff (new-format videos only)
+        ctx.save(); ctx.fillStyle = 'rgba(255,255,255,0.15)'; ctx.fillRect(150, 345, W - 300, 6);
+        ctx.fillStyle = info.accent; ctx.fillRect(150, 345, (W - 300) * Math.min(t / spec.duration, 1), 6); ctx.restore();
+      }
+
       ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.font = `900 64px ${FONT}`; ctx.shadowBlur = 24; ctx.shadowColor = info.accent; ctx.fillStyle = info.accent;
       ctx.fillText(info.stat1, W / 2, H - 400);
