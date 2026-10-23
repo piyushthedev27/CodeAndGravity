@@ -94,12 +94,14 @@ def main():
         r = api("GET", f"{GRAPH}/{c['api_version']}/{c['ig_user_id']}", c, params={"fields": "username,media_count"})
         print("OK, Instagram account:", r); return
     todo = [sys.argv[2]] if cmd == "post" else due_list()
+    failed = False
     for k in todo:
         if d[k].get("ig_media_id"): print(f"{k}: already posted"); continue
         try:
             d[k]["ig_media_id"] = publish(k, d[k], c); d[k]["ig_posted_at"] = datetime.now().strftime("%Y-%m-%d %H:%M"); save(d)
         except Exception as e:
-            print(f"{k}: FAILED - {e}")
+            print(f"{k}: FAILED - {e}"); failed = True
     if not todo: print("nothing due")
+    if failed: sys.exit(1)                                                    # so GitHub Actions / Task Scheduler show the run as failed
 
 if __name__ == "__main__": main()
