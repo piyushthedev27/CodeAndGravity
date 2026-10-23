@@ -44,3 +44,19 @@ hosted at a public URL instead.)
 - Meta's docs give a rate limit of ~100 API posts per 24 h (another page says 50); we post a few per day.
 - A container that is not published within 24 h expires — the tool creates it only at publish time.
 - Instagram captions show ~125 characters before "more": the title and first sentence come first.
+
+## Cloud posting (GitHub Actions — works with the PC off)
+`.github/workflows/instagram-due.yml` runs `instagram_publish.py due` every 15 minutes on GitHub. It replaces the Windows timer
+(**never run both**: they would post the same video twice).
+One-time setup:
+1. **Secrets** — GitHub repo → Settings → Secrets and variables → Actions → New repository secret:
+   `IG_USER_ID` (the `ig_user_id` in `config/instagram.json`) and `IG_ACCESS_TOKEN` (the `access_token` there). Never paste them anywhere else.
+2. **Videos** — repo → Releases → Draft a new release → tag `ig-videos` → attach the `exports/ig_v1_*.mp4` files of every video not posted yet
+   (they are created automatically the first time a video is posted; for the rest run `prepare` from `tools/instagram_publish.py`) → Publish. The repo is private, so the files are private.
+   For each new video, add its `ig_v1_NN_*.mp4` to the same release.
+3. **Workflow on main** — merge the branch that contains the workflow and an up-to-date `config/status.v1.json` into `main`
+   (scheduled workflows only run from the default branch). If `main` is protected, allow GitHub Actions to push to it.
+4. Test: Actions → "Instagram due" → Run workflow. "nothing due" is a good result. Then stop the Windows task:
+   `Disable-ScheduledTask -TaskName CodeAndGravity-InstagramDue`.
+Slot times (`ig_slot`) are India time (the workflow sets `TZ=Asia/Kolkata`). The workflow commits `config/status.v1.json` after each post:
+run `git pull` before you edit it locally.

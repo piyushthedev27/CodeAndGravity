@@ -14,3 +14,6 @@ config/instagram_setup.json
 
 # retired v1-v5 work (also zipped outside the repo)
 _archive/
+
+# scheduled-task output
+logs/

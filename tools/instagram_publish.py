@@ -2,6 +2,7 @@
    python tools/instagram_publish.py check            # token + account OK?
    python tools/instagram_publish.py plan             # what would be posted, and when
    python tools/instagram_publish.py post 08          # post one video now
+   python tools/instagram_publish.py next             # print the ig_*.mp4 file name of the next due video (used by the GitHub workflow)
    python tools/instagram_publish.py due              # post every video whose ig_slot has passed (run this every ~15 min, e.g. Windows Task Scheduler)
 Setup + credentials: see INSTAGRAM_SETUP.md. Credentials live in config/instagram.json (gitignored) or env vars IG_USER_ID / IG_ACCESS_TOKEN.
 Flow per video (documented by Meta): 1) POST /{ig-user-id}/media  media_type=REELS & upload_type=resumable -> container id
@@ -42,6 +43,7 @@ def prepare(v):
     """Re-encode to what Instagram wants: H.264 + AAC, yuv420p limited range, 30 fps, faststart. Returns the file path."""
     import imageio_ffmpeg
     src, dst = ROOT / v["export_path"], ROOT / "exports" / ("ig_" + Path(v["export_path"]).name)
+    if dst.exists() and not src.exists(): return dst                        # cloud run: only the ready-made ig_ file is downloaded
     if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:
         subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-i", str(src), "-vf", "scale=in_range=pc:out_range=tv,format=yuv420p",
                         "-r", "30", "-c:v", "libx264", "-profile:v", "high", "-crf", "20", "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
@@ -81,12 +83,17 @@ def main():
         for k, v in sorted(d.items()):
             print(k, "POSTED" if v.get("ig_media_id") else ("due " + v.get("ig_slot", "not set")), "|", v["title"].encode("ascii", "replace").decode()[:58])
         return
+    def due_list():                                                           # slot passed, not posted yet; max ONE per run (never dumps a backlog)
+        return [k for k, v in sorted(d.items()) if v.get("ig_slot") and not v.get("ig_media_id")
+                and datetime.strptime(v["ig_slot"], "%Y-%m-%d %H:%M") <= datetime.now()][:1]
+    if cmd == "next":
+        for k in due_list(): print("ig_" + Path(d[k]["export_path"]).name)
+        return
     c = config()
     if cmd == "check":
         r = api("GET", f"{GRAPH}/{c['api_version']}/{c['ig_user_id']}", c, params={"fields": "username,media_count"})
         print("OK, Instagram account:", r); return
-    todo = [sys.argv[2]] if cmd == "post" else [k for k, v in sorted(d.items()) if v.get("ig_slot") and not v.get("ig_media_id")
-          and datetime.strptime(v["ig_slot"], "%Y-%m-%d %H:%M") <= datetime.now()][:1]   # max ONE per run: never dumps a backlog
+    todo = [sys.argv[2]] if cmd == "post" else due_list()
     for k in todo:
         if d[k].get("ig_media_id"): print(f"{k}: already posted"); continue
         try:
