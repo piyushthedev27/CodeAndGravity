@@ -1,0 +1,103 @@
+{
+  "title": "Name this song in 15 seconds",
+  "hook": "COMMENT YOUR GUESS",
+  "theme": "loop",
+  "physics": "ray",
+  "seed": 20,
+  "duration": 16.55,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ],
+    "c1": "#FF6BCB"
+  },
+  "params": {
+    "shape": "star5",
+    "cy": 950,
+    "ballSpeed": 12,
+    "ballR": 16,
+    "maxHits": 27,
+    "banner": "ROW ROW ROW YOUR BOAT",
+    "hudLabel": "NOTE",
+    "melody": [
+      60,
+      60,
+      60,
+      62,
+      64,
+      64,
+      62,
+      64,
+      65,
+      67,
+      72,
+      72,
+      72,
+      67,
+      67,
+      67,
+      64,
+      64,
+      64,
+      60,
+      60,
+      60,
+      67,
+      65,
+      64,
+      62,
+      60
+    ],
+    "size": 330,
+    "inner": 210
+  },
+  "music": {
+    "bpm": 96,
+    "key": "C",
+    "mode": "major",
+    "prog": [
+      "C",
+      "C",
+      "F",
+      "C",
+      "C",
+      "G",
+      "C",
+      "C"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "snap": false
+  },
+  "meta": {
+    "title": "Guess the Song in 15 Seconds: Bouncing Ball Game \ud83d\udea3",
+    "description": "Guess the song: every bounce of the ball plays one note of a famous melody. Can you name it before the ball finishes? Comment your answer!\n\nNew satisfying physics loops on CodeAndGravity \u2014 subscribe so you don't miss the next one.",
+    "tags": [
+      "guess the song",
+      "music game",
+      "bouncing ball",
+      "ball physics",
+      "satisfying",
+      "quiz"
+    ],
+    "hashtags": [
+      "guessthesong",
+      "musicquiz",
+      "satisfying",
+      "shorts",
+      "ballphysics"
+    ]
+  },
+  "qa": {
+    "winSec": [
+      12,
+      30
+    ]
+  }
+}

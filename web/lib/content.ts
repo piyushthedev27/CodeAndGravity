@@ -35,6 +35,15 @@ export function copyFor(v: Video): Copy {
         faq: [{ q: 'Why is the pile in the middle taller?', a: 'There are many more left/right paths that end near the middle than paths that end at an edge. This is the binomial distribution, which approaches a bell curve.' },
           { q: 'What is a Galton board?', a: 'A board of pegs invented by Francis Galton to show how random choices produce a normal distribution. Plinko is the game-show version.' }, ...COMMON],
       };
+    case 'multiplier': {
+      const g = (p.gates as unknown as { mult: number }[]) ?? [], n = num(p.start, 10), f = g.reduce((a, x) => a * x.mult, 1), list = g.map(x => `x${x.mult}`).join(', ');
+      return {
+        answer: `${n} balls fall through ${g.length} gates that multiply every ball by ${list.replace(/x/g, '')}, so ${n} balls become ${n * f}.`,
+        how: `The balls drop through a field of pegs like plinko. Each gate is a line across the board: every ball that crosses it splits into extra balls, so the count is multiplied. The gates multiply by ${list.replace(/x/g, '')}, which is ${f} balls for every starting ball. ${n} starting balls therefore end as ${n * f}. The video ends when all of them have landed, then it loops.`,
+        faq: [{ q: `How many balls end up at the bottom?`, a: `${n * f}. Each starting ball is multiplied by every gate, and ${g.map(x => x.mult).join(' x ')} = ${f}.` },
+          { q: 'Why does the count grow so fast?', a: 'Gates multiply instead of add. Three gates of 2, 3 and 5 do not add 10 balls, they turn every ball into 30.' }, ...COMMON],
+      };
+    }
     case 'growth': {
       const g = num(p.growth, 1.07);
       return {
