@@ -22,14 +22,23 @@ satisfying, oddly satisfying, ball physics, ball escape, bouncing ball, plinko, 
 ## Playlists (group by search topic; Shorts in a playlist also get found through playlist search)
 | Playlist title | Description (first line = keyword) | Videos |
 |---|---|---|
-| Ball Escape Challenges (Satisfying Physics) | Satisfying ball escape simulations: can the ball break out of the rings? | 01, 08, 02, 09 |
-| Guess the Song: Bouncing Ball Music Games | Guess the song from a bouncing ball: every bounce plays one note. | 05, 06, 07 |
+| Ball Escape Challenges (Satisfying Physics) | Satisfying ball escape simulations: can the ball break out of the rings? | 01, 08, 13, 02, 09 |
+| Guess the Song: Bouncing Ball Music Games | Guess the song from a bouncing ball: every bounce plays one note. | 05, 06, 07, 11, 12, 14, 15 |
 | Plinko & Galton Board Simulations | Plinko and Galton board physics simulations that build a bell curve. | 04 |
+| Multiplier Ball Games | Ball multiplier simulations: balls fall through gates that multiply them. | 16 |
 | Growing & Speeding Ball Physics | Bouncing ball physics where the ball grows bigger or faster every bounce. | 03, 10 |
 
-## Per-video pattern used (already applied to all 10 scheduled videos)
+## Per-video pattern used (applied to all 16 videos; 11–16 are not on YouTube yet)
 `<Main keyword>: <hook> <one emoji>` → description opens with the same keyword phrase, then a call to action, then 5 hashtags.
+New-format videos (11+) also show a question hook on screen for the first 3 s and a progress bar. Song videos ask "Comment your answer!".
+Pin one comment per video (a question such as "Which song is this?") to start the comments.
+
+## Website + links
+The site `codeandgravity.me` mirrors these topics (`/topics/...`) and playlists. Put the website link in the channel description / About links, and
+the YouTube + Instagram links are already in the site header. The site also hosts the Guess-the-song quiz and a playable sandbox.
 
 ## What to watch in YouTube Studio after a week
 Analytics → Reach → **Traffic source: YouTube search** and **Search terms** — shows the real queries people used. Move the best
 phrases into titles of the next videos; replace the ones that never show up.
+Also read **Viewed vs. Swiped away** and **Engaged views** (Advanced mode): they decide whether a Short keeps getting shown. Note: since 2025-03-31 a loop replay
+counts as a view, so the old "engaged views" number is the one that matches the old definition.

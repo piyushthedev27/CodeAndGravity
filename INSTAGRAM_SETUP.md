@@ -36,8 +36,9 @@ hosted at a public URL instead.)
 | `python tools/instagram_publish.py post 08` | posts one video now |
 | `python tools/instagram_publish.py due` | posts the next video whose slot has passed (max 1 per run) |
 
-**Scheduling:** the API has no "post later" setting, so `due` must run on a timer. On Windows, create a Task Scheduler task that runs
-`python tools\instagram_publish.py due` every 15 minutes (your computer must be on). Each run posts at most one video, so a backlog can never flood your account.
+**Scheduling:** the API has no "post later" setting, so something must run `due` on a timer. We use **GitHub Actions** (see "Cloud posting"
+below), which works with the PC off. The old Windows Task Scheduler timer (`CodeAndGravity-InstagramDue`) is **disabled** — never run both,
+they post the same video twice (this happened once, on 2026-10-23, video 03). Each run posts at most one video, so a backlog can never flood the account.
 
 ## Limits worth knowing
 - Videos are re-encoded to H.264 + AAC, 1080×1920, 30 fps before upload (`exports/ig_*.mp4`). All current videos are under 45 s.
@@ -45,18 +46,37 @@ hosted at a public URL instead.)
 - A container that is not published within 24 h expires — the tool creates it only at publish time.
 - Instagram captions show ~125 characters before "more": the title and first sentence come first.
 
-## Cloud posting (GitHub Actions — works with the PC off)
-`.github/workflows/instagram-due.yml` runs `instagram_publish.py due` every 15 minutes on GitHub. It replaces the Windows timer
-(**never run both**: they would post the same video twice).
-One-time setup:
-1. **Secrets** — GitHub repo → Settings → Secrets and variables → Actions → New repository secret:
-   `IG_USER_ID` (the `ig_user_id` in `config/instagram.json`) and `IG_ACCESS_TOKEN` (the `access_token` there). Never paste them anywhere else.
-2. **Videos** — repo → Releases → Draft a new release → tag `ig-videos` → attach the `exports/ig_v1_*.mp4` files of every video not posted yet
-   (they are created automatically the first time a video is posted; for the rest run `prepare` from `tools/instagram_publish.py`) → Publish. The repo is private, so the files are private.
-   For each new video, add its `ig_v1_NN_*.mp4` to the same release.
-3. **Workflow on main** — merge the branch that contains the workflow and an up-to-date `config/status.v1.json` into `main`
-   (scheduled workflows only run from the default branch). If `main` is protected, allow GitHub Actions to push to it.
-4. Test: Actions → "Instagram due" → Run workflow. "nothing due" is a good result. Then stop the Windows task:
-   `Disable-ScheduledTask -TaskName CodeAndGravity-InstagramDue`.
-Slot times (`ig_slot`) are India time (the workflow sets `TZ=Asia/Kolkata`). The workflow commits `config/status.v1.json` after each post:
-run `git pull` before you edit it locally.
+## Cloud posting (GitHub Actions) — how it works now
+`.github/workflows/instagram-due.yml` runs every 15 minutes (GitHub can start a run 5–30 min late). **The 15 minutes is only how often it
+checks.** A video is posted once its own time (`ig_slot` in `config/status.v1.json`, India time) has passed — never before, and never more than
+one per run. If a slot was missed (outage), the video goes out at the next check; a backlog drains one video per run.
+
+Per run: `next` finds the due video → `gh release download` fetches `ig_v1_NN_*.mp4` from the **`ig-videos` release** → read-only credential check
+(prints token length: should be **208**, user id **17**) → `due` posts → the new `ig_media_id` is committed back to `config/status.v1.json` on `main`.
+A failed post now makes the run red.
+
+One-time setup (done on 2026-10-23):
+1. Repo secrets (Settings → Secrets and variables → Actions): `IG_USER_ID` and `IG_ACCESS_TOKEN` = the `access_token` from `config/instagram.json`
+   (208 characters, starts `EAA`). **Not** `short_token` from `config/instagram_setup.json` (that is a short-lived login and contains the app secret).
+2. Release tagged `ig-videos` with the `ig_v1_*.mp4` files attached as **binaries** (the dashed "Attach binaries" box — files pasted into the notes
+   text box do NOT count). The repo is private, so the files are private.
+3. The workflow lives on `main` (scheduled workflows only run from the default branch).
+
+### Adding a new video to the Instagram queue
+1. Render it, then run `python tools/publish_prep.py v1` (adds it to `config/status.v1.json`).
+2. Create its Instagram file: `python tools/instagram_publish.py plan` does not do it; run
+   `python -c "import sys; sys.path.insert(0,'tools'); import instagram_publish as ig; ig.prepare(ig.load()['NN'])"` → `exports/ig_v1_NN_*.mp4`.
+3. Attach that file to the `ig-videos` release (Releases → Edit → dashed box → Update release).
+4. Set `ig_slot` ("YYYY-MM-DD HH:MM", India time) for it in `config/status.v1.json`, commit, and merge to `main`.
+`git pull` before editing the status file: the workflow commits to it after every post.
+
+### Troubleshooting (read the failed run's steps)
+| Symptom in the run | Cause / fix |
+|---|---|
+| `no assets to download` | file not attached as a release binary, wrong name, or release is a draft |
+| `token length: 284` or error 190 "session invalid / user logged out" | wrong token in the secret — use the 208-character `access_token` |
+| error 190 "Expected 1 '.'" | token cut off or has extra characters when pasted |
+| green run but nothing posted | check "Which video is due?" — it prints the time and due file; empty = nothing due yet |
+| Instagram media must be deleted | the API cannot delete posts; delete by hand in the app |
+
+Local commands still work for checking: `check`, `plan`, `next`, `post NN` (posts now — use only if the cloud did not).

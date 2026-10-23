@@ -3,6 +3,24 @@
 Goal: a site that (1) ranks on Google for what the videos are about, (2) gets quoted by AI answers (AEO), (3) lets people **play** the
 simulations, and (4) sends people back to YouTube / Instagram. Stack: Next.js (App Router) + Tailwind + shadcn/ui + Framer Motion.
 
+## Status (updated 2026-10-23)
+Phases 1–5 are **built** in `web/` (Next.js 16, Tailwind 4, shadcn base-nova, motion). Deployed on Vercel from the repo, Root Directory `web`
+(with "include source files outside the Root Directory" on). Domain `codeandgravity.me` (Vercel redirects it to `www`; set
+`NEXT_PUBLIC_SITE_URL=https://www.codeandgravity.me` so canonicals/sitemap match). Phase 6 (read real data after ~4 weeks) is pending.
+
+| Built | Where |
+|---|---|
+| Home with live simulation | `web/app/page.tsx`, `web/components/hero.tsx` |
+| `/videos`, `/videos/[slug]` (answer, how it works, FAQ, JSON-LD) | generated from `specs/v1/*.json` by `web/lib/videos.ts`, text in `web/lib/content.ts` |
+| `/topics/[topic]` (5 hubs, incl. Multiplier balls) | `web/lib/videos.ts` (`TOPICS`) |
+| `/play` sandbox (sliders, seed, share link) | `web/components/play-client.tsx`; engine reads `?seed=` and `?params=` |
+| `/guess-the-song` quiz | `web/components/quiz-client.tsx` |
+| `/learn` (5 explainers) + `/about` | `web/lib/learn.ts` |
+| sitemap, robots, `llms.txt`, favicon (from `assets/profile_instagram.png`) | `web/app/` |
+How the site gets the engine: `npm run dev` / `build` first runs `web/scripts/sync-engine.mjs`, which copies `engine/`, `specs/` and `embed.html` into
+`web/public/sim/` (gitignored). Adding a spec adds a page automatically. YouTube ids come from `config/status.v1.json` at build time.
+Run locally: `cd web && npm run dev`. Search Console token: `NEXT_PUBLIC_GSC_TOKEN`.
+
 ## 1. Why this is worth doing (and what it will not do)
 - It will **not** bring views fast. New sites need weeks to months to rank. YouTube/Instagram stay the main growth engine.
 - It **is** an asset you own: search traffic, email/subscribe list later, and a place no algorithm can hide.
@@ -76,8 +94,9 @@ bold condensed hook titles, counters like `RING 3 / 5 · 12 BOUNCES`.
 | 5 | 3–5 `/learn` explainers, `/about`, Search Console, link from YouTube + Instagram bios | indexed in Google |
 | 6 | After 4 weeks: read Search Console + YouTube data, rewrite weak pages | decisions made from real queries |
 
-## 7. Decisions needed from you
-1. **Domain name** (e.g. codeandgravity.com). Buy it before launch; it goes in both bios.
-2. **Author identity** shown on About (your name or a brand name).
-3. **Monetisation later?** Ads and sponsorships change page design, so decide early even if you start with none.
-4. Keep the site in this repo (`web/`) so it shares `specs/` and `engine/` — recommended.
+## 7. Decisions and open items
+1. **Domain** — decided: `codeandgravity.me` (DNS in Cloudflare: CNAME `@` → the value Vercel shows, proxy off; `www` CNAME too).
+2. **Author** on About / articles — currently the brand "Code and Gravity". Change in `web/lib/learn.ts` + `web/app/about` if a personal name is wanted.
+3. **Monetisation later?** Undecided — ads/sponsors change page design, so decide before phase 6.
+4. Still to do: add the site to Google Search Console + submit `/sitemap.xml`; put the link in the YouTube description and Instagram links;
+   per-video social-share images (only a generic one exists); hand-written copy for video pages (the FAQs are templated per video type).
