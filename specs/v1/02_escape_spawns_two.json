@@ -1,0 +1,59 @@
+{
+  "title": "Every escape spawns 2 more balls",
+  "theme": "loop",
+  "physics": "swarm",
+  "seed": 24,
+  "duration": 30.08,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "target": 40
+  },
+  "qa": {
+    "winSec": [
+      14,
+      34
+    ]
+  },
+  "music": {
+    "bpm": 100,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+      "Am",
+      "F",
+      "C",
+      "G"
+    ],
+    "drums": "bounce",
+    "arp": true,
+    "build": true
+  },
+  "meta": {
+    "title": "Ball Escape Multiplier: Every Escape Spawns 2 Balls 🤯",
+    "description": "Ball escape physics simulation where every ball that escapes the ring spawns 2 new balls. Watch one ball turn into a swarm. How many will there be?\n\nNew satisfying physics loops on CodeAndGravity — subscribe so you don't miss the next one.",
+    "tags": [
+      "ball escape",
+      "multiplying balls",
+      "satisfying",
+      "physics simulation",
+      "oddly satisfying"
+    ],
+    "hashtags": [
+      "satisfying",
+      "ballescape",
+      "ballphysics",
+      "shorts",
+      "simulation"
+    ]
+  }
+}

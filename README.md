@@ -1,186 +1,70 @@
-# ⚛ Automated Physics
+# CodeAndGravity — Loop Physics
 
-**End-to-end pipeline: HTML Canvas physics simulations → automated recording → YouTube Shorts upload.**
+Satisfying physics Shorts, made entirely with code: a short **JSON spec** goes in, a finished **mp4 with music** comes out, and the
+same files are published to **YouTube Shorts** and **Instagram Reels**.
 
-> 15 mesmerizing physics simulations, each running at 1080×1920 (vertical shorts format), recorded in-browser with synchronized audio, and batch-uploaded to YouTube on a weekly schedule.
+- YouTube: channel *Code and Gravity* · Instagram: `@codeandgravity`
+- Series **v1 "Loop Physics"**: ball-escape challenges, plinko / Galton board, growing and speeding balls, and
+  "guess the song" bouncing-ball music games. 10 videos so far (`specs/v1/`).
+- The earlier experiments (old v1–v5, 75 hand-written HTML sims) are retired; see *Archive* at the bottom.
 
----
-
-## 🏗 Architecture
-
-## 🏗 Architecture
+## How a video is made
 
 ```
-┌────────────────┐     ┌──────────────┐     ┌────────────────┐     ┌──────────────────┐
-│ all_simulations│────▶│ generate_all │────▶│  Simulations   │────▶│  record_auto   │────▶ (Exports & Uploads)
-│ .json          │     │ .py          │     │  (V1, V2, V3...) │     │  (Selenium)    │
-└────────────────┘     └──────────────┘     └───────────────┘     └────────────────┘
+specs/v1/NN_name.json        what to show: title, physics, colours, music, SEO title/description   (the only thing you write)
+engine/runtime.js            fixed 60 Hz loop, seeded randomness, sound effects, recorder
+engine/music.js              backing track (chords, bass, drums, arp) + bounce notes snapped to key and beat
+engine/themes/loop.js        the look: navy background, hook title, counters, payoff banner
+engine/physics/*.js          rings · swarm · plinko · ray (bouncing ball in a shape, with growth / speed-up / melody options)
+player.html?spec=v1/NN_name  plays any spec in a browser
 ```
 
-## 📁 Project Structure
+Every spec is deterministic: the same seed always gives the same animation, in the browser, in QA and in the final render.
 
-Automated Physics/
-├── simulations/                 # Auto-generated physics simulation HTML files
-│   ├── v1/                      # Video 01-15: Retro Pixel Art (Courier, hard shadows)
-│   ├── v2/                      # Video 16-30: Clean Modern Minimal (Helvetica, thin lines)
-│   ├── v3/                      # Video 31-45: Soft Paper Sketch (Georgia, uneven lines, textures)
-│   ├── v4/                      # Video 46-60: Bold Comic Pop (Arial Black, halftone, pure black outlines)
-│   ├── ambient.js               # Shared: music engine, recording, physics helpers
-│   └── bg.js                    # Shared: 15 animated background renderers
-├── config/simulations_manifest.json # Master JSON dataset for all code properties and physics specs
-├── generate_all.py              # Unified python builder injecting correct style templates per version
-├── exports/                     # Recorded .webm video files
-├── downloads/                   # Temporary browser download directory
-├── image/                       # Branding assets (banner, logo)
-├── automation_profile/          # Chrome profile for YouTube login persistence
-├── record_auto.py               # Selenium: batch-record all simulations
-├── uploader_auto.py             # Selenium: batch-upload to YouTube Shorts
-├── create_log.py                # Generate recording_log.xlsx spreadsheet
-├── index.html                   # Dashboard — visual overview of all simulations
-├── config/status.json                  # State tracker (recorded/uploaded per sim)
-└── config/schedule.json                # YouTube upload schedule (weekly time slots)
+## Everyday commands
+
+| Goal | Command |
+|---|---|
+| Check specs (errors, ball escaping, blank frames, payoff timing) | `python tools/qa.py v1` |
+| Pick a seed so the payoff lands at the right second | `python tools/seed_search.py v1/01_escape_five_rings --target 28 --write` |
+| Render one video to mp4 (video + music, loudness-normalised) | `python tools/render.py v1/01_escape_five_rings` → `exports/v1_*.mp4` |
+| Make upload entries (titles, descriptions, hashtags) | `python tools/publish_prep.py v1` → `config/status.v1.json` |
+| Schedule on YouTube (Chrome, saved login) | `python tools/youtube_upload.py v1 08 09` |
+| Change title/description of videos already on YouTube | `python tools/yt_update_meta.py v1` |
+| Post on Instagram Reels (official API) | `python tools/instagram_publish.py plan` / `post 08` / `due` |
+| Rebuild the preview dashboard | `python tools/build.py` → `index.html` |
+
+New video: copy a spec in `specs/v1/`, change title / params / music / `meta`, then run qa → seed_search → render → publish_prep → upload.
+A new kind of motion = one new file in `engine/physics/` (see `rings.js` for the smallest example).
+
+## Setup
+
 ```
-
-## 🎬 Simulations
-
-A unified generator (`generate_all.py`) builds 60 specific files powered by `config/simulations_manifest.json`. Each 15-video chunk uses totally different aesthetic rules across 4 thematic blocks:
-
-| Block | Range | Title | Typography | Border / Strokes | Shadow Strategy | Extra Flourish |
-|-------|-------|-------|------------|------------------|-----------------|----------------|
-| **V1** | 01-15 | **Retro Pixel Art** | Courier New | 5px thick lines | Solid 8x8px shadow | Saturated block colors |
-| **V2** | 16-30 | **Clean Modern** | Helvetica | 2px thin lines | Soft rgba(0,0,0,0.15) | Surgical minimal palettes |
-| **V3** | 31-45 | **Paper Sketch** | Georgia | 3px round lineCap| Soft organic offsets | Stippled dot textures |
-| **V4** | 46-60 | **Bold Comic Pop**| Arial Black | 7px miter bounds| Pure black 10x10px| Action halftone dots |
-
-Each simulation includes:
-- **Web Audio music** — Electronic beats at 128 BPM (kick, snare, hi-hat, bass, arp synth)
-- **Dynamic sound effects** — Bounce notes, collision sounds, completion jingles
-- **Animated backgrounds** — 9 unique styles from `bg.js`
-- **Auto-completion signal** — `signalSimComplete()` stops recording automatically
-
-## 🚀 Quick Start
-
-### Prerequisites
-
-- Python 3.10+
-- Google Chrome
-- A Python virtual environment with `selenium` installed
-
-### 1. Preview Simulations Locally
-
-```bash
-# Start a local server
-cd "Automated Physics"
-python -m http.server 8765
-
-# Open in browser
-# → http://localhost:8765/index.html        (dashboard)
-# → http://localhost:8765/simulations/01_ball_shrinking_circle_v1.html
+pip install -r requirements.txt
+playwright install chromium
 ```
+- **YouTube upload** opens Chrome once for you to sign in; the login is kept in `automation_profile/`.
+- **Instagram**: follow `INSTAGRAM_SETUP.md` (Meta app + Page token). Credentials live in `config/instagram.json` (gitignored).
+- Keep tokens and secrets out of git and out of chat. `config/instagram*.json`, `automation_profile/` and `exports/` are gitignored.
 
-### 2. Record All Simulations
+## Files you will touch
 
-```bash
-python record_auto.py
-```
+| Path | What it is |
+|---|---|
+| `specs/v1/*.json` | one file per video |
+| `config/status.v1.json` | per video: rendered?, YouTube slot, YouTube id, Instagram media id |
+| `CHANNEL_SEO.md` | channel description, keywords, playlist plan, how titles are written |
+| `INSTAGRAM_SETUP.md` | one-time Instagram API setup |
+| `assets/` | Instagram profile picture + profile text |
+| `PLAN.md` | what is done and what is next |
 
-This will:
-- Spin up a local HTTP server on port 8765
-- Launch Chrome in 1080×1920 resolution
-- Open each unrecorded simulation with `?record=true&rotate=true`
-- Wait for `simCompleted` signal or timeout
-- Save `.webm` files to `exports/`
-- Update `config/status.json` with recording status
+## Known limits (honest)
+- The music is synthesised (no recorded instruments); bounce notes are in key and on the beat, but rhythm follows the bounces.
+- YouTube Studio upload is browser automation: Google changes the page often, so it can break. The tool checks the title, date and
+  button before it publishes anything, and stops if they do not match.
+- Instagram has no "post later" setting in its API: `instagram_publish.py due` must run on a timer (computer on).
+- Titles and posting times follow general Shorts advice, not your own analytics. Re-check after a week in YouTube Studio → Analytics.
 
-### 3. Upload to YouTube
-
-```bash
-python uploader_auto.py
-```
-
-Options:
-- **Direct upload** — Publishes immediately as YouTube Shorts
-- **Scheduled upload** — Uses `config/schedule.json` weekly time slots
-
-The script uses a persistent Chrome profile (`automation_profile/`) to maintain your YouTube login.
-
-## ⚙ Recording Engine
-
-The recording is handled entirely in-browser via `ambient.js`:
-
-| Setting | Value |
-|---------|-------|
-| **Codec** | VP9 (fallback: VP8) |
-| **Audio** | Opus — embedded in same `.webm` |
-| **Bitrate** | 16 Mbps |
-| **Frame rate** | 30 fps via `captureStream(30)` |
-| **Resolution** | 1080 × 1920 (vertical) |
-| **Data collection** | 100ms chunks |
-| **Audio source** | `createMediaStreamDestination()` — captures full mix |
-
-## 📊 Status Tracking
-
-`config/status.json` tracks each simulation:
-
-```json
-{
-  "01": {
-    "title": "Ball in Shrinking Circle",
-    "recorded": true,
-    "uploaded": false,
-    "file": "01_ball_shrinking_circle_v1_export_123.webm",
-    "export_path": "exports/v1.1/...",
-    "date": "2026-02-23"
-  }
-}
-```
-
-Both `record_auto.py` and `uploader_auto.py` read/write this file to track progress and skip already-completed items.
-
-## 📅 Upload Schedule
-
-`config/schedule.json` defines weekly time slots for scheduled uploads:
-
-```json
-{
-  "weekly_schedule": {
-    "Monday":    ["10:00", "18:00"],
-    "Wednesday": ["12:00", "20:00"],
-    "Friday":    ["09:00", "17:00"],
-    "Sunday":    ["11:00", "19:00"]
-  }
-}
-```
-
-## 🔮 Future Roadmap
-
-Here are ideas to make this pipeline more professional and scalable:
-
-### Content & Quality
-- [ ] **Add more simulations** — Target 30+ for a deeper content library
-- [ ] **Custom thumbnails** — Auto-generate eye-catching thumbnails from simulation keyframes
-- [ ] **Intro/outro overlays** — Add branded watermarks and end screens
-- [ ] **A/B test titles** — Track which titles get more views and iterate
-
-### Automation & Scale
-- [ ] **CI/CD pipeline** — GitHub Actions to auto-record on push
-- [ ] **FFmpeg post-processing** — Convert `.webm` → `.mp4`, add compression, normalize audio
-- [ ] **Headless recording** — Use `--headless=new` Chrome flag for server-side recording
-- [ ] **Parallel recording** — Record multiple simulations simultaneously
-- [ ] **Analytics dashboard** — Pull YouTube Analytics API data into the dashboard
-
-### Distribution
-- [ ] **Multi-platform upload** — TikTok, Instagram Reels, Twitter/X
-- [ ] **Auto-captioning** — Generate subtitle files from simulation events
-- [ ] **SEO optimization** — Auto-generate descriptions with trending hashtags
-- [ ] **Engagement tracking** — Monitor views/likes and auto-adjust upload schedule
-
-### Technical
-- [ ] **WebGPU rendering** — Upgrade from Canvas 2D to WebGPU for more complex simulations
-- [ ] **Physics engine upgrade** — Integrate Matter.js or Rapier for advanced physics
-- [ ] **Sound design** — Per-simulation custom soundtracks instead of shared ambient
-- [ ] **Version management** — Track simulation versions and re-record only changed ones
-
----
-
-**Built with** HTML Canvas · Web Audio API · Python · Selenium · VP9/Opus
+## Archive
+The retired v1–v5 work (75 simulations, old docs and scripts) was moved to `_archive/` (gitignored) and zipped to
+`../Automated-Physics-legacy-backup-2026-10-22.zip`. It is also still in git history. Delete `_archive/` whenever you like.

@@ -1,0 +1,100 @@
+{
+  "title": "Name this Christmas song",
+  "hook": "COMMENT YOUR GUESS",
+  "theme": "loop",
+  "physics": "ray",
+  "seed": 22,
+  "duration": 18.05,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ],
+    "c1": "#FF6BCB"
+  },
+  "params": {
+    "shape": "pentagon",
+    "cy": 950,
+    "ballSpeed": 12,
+    "ballR": 16,
+    "maxHits": 25,
+    "banner": "JINGLE BELLS",
+    "hudLabel": "NOTE",
+    "melody": [
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      67,
+      60,
+      62,
+      64,
+      65,
+      65,
+      65,
+      65,
+      65,
+      64,
+      64,
+      64,
+      64,
+      62,
+      62,
+      64,
+      62,
+      67
+    ],
+    "size": 300
+  },
+  "music": {
+    "bpm": 110,
+    "key": "C",
+    "mode": "major",
+    "prog": [
+      "C",
+      "C",
+      "F",
+      "C",
+      "G",
+      "G",
+      "C",
+      "C"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "snap": false
+  },
+  "meta": {
+    "title": "Guess the Christmas Song: Bouncing Ball Music Game \ud83c\udf84",
+    "description": "Guess the Christmas song: every bounce plays one note of a famous holiday melody. Can you name it? Comment your answer!\n\nNew satisfying physics loops on CodeAndGravity \u2014 subscribe so you don't miss the next one.",
+    "tags": [
+      "guess the song",
+      "christmas song",
+      "music game",
+      "bouncing ball",
+      "satisfying",
+      "quiz"
+    ],
+    "hashtags": [
+      "guessthesong",
+      "christmas",
+      "satisfying",
+      "shorts",
+      "ballphysics"
+    ]
+  },
+  "qa": {
+    "winSec": [
+      10,
+      30
+    ]
+  }
+}

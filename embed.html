@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulation</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;background:#04060d;overflow:hidden}
+  body{display:flex;align-items:center;justify-content:center}
+  canvas{display:block;height:100%;max-width:100%;aspect-ratio:9/16;cursor:pointer}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<!-- website embed: no REC UI. Tap = sound on (browsers block audio until a gesture). runtime.js needs the two hidden ids below. -->
+<canvas id="c"></canvas>
+<button id="btn-record" class="hide"></button><div id="rec-panel" class="hide"></div>
+<script src="engine/runtime.js"></script>
+<script>
+  const sound = () => window.startAmbient && window.startAmbient();
+  document.addEventListener('pointerdown', sound, { once: true });
+  window.addEventListener('message', e => { if (e.origin === location.origin && e.data === 'sound') sound(); });   // parent page (quiz) unlocks sound after its own click
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "title": "Can one ball escape 5 rings?",
+  "theme": "loop",
+  "physics": "rings",
+  "seed": 14,
+  "duration": 31.5,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "rings": 5
+  },
+  "qa": {
+    "winSec": [
+      18,
+      32
+    ]
+  },
+  "music": {
+    "bpm": 92,
+    "key": "C",
+    "mode": "major",
+    "prog": [
+      "C",
+      "Am",
+      "F",
+      "G"
+    ],
+    "drums": "lofi",
+    "arp": true,
+    "swing": 0.1,
+    "snap": false
+  },
+  "meta": {
+    "title": "Satisfying Ball Escape: Can 1 Ball Beat 5 Rings? 😳",
+    "description": "Satisfying ball escape simulation: one ball must break out of five spinning rings, and every bounce plays a note of Ode to Joy. How long will it take?\n\nNew satisfying physics loops on CodeAndGravity — subscribe so you don't miss the next one.",
+    "tags": [
+      "satisfying",
+      "ball escape",
+      "ball physics",
+      "physics simulation",
+      "oddly satisfying",
+      "asmr"
+    ],
+    "hashtags": [
+      "satisfying",
+      "ballescape",
+      "ballphysics",
+      "shorts",
+      "asmr"
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "title": "Can one ball escape 6 rings?",
+  "hook": "WILL IT ESCAPE?",
+  "theme": "loop",
+  "physics": "rings",
+  "seed": 17,
+  "duration": 32.33,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "rings": 6,
+    "r0": 110,
+    "dr": 48,
+    "thick": 8,
+    "ballR": 15,
+    "gapDeg": [
+      100,
+      92,
+      85,
+      78,
+      72,
+      66,
+      62,
+      58
+    ],
+    "spin": [
+      0.01,
+      -0.012,
+      0.014,
+      -0.016,
+      0.018,
+      -0.02,
+      0.022,
+      -0.024
+    ],
+    "transpose": 2
+  },
+  "music": {
+    "bpm": 100,
+    "key": "D",
+    "mode": "major",
+    "prog": [
+      "D",
+      "Bm",
+      "G",
+      "A"
+    ],
+    "drums": "lofi",
+    "arp": true,
+    "swing": 0.1,
+    "snap": false
+  },
+  "meta": {
+    "title": "Ball Escape: Can 1 Ball Beat 6 Spinning Rings? \ud83d\ude33",
+    "description": "Ball escape simulation: one ball must break out of six spinning rings, and every bounce plays a note. How long will it take?\n\nNew satisfying physics loops on CodeAndGravity \u2014 subscribe so you don't miss the next one.",
+    "tags": [
+      "ball escape",
+      "ball physics",
+      "satisfying",
+      "physics simulation",
+      "asmr"
+    ],
+    "hashtags": [
+      "ballescape",
+      "ballphysics",
+      "satisfying",
+      "shorts",
+      "asmr"
+    ]
+  },
+  "qa": {
+    "winSec": [
+      20,
+      36
+    ]
+  }
+}

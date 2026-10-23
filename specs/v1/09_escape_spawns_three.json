@@ -1,0 +1,61 @@
+{
+  "title": "Every escape spawns 3 balls",
+  "theme": "loop",
+  "physics": "swarm",
+  "seed": 35,
+  "duration": 32.02,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "spawn": 3,
+    "target": 70,
+    "gapDeg": 46
+  },
+  "music": {
+    "bpm": 104,
+    "key": "E",
+    "mode": "minor",
+    "prog": [
+      "Em",
+      "C",
+      "G",
+      "D"
+    ],
+    "drums": "bounce",
+    "arp": true,
+    "build": true
+  },
+  "meta": {
+    "title": "Ball Escape x3: Every Escape Spawns 3 Balls 🤯",
+    "description": "Ball escape physics where every escape spawns 3 new balls and it quickly gets out of hand. One ball turns into a flood. How many by the end?\n\nNew satisfying physics loops on CodeAndGravity — subscribe so you don't miss the next one.",
+    "tags": [
+      "ball escape",
+      "multiplying balls",
+      "satisfying",
+      "physics simulation",
+      "oddly satisfying"
+    ],
+    "hashtags": [
+      "satisfying",
+      "ballescape",
+      "ballphysics",
+      "shorts",
+      "simulation"
+    ]
+  },
+  "qa": {
+    "winSec": [
+      12,
+      44
+    ]
+  }
+}
