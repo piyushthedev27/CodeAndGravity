@@ -50,6 +50,15 @@ jobs:
           }
           ls -l exports
 
+      - name: Check Instagram credentials (read-only)
+        if: steps.next.outputs.file != ''
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          echo "token length: ${#IG_ACCESS_TOKEN} (the right one is 208), user id length: ${#IG_USER_ID} (should be 17)"
+          python tools/instagram_publish.py check
+
       - name: Post to Instagram
         if: steps.next.outputs.file != ''
         env:
