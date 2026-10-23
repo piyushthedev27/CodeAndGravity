@@ -25,7 +25,7 @@ _Last updated: 2026-10-23_
 4. **Playlists** on YouTube (plan in `CHANNEL_SEO.md`).
 5. **Read the numbers after a week**: YouTube Studio → Analytics (swipe-away, average % viewed, engaged views, search terms) and Instagram
    Insights → Total followers → Most active times. Re-pick titles and posting hours from real data; keep the format that wins.
-6. **More videos** (ideas from research, best first): more public-domain "guess the song" videos; more multiplier / gate variations;
+6. **More videos — see `FORMATS.md`** (25 researched formats, a build order and a test plan: 3 videos per format, measure at 48 h and 7 days). Earlier ideas, best first: more public-domain "guess the song" videos; more multiplier / gate variations;
    a "which one wins?" race (needs a new physics file); growing/shrinking arena; misconception-then-demo physics Shorts; a weekly 3–5 min compilation
    for long-form. Avoid copyrighted songs (Content ID can still claim a modern recording; our audio is synthesised so risk is low, Happy Birthday is the one to double-check).
 7. **Website phase 6** (after ~4 weeks): read Search Console, rewrite weak pages, hand-write copy for the best video pages, per-video share images.

@@ -74,6 +74,7 @@ cd web && npm install
 | `specs/v1/*.json` | one file per video |
 | `config/status.v1.json` | per video: rendered?, YouTube slot/id, Instagram slot (`ig_slot`, India time) and media id |
 | `web/` | the website (Next.js); `WEBSITE_PLAN.md` explains it |
+| `FORMATS.md` | researched catalog of 25 video formats (evidence, layout, engine cost) + the test plan |
 | `CHANNEL_SEO.md` | channel description, keywords, playlist plan, how titles are written |
 | `INSTAGRAM_SETUP.md` | Instagram API setup, cloud posting, troubleshooting |
 | `.github/workflows/instagram-due.yml` | the cloud poster |

@@ -1,0 +1,65 @@
+# Video formats — research catalog (2026-10-23)
+
+Goal: ~25 distinct formats to test, so our own analytics show which one earns views. Nothing here is a copy: it is the *mechanic and layout* that
+worked, rebuilt with our own shapes, colours, melodies and numbers.
+
+## How this was researched
+- Opened the public Shorts page of `@CodeCraftedPhysics` (474K subscribers, 298 videos) and read 255 Shorts: median ~205K views, 58 above 1M, six above 10M.
+- Ran 50 YouTube searches about the niche (ball sims, marble runs, dominoes, soft body, fluids, space, illusions, …) and collected **1,740 Shorts**:
+  70 have 10M+ views, 126 have 3M+. Titles and view counts are lifetime totals (no upload dates are shown).
+- Captured frames over time of 14 of the 10M+ videos and studied their layout. Formats marked "seen" were watched frame by frame; the rest are
+  classified from title + view count only. Audio was not judged (browser muted) — sound clearly matters for ASMR-style videos.
+- Caveat: these are the winners; we can't see the thousands of similar videos that failed. Treat the catalog as ideas to test, not guarantees.
+
+## What the big winners have in common
+1. **One goal that is visible from frame one** (reach the center, escape, be the last one alive, name the song).
+2. **A number on screen that moves**: a counter or label ("5,000,000 → 0", "Initial velocity 1.55 → 38.55 px/f", "1kg → 10 → 100 → 1000kg",
+   "Current gravity 166 → 66", hearts that drop). Viewers stay to see where the number ends.
+3. **Extreme scale in the title** (5 million rings, 1 to 100 dominoes, 20,000 cubes, 0 to 1 billion particles).
+4. **Escalation across repeated attempts or stages**, with the payoff last ("When it *finally* reached the center").
+5. **Very little text**: one question or rule line at the top and the number label. Big colourful shapes fill the width. Black / very dark background.
+6. **Series naming**: "#04", "PART 8", "[2]", "V2" — a numbered series gives people a reason to come back.
+7. **Short reaction titles** with an emoji (💀 😭 🤔); hashtags `#satisfying #asmr #adhd #simulation`.
+8. **Length varies**: 19–23 s hits exist (86M, 39M) next to 60 s hits. The ball-escape/song hits are 19–38 s; the "attempts" hits are 53–69 s.
+
+## The catalog
+Engine status: **have** = our engine already does it · **small** = a param or small change · **new** = new physics file in `engine/physics/`.
+
+| # | Format | Evidence (views, length) | What it looks like / mechanic | Engine |
+|---|---|---|---|---|
+| 1 | **Escape with extreme scale** | "Will the ball escape 5 million rings?" 86M, 23 s (seen) | Thousands of thin rainbow rings, tiny ball at center, number counts 5,000,000 → 0, question text on top | small–new (many thin rings + counter) |
+| 2 | **Escape against a clock** | "Will a ball escape?" 36M, 35 s (seen) | Ring with a gap; balls added one by one; caption "Each ball has 4 seconds to escape" | small (swarm + timer + elimination) |
+| 3 | **Guess the song (numbered series)** | "Which song is the bouncing ball playing?" 39M / 22M, 19 s (seen); "GUESS THE SONG (PART 8)" 11M; "Do you recognise this song?" 16M | Ball bounces, each bounce = a note; "Difficulty: Hard" label; part numbers | have |
+| 4 | **Guess the song, difficulty tiers** | "Guess the song — Difficulty: Hard" 19M, 38 s (seen) | Same, labelled Easy / Medium / Hard so people compare | have (label) |
+| 5 | **Ball grows every bounce** | "Everytime the ball bounces, it gets bigger" 22M, 59 s (seen); 27M phonk version | Ball leaves a thick colour trail that fills the circle | have (add trail stamps) |
+| 6 | **Faster every bounce** | "The balls get faster with each bounce" 18M, 68 s (seen) | Several balls, glowing ray lines, speed rising | have |
+| 7 | **Escalating attempts at the core** | "When it finally reached the center" 27M, 63 s (seen); "Can it break the whole spiral?" 11M | Spiral/rings, goal icon at center, label "Speed: x" rises each attempt, shards on breaks | new (`breaker`) |
+| 8 | **Parameter drops until it works** | "How did the 4th ball even miss it?" 18M, 69 s (seen) | Same spiral but the label is "Current gravity: 166 → 66" | new (same as 7) |
+| 9 | **Last ball standing** | "Which ball will be the last one standing?" 18M, 68 s (seen) | Several balls in a circle, ray lines, balls eliminated one by one | small–new |
+| 10 | **Duel with hearts and weapons** | "Bouncing Ball Duel — Crimson Red vs Cornflower Blue" 13M, 34 s (seen) | Two faces, hearts at the top, pick-up weapons, hit sparks | new (`duel`) |
+| 11 | **Team marble race** | "Russia vs USA marble race" 37M, 60 s (seen); marble race 34M | Marbles in team colours race down a track | new (`track`) |
+| 12 | **Marble run ASMR** | Marble run 66M / 143M / 258M (physical toys) | Marbles roll down ramps, each hit makes a sound | new (`track`, shares code with 11) |
+| 13 | **Escalating weight test** | "20,000 Cubes vs 1,000kg Ball" 23M, 34 s (seen, 3D) | Label 1kg → 10 → 100 → 1000kg; a tower of cubes collapses harder each stage | new (`tower`, 2D) |
+| 14 | **0% vs 100% comparison** | "0% vs 100% Softness" 35M / 18M / 10M; CodeCrafted "Which softness is best?" 1.8M | Same object dropped at increasing % of one property | small (bounciness % on a ball drop) |
+| 15 | **Count to a huge number** | "Fluid… from 0 to 1 Billion" 31M | Particles fill the screen while a counter climbs | new (`fill`) |
+| 16 | **Domino chain 1 → 100** | "1 to 100 Dominoes" 146M; "Big Domino Effect" 326M | Dominoes get bigger each step and topple in a chain | new (`dominoes`) |
+| 17 | **Multiplier gates** | ours (16); small clones "every bounce drops another ball" 1–3K views | Balls multiply through ×2 ×3 ×5 gates | have |
+| 18 | **Orbit / gravity breaks** | "Sun gravity goes INSANE 💀" 16M; "What if 2 black holes collided?" 19M | Planets orbit a star; add mass until the system flies apart | new (`orbit`, easy) |
+| 19 | **Pendulum wave** | "Count Down and RELAX with this Pendulum Wave" 17M | 15 pendulums drift in and out of sync | new (`pendulum`, easy) |
+| 20 | **Hypnotic geometry loop** | Hypnotic spiral 51M; circle/metronome illusion 32M; "When Math Meets Art #04" 39M; neon hexagon layers 9M | Pure visual pattern, perfect loop, numbered series | new (`pattern`, easy; no physics) |
+| 21 | **Ant / agent colony** | "How big can an ant colony be?" 78M | Many tiny agents grow a colony | new (`agents`, harder) |
+| 22 | **Evolution timeline** | "Evolution of X" 43M / 35M / 22M | A thing changes stage by stage with year labels | small (text + stages) |
+| 23 | **Perfect loop object** | "Satisfying Dice Roll and Drop Perfect Loop" 143M | An object falls and the clip loops invisibly | have (loops already) |
+| 24 | **Soft-body / fluid blobs** | Soft body / fluid 10–83M (3D Blender) | Squishy objects in a tube | new, hard — skip until the rest are tested |
+| 25 | **Reaction / face-cam** | Guess-the-song with webcam 19M | Streamer face above the game | not for us (no face-cam) |
+
+Not feasible for our engine (3D / live action): crash tests (BeamNG 140M), "black hole in your classroom" (348M), real-life marble runs, Blender fluids.
+
+## Test plan (so we learn which format wins)
+1. **Batch 1 (formats we already have, ~1 week):** 3 (guess the song, with numbered parts and a difficulty label), 5, 6, 17, 2 (small), 14 (small).
+2. **Batch 2 (one new physics each, in order of cost):** 7 + 8 (`breaker`, the biggest evidence), 18 (`orbit`), 19 (`pendulum`), 20 (`pattern`), 9, 10, 13.
+3. **For each format make 3 videos** with different shapes/colours/numbers (one video proves nothing). Keep length 25–35 s for the ball formats and ~60 s for "attempts".
+4. **Measure after 48 h and 7 days** (YouTube Studio → Advanced mode): views, **swipe-away %**, **average % viewed**, engaged views. Instagram: reach, plays, saves.
+5. **Decide:** a format gets 3 more videos if its median beats our channel median; drop it after 3 videos if it's below half. Record results in `PLAN.md`.
+6. **Packaging per video:** one rule/question line on top (not a full title card), a visible moving number, an ending that's the biggest moment, a short reaction title with an emoji,
+   and the SEO keywords in the description and hashtags.
