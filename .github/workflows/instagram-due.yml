@@ -33,13 +33,31 @@ jobs:
 
       - name: Which video is due?
         id: next
-        run: echo "file=$(python tools/instagram_publish.py next)" >> "$GITHUB_OUTPUT"
+        run: |
+          f="$(python tools/instagram_publish.py next)"
+          echo "time now: $(date)   due file: '${f}'"
+          echo "file=${f}" >> "$GITHUB_OUTPUT"
 
       - name: Download it from the ig-videos release
         if: steps.next.outputs.file != ''
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release download ig-videos --pattern "${{ steps.next.outputs.file }}" --dir exports
+        run: |
+          gh release download ig-videos --pattern "${{ steps.next.outputs.file }}" --dir exports || {
+            echo "::error::not found in the ig-videos release. Files that ARE attached:"
+            gh release view ig-videos --json assets -q '.assets[].name'
+            exit 1
+          }
+          ls -l exports
+
+      - name: Check Instagram credentials (read-only)
+        if: steps.next.outputs.file != ''
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          echo "token length: ${#IG_ACCESS_TOKEN} (the right one is 208), user id length: ${#IG_USER_ID} (should be 17)"
+          python tools/instagram_publish.py check
 
       - name: Post to Instagram
         if: steps.next.outputs.file != ''
