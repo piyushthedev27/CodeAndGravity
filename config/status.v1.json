@@ -299,7 +299,8 @@
         "export_path": "exports/v1_11_name_twinkle.mp4",
         "recorded": true,
         "spec": "v1/11_name_twinkle",
-        "ig_slot": "2026-10-28 12:30"
+        "ig_slot": "2026-10-28 12:30",
+        "plan_slot": "2026-10-28 12:30"
     },
     "12": {
         "uploaded": false,
@@ -322,7 +323,8 @@
         "export_path": "exports/v1_12_name_jingle_bells.mp4",
         "recorded": true,
         "spec": "v1/12_name_jingle_bells",
-        "ig_slot": "2026-10-29 17:00"
+        "ig_slot": "2026-10-29 17:00",
+        "plan_slot": "2026-10-29 17:00"
     },
     "13": {
         "uploaded": false,
@@ -344,7 +346,8 @@
         "export_path": "exports/v1_13_escape_six_rings.mp4",
         "recorded": true,
         "spec": "v1/13_escape_six_rings",
-        "ig_slot": "2026-10-29 12:30"
+        "ig_slot": "2026-10-29 12:30",
+        "plan_slot": "2026-10-29 12:30"
     },
     "14": {
         "uploaded": false,
@@ -367,7 +370,8 @@
         "export_path": "exports/v1_14_name_nursery_song.mp4",
         "recorded": true,
         "spec": "v1/14_name_nursery_song",
-        "ig_slot": "2026-10-27 17:00"
+        "ig_slot": "2026-10-27 17:00",
+        "plan_slot": "2026-10-27 17:00"
     },
     "15": {
         "uploaded": false,
@@ -390,7 +394,8 @@
         "export_path": "exports/v1_15_name_row_boat.mp4",
         "recorded": true,
         "spec": "v1/15_name_row_boat",
-        "ig_slot": "2026-10-28 17:00"
+        "ig_slot": "2026-10-28 17:00",
+        "plan_slot": "2026-10-28 17:00"
     },
     "16": {
         "uploaded": false,
@@ -413,6 +418,7 @@
         "export_path": "exports/v1_16_multiplier_plinko.mp4",
         "recorded": true,
         "spec": "v1/16_multiplier_plinko",
-        "ig_slot": "2026-10-27 12:30"
+        "ig_slot": "2026-10-27 12:30",
+        "plan_slot": "2026-10-27 12:30"
     }
 }
