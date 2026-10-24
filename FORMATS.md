@@ -61,6 +61,49 @@ Not feasible for our engine (3D / live action): crash tests (BeamNG 140M), "blac
   the spec: `layers, segs, r0, dr, thick, speed0, speedGrow, maxSpeed, bounces, reach, pierceDiv, cy, coreR, banner`. The website has a topic ("Break the core") and sandbox sliders for it.
 - Not built yet: everything else in the table marked small / new.
 
+## Production plan: several videos per format
+**Rule: a format is a mechanic, a video is one combination of dials.** We make **at least 3 videos per format** (fewer proves nothing), and more only when the
+format beats the channel median. Never post the same format twice in a row.
+
+**Dials that make a video different** (a variant must change at least two of these, never only the colour):
+| Dial | Examples |
+|---|---|
+| Number / scale | layers 5 → 9, speed growth +18% → +30%, balls 10 → 300, "5 million rings" |
+| Motion | static vs spinning layers (`spin`), gravity, bounce, extra ball |
+| Shape / geometry | circle, hexagon, star, spiral, triangle (the 12 shapes in `ray.js`) |
+| Goal / twist | reach the core, escape in 4 seconds, last ball alive, count to a target |
+| Sound | melody (public-domain song list), key, tempo, drum style |
+| Words | the hook line (rule or question), title, the label under the shape |
+
+**Rough volume:** about 10 formats are ready or need only a small change (3–5 videos each = 30–50); about 11 need a new physics file (3 each = about 33); 4 are skipped.
+That is 60–80 videos, about a month at 2 posts a day. YouTube may treat mass-produced, near-identical videos as repetitive content (affects monetisation — check
+YouTube's current policy), so every variant must feel different, not just recoloured.
+
+**Cost per video:** a new variant of a built format is about 10–15 minutes of work plus a 1–2 min render. A new physics type is the expensive part.
+
+### Tracker (update after each batch)
+| Format | Built? | Videos made | Scheduled / posted | Result after 7 days (views, swipe-away %, avg % viewed) |
+|---|---|---|---|---|
+| 7/8 Escalating attempts (`breaker`) | yes | 17 baseline, 18 spinning layers, 19 speed test (rendered) | not scheduled yet | – |
+| 3/4 Guess the song (numbered, difficulty) | yes | 05, 06, 07, 11, 12, 14, 15 (no numbering yet) | all scheduled (Oct 25–29) | – |
+| 17 Multiplier gates | yes | 16 | Oct 27 | – |
+| 5 Growing ball | yes | 03 | posted | – |
+| 6 Speeding ball | yes | 10 | Oct 24 | – |
+| 1 / 2 Escape (extreme scale, clock) | small change | 01, 08, 13 (plain rings) | posted / scheduled | – |
+| everything else in the catalog | no | – | – | – |
+
+### Steps to add a video to a built format
+1. Copy a spec in `specs/v1/` (next number), change title, `hook`, `params`, `music`, `meta`.
+2. `python tools/qa.py v1/NN` → `python tools/seed_search.py v1/NN_name --target <sec> --write` → `python tools/render.py v1/NN_name`.
+3. Look at frames of the mp4 (start, middle, end) before it goes anywhere.
+4. `python tools/publish_prep.py v1` → set `plan_slot` / `ig_slot` in `config/status.v1.json` → `python tools/youtube_upload.py v1 NN` (one at a time, confirm first) →
+   `python tools/yt_update_meta.py v1 NN` (records the YouTube id) → attach `exports/ig_v1_NN_*.mp4` to the `ig-videos` release (see `INSTAGRAM_SETUP.md`).
+5. `python tools/make_schedule.py --origin`, commit, merge to `main`.
+
+### Posting rhythm (proposal, set after the videos are reviewed)
+Two posts a day (12:30 and 17:00 IST, as now) from Oct 30. Rotate formats so none repeats back to back, e.g.
+breaker → song → multiplier → breaker (variant) → escape → song … Put the strongest hook on the 17:00 slot of the first days.
+
 ## Test plan (so we learn which format wins)
 1. **Batch 1 (formats we already have, ~1 week):** 3 (guess the song, with numbered parts and a difficulty label), 5, 6, 17, 2 (small), 14 (small).
 2. **Batch 2 (one new physics each, in order of cost):** 7 + 8 (`breaker`, the biggest evidence), 18 (`orbit`), 19 (`pendulum`), 20 (`pattern`), 9, 10, 13.

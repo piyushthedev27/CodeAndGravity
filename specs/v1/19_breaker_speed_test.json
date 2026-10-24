@@ -1,0 +1,74 @@
+{
+  "title": "Speed 2... how high can it go?",
+  "hook": "SPEED +30% EVERY ATTEMPT",
+  "theme": "loop",
+  "physics": "breaker",
+  "seed": 1,
+  "duration": 35.8,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "banner": "IT MADE IT",
+    "layers": 5,
+    "segs": 36,
+    "r0": 160,
+    "dr": 70,
+    "thick": 44,
+    "cy": 1000,
+    "speed0": 2,
+    "speedGrow": 1.3,
+    "maxSpeed": 40,
+    "hueBase": 20,
+    "hueSpan": 60,
+    "coreHue": 50
+  },
+  "qa": {
+    "winSec": [
+      18,
+      60
+    ]
+  },
+  "music": {
+    "bpm": 92,
+    "key": "E",
+    "mode": "minor",
+    "prog": [
+      "Em",
+      "C",
+      "G",
+      "D"
+    ],
+    "drums": "soft",
+    "arp": true,
+    "swing": 0.08,
+    "build": true
+  },
+  "meta": {
+    "title": "Ball Speed Test: Starts at 2, Gets 30% Faster Every Attempt 🔥",
+    "description": "Ball physics simulation: the ball starts slow and gets 30% faster with every attempt. Watch the speed number climb until it breaks through five layers and reaches the core.\n\nNew satisfying physics loops on CodeAndGravity — subscribe so you don't miss the next one.",
+    "tags": [
+      "ball physics",
+      "satisfying",
+      "speed test",
+      "physics simulation",
+      "asmr",
+      "destruction"
+    ],
+    "hashtags": [
+      "satisfying",
+      "ballphysics",
+      "simulation",
+      "shorts",
+      "asmr"
+    ]
+  }
+}

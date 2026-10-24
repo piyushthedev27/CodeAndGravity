@@ -1,0 +1,74 @@
+{
+  "title": "Can it break 9 spinning layers?",
+  "hook": "THE LAYERS KEEP TURNING",
+  "theme": "loop",
+  "physics": "breaker",
+  "seed": 16,
+  "duration": 25.8,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "banner": "ALL 9 BROKEN",
+    "layers": 9,
+    "segs": 72,
+    "r0": 120,
+    "dr": 43,
+    "thick": 24,
+    "cy": 1000,
+    "speed0": 5,
+    "speedGrow": 1.18,
+    "spin": 0.004,
+    "hueBase": 170,
+    "hueSpan": 130,
+    "coreHue": 190
+  },
+  "qa": {
+    "winSec": [
+      18,
+      60
+    ]
+  },
+  "music": {
+    "bpm": 108,
+    "key": "D",
+    "mode": "minor",
+    "prog": [
+      "Dm",
+      "Bb",
+      "F",
+      "C"
+    ],
+    "drums": "soft",
+    "arp": true,
+    "swing": 0.08,
+    "build": true
+  },
+  "meta": {
+    "title": "Ball Physics: Can It Break 9 Spinning Layers? \ud83c\udf00",
+    "description": "Ball physics simulation: nine rings of tiles spin in opposite directions and guard a core. Every attempt the ball is launched faster. How many attempts until it reaches the core?\n\nNew satisfying physics loops on CodeAndGravity \u2014 subscribe so you don't miss the next one.",
+    "tags": [
+      "ball physics",
+      "satisfying",
+      "spinning rings",
+      "physics simulation",
+      "asmr",
+      "destruction"
+    ],
+    "hashtags": [
+      "satisfying",
+      "ballphysics",
+      "simulation",
+      "shorts",
+      "asmr"
+    ]
+  }
+}
