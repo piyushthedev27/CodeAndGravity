@@ -1,0 +1,83 @@
+# Posting schedule — what is posted and what is coming
+
+_Generated Sat 24 Oct 2026, 11:24 IST from `config/status.v1.json` (local working copy). All times are India time (IST)._
+_It reads the status file, not the platforms themselves. Refresh it with `python tools/make_schedule.py --origin` after `git fetch`._
+
+## At a glance
+
+| | Posted / live | Scheduled / queued | Waiting (no time set) |
+|---|---|---|---|
+| **YouTube** (16 videos) | 4 live | 6 scheduled | 6 not uploaded |
+| **Instagram** (16 videos) | 4 posted | 12 queued | 0 without a time |
+
+## Coming up next (both platforms, in time order)
+
+| When | Platform | # | Video |
+|---|---|---|---|
+| Sat 24 Oct 12:30 | Instagram | 09 | Ball Escape x3: Every Escape Spawns 3 Balls |
+| Sat 24 Oct 12:30 | YouTube | 09 | Ball Escape x3: Every Escape Spawns 3 Balls |
+| Sat 24 Oct 16:00 | Instagram | 10 | Speeding Ball Physics: Faster Every Bounce |
+| Sat 24 Oct 16:00 | YouTube | 10 | Speeding Ball Physics: Faster Every Bounce |
+| Sun 25 Oct 10:00 | Instagram | 06 | Guess the Classical Song: Bouncing Ball Melody |
+| Sun 25 Oct 10:00 | YouTube | 06 | Guess the Classical Song: Bouncing Ball Melody |
+| Sun 25 Oct 20:00 | Instagram | 07 | Easy Guess the Song: Bouncing Ball Music |
+| Sun 25 Oct 20:00 | YouTube | 07 | Easy Guess the Song: Bouncing Ball Music |
+| Mon 26 Oct 09:00 | Instagram | 04 | Plinko Bell Curve: 300 Balls on a Galton Board |
+| Mon 26 Oct 09:00 | YouTube | 04 | Plinko Bell Curve: 300 Balls on a Galton Board |
+| Mon 26 Oct 17:00 | Instagram | 05 | Guess the Song: Bouncing Ball Music Game |
+| Mon 26 Oct 17:00 | YouTube | 05 | Guess the Song: Bouncing Ball Music Game |
+| Tue 27 Oct 12:30 | Instagram | 16 | Ball Multiplier Plinko: 10 Balls Become 300 |
+| Tue 27 Oct 17:00 | Instagram | 14 | Guess the Nursery Rhyme: Bouncing Ball Music Game |
+| Wed 28 Oct 12:30 | Instagram | 11 | Guess the Song in 10 Seconds: Bouncing Ball Game |
+| Wed 28 Oct 17:00 | Instagram | 15 | Guess the Song in 15 Seconds: Bouncing Ball Game |
+| Thu 29 Oct 12:30 | Instagram | 13 | Ball Escape: Can 1 Ball Beat 6 Spinning Rings? |
+| Thu 29 Oct 17:00 | Instagram | 12 | Guess the Christmas Song: Bouncing Ball Music Game |
+
+## YouTube
+
+| # | Video | Scheduled for | Status | Link |
+|---|---|---|---|---|
+| 01 | Satisfying Ball Escape: Can 1 Ball Beat 5 Rings? | Thu 22 Oct 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/CjEC4gOKefA) |
+| 02 | Ball Escape Multiplier: Every Escape Spawns 2 Balls | Fri 23 Oct 09:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/cHGghB8xrm8) |
+| 03 | Growing Ball Physics: Gets Bigger Every Bounce | Fri 23 Oct 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/c7bMxBukYa4) |
+| 04 | Plinko Bell Curve: 300 Balls on a Galton Board | Mon 26 Oct 09:00 | Scheduled | [open](https://www.youtube.com/shorts/u9chKakltqE) |
+| 05 | Guess the Song: Bouncing Ball Music Game | Mon 26 Oct 17:00 | Scheduled | [open](https://www.youtube.com/shorts/HuHVrBgymDc) |
+| 06 | Guess the Classical Song: Bouncing Ball Melody | Sun 25 Oct 10:00 | Scheduled | [open](https://www.youtube.com/shorts/RD2iSxqo7e0) |
+| 07 | Easy Guess the Song: Bouncing Ball Music | Sun 25 Oct 20:00 | Scheduled | [open](https://www.youtube.com/shorts/1Y50JgJJut0) |
+| 08 | Ball Escape: 1 Ball vs 8 Spinning Rings (Satisfying) | Thu 22 Oct 19:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/L1rIGVCKR5I) |
+| 09 | Ball Escape x3: Every Escape Spawns 3 Balls | Sat 24 Oct 12:30 | Scheduled | [open](https://www.youtube.com/shorts/Mwt1HvKuFas) |
+| 10 | Speeding Ball Physics: Faster Every Bounce | Sat 24 Oct 16:00 | Scheduled | [open](https://www.youtube.com/shorts/QgK1h-A73EY) |
+| 11 | Guess the Song in 10 Seconds: Bouncing Ball Game | – | **Not uploaded yet** |  |
+| 12 | Guess the Christmas Song: Bouncing Ball Music Game | – | **Not uploaded yet** |  |
+| 13 | Ball Escape: Can 1 Ball Beat 6 Spinning Rings? | – | **Not uploaded yet** |  |
+| 14 | Guess the Nursery Rhyme: Bouncing Ball Music Game | – | **Not uploaded yet** |  |
+| 15 | Guess the Song in 15 Seconds: Bouncing Ball Game | – | **Not uploaded yet** |  |
+| 16 | Ball Multiplier Plinko: 10 Balls Become 300 | – | **Not uploaded yet** |  |
+
+## Instagram (posted automatically by GitHub Actions at each time below)
+
+| # | Video | Planned time | Status |
+|---|---|---|---|
+| 01 | Satisfying Ball Escape: Can 1 Ball Beat 5 Rings? | Thu 22 Oct 17:00 | **Posted** Thu 22 Oct 14:41 |
+| 02 | Ball Escape Multiplier: Every Escape Spawns 2 Balls | Fri 23 Oct 09:00 | **Posted** Fri 23 Oct 16:59 |
+| 03 | Growing Ball Physics: Gets Bigger Every Bounce | Fri 23 Oct 17:00 | **Posted** Fri 23 Oct 17:49 |
+| 04 | Plinko Bell Curve: 300 Balls on a Galton Board | Mon 26 Oct 09:00 | Queued |
+| 05 | Guess the Song: Bouncing Ball Music Game | Mon 26 Oct 17:00 | Queued |
+| 06 | Guess the Classical Song: Bouncing Ball Melody | Sun 25 Oct 10:00 | Queued |
+| 07 | Easy Guess the Song: Bouncing Ball Music | Sun 25 Oct 20:00 | Queued |
+| 08 | Ball Escape: 1 Ball vs 8 Spinning Rings (Satisfying) | Thu 22 Oct 19:00 | **Posted** Fri 23 Oct 13:47 |
+| 09 | Ball Escape x3: Every Escape Spawns 3 Balls | Sat 24 Oct 12:30 | Queued |
+| 10 | Speeding Ball Physics: Faster Every Bounce | Sat 24 Oct 16:00 | Queued |
+| 11 | Guess the Song in 10 Seconds: Bouncing Ball Game | Wed 28 Oct 12:30 | Queued |
+| 12 | Guess the Christmas Song: Bouncing Ball Music Game | Thu 29 Oct 17:00 | Queued |
+| 13 | Ball Escape: Can 1 Ball Beat 6 Spinning Rings? | Thu 29 Oct 12:30 | Queued |
+| 14 | Guess the Nursery Rhyme: Bouncing Ball Music Game | Tue 27 Oct 17:00 | Queued |
+| 15 | Guess the Song in 15 Seconds: Bouncing Ball Game | Wed 28 Oct 17:00 | Queued |
+| 16 | Ball Multiplier Plinko: 10 Balls Become 300 | Tue 27 Oct 12:30 | Queued |
+
+## How to read this
+
+- **Live (time has passed)** — YouTube publishes at the scheduled time; check Studio to confirm.
+- **Instagram Queued** — posts by itself within ~30 min after the planned time (the cloud checks every 15 min; GitHub can be late).
+- **Not uploaded / No time set** — nothing will happen until you upload it (`tools/youtube_upload.py`) or set `ig_slot` in `config/status.v1.json` and merge to `main`.
+- **Due now / late** — the time passed but it is not posted: open GitHub → Actions → *Instagram due* and read the failed step (see `INSTAGRAM_SETUP.md`).
