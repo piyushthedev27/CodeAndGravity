@@ -5,14 +5,20 @@ keyword first; repeat it in the **first sentence of the description** (that's th
 retention matter more than any tag. No public keyword-volume data exists for these terms, so the list below is built from what the
 ball-physics Shorts niche actually uses (satisfying, ball physics, ball escape, plinko, guess the song, asmr).
 
-## Channel description (paste in Studio → Customization → Basic info → Description)
+## Channel description (paste in Studio → Customization → Basic info → Description; max 1000 characters)
 ```
-CodeAndGravity makes satisfying ball physics simulations: ball escape challenges, plinko and Galton board bell curves, growing and
-speeding balls, and "guess the song" bouncing-ball music games.
+Satisfying ball physics simulations: ball escape challenges, plinko and Galton board bell curves, multiplier drops, growing and speeding balls, and guess-the-song bouncing ball games.
 
-Every video is a short loop with real physics and a melody you can hum — oddly satisfying, relaxing, and made with code.
-Subscribe for new satisfying physics Shorts every week.
+Every video is a real physics simulation written in code. The ball is not animated by hand: gravity, bounces and collisions are calculated 60 times a second, and every bounce plays a note. Can the ball escape? Can you name the song? Watch to the end.
+
+▶ Play them yourself, free: https://www.codeandgravity.me
+📸 Instagram: https://www.instagram.com/codeandgravity
+
+New Shorts every week. Subscribe so you don't miss the next one.
 ```
+Why it is written this way: the first sentence is the search snippet (main keywords first); it only claims what the channel really has (no dominoes or
+particle videos yet — add those words when such videos exist); "every week" is a promise we can keep (change it only if the posting rate really changes);
+the website link is first because it is the one link people can *play* on. Updated 2026-10-24.
 
 ## Channel keywords (Studio → Settings → Channel → Basic info → Keywords)
 ```
