@@ -44,6 +44,15 @@ export function copyFor(v: Video): Copy {
           { q: 'Why does the count grow so fast?', a: 'Gates multiply instead of add. Three gates of 2, 3 and 5 do not add 10 balls, they turn every ball into 30.' }, ...COMMON],
       };
     }
+    case 'breaker': {
+      const g = num(p.speedGrow, 1.2), s0 = num(p.speed0, 4), L = num(p.layers, 7);
+      return {
+        answer: `The ball is launched again and again, ${Math.round((g - 1) * 100)}% faster every attempt, until it breaks through ${L} layers of tiles and reaches the glowing core.`,
+        how: `${L} rings of coloured tiles guard a core in the middle. Each attempt starts at a higher speed (the first one at ${s0}). A faster ball breaks a wider hole where it hits, and above a certain speed it can punch straight through a layer instead of bouncing off. Damage from earlier attempts stays, so every try starts from a weaker defence. Each hit plays a note, and when the ball touches the core the rings re-form and the video loops.`,
+        faq: [{ q: 'Why does it need so many attempts?', a: `At the start the ball is slow and breaks only one tile per hit. Speed grows by ${Math.round((g - 1) * 100)}% per attempt, so it takes about ${Math.ceil(Math.log(34 / s0) / Math.log(g))} attempts before it is fast enough to break through all the layers.` },
+          { q: 'Does it always reach the core?', a: 'Yes. The speed keeps rising, so eventually the ball breaks wide enough holes to get through. The seed decides how many attempts it takes.' }, ...COMMON],
+      };
+    }
     case 'growth': {
       const g = num(p.growth, 1.07);
       return {

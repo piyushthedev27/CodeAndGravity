@@ -1,0 +1,70 @@
+{
+  "title": "Can it reach the core?",
+  "hook": "EVERY ATTEMPT IS FASTER",
+  "theme": "loop",
+  "physics": "breaker",
+  "seed": 13,
+  "duration": 34.85,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "banner": "FINALLY!",
+    "layers": 7,
+    "segs": 60,
+    "r0": 130,
+    "dr": 52,
+    "thick": 30,
+    "cy": 1000,
+    "speed0": 4,
+    "speedGrow": 1.2
+  },
+  "qa": {
+    "winSec": [
+      18,
+      60
+    ]
+  },
+  "music": {
+    "bpm": 100,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+      "Am",
+      "F",
+      "C",
+      "G"
+    ],
+    "drums": "soft",
+    "arp": true,
+    "swing": 0.08,
+    "build": true
+  },
+  "meta": {
+    "title": "Can the Ball Reach the Core? Faster Every Attempt \ud83d\udc80",
+    "description": "Ball physics simulation: every attempt the ball is launched faster and breaks a wider hole in the rings. How many attempts until it finally reaches the core?\n\nNew satisfying physics loops on CodeAndGravity \u2014 subscribe so you don't miss the next one.",
+    "tags": [
+      "ball physics",
+      "satisfying",
+      "physics simulation",
+      "ball escape",
+      "asmr",
+      "destruction"
+    ],
+    "hashtags": [
+      "satisfying",
+      "ballphysics",
+      "simulation",
+      "shorts",
+      "asmr"
+    ]
+  }
+}

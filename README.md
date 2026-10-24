@@ -15,7 +15,7 @@ specs/v1/NN_name.json        what to show: title, hook, physics, colours, music,
 engine/runtime.js            fixed 60 Hz loop, seeded randomness, sound effects, recorder, ?seed= and ?params= overrides
 engine/music.js              backing track (chords, bass, drums, arp) + bounce notes snapped to key and beat
 engine/themes/loop.js        the look: navy background, hook title, counters, payoff banner; hook text + progress bar when spec.hook is set
-engine/physics/*.js          rings · swarm · plinko (incl. multiplier gates) · ray (bouncing ball in a shape: growth / speed-up / melody)
+engine/physics/*.js          rings · swarm · plinko (incl. multiplier gates) · ray (bouncing ball in a shape: growth / speed-up / melody) · breaker (escalating attempts at a core)
 player.html?spec=v1/NN_name  plays any spec in a browser (with REC button)      embed.html?spec=...  clean version used by the website
 ```
 

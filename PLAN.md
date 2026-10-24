@@ -17,6 +17,8 @@ _Last updated: 2026-10-23_
 - **Channel**: SEO titles and descriptions on videos 01–10, keyword line in the channel description, Instagram profile + bio.
 - **Cleanup (2026-10-22)**: old v1–v5 retired and archived; the series formerly called "v6" is now **v1**.
 
+- **New format built (2026-10-24)**: `breaker` physics (escalating attempts at the core, from `FORMATS.md` formats 7/8) + prototype video 17 (rendered, not scheduled yet).
+
 ## Next (in this order)
 1. **Merge `develop` → `main`** (new specs, status with slots for 11–16, docs) **before Oct 27**, or videos 11–16 will not post on Instagram.
 2. **YouTube for 11–16**: schedule one video at a time with `tools/youtube_upload.py` (confirm each before it goes public); line the times up with Instagram.

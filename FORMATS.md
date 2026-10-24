@@ -33,8 +33,8 @@ Engine status: **have** = our engine already does it · **small** = a param or s
 | 4 | **Guess the song, difficulty tiers** | "Guess the song — Difficulty: Hard" 19M, 38 s (seen) | Same, labelled Easy / Medium / Hard so people compare | have (label) |
 | 5 | **Ball grows every bounce** | "Everytime the ball bounces, it gets bigger" 22M, 59 s (seen); 27M phonk version | Ball leaves a thick colour trail that fills the circle | have (add trail stamps) |
 | 6 | **Faster every bounce** | "The balls get faster with each bounce" 18M, 68 s (seen) | Several balls, glowing ray lines, speed rising | have |
-| 7 | **Escalating attempts at the core** | "When it finally reached the center" 27M, 63 s (seen); "Can it break the whole spiral?" 11M | Spiral/rings, goal icon at center, label "Speed: x" rises each attempt, shards on breaks | new (`breaker`) |
-| 8 | **Parameter drops until it works** | "How did the 4th ball even miss it?" 18M, 69 s (seen) | Same spiral but the label is "Current gravity: 166 → 66" | new (same as 7) |
+| 7 | **Escalating attempts at the core** | "When it finally reached the center" 27M, 63 s (seen); "Can it break the whole spiral?" 11M | Spiral/rings, goal icon at center, label "Speed: x" rises each attempt, shards on breaks | **built** (`breaker`, video 17) |
+| 8 | **Parameter drops until it works** | "How did the 4th ball even miss it?" 18M, 69 s (seen) | Same spiral but the label is "Current gravity: 166 → 66" | small (`breaker` with a different label) |
 | 9 | **Last ball standing** | "Which ball will be the last one standing?" 18M, 68 s (seen) | Several balls in a circle, ray lines, balls eliminated one by one | small–new |
 | 10 | **Duel with hearts and weapons** | "Bouncing Ball Duel — Crimson Red vs Cornflower Blue" 13M, 34 s (seen) | Two faces, hearts at the top, pick-up weapons, hit sparks | new (`duel`) |
 | 11 | **Team marble race** | "Russia vs USA marble race" 37M, 60 s (seen); marble race 34M | Marbles in team colours race down a track | new (`track`) |
@@ -54,6 +54,12 @@ Engine status: **have** = our engine already does it · **small** = a param or s
 | 25 | **Reaction / face-cam** | Guess-the-song with webcam 19M | Streamer face above the game | not for us (no face-cam) |
 
 Not feasible for our engine (3D / live action): crash tests (BeamNG 140M), "black hole in your classroom" (348M), real-life marble runs, Blender fluids.
+
+## Built so far
+- **`breaker`** (formats 7 and 8): `engine/physics/breaker.js`. 7 layers of rainbow tiles around a glowing core; each attempt is launched faster, breaks wider holes and
+  pierces more layers; the label shows `SPEED x`, `ATTEMPT n`, `TILES LEFT`. Prototype: `specs/v1/17_breaker_core.json` (35 s, reaches the core on attempt 12). Params in
+  the spec: `layers, segs, r0, dr, thick, speed0, speedGrow, maxSpeed, bounces, reach, pierceDiv, cy, coreR, banner`. The website has a topic ("Break the core") and sandbox sliders for it.
+- Not built yet: everything else in the table marked small / new.
 
 ## Test plan (so we learn which format wins)
 1. **Batch 1 (formats we already have, ~1 week):** 3 (guess the song, with numbered parts and a difficulty label), 5, 6, 17, 2 (small), 14 (small).

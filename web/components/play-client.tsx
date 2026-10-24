@@ -12,9 +12,10 @@ const CTL: Record<string, Ctl[]> = {
   swarm: [{ key: 'spawn', label: 'Balls per escape', min: 1, max: 4, step: 1, def: 2 }, { key: 'gravity', label: 'Gravity', min: 0.1, max: 0.6, step: 0.02, def: 0.25 }],
   plinko: [{ key: 'total', label: 'Balls', min: 50, max: 500, step: 10, def: 300 }, { key: 'gravity', label: 'Gravity', min: 0.15, max: 0.6, step: 0.01, def: 0.32 }],
   multiplier: [{ key: 'start', label: 'Starting balls', min: 3, max: 20, step: 1, def: 10 }, { key: 'gravity', label: 'Gravity', min: 0.15, max: 0.6, step: 0.01, def: 0.32 }],
+  breaker: [{ key: 'speed0', label: 'First attempt speed', min: 2, max: 12, step: 1, def: 4 }, { key: 'speedGrow', label: 'Speed growth per attempt', min: 1.05, max: 1.4, step: 0.01, def: 1.2 }],
   ray: [{ key: 'ballSpeed', label: 'Ball speed', min: 4, max: 24, step: 1, def: 9 }],
 };
-const group = (k: string) => (k === 'escape' || k === 'swarm' || k === 'plinko' || k === 'multiplier' ? k : 'ray');
+const group = (k: string) => (k === 'escape' || k === 'swarm' || k === 'plinko' || k === 'multiplier' || k === 'breaker' ? k : 'ray');
 
 export function PlayClient({ videos }: { videos: PlayVideo[] }) {
   const [idx, setIdx] = useState(0), [seed, setSeed] = useState(videos[0].seed), [vals, setVals] = useState<Record<string, number>>({});
