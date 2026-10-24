@@ -41,8 +41,8 @@ try:
     for num, v in todo.items():
         d.get(f"https://studio.youtube.com/channel/{cid}/videos/short"); time.sleep(9)
         rows = d.find_elements(By.XPATH, "//ytcp-video-row")
-        row = next((r for r in rows if v["yt_title"] in r.text), None) or next((r for r in rows if v["title"] in r.text), None)
-        if not row: print(f"{num}: video not found in Studio (looked for {v['yt_title']!r}) - skipped"); continue
+        row = next((r for r in rows if v.get("yt_title") and v["yt_title"] in r.text), None) or next((r for r in rows if v["title"] in r.text), None)   # new videos have no yt_title yet
+        if not row: print(f"{num}: video not found in Studio (looked for {v.get('yt_title') or v['title']!r}) - skipped"); continue
         href = row.find_element(By.CSS_SELECTOR, "a#video-title").get_attribute("href")
         d.get(href); time.sleep(7)
         U.set_text_js(d, box("#title-textarea #textbox"), v["title"])

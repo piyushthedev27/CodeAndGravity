@@ -279,7 +279,7 @@
         "ig_slot": "2026-10-24 16:00"
     },
     "11": {
-        "uploaded": false,
+        "uploaded": true,
         "uploaded_at": "",
         "title": "Guess the Song in 10 Seconds: Bouncing Ball Game 🎵",
         "description": "Guess the song: every bounce of the ball plays one note of a famous melody. Can you name it before the ball finishes? Comment your answer!\n\nNew satisfying physics loops on CodeAndGravity — subscribe so you don't miss the next one.\n\n#guessthesong #musicquiz #satisfying #shorts #ballphysics",
@@ -300,10 +300,14 @@
         "recorded": true,
         "spec": "v1/11_name_twinkle",
         "ig_slot": "2026-10-28 12:30",
-        "plan_slot": "2026-10-28 12:30"
+        "plan_slot": "2026-10-28 12:30",
+        "scheduled": true,
+        "scheduled_at": "2026-10-28 12:30",
+        "yt_title": "Guess the Song in 10 Seconds: Bouncing Ball Game 🎵",
+        "yt_id": "V0Sq4Fs19Fw"
     },
     "12": {
-        "uploaded": false,
+        "uploaded": true,
         "uploaded_at": "",
         "title": "Guess the Christmas Song: Bouncing Ball Music Game 🎄",
         "description": "Guess the Christmas song: every bounce plays one note of a famous holiday melody. Can you name it? Comment your answer!\n\nNew satisfying physics loops on CodeAndGravity — subscribe so you don't miss the next one.\n\n#guessthesong #christmas #satisfying #shorts #ballphysics",
@@ -324,10 +328,14 @@
         "recorded": true,
         "spec": "v1/12_name_jingle_bells",
         "ig_slot": "2026-10-29 17:00",
-        "plan_slot": "2026-10-29 17:00"
+        "plan_slot": "2026-10-29 17:00",
+        "scheduled": true,
+        "scheduled_at": "2026-10-29 17:00",
+        "yt_title": "Guess the Christmas Song: Bouncing Ball Music Game 🎄",
+        "yt_id": "karticwF7y0"
     },
     "13": {
-        "uploaded": false,
+        "uploaded": true,
         "uploaded_at": "",
         "title": "Ball Escape: Can 1 Ball Beat 6 Spinning Rings? 😳",
         "description": "Ball escape simulation: one ball must break out of six spinning rings, and every bounce plays a note. How long will it take?\n\nNew satisfying physics loops on CodeAndGravity — subscribe so you don't miss the next one.\n\n#ballescape #ballphysics #satisfying #shorts #asmr",
@@ -347,10 +355,14 @@
         "recorded": true,
         "spec": "v1/13_escape_six_rings",
         "ig_slot": "2026-10-29 12:30",
-        "plan_slot": "2026-10-29 12:30"
+        "plan_slot": "2026-10-29 12:30",
+        "scheduled": true,
+        "scheduled_at": "2026-10-29 12:30",
+        "yt_title": "Ball Escape: Can 1 Ball Beat 6 Spinning Rings? 😳",
+        "yt_id": "DqHir62T16w"
     },
     "14": {
-        "uploaded": false,
+        "uploaded": true,
         "uploaded_at": "",
         "title": "Guess the Nursery Rhyme: Bouncing Ball Music Game 🐑",
         "description": "Guess the nursery rhyme: every bounce of the ball plays one note of a song you learned as a kid. Can you name it? Comment your answer!\n\nNew satisfying physics loops on CodeAndGravity — subscribe so you don't miss the next one.\n\n#guessthesong #nurseryrhymes #satisfying #shorts #ballphysics",
@@ -371,10 +383,14 @@
         "recorded": true,
         "spec": "v1/14_name_nursery_song",
         "ig_slot": "2026-10-27 17:00",
-        "plan_slot": "2026-10-27 17:00"
+        "plan_slot": "2026-10-27 17:00",
+        "scheduled": true,
+        "scheduled_at": "2026-10-27 17:00",
+        "yt_title": "Guess the Nursery Rhyme: Bouncing Ball Music Game 🐑",
+        "yt_id": "4fdkwc1bWY8"
     },
     "15": {
-        "uploaded": false,
+        "uploaded": true,
         "uploaded_at": "",
         "title": "Guess the Song in 15 Seconds: Bouncing Ball Game 🚣",
         "description": "Guess the song: every bounce of the ball plays one note of a famous melody. Can you name it before the ball finishes? Comment your answer!\n\nNew satisfying physics loops on CodeAndGravity — subscribe so you don't miss the next one.\n\n#guessthesong #musicquiz #satisfying #shorts #ballphysics",
@@ -395,10 +411,14 @@
         "recorded": true,
         "spec": "v1/15_name_row_boat",
         "ig_slot": "2026-10-28 17:00",
-        "plan_slot": "2026-10-28 17:00"
+        "plan_slot": "2026-10-28 17:00",
+        "scheduled": true,
+        "scheduled_at": "2026-10-28 17:00",
+        "yt_title": "Guess the Song in 15 Seconds: Bouncing Ball Game 🚣",
+        "yt_id": "Aq6gWqqZHLQ"
     },
     "16": {
-        "uploaded": false,
+        "uploaded": true,
         "uploaded_at": "",
         "title": "Ball Multiplier Plinko: 10 Balls Become 300 😱",
         "description": "Plinko multiplier simulation: 10 balls fall through three gates that multiply them by 2, 3 and 5. How many balls end up at the bottom? Watch to the end.\n\nNew satisfying physics loops on CodeAndGravity — subscribe so you don't miss the next one.\n\n#plinko #multiplier #satisfying #shorts #ballphysics",
@@ -419,6 +439,10 @@
         "recorded": true,
         "spec": "v1/16_multiplier_plinko",
         "ig_slot": "2026-10-27 12:30",
-        "plan_slot": "2026-10-27 12:30"
+        "plan_slot": "2026-10-27 12:30",
+        "scheduled": true,
+        "scheduled_at": "2026-10-27 12:30",
+        "yt_title": "Ball Multiplier Plinko: 10 Balls Become 300 😱",
+        "yt_id": "iYSGvwQdtAk"
     }
 }
