@@ -20,6 +20,11 @@ Why it is written this way: the first sentence is the search snippet (main keywo
 particle videos yet — add those words when such videos exist); "every week" is a promise we can keep (change it only if the posting rate really changes);
 the website link is first because it is the one link people can *play* on. Updated 2026-10-24.
 
+## Channel banner
+`assets/youtube_banner.png` — 2048 x 1152 px, 0.4 MB (YouTube wants at least 2048 x 1152 and at most 6 MB). Upload: Studio → Customization → Branding → Banner image.
+Made by `python tools/make_banner.py` (same look as the videos); it also writes `assets/youtube_banner_safe_area.png`, a check image: the red box is the area every
+device shows (1235 x 338, all text is inside it), the yellow band is what desktop shows (423 px tall). Profile picture: `assets/profile_instagram.png`.
+
 ## Channel keywords (Studio → Settings → Channel → Basic info → Keywords)
 ```
 satisfying, oddly satisfying, ball physics, ball escape, bouncing ball, plinko, galton board, physics simulation, asmr, guess the song, music game, relaxing videos, satisfying videos, marble run
