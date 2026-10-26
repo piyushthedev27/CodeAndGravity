@@ -1,0 +1,100 @@
+{
+  "title": "Name this spooky organ song",
+  "hook": "HAPPY HALLOWEEN",
+  "theme": "loop",
+  "physics": "ray",
+  "seed": 13,
+  "duration": 17,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#FF8A3D",
+      "#B36BFF",
+      "#FFB454",
+      "#8A5CFF",
+      "#FF6B3D"
+    ],
+    "c1": "#FF8A3D"
+  },
+  "params": {
+    "shape": "star5",
+    "cy": 950,
+    "ballSpeed": 12,
+    "ballR": 16,
+    "maxHits": 27,
+    "banner": "TOCCATA IN D MINOR",
+    "hudLabel": "NOTE",
+    "melody": [
+      81,
+      79,
+      81,
+      79,
+      77,
+      76,
+      74,
+      73,
+      74,
+      69,
+      67,
+      69,
+      67,
+      65,
+      64,
+      62,
+      61,
+      62,
+      81,
+      79,
+      81,
+      79,
+      77,
+      76,
+      74,
+      73,
+      74
+    ],
+    "size": 330,
+    "inner": 215
+  },
+  "music": {
+    "bpm": 80,
+    "key": "D",
+    "mode": "minor",
+    "prog": [
+      "Dm",
+      "Dm",
+      "Gm",
+      "A"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "snap": false
+  },
+  "meta": {
+    "title": "Guess the Spooky Song: Bouncing Ball Halloween Music Game \ud83c\udf83 | Loop Physics #21",
+    "description": "Halloween guess the song: every bounce of the ball plays one note of a famous spooky organ piece. Can you name it? Comment your answer!",
+    "tags": [
+      "halloween",
+      "guess the song",
+      "spooky music",
+      "music game",
+      "bouncing ball",
+      "satisfying"
+    ],
+    "hashtags": [
+      "halloween",
+      "guessthesong",
+      "satisfying",
+      "shorts",
+      "ballphysics"
+    ]
+  },
+  "qa": {
+    "winSec": [
+      12,
+      30
+    ]
+  },
+  "episode": 21
+}

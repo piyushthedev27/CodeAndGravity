@@ -36,6 +36,10 @@ Videos 01–10 were uploaded before this and have no `hook`, so re-rendering the
 | Change title/description of videos already on YouTube | `python tools/yt_update_meta.py v1` |
 | Instagram: check token / see plan / next due | `python tools/instagram_publish.py check` / `plan` / `next` |
 | Run the website locally | `cd web && npm run dev` → http://localhost:3000 (`npm run build` to test a production build) |
+| Make a batch of videos (spec, seed, QA, render, upload entries, Instagram file) | `python tools/bulk_make.py batches/<file>.json [--slots auto]` (see `IDEAS.md`) |
+| Join videos into a compilation (vertical or 16:9) | `python tools/compile.py exports/best_of.mp4 02 03 08 [--wide]` |
+| Add translated titles (hi, id, vi, fil) in Studio | `python tools/yt_translate.py v1 all` |
+| Facebook Reels: check / schedule | `python tools/facebook_publish.py check` / `schedule` (needs `pages_manage_posts`) |
 | Pin a question comment on each published Short | `python tools/yt_pin_comment.py v1 all` (run after new videos go live) |
 | Weekly numbers: YouTube Studio / Instagram | `python tools/yt_analytics.py` / `python tools/instagram_publish.py stats` (log them in `ANALYTICS.md`) |
 | Rebuild the old preview dashboard | `python tools/build.py` → `index.html` |
@@ -77,6 +81,8 @@ cd web && npm install
 | `config/status.v1.json` | per video: rendered?, YouTube slot/id, Instagram slot (`ig_slot`, India time) and media id |
 | `web/` | the website (Next.js); `WEBSITE_PLAN.md` explains it |
 | `SCHEDULE.md` | what is posted / scheduled on YouTube and Instagram (`python tools/make_schedule.py --origin` refreshes it) |
+| `IDEAS.md` | growth levers, calendar (Halloween, Diwali, Christmas), ready-to-build ideas, how translations work |
+| `batches/*.json` | batch files for the video factory (`halloween.json`, `november.json`) |
 | `ANALYTICS.md` | latest numbers, what they mean, growth actions, weekly tracking table |
 | `FORMATS.md` | researched catalog of 25 video formats (evidence, layout, engine cost) + the test plan |
 | `CHANNEL_SEO.md` | channel description, keywords, playlist plan, how titles are written |

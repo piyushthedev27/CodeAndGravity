@@ -80,3 +80,15 @@ One-time setup (done on 2026-10-23):
 | Instagram media must be deleted | the API cannot delete posts; delete by hand in the app |
 
 Local commands still work for checking: `check`, `plan`, `next`, `post NN` (posts now — use only if the cloud did not).
+
+## Facebook Reels and Instagram insights: two extra permissions (not on the token yet)
+The current Page token (never expires) has: `pages_show_list`, `business_management`, `instagram_basic`, `instagram_manage_comments`, `instagram_content_publish`, `pages_read_engagement`.
+Two things need more permissions (checked 2026-10-26 with `debug_token`; no secrets involved):
+| Goal | Permission to add | Then |
+|---|---|---|
+| Post/schedule Reels on the Facebook Page `Codeandgravity` (large Facebook audience in India; TikTok is not available in India so it is not used) | `pages_manage_posts` | `python tools/facebook_publish.py check` → `schedule` (Facebook schedules natively, no timer) |
+| Read plays / reach / saves / shares of Instagram Reels | `instagram_manage_insights` | `python tools/instagram_publish.py stats` shows them automatically |
+How: developers.facebook.com → Tools → Graph API Explorer → pick your app → *Get Page Access Token* → tick the two new permissions as well as the old ones → log in → copy the new token →
+paste it into `config/instagram.json` (`access_token`) **and** update the GitHub secret `IG_ACCESS_TOKEN` (the credential check in the workflow prints its length: the old one was 208). The app is in Development mode,
+so these work for you without app review. Tell me when it is done and I run `facebook_publish.py check`.
+

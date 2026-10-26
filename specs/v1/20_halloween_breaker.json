@@ -1,0 +1,76 @@
+{
+  "title": "Can it break 13 haunted layers?",
+  "hook": "HAPPY HALLOWEEN",
+  "theme": "loop",
+  "physics": "breaker",
+  "seed": 3,
+  "duration": 34.85,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "banner": "HAUNTED CORE BROKEN",
+    "layers": 13,
+    "segs": 90,
+    "r0": 100,
+    "dr": 31,
+    "thick": 20,
+    "cy": 1000,
+    "speed0": 5,
+    "speedGrow": 1.15,
+    "ballR": 12,
+    "hueBase": 265,
+    "hueSpan": 95,
+    "hueStep": 0,
+    "coreHue": 28
+  },
+  "qa": {
+    "winSec": [
+      18,
+      60
+    ]
+  },
+  "music": {
+    "bpm": 84,
+    "key": "D",
+    "mode": "minor",
+    "prog": [
+      "Dm",
+      "Bb",
+      "Gm",
+      "A"
+    ],
+    "drums": "soft",
+    "arp": true,
+    "swing": 0.08,
+    "build": true
+  },
+  "meta": {
+    "title": "Halloween Ball Physics: Can It Break 13 Haunted Layers? \ud83c\udf83 | Loop Physics #20",
+    "description": "Halloween ball physics simulation: thirteen haunted layers guard a glowing core. Every attempt the ball is launched faster. How many attempts until it breaks through?",
+    "tags": [
+      "halloween",
+      "ball physics",
+      "satisfying",
+      "physics simulation",
+      "asmr",
+      "spooky"
+    ],
+    "hashtags": [
+      "halloween",
+      "satisfying",
+      "ballphysics",
+      "shorts",
+      "asmr"
+    ]
+  },
+  "episode": 20
+}

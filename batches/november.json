@@ -1,0 +1,282 @@
+{
+  "items": [
+    {
+      "base": "17_breaker_core",
+      "name": "diwali_breaker",
+      "episode": 22,
+      "target": 30,
+      "title": "Can it break 11 layers of lights?",
+      "hook": "HAPPY DIWALI",
+      "params": {
+        "layers": 11,
+        "segs": 84,
+        "r0": 110,
+        "dr": 36,
+        "thick": 22,
+        "ballR": 12,
+        "hueBase": 8,
+        "hueSpan": 46,
+        "hueStep": 0,
+        "coreHue": 48,
+        "speed0": 5,
+        "speedGrow": 1.16,
+        "banner": "THE LIGHTS WIN"
+      },
+      "music": {
+        "bpm": 96,
+        "key": "G",
+        "mode": "major",
+        "prog": [
+          "G",
+          "Em",
+          "C",
+          "D"
+        ],
+        "drums": "soft",
+        "arp": true
+      },
+      "meta": {
+        "title": "Diwali Ball Physics: Can It Break 11 Layers of Lights? 🪔 | Loop Physics #22",
+        "description": "Diwali ball physics simulation: eleven glowing layers guard a golden core. Every attempt the ball is launched faster. Happy Diwali!",
+        "tags": [
+          "diwali",
+          "ball physics",
+          "satisfying",
+          "physics simulation",
+          "asmr"
+        ],
+        "hashtags": [
+          "diwali",
+          "satisfying",
+          "ballphysics",
+          "shorts",
+          "asmr"
+        ]
+      }
+    },
+    {
+      "base": "16_multiplier_plinko",
+      "name": "multiplier_four_gates",
+      "episode": 23,
+      "target": 19,
+      "title": "5 balls become 300",
+      "hook": "THROUGH 4 GATES",
+      "params": {
+        "start": 5,
+        "dropEvery": 110,
+        "gates": [
+          {
+            "row": 1,
+            "mult": 2
+          },
+          {
+            "row": 3,
+            "mult": 2
+          },
+          {
+            "row": 5,
+            "mult": 3
+          },
+          {
+            "row": 8,
+            "mult": 5
+          }
+        ],
+        "banner": "BOOM!"
+      },
+      "qa": {
+        "winSec": [
+          12,
+          40
+        ]
+      },
+      "meta": {
+        "title": "Ball Multiplier Plinko: 5 Balls Become 300 Through 4 Gates 😱 | Loop Physics #23",
+        "description": "Plinko multiplier simulation: 5 balls fall through four gates that multiply them by 2, 2, 3 and 5. How many balls reach the bottom?",
+        "tags": [
+          "plinko",
+          "multiplier",
+          "ball physics",
+          "satisfying",
+          "asmr"
+        ],
+        "hashtags": [
+          "plinko",
+          "multiplier",
+          "satisfying",
+          "shorts",
+          "ballphysics"
+        ]
+      }
+    },
+    {
+      "base": "03_every_bounce_bigger",
+      "name": "growing_hexagon",
+      "episode": 24,
+      "title": "The ball grows in a hexagon",
+      "hook": "HOW BIG CAN IT GET?",
+      "params": {
+        "shape": "hexagon",
+        "size": 400
+      },
+      "meta": {
+        "title": "Growing Ball Physics: It Gets Bigger Every Bounce in a Hexagon 🔷 | Loop Physics #24",
+        "description": "Growing ball physics: the ball starts tiny and gets bigger with every bounce inside a hexagon. When does it fill the whole shape?",
+        "tags": [
+          "growing ball",
+          "ball physics",
+          "satisfying",
+          "bouncing ball",
+          "asmr"
+        ],
+        "hashtags": [
+          "satisfying",
+          "bouncingball",
+          "ballphysics",
+          "shorts",
+          "asmr"
+        ]
+      },
+      "target": 28
+    },
+    {
+      "base": "10_ball_speeds_up",
+      "name": "speeding_triangle",
+      "episode": 25,
+      "title": "The ball speeds up in a triangle",
+      "hook": "HOW FAST CAN IT GO?",
+      "params": {
+        "shape": "triangle",
+        "size": 470,
+        "accel": 1.04
+      },
+      "meta": {
+        "title": "Speeding Ball Physics: Faster Every Bounce in a Triangle ⚡ | Loop Physics #25",
+        "description": "Speeding ball physics: the ball gets 4% faster with every bounce inside a triangle while the notes climb higher. How fast does it get?",
+        "tags": [
+          "speeding ball",
+          "ball physics",
+          "satisfying",
+          "bouncing ball",
+          "asmr"
+        ],
+        "hashtags": [
+          "satisfying",
+          "bouncingball",
+          "ballphysics",
+          "shorts",
+          "asmr"
+        ]
+      },
+      "target": 26
+    },
+    {
+      "base": "11_name_twinkle",
+      "name": "silent_night",
+      "episode": 26,
+      "target": 25,
+      "title": "Name this Christmas carol",
+      "hook": "CAN YOU NAME IT?",
+      "colors": {
+        "c1": "#7CFFCB",
+        "rings": [
+          "#7CFFCB",
+          "#FF6B6B",
+          "#FFD166",
+          "#4CC9F0",
+          "#B388FF"
+        ]
+      },
+      "params": {
+        "shape": "octagon",
+        "size": 320,
+        "banner": "SILENT NIGHT",
+        "maxHits": 50,
+        "melody": [
+          67,
+          69,
+          67,
+          64,
+          67,
+          69,
+          67,
+          64,
+          74,
+          74,
+          71,
+          72,
+          72,
+          67,
+          69,
+          69,
+          72,
+          71,
+          69,
+          67,
+          69,
+          67,
+          64,
+          69,
+          69,
+          72,
+          71,
+          69,
+          67,
+          69,
+          67,
+          64,
+          74,
+          74,
+          77,
+          74,
+          71,
+          72,
+          76,
+          72,
+          67,
+          64,
+          67,
+          65,
+          62,
+          60
+        ]
+      },
+      "music": {
+        "bpm": 72,
+        "key": "C",
+        "mode": "major",
+        "prog": [
+          "C",
+          "C",
+          "F",
+          "C",
+          "G",
+          "C",
+          "F",
+          "C"
+        ],
+        "drums": "soft",
+        "arp": false
+      },
+      "meta": {
+        "title": "Guess the Christmas Carol: Bouncing Ball Music Game 🎄 | Loop Physics #26",
+        "description": "Guess the Christmas carol: every bounce of the ball plays one note of a famous holiday melody. Can you name it? Comment your answer!",
+        "tags": [
+          "christmas",
+          "guess the song",
+          "christmas carol",
+          "music game",
+          "bouncing ball",
+          "satisfying"
+        ],
+        "hashtags": [
+          "christmas",
+          "guessthesong",
+          "satisfying",
+          "shorts",
+          "ballphysics"
+        ]
+      }
+    }
+  ]
+}

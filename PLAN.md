@@ -19,6 +19,8 @@ _Last updated: 2026-10-23_
 
 - **New format built (2026-10-24)**: `breaker` physics (escalating attempts at the core, from `FORMATS.md` formats 7/8) + prototype video 17 (rendered, not scheduled yet).
 
+- **Production tools (2026-10-26)**: video factory (`bulk_make.py`, batches), compilations (`compile.py`), translations (`yt_translate.py`, applied to 01-16), Facebook Reels tool (waiting for one permission), `IDEAS.md`.
+- **Videos made, not yet uploaded**: 17-19 (breaker set), 20-21 (Halloween, slots Oct 31 12:30 / 17:00), 22-26 (Diwali breaker, 4-gate multiplier, growing hexagon, speeding triangle, Silent Night).
 - **Growth work (2026-10-26)**: analytics snapshot (`ANALYTICS.md`), pinned comments on all live videos, numbered series (`episode`) for new videos.
 
 ## Next (in this order)

@@ -2,7 +2,7 @@
 // A ball is launched again and again; every attempt is faster (label "SPEED x") and breaks wider holes / pierces more layers, so damage
 // accumulates until it finally reaches the core. Each ring hit plays a note; big breaks shatter. After the win everything re-forms (loop).
 // spec.params: layers, segs, r0, dr, thick, ballR, speed0, speedGrow, maxSpeed, bounces, reach, cy, coreR, banner,
-//   spin (rad/frame, layers turn in alternating directions), hueBase + hueSpan (palette), coreHue
+//   spin (rad/frame, layers turn in alternating directions), hueBase + hueSpan + hueStep (palette), coreHue
 (function () {
   const E = window.Engine, W = E.W, H = E.H, TAU = Math.PI * 2;
   const PENTA = [0, 2, 4, 7, 9];
@@ -10,7 +10,7 @@
   E.physics.breaker = {
     create(spec, E) {
       const P = Object.assign({ layers: 7, segs: 60, r0: 150, dr: 62, thick: 34, ballR: 14, speed0: 3, speedGrow: 1.16, maxSpeed: 34, bounces: 5,
-        reach: 0.55, pierceDiv: 11, spin: 0, hueBase: 0, hueSpan: 360, coreHue: 330, cy: H / 2 + 20, coreR: 46, maxAttemptFrames: 330, winHold: 180, resetFrames: 60, banner: 'REACHED THE CORE!' }, spec.params);
+        reach: 0.55, pierceDiv: 11, spin: 0, hueBase: 0, hueSpan: 360, hueStep: 18, coreHue: 330, cy: H / 2 + 20, coreR: 46, maxAttemptFrames: 330, winHold: 180, resetFrames: 60, banner: 'REACHED THE CORE!' }, spec.params);
       const cx = W / 2, cy = P.cy, rng = E.rng, theme = E.themes[spec.theme];
       const rOf = i => P.r0 + i * P.dr, arena = rOf(P.layers - 1) + 120, segA = TAU / P.segs;
       let alive, ball, trail, parts, speed, attempt, hits, totalHits, pierce, attemptF, state, stateF, winFrame = null, pulse = 0, lastBreak = 0;
@@ -24,7 +24,7 @@
         alive = Array.from({ length: P.layers }, () => new Array(P.segs).fill(true)); parts = [];
         speed = P.speed0; attempt = 1; totalHits = 0; state = 'play'; stateF = 0; launch();
       }
-      const hue = (i, s) => (P.hueBase + s / P.segs * P.hueSpan + i * 18) % 360;
+      const hue = (i, s) => (P.hueBase + s / P.segs * P.hueSpan + i * P.hueStep) % 360;
       const off = i => P.spin * pulse * (i % 2 ? 1 : -1);                 // angle each layer has turned by
       function burst(x, y, n, h, v) {
         for (let k = 0; k < n; k++) { const a = rng() * TAU, s = v * (0.4 + rng() * 0.7); parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 34, max: 34, h, s: 3 + rng() * 4 }); }

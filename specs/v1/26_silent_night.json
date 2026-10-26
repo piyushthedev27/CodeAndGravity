@@ -1,0 +1,122 @@
+{
+  "title": "Name this Christmas carol",
+  "hook": "CAN YOU NAME IT?",
+  "theme": "loop",
+  "physics": "ray",
+  "seed": 24,
+  "duration": 29.42,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#FF6B6B",
+      "#FFD166",
+      "#4CC9F0",
+      "#B388FF"
+    ],
+    "c1": "#7CFFCB"
+  },
+  "params": {
+    "shape": "octagon",
+    "cy": 950,
+    "ballSpeed": 12,
+    "ballR": 16,
+    "maxHits": 50,
+    "banner": "SILENT NIGHT",
+    "hudLabel": "NOTE",
+    "melody": [
+      67,
+      69,
+      67,
+      64,
+      67,
+      69,
+      67,
+      64,
+      74,
+      74,
+      71,
+      72,
+      72,
+      67,
+      69,
+      69,
+      72,
+      71,
+      69,
+      67,
+      69,
+      67,
+      64,
+      69,
+      69,
+      72,
+      71,
+      69,
+      67,
+      69,
+      67,
+      64,
+      74,
+      74,
+      77,
+      74,
+      71,
+      72,
+      76,
+      72,
+      67,
+      64,
+      67,
+      65,
+      62,
+      60
+    ],
+    "size": 320
+  },
+  "music": {
+    "bpm": 72,
+    "key": "C",
+    "mode": "major",
+    "prog": [
+      "C",
+      "C",
+      "F",
+      "C",
+      "G",
+      "C",
+      "F",
+      "C"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "snap": false
+  },
+  "meta": {
+    "title": "Guess the Christmas Carol: Bouncing Ball Music Game \ud83c\udf84 | Loop Physics #26",
+    "description": "Guess the Christmas carol: every bounce of the ball plays one note of a famous holiday melody. Can you name it? Comment your answer!",
+    "tags": [
+      "christmas",
+      "guess the song",
+      "christmas carol",
+      "music game",
+      "bouncing ball",
+      "satisfying"
+    ],
+    "hashtags": [
+      "christmas",
+      "guessthesong",
+      "satisfying",
+      "shorts",
+      "ballphysics"
+    ]
+  },
+  "qa": {
+    "winSec": [
+      12,
+      30
+    ]
+  },
+  "episode": 26
+}

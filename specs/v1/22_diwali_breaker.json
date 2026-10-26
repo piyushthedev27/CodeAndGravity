@@ -1,0 +1,75 @@
+{
+  "title": "Can it break 11 layers of lights?",
+  "hook": "HAPPY DIWALI",
+  "theme": "loop",
+  "physics": "breaker",
+  "seed": 46,
+  "duration": 33.6,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "banner": "THE LIGHTS WIN",
+    "layers": 11,
+    "segs": 84,
+    "r0": 110,
+    "dr": 36,
+    "thick": 22,
+    "cy": 1000,
+    "speed0": 5,
+    "speedGrow": 1.16,
+    "ballR": 12,
+    "hueBase": 8,
+    "hueSpan": 46,
+    "hueStep": 0,
+    "coreHue": 48
+  },
+  "qa": {
+    "winSec": [
+      18,
+      60
+    ]
+  },
+  "music": {
+    "bpm": 96,
+    "key": "G",
+    "mode": "major",
+    "prog": [
+      "G",
+      "Em",
+      "C",
+      "D"
+    ],
+    "drums": "soft",
+    "arp": true,
+    "swing": 0.08,
+    "build": true
+  },
+  "meta": {
+    "title": "Diwali Ball Physics: Can It Break 11 Layers of Lights? \ud83e\ude94 | Loop Physics #22",
+    "description": "Diwali ball physics simulation: eleven glowing layers guard a golden core. Every attempt the ball is launched faster. Happy Diwali!",
+    "tags": [
+      "diwali",
+      "ball physics",
+      "satisfying",
+      "physics simulation",
+      "asmr"
+    ],
+    "hashtags": [
+      "diwali",
+      "satisfying",
+      "ballphysics",
+      "shorts",
+      "asmr"
+    ]
+  },
+  "episode": 22
+}

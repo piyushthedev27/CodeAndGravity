@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "base": "17_breaker_core", "name": "halloween_breaker", "episode": 20, "target": 33,
+      "title": "Can it break 13 haunted layers?", "hook": "HAPPY HALLOWEEN",
+      "params": {"layers": 13, "segs": 90, "r0": 100, "dr": 31, "thick": 20, "ballR": 12, "hueBase": 265, "hueSpan": 95, "hueStep": 0, "coreHue": 28, "speed0": 5, "speedGrow": 1.15, "banner": "HAUNTED CORE BROKEN"},
+      "music": {"bpm": 84, "key": "D", "mode": "minor", "prog": ["Dm", "Bb", "Gm", "A"], "drums": "soft", "arp": true},
+      "meta": {"title": "Halloween Ball Physics: Can It Break 13 Haunted Layers? 🎃 | Loop Physics #20",
+               "description": "Halloween ball physics simulation: thirteen haunted layers guard a glowing core. Every attempt the ball is launched faster. How many attempts until it breaks through?",
+               "tags": ["halloween", "ball physics", "satisfying", "physics simulation", "asmr", "spooky"], "hashtags": ["halloween", "satisfying", "ballphysics", "shorts", "asmr"]}
+    },
+    {
+      "base": "11_name_twinkle", "name": "halloween_toccata", "episode": 21, "target": 15,
+      "title": "Name this spooky organ song", "hook": "HAPPY HALLOWEEN",
+      "colors": {"c1": "#FF8A3D", "rings": ["#FF8A3D", "#B36BFF", "#FFB454", "#8A5CFF", "#FF6B3D"]},
+      "params": {"shape": "star5", "size": 330, "inner": 215, "banner": "TOCCATA IN D MINOR", "maxHits": 27,
+                 "melody": [81, 79, 81, 79, 77, 76, 74, 73, 74, 69, 67, 69, 67, 65, 64, 62, 61, 62, 81, 79, 81, 79, 77, 76, 74, 73, 74]},
+      "music": {"bpm": 80, "key": "D", "mode": "minor", "prog": ["Dm", "Dm", "Gm", "A"], "drums": "soft", "arp": false},
+      "meta": {"title": "Guess the Spooky Song: Bouncing Ball Halloween Music Game 🎃 | Loop Physics #21",
+               "description": "Halloween guess the song: every bounce of the ball plays one note of a famous spooky organ piece. Can you name it? Comment your answer!",
+               "tags": ["halloween", "guess the song", "spooky music", "music game", "bouncing ball", "satisfying"], "hashtags": ["halloween", "guessthesong", "satisfying", "shorts", "ballphysics"]}
+    }
+  ]
+}
