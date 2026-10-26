@@ -43,4 +43,4 @@ for m in re.finditer(r"\n\d+\n(.+?)\n[A-Z][a-z]{2} \d+, \d{4}\n(?:Recent upload\
 print("Audience: new viewers", find(r"New viewers\n([\d.]+%)", a), "| from subscribers (watch time)", find(r"Subscribed\n.*?([\d.]+%)", a))
 print("  devices:", re.findall(r"(Mobile phone|TV|Tablet|Computer)\n([\d.]+%)", a))
 g = a[a.find("Top geographies"):][:300] if "Top geographies" in a else ""
-print("  countries:", re.findall(r"\n([A-Z][A-Za-z ]+)\n[\t\n ]*([\d.]+%)", g)[:6])
+print("  countries:", re.findall(r"\n([A-Z][A-Za-z ]+)\n[\t\n ]*([\d.]+%)", g)[:5])
