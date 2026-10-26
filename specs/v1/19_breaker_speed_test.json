@@ -53,7 +53,7 @@
     "build": true
   },
   "meta": {
-    "title": "Ball Speed Test: Starts at 2, Gets 30% Faster Every Attempt 🔥",
+    "title": "Ball Speed Test: Starts at 2, Gets 30% Faster Every Attempt 🔥 | Loop Physics #19",
     "description": "Ball physics simulation: the ball starts slow and gets 30% faster with every attempt. Watch the speed number climb until it breaks through five layers and reaches the core.\n\nNew satisfying physics loops on CodeAndGravity — subscribe so you don't miss the next one.",
     "tags": [
       "ball physics",
@@ -70,5 +70,6 @@
       "shorts",
       "asmr"
     ]
-  }
+  },
+  "episode": 19
 }

@@ -26,7 +26,8 @@
         "yt_id": "CjEC4gOKefA",
         "ig_slot": "2026-10-22 17:00",
         "ig_media_id": "17979060440914740",
-        "ig_posted_at": "2026-10-22 14:41"
+        "ig_posted_at": "2026-10-22 14:41",
+        "yt_pinned": true
     },
     "02": {
         "uploaded": true,
@@ -54,7 +55,8 @@
         "yt_id": "cHGghB8xrm8",
         "ig_slot": "2026-10-23 09:00",
         "ig_media_id": "18117657362039918",
-        "ig_posted_at": "2026-10-23 16:59"
+        "ig_posted_at": "2026-10-23 16:59",
+        "yt_pinned": true
     },
     "03": {
         "uploaded": true,
@@ -83,7 +85,8 @@
         "yt_id": "c7bMxBukYa4",
         "ig_slot": "2026-10-23 17:00",
         "ig_media_id": "18085640069708343",
-        "ig_posted_at": "2026-10-23 17:49"
+        "ig_posted_at": "2026-10-23 17:49",
+        "yt_pinned": true
     },
     "04": {
         "uploaded": true,
@@ -110,7 +113,8 @@
         "scheduled_at": "2026-10-26 09:00",
         "yt_title": "Plinko Bell Curve: 300 Balls on a Galton Board 📈",
         "yt_id": "u9chKakltqE",
-        "ig_slot": "2026-10-26 09:00"
+        "ig_slot": "2026-10-26 09:00",
+        "yt_pinned": true
     },
     "05": {
         "uploaded": true,
@@ -164,7 +168,8 @@
         "scheduled_at": "2026-10-25 10:00",
         "yt_title": "Guess the Classical Song: Bouncing Ball Melody 🎻",
         "yt_id": "RD2iSxqo7e0",
-        "ig_slot": "2026-10-25 10:00"
+        "ig_slot": "2026-10-25 10:00",
+        "yt_pinned": true
     },
     "07": {
         "uploaded": true,
@@ -191,7 +196,8 @@
         "scheduled_at": "2026-10-25 20:00",
         "yt_title": "Easy Guess the Song: Bouncing Ball Music 🎂",
         "yt_id": "1Y50JgJJut0",
-        "ig_slot": "2026-10-25 20:00"
+        "ig_slot": "2026-10-25 20:00",
+        "yt_pinned": true
     },
     "08": {
         "uploaded": true,
@@ -221,7 +227,8 @@
         "yt_id": "L1rIGVCKR5I",
         "ig_slot": "2026-10-22 19:00",
         "ig_media_id": "17912412459491550",
-        "ig_posted_at": "2026-10-23 13:47"
+        "ig_posted_at": "2026-10-23 13:47",
+        "yt_pinned": true
     },
     "09": {
         "uploaded": true,
@@ -250,7 +257,8 @@
         "yt_id": "Mwt1HvKuFas",
         "ig_slot": "2026-10-24 12:30",
         "ig_media_id": "17965241169218436",
-        "ig_posted_at": "2026-10-24 12:45"
+        "ig_posted_at": "2026-10-24 12:45",
+        "yt_pinned": true
     },
     "10": {
         "uploaded": true,
@@ -278,7 +286,8 @@
         "scheduled_at": "2026-10-24 16:00",
         "yt_title": "Speeding Ball Physics: Faster Every Bounce ⚡",
         "yt_id": "QgK1h-A73EY",
-        "ig_slot": "2026-10-24 16:00"
+        "ig_slot": "2026-10-24 16:00",
+        "yt_pinned": true
     },
     "11": {
         "uploaded": true,

@@ -53,8 +53,8 @@
     "build": true
   },
   "meta": {
-    "title": "Ball Physics: Can It Break 9 Spinning Layers? \ud83c\udf00",
-    "description": "Ball physics simulation: nine rings of tiles spin in opposite directions and guard a core. Every attempt the ball is launched faster. How many attempts until it reaches the core?\n\nNew satisfying physics loops on CodeAndGravity \u2014 subscribe so you don't miss the next one.",
+    "title": "Ball Physics: Can It Break 9 Spinning Layers? 🌀 | Loop Physics #18",
+    "description": "Ball physics simulation: nine rings of tiles spin in opposite directions and guard a core. Every attempt the ball is launched faster. How many attempts until it reaches the core?\n\nNew satisfying physics loops on CodeAndGravity — subscribe so you don't miss the next one.",
     "tags": [
       "ball physics",
       "satisfying",
@@ -70,5 +70,6 @@
       "shorts",
       "asmr"
     ]
-  }
+  },
+  "episode": 18
 }

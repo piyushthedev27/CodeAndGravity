@@ -84,10 +84,15 @@ Sources are marketing blogs, so treat the numbers as directional: [PostEverywher
 | 4 | Link the accounts: YouTube link is in the bio; add the website `codeandgravity.me` | cross-traffic |
 | 5 | Treat Instagram as secondary until reach data exists; the views are on YouTube | focus |
 
-## 5. Decisions for you
-1. What to do with the 36 March Shorts and 2 long videos on the channel page: keep, make unlisted, or delete.
-2. Whether I may script the pinned comments (they need the Studio login, one comment per video).
-3. Approve the series naming ("Loop Physics #N"). It would change titles of the *new* videos only.
+## 5. Decisions (answered 2026-10-26)
+1. **Old videos on the channel page** — recommendation: do **not delete** anything; keep the 36 March Shorts public but stop featuring them (put them in one "Early experiments"
+   playlist and feature Loop Physics first); keep "3 Mind-Blowing Physics Simulations"; make the unrelated "KINETIX" long video **unlisted** if it is not meant for this channel.
+   Nothing was changed yet — waiting for the answer about KINETIX.
+2. **Pinned comments — approved and done** for the 9 videos that were live (01-04, 06-10), each verified by reloading the page. The tool is `tools/yt_pin_comment.py`:
+   `python tools/yt_pin_comment.py v1 all` pins every published video that is not pinned yet (it skips scheduled ones until 30 min after their time, and never posts twice).
+   **Run it again after videos 05 and 11-16 go live.**
+3. **Series naming "Loop Physics #N" — approved**, new videos only: a spec gets `"episode": N` (shows "LOOP PHYSICS #N" under the shape) and its YouTube title ends with `| Loop Physics #N`.
+   Videos 17, 18, 19 carry it; 01-16 are unchanged.
 
 ## 6. Weekly tracking (add a row each week)
 | Date | Subscribers | Views (28 d) | Views (last 48 h) | Avg viewed % (top video) | IG followers | Best video | Notes |

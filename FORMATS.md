@@ -93,12 +93,13 @@ YouTube's current policy), so every variant must feel different, not just recolo
 | everything else in the catalog | no | – | – | – |
 
 ### Steps to add a video to a built format
-1. Copy a spec in `specs/v1/` (next number), change title, `hook`, `params`, `music`, `meta`.
+1. Copy a spec in `specs/v1/` (next number), change title, `hook`, `params`, `music`, `meta`, and set `"episode": N` (the series number; add ` | Loop Physics #N` to `meta.title`).
 2. `python tools/qa.py v1/NN` → `python tools/seed_search.py v1/NN_name --target <sec> --write` → `python tools/render.py v1/NN_name`.
 3. Look at frames of the mp4 (start, middle, end) before it goes anywhere.
 4. `python tools/publish_prep.py v1` → set `plan_slot` / `ig_slot` in `config/status.v1.json` → `python tools/youtube_upload.py v1 NN` (one at a time, confirm first) →
    `python tools/yt_update_meta.py v1 NN` (records the YouTube id) → attach `exports/ig_v1_NN_*.mp4` to the `ig-videos` release (see `INSTAGRAM_SETUP.md`).
-5. `python tools/make_schedule.py --origin`, commit, merge to `main`.
+5. After it goes live: `python tools/yt_pin_comment.py v1 all` (pinned question + subscribe reason).
+6. `python tools/make_schedule.py --origin`, commit, merge to `main`.
 
 ### Posting rhythm (proposal, set after the videos are reviewed)
 Two posts a day (12:30 and 17:00 IST, as now) from Oct 30. Rotate formats so none repeats back to back, e.g.

@@ -19,6 +19,8 @@ _Last updated: 2026-10-23_
 
 - **New format built (2026-10-24)**: `breaker` physics (escalating attempts at the core, from `FORMATS.md` formats 7/8) + prototype video 17 (rendered, not scheduled yet).
 
+- **Growth work (2026-10-26)**: analytics snapshot (`ANALYTICS.md`), pinned comments on all live videos, numbered series (`episode`) for new videos.
+
 ## Next (in this order)
 1. **Merge `develop` → `main`** (new specs, status with slots for 11–16, docs) **before Oct 27**, or videos 11–16 will not post on Instagram.
 2. **YouTube for 11–16**: schedule one video at a time with `tools/youtube_upload.py` (confirm each before it goes public); line the times up with Instagram.
