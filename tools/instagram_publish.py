@@ -2,6 +2,7 @@
    python tools/instagram_publish.py check            # token + account OK?
    python tools/instagram_publish.py plan             # what would be posted, and when
    python tools/instagram_publish.py post 08          # post one video now
+   python tools/instagram_publish.py stats            # followers + likes/comments per Reel (plays/reach need the instagram_manage_insights permission)
    python tools/instagram_publish.py next             # print the ig_*.mp4 file name of the next due video (used by the GitHub workflow)
    python tools/instagram_publish.py due              # post every video whose ig_slot has passed (run this every ~15 min, e.g. Windows Task Scheduler)
 Setup + credentials: see INSTAGRAM_SETUP.md. Credentials live in config/instagram.json (gitignored) or env vars IG_USER_ID / IG_ACCESS_TOKEN.
@@ -90,6 +91,17 @@ def main():
         for k in due_list(): print("ig_" + Path(d[k]["export_path"]).name)
         return
     c = config()
+    if cmd == "stats":
+        base = f"{GRAPH}/{c['api_version']}"
+        print("account:", api("GET", f"{base}/{c['ig_user_id']}", c, params={"fields": "username,followers_count,follows_count,media_count"}))
+        for m in api("GET", f"{base}/{c['ig_user_id']}/media", c, params={"fields": "timestamp,like_count,comments_count,caption", "limit": 50})["data"]:
+            line = f"{m['timestamp'][:16]}  likes {m.get('like_count', 0):>3}  comments {m.get('comments_count', 0):>2}  {(m.get('caption') or '')[:45]!r}"
+            try:
+                ins = api("GET", f"{base}/{m['id']}/insights", c, params={"metric": "plays,reach,saved,shares"})
+                line += "  " + str({x["name"]: x["values"][0]["value"] for x in ins["data"]})
+            except Exception: pass                                                # no insights permission: likes/comments only
+            print(line)
+        return
     if cmd == "check":
         r = api("GET", f"{GRAPH}/{c['api_version']}/{c['ig_user_id']}", c, params={"fields": "username,media_count"})
         print("OK, Instagram account:", r); return
