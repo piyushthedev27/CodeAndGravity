@@ -6,20 +6,154 @@
     "vi": "Mô phỏng vật lý quả bóng cực đã mắt: mỗi lần nảy phát ra một nốt nhạc. Xem đến cuối nhé! Video vật lý mới mỗi ngày, hãy đăng ký kênh. Tự chơi tại: codeandgravity.me",
     "fil": "Nakakatuwang physics simulation ng bola: bawat talbog ay may isang nota. Panoorin hanggang dulo! May bagong video araw-araw, mag-subscribe. Subukan mismo: codeandgravity.me"
   },
-  "01": {"hi": "गेंद की भौतिकी: क्या 1 गेंद 5 घूमते छल्लों से बाहर निकल पाएगी? 😳", "id": "Fisika Bola: Bisakah 1 Bola Lolos dari 5 Cincin? 😳", "vi": "Vật lý quả bóng: 1 quả bóng có thoát khỏi 5 vòng tròn không? 😳", "fil": "Ball Physics: Makakatakas ba ang 1 Bola sa 5 Singsing? 😳"},
-  "02": {"hi": "गेंद पलायन: हर बार बाहर निकलने पर 2 नई गेंदें बनती हैं 🤯", "id": "Pengganda Bola: Setiap Lolos Muncul 2 Bola Baru 🤯", "vi": "Nhân đôi quả bóng: Mỗi lần thoát ra sinh thêm 2 quả bóng 🤯", "fil": "Ball Multiplier: Bawat Takas, 2 Bagong Bola 🤯"},
-  "03": {"hi": "बढ़ती गेंद की भौतिकी: हर उछाल पर और बड़ी हो जाती है 🔵", "id": "Fisika Bola Membesar: Makin Besar Setiap Pantulan 🔵", "vi": "Vật lý quả bóng lớn dần: To hơn sau mỗi lần nảy 🔵", "fil": "Lumalaking Bola: Mas Malaki sa Bawat Talbog 🔵"},
-  "04": {"hi": "प्लिंको बेल कर्व: गाल्टन बोर्ड पर 300 गेंदें 📈", "id": "Plinko Kurva Lonceng: 300 Bola di Papan Galton 📈", "vi": "Plinko đường cong chuông: 300 quả bóng trên bảng Galton 📈", "fil": "Plinko Bell Curve: 300 Bola sa Galton Board 📈"},
-  "05": {"hi": "गाना पहचानिए: उछलती गेंद का म्यूज़िक गेम 🎹", "id": "Tebak Lagu: Game Musik Bola Memantul 🎹", "vi": "Đoán bài hát: Trò chơi âm nhạc quả bóng nảy 🎹", "fil": "Hulaan ang Kanta: Music Game ng Tumatalbog na Bola 🎹"},
-  "06": {"hi": "क्लासिकल गाना पहचानिए: उछलती गेंद की धुन 🎻", "id": "Tebak Lagu Klasik: Melodi Bola Memantul 🎻", "vi": "Đoán bản nhạc cổ điển: Giai điệu quả bóng nảy 🎻", "fil": "Hulaan ang Klasikong Kanta: Melodiya ng Tumatalbog na Bola 🎻"},
-  "07": {"hi": "आसान गाना पहचानिए: उछलती गेंद का म्यूज़िक 🎂", "id": "Tebak Lagu Mudah: Musik Bola Memantul 🎂", "vi": "Đoán bài hát dễ: Nhạc quả bóng nảy 🎂", "fil": "Madaling Hulaan na Kanta: Musika ng Tumatalbog na Bola 🎂"},
-  "08": {"hi": "गेंद पलायन: 1 गेंद बनाम 8 घूमते छल्ले (बेहद सुकून देने वाला) 😳", "id": "Bola Kabur: 1 Bola vs 8 Cincin Berputar (Memuaskan) 😳", "vi": "Bóng thoát hiểm: 1 quả bóng vs 8 vòng tròn xoay (cực đã mắt) 😳", "fil": "Pagtakas ng Bola: 1 Bola vs 8 Umiikot na Singsing (Nakakatuwa) 😳"},
-  "09": {"hi": "गेंद पलायन x3: हर बार बाहर निकलने पर 3 गेंदें बनती हैं 🤯", "id": "Bola Kabur x3: Setiap Lolos Muncul 3 Bola 🤯", "vi": "Bóng thoát hiểm x3: Mỗi lần thoát sinh thêm 3 quả bóng 🤯", "fil": "Pagtakas ng Bola x3: Bawat Takas, 3 Bola 🤯"},
-  "10": {"hi": "तेज़ होती गेंद की भौतिकी: हर उछाल पर और तेज़ ⚡", "id": "Fisika Bola Makin Cepat: Lebih Cepat Setiap Pantulan ⚡", "vi": "Vật lý quả bóng nhanh dần: Nhanh hơn sau mỗi lần nảy ⚡", "fil": "Bolang Bumibilis: Mas Mabilis sa Bawat Talbog ⚡"},
-  "11": {"hi": "10 सेकंड में गाना पहचानिए: उछलती गेंद का गेम 🎵", "id": "Tebak Lagu dalam 10 Detik: Game Bola Memantul 🎵", "vi": "Đoán bài hát trong 10 giây: Trò chơi quả bóng nảy 🎵", "fil": "Hulaan ang Kanta sa 10 Segundo: Laro ng Tumatalbog na Bola 🎵"},
-  "12": {"hi": "क्रिसमस गाना पहचानिए: उछलती गेंद का म्यूज़िक गेम 🎄", "id": "Tebak Lagu Natal: Game Musik Bola Memantul 🎄", "vi": "Đoán bài hát Giáng sinh: Trò chơi âm nhạc quả bóng nảy 🎄", "fil": "Hulaan ang Awiting Pamasko: Music Game ng Tumatalbog na Bola 🎄"},
-  "13": {"hi": "गेंद पलायन: क्या 1 गेंद 6 घूमते छल्लों को पार कर पाएगी? 😳", "id": "Bola Kabur: Bisakah 1 Bola Menembus 6 Cincin Berputar? 😳", "vi": "Bóng thoát hiểm: 1 quả bóng có vượt qua 6 vòng tròn xoay không? 😳", "fil": "Pagtakas ng Bola: Kaya ba ng 1 Bola ang 6 na Umiikot na Singsing? 😳"},
-  "14": {"hi": "बच्चों की कविता पहचानिए: उछलती गेंद का म्यूज़िक गेम 🐑", "id": "Tebak Lagu Anak: Game Musik Bola Memantul 🐑", "vi": "Đoán bài đồng dao: Trò chơi âm nhạc quả bóng nảy 🐑", "fil": "Hulaan ang Nursery Rhyme: Music Game ng Tumatalbog na Bola 🐑"},
-  "15": {"hi": "15 सेकंड में गाना पहचानिए: उछलती गेंद का गेम 🚣", "id": "Tebak Lagu dalam 15 Detik: Game Bola Memantul 🚣", "vi": "Đoán bài hát trong 15 giây: Trò chơi quả bóng nảy 🚣", "fil": "Hulaan ang Kanta sa 15 Segundo: Laro ng Tumatalbog na Bola 🚣"},
-  "16": {"hi": "गेंद मल्टीप्लायर प्लिंको: 10 गेंदें बन गईं 300 😱", "id": "Plinko Pengganda Bola: 10 Bola Jadi 300 😱", "vi": "Plinko nhân bóng: 10 quả bóng thành 300 😱", "fil": "Plinko Ball Multiplier: 10 Bola, Naging 300 😱"}
+  "01": {
+    "hi": "गेंद की भौतिकी: क्या 1 गेंद 5 घूमते छल्लों से बाहर निकल पाएगी? 😳",
+    "id": "Fisika Bola: Bisakah 1 Bola Lolos dari 5 Cincin? 😳",
+    "vi": "Vật lý quả bóng: 1 quả bóng có thoát khỏi 5 vòng tròn không? 😳",
+    "fil": "Ball Physics: Makakatakas ba ang 1 Bola sa 5 Singsing? 😳"
+  },
+  "02": {
+    "hi": "गेंद पलायन: हर बार बाहर निकलने पर 2 नई गेंदें बनती हैं 🤯",
+    "id": "Pengganda Bola: Setiap Lolos Muncul 2 Bola Baru 🤯",
+    "vi": "Nhân đôi quả bóng: Mỗi lần thoát ra sinh thêm 2 quả bóng 🤯",
+    "fil": "Ball Multiplier: Bawat Takas, 2 Bagong Bola 🤯"
+  },
+  "03": {
+    "hi": "बढ़ती गेंद की भौतिकी: हर उछाल पर और बड़ी हो जाती है 🔵",
+    "id": "Fisika Bola Membesar: Makin Besar Setiap Pantulan 🔵",
+    "vi": "Vật lý quả bóng lớn dần: To hơn sau mỗi lần nảy 🔵",
+    "fil": "Lumalaking Bola: Mas Malaki sa Bawat Talbog 🔵"
+  },
+  "04": {
+    "hi": "प्लिंको बेल कर्व: गाल्टन बोर्ड पर 300 गेंदें 📈",
+    "id": "Plinko Kurva Lonceng: 300 Bola di Papan Galton 📈",
+    "vi": "Plinko đường cong chuông: 300 quả bóng trên bảng Galton 📈",
+    "fil": "Plinko Bell Curve: 300 Bola sa Galton Board 📈"
+  },
+  "05": {
+    "hi": "गाना पहचानिए: उछलती गेंद का म्यूज़िक गेम 🎹",
+    "id": "Tebak Lagu: Game Musik Bola Memantul 🎹",
+    "vi": "Đoán bài hát: Trò chơi âm nhạc quả bóng nảy 🎹",
+    "fil": "Hulaan ang Kanta: Music Game ng Tumatalbog na Bola 🎹"
+  },
+  "06": {
+    "hi": "क्लासिकल गाना पहचानिए: उछलती गेंद की धुन 🎻",
+    "id": "Tebak Lagu Klasik: Melodi Bola Memantul 🎻",
+    "vi": "Đoán bản nhạc cổ điển: Giai điệu quả bóng nảy 🎻",
+    "fil": "Hulaan ang Klasikong Kanta: Melodiya ng Tumatalbog na Bola 🎻"
+  },
+  "07": {
+    "hi": "आसान गाना पहचानिए: उछलती गेंद का म्यूज़िक 🎂",
+    "id": "Tebak Lagu Mudah: Musik Bola Memantul 🎂",
+    "vi": "Đoán bài hát dễ: Nhạc quả bóng nảy 🎂",
+    "fil": "Madaling Hulaan na Kanta: Musika ng Tumatalbog na Bola 🎂"
+  },
+  "08": {
+    "hi": "गेंद पलायन: 1 गेंद बनाम 8 घूमते छल्ले (बेहद सुकून देने वाला) 😳",
+    "id": "Bola Kabur: 1 Bola vs 8 Cincin Berputar (Memuaskan) 😳",
+    "vi": "Bóng thoát hiểm: 1 quả bóng vs 8 vòng tròn xoay (cực đã mắt) 😳",
+    "fil": "Pagtakas ng Bola: 1 Bola vs 8 Umiikot na Singsing (Nakakatuwa) 😳"
+  },
+  "09": {
+    "hi": "गेंद पलायन x3: हर बार बाहर निकलने पर 3 गेंदें बनती हैं 🤯",
+    "id": "Bola Kabur x3: Setiap Lolos Muncul 3 Bola 🤯",
+    "vi": "Bóng thoát hiểm x3: Mỗi lần thoát sinh thêm 3 quả bóng 🤯",
+    "fil": "Pagtakas ng Bola x3: Bawat Takas, 3 Bola 🤯"
+  },
+  "10": {
+    "hi": "तेज़ होती गेंद की भौतिकी: हर उछाल पर और तेज़ ⚡",
+    "id": "Fisika Bola Makin Cepat: Lebih Cepat Setiap Pantulan ⚡",
+    "vi": "Vật lý quả bóng nhanh dần: Nhanh hơn sau mỗi lần nảy ⚡",
+    "fil": "Bolang Bumibilis: Mas Mabilis sa Bawat Talbog ⚡"
+  },
+  "11": {
+    "hi": "10 सेकंड में गाना पहचानिए: उछलती गेंद का गेम 🎵",
+    "id": "Tebak Lagu dalam 10 Detik: Game Bola Memantul 🎵",
+    "vi": "Đoán bài hát trong 10 giây: Trò chơi quả bóng nảy 🎵",
+    "fil": "Hulaan ang Kanta sa 10 Segundo: Laro ng Tumatalbog na Bola 🎵"
+  },
+  "12": {
+    "hi": "क्रिसमस गाना पहचानिए: उछलती गेंद का म्यूज़िक गेम 🎄",
+    "id": "Tebak Lagu Natal: Game Musik Bola Memantul 🎄",
+    "vi": "Đoán bài hát Giáng sinh: Trò chơi âm nhạc quả bóng nảy 🎄",
+    "fil": "Hulaan ang Awiting Pamasko: Music Game ng Tumatalbog na Bola 🎄"
+  },
+  "13": {
+    "hi": "गेंद पलायन: क्या 1 गेंद 6 घूमते छल्लों को पार कर पाएगी? 😳",
+    "id": "Bola Kabur: Bisakah 1 Bola Menembus 6 Cincin Berputar? 😳",
+    "vi": "Bóng thoát hiểm: 1 quả bóng có vượt qua 6 vòng tròn xoay không? 😳",
+    "fil": "Pagtakas ng Bola: Kaya ba ng 1 Bola ang 6 na Umiikot na Singsing? 😳"
+  },
+  "14": {
+    "hi": "बच्चों की कविता पहचानिए: उछलती गेंद का म्यूज़िक गेम 🐑",
+    "id": "Tebak Lagu Anak: Game Musik Bola Memantul 🐑",
+    "vi": "Đoán bài đồng dao: Trò chơi âm nhạc quả bóng nảy 🐑",
+    "fil": "Hulaan ang Nursery Rhyme: Music Game ng Tumatalbog na Bola 🐑"
+  },
+  "15": {
+    "hi": "15 सेकंड में गाना पहचानिए: उछलती गेंद का गेम 🚣",
+    "id": "Tebak Lagu dalam 15 Detik: Game Bola Memantul 🚣",
+    "vi": "Đoán bài hát trong 15 giây: Trò chơi quả bóng nảy 🚣",
+    "fil": "Hulaan ang Kanta sa 15 Segundo: Laro ng Tumatalbog na Bola 🚣"
+  },
+  "16": {
+    "hi": "गेंद मल्टीप्लायर प्लिंको: 10 गेंदें बन गईं 300 😱",
+    "id": "Plinko Pengganda Bola: 10 Bola Jadi 300 😱",
+    "vi": "Plinko nhân bóng: 10 quả bóng thành 300 😱",
+    "fil": "Plinko Ball Multiplier: 10 Bola, Naging 300 😱"
+  },
+  "17": {
+    "hi": "क्या गेंद कोर तक पहुँच पाएगी? हर कोशिश में और तेज़ 💀 | Loop Physics #17",
+    "id": "Bisakah Bola Mencapai Inti? Makin Cepat Setiap Percobaan 💀 | Loop Physics #17",
+    "vi": "Quả bóng có chạm tới lõi không? Nhanh hơn sau mỗi lần thử 💀 | Loop Physics #17",
+    "fil": "Maaabot Kaya ng Bola ang Core? Mas Mabilis sa Bawat Subok 💀 | Loop Physics #17"
+  },
+  "18": {
+    "hi": "गेंद की भौतिकी: क्या वह 9 घूमती परतें तोड़ पाएगी? 🌀 | Loop Physics #18",
+    "id": "Fisika Bola: Bisakah Menembus 9 Lapisan Berputar? 🌀 | Loop Physics #18",
+    "vi": "Vật lý quả bóng: Phá được 9 lớp xoay không? 🌀 | Loop Physics #18",
+    "fil": "Ball Physics: Kaya Bang Basagin ang 9 na Umiikot na Patong? 🌀 | Loop Physics #18"
+  },
+  "19": {
+    "hi": "गेंद की स्पीड टेस्ट: 2 से शुरू, हर कोशिश में 30% तेज़ 🔥 | Loop Physics #19",
+    "id": "Tes Kecepatan Bola: Mulai dari 2, Naik 30% Setiap Percobaan 🔥 | Loop Physics #19",
+    "vi": "Thử tốc độ quả bóng: Bắt đầu từ 2, nhanh thêm 30% mỗi lần thử 🔥 | Loop Physics #19",
+    "fil": "Speed Test ng Bola: Simula sa 2, 30% Mas Mabilis Bawat Subok 🔥 | Loop Physics #19"
+  },
+  "20": {
+    "hi": "हैलोवीन गेंद भौतिकी: क्या वह 13 भूतिया परतें तोड़ पाएगी? 🎃 | Loop Physics #20",
+    "id": "Fisika Bola Halloween: Bisakah Menembus 13 Lapisan Angker? 🎃 | Loop Physics #20",
+    "vi": "Vật lý quả bóng Halloween: Phá được 13 lớp ma ám không? 🎃 | Loop Physics #20",
+    "fil": "Halloween Ball Physics: Kaya Bang Basagin ang 13 Haunted na Patong? 🎃 | Loop Physics #20"
+  },
+  "21": {
+    "hi": "डरावना गाना पहचानिए: उछलती गेंद का हैलोवीन म्यूज़िक गेम 🎃 | Loop Physics #21",
+    "id": "Tebak Lagu Seram: Game Musik Halloween Bola Memantul 🎃 | Loop Physics #21",
+    "vi": "Đoán bài hát rùng rợn: Trò chơi âm nhạc Halloween quả bóng nảy 🎃 | Loop Physics #21",
+    "fil": "Hulaan ang Nakakatakot na Kanta: Halloween Music Game ng Tumatalbog na Bola 🎃 | Loop Physics #21"
+  },
+  "22": {
+    "hi": "दिवाली गेंद भौतिकी: क्या वह रोशनी की 11 परतें तोड़ पाएगी? 🪔 | Loop Physics #22",
+    "id": "Fisika Bola Diwali: Bisakah Menembus 11 Lapisan Cahaya? 🪔 | Loop Physics #22",
+    "vi": "Vật lý quả bóng Diwali: Phá được 11 lớp ánh sáng không? 🪔 | Loop Physics #22",
+    "fil": "Diwali Ball Physics: Kaya Bang Basagin ang 11 Patong ng Ilaw? 🪔 | Loop Physics #22"
+  },
+  "23": {
+    "hi": "गेंद मल्टीप्लायर प्लिंको: 4 गेट से गुज़रकर 5 गेंदें बनीं 300 😱 | Loop Physics #23",
+    "id": "Plinko Pengganda Bola: 5 Bola Jadi 300 Lewat 4 Gerbang 😱 | Loop Physics #23",
+    "vi": "Plinko nhân bóng: 5 quả bóng thành 300 qua 4 cổng 😱 | Loop Physics #23",
+    "fil": "Plinko Ball Multiplier: 5 Bola, Naging 300 sa 4 na Gate 😱 | Loop Physics #23"
+  },
+  "24": {
+    "hi": "बढ़ती गेंद की भौतिकी: षट्भुज में हर उछाल पर और बड़ी 🔷 | Loop Physics #24",
+    "id": "Fisika Bola Membesar: Makin Besar Setiap Pantulan di Segi Enam 🔷 | Loop Physics #24",
+    "vi": "Vật lý quả bóng lớn dần: To hơn sau mỗi lần nảy trong hình lục giác 🔷 | Loop Physics #24",
+    "fil": "Lumalaking Bola: Mas Malaki sa Bawat Talbog sa Hexagon 🔷 | Loop Physics #24"
+  },
+  "25": {
+    "hi": "तेज़ होती गेंद की भौतिकी: त्रिभुज में हर उछाल पर और तेज़ ⚡ | Loop Physics #25",
+    "id": "Fisika Bola Makin Cepat: Lebih Cepat Setiap Pantulan di Segitiga ⚡ | Loop Physics #25",
+    "vi": "Vật lý quả bóng nhanh dần: Nhanh hơn sau mỗi lần nảy trong tam giác ⚡ | Loop Physics #25",
+    "fil": "Bolang Bumibilis: Mas Mabilis sa Bawat Talbog sa Tatsulok ⚡ | Loop Physics #25"
+  }
 }

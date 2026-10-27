@@ -40,6 +40,7 @@ Videos 01–10 were uploaded before this and have no `hook`, so re-rendering the
 | Join videos into a compilation (vertical or 16:9) | `python tools/compile.py exports/best_of.mp4 02 03 08 [--wide]` |
 | Add translated titles (hi, id, vi, fil) in Studio | `python tools/yt_translate.py v1 all` |
 | Facebook Reels: check / schedule | `python tools/facebook_publish.py check` / `schedule` (needs `pages_manage_posts`) |
+| YouTube comment bot (replies to safe comments; ships OFF, setup in `COMMENT_BOT.md`) | `python tools/yt_comment_bot.py` (dry run) / `--post`; rules test: `python tools/test_comment_bot.py` |
 | Pin a question comment on each published Short | `python tools/yt_pin_comment.py v1 all` (run after new videos go live) |
 | Weekly numbers: YouTube Studio / Instagram | `python tools/yt_analytics.py` / `python tools/instagram_publish.py stats` (log them in `ANALYTICS.md`) |
 | Rebuild the old preview dashboard | `python tools/build.py` → `index.html` |
@@ -81,6 +82,7 @@ cd web && npm install
 | `config/status.v1.json` | per video: rendered?, YouTube slot/id, Instagram slot (`ig_slot`, India time) and media id |
 | `web/` | the website (Next.js); `WEBSITE_PLAN.md` explains it |
 | `SCHEDULE.md` | what is posted / scheduled on YouTube and Instagram (`python tools/make_schedule.py --origin` refreshes it) |
+| `COMMENT_BOT.md` | the comment bot: what it answers, one-time Google setup, safety |
 | `IDEAS.md` | growth levers, calendar (Halloween, Diwali, Christmas), ready-to-build ideas, how translations work |
 | `batches/*.json` | batch files for the video factory (`halloween.json`, `november.json`) |
 | `ANALYTICS.md` | latest numbers, what they mean, growth actions, weekly tracking table |
