@@ -19,7 +19,3 @@ _archive/
 logs/
 
 assets/youtube_banner_safe_area.png
-
-# YouTube OAuth for the comment bot: never commit
-config/client_secret*.json
-config/youtube_oauth.json

@@ -149,7 +149,7 @@ def check_login(driver):
 
 def set_schedule(driver, date_str, time_str):
     """New Studio UI: collapsed 'Schedule' card -> date dropdown + time box. Fill both, then read them back."""
-    want_date = datetime.datetime.strptime(date_str, "%Y-%m-%d").strftime("%b %d, %Y")          # Oct 22, 2026
+    _d = datetime.datetime.strptime(date_str, "%Y-%m-%d"); want_date = f"{_d:%b} {_d.day}, {_d:%Y}"   # Oct 22, 2026 / Nov 1, 2026 (Studio does not pad the day)
     want_time = datetime.datetime.strptime(time_str, "%H:%M").strftime("%I:%M %p").lstrip("0")   # 5:00 PM
     print(f"Scheduling for: {want_date} at {want_time}...")
     driver.execute_script("arguments[0].click();", WebDriverWait(driver, 15).until(
