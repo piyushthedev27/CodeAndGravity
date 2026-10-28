@@ -20,12 +20,17 @@ _Last updated: 2026-10-23_
 - **New format built (2026-10-24)**: `breaker` physics (escalating attempts at the core, from `FORMATS.md` formats 7/8) + prototype video 17 (rendered, not scheduled yet).
 
 - **Production tools (2026-10-26)**: video factory (`bulk_make.py`, batches), compilations (`compile.py`), translations (`yt_translate.py`, applied to 01-16), Facebook Reels tool (waiting for one permission), `IDEAS.md`.
-- **Videos made, not yet uploaded**: 17-19 (breaker set), 20-21 (Halloween, slots Oct 31 12:30 / 17:00), 22-26 (Diwali breaker, 4-gate multiplier, growing hexagon, speeding triangle, Silent Night).
+- **Videos 17-26 (status 2026-10-27)**: all rendered, Instagram files made (`exports/ig_v1_NN_*.mp4`), slots set in `config/status.v1.json`. **YouTube scheduled: 17 (Oct 30 12:30), 18 (Oct 30 17:00), 20 (Oct 31 12:30), 21 (Oct 31 17:00).**
+  **YouTube NOT scheduled yet: 19 (Nov 1 12:30), 23 (Nov 1 17:00), 24 (Nov 2 12:30), 25 (Nov 2 17:00), 22 Diwali (Nov 8 12:30)** — the uploader refused them because of a "Nov 01 vs Nov 1" check (fixed in `youtube_upload.py`);
+  those five uploads may have left **unfinished drafts in Studio (Content -> Drafts): check and delete them, then re-run `python tools/youtube_upload.py v1 19 22 23 24 25` (answer 2 for scheduled mode).** 26 (Silent Night) is held for December.
+  After scheduling: `python tools/yt_update_meta.py v1 17 18 19 20 21 22 23 24 25` (saves the YouTube ids), `python tools/yt_translate.py v1 17 18 19 20 21 22 23 24 25`, attach the `ig_v1_*` files to the `ig-videos` release **before each slot** (17, 18, 20, 21 first), then `python tools/make_schedule.py --origin`, commit, push.
+- **Claude skills (2026-10-28)**: `/youtube-comments` (read all channel comments, draft replies, post after your approval) and `/youtube-analytics` (dated snapshots -> `PERFORMANCE.md` -> content plan). Tools: `yt_comments_read.py`, `yt_comments_reply.py`, `yt_snapshot.py`, `analytics_report.py`. How they work: README "Claude skills". First live test of the comment reader: 33 comments found on 2026-10-28; no reply posted yet. The snapshot tool has not had its first live run.
 - **Growth work (2026-10-26)**: analytics snapshot (`ANALYTICS.md`), pinned comments on all live videos, numbered series (`episode`) for new videos.
 
 ## Next (in this order)
-1. **Merge `develop` → `main`** (new specs, status with slots for 11–16, docs) **before Oct 27**, or videos 11–16 will not post on Instagram.
-2. **YouTube for 11–16**: schedule one video at a time with `tools/youtube_upload.py` (confirm each before it goes public); line the times up with Instagram.
+1. **Finish the upload of 17-26** (see the status line above): drafts check, re-run the five failed uploads, ids, translations, Instagram release files, `SCHEDULE.md`, commit + push.
+2. **Add the two permissions to the Facebook/Instagram token** (`pages_manage_posts`, `instagram_manage_insights`; steps in `INSTAGRAM_SETUP.md`), then `python tools/facebook_publish.py check` and `schedule`.
+   (Videos 01-16 are all scheduled/posted on YouTube and Instagram; main was pushed on 2026-10-27.)
 3. **Website go-live checklist**: DNS valid in Vercel, `NEXT_PUBLIC_SITE_URL`, Google Search Console + submit `/sitemap.xml`, link the site from the YouTube
    description and Instagram links (`assets/instagram_profile_text.md`).
 4. **Playlists** on YouTube (plan in `CHANNEL_SEO.md`).

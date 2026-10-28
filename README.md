@@ -5,7 +5,8 @@ posted to **YouTube Shorts** and **Instagram Reels**, and every simulation is al
 
 - YouTube: channel *Code and Gravity* · Instagram: `@codeandgravity` · Website: `codeandgravity.me` (`web/`, hosted on Vercel)
 - Series **v1 "Loop Physics"**: ball-escape challenges, plinko / Galton board, multiplier plinko, growing and speeding balls, and
-  "guess the song" bouncing-ball music games. **16 videos** so far (`specs/v1/`).
+  "guess the song" bouncing-ball music games, and "break the core" attempts. **26 videos made** (`specs/v1/`): 01–16 are live or scheduled, 17–26 are rendered and being scheduled (see `SCHEDULE.md` and `PLAN.md`).
+- Two **Claude skills** (`/youtube-comments`, `/youtube-analytics`) read the channel's comments and numbers for you — see *Claude skills* below.
 - The earlier experiments (old v1–v5, 75 hand-written HTML sims) are retired; see *Archive* at the bottom.
 
 ## How a video is made
@@ -41,7 +42,11 @@ Videos 01–10 were uploaded before this and have no `hook`, so re-rendering the
 | Add translated titles (hi, id, vi, fil) in Studio | `python tools/yt_translate.py v1 all` |
 | Facebook Reels: check / schedule | `python tools/facebook_publish.py check` / `schedule` (needs `pages_manage_posts`) |
 | Pin a question comment on each published Short | `python tools/yt_pin_comment.py v1 all` (run after new videos go live) |
-| Weekly numbers: YouTube Studio / Instagram | `python tools/yt_analytics.py` / `python tools/instagram_publish.py stats` (log them in `ANALYTICS.md`) |
+| Read every comment on the channel (read-only) | `python tools/yt_comments_read.py` → `logs/comments.json` (used by `/youtube-comments`) |
+| Post replies you approved | `python tools/yt_comments_reply.py logs/reply_plan.json [--dry]` (used by `/youtube-comments`) |
+| Record a dated performance snapshot (views, avg % viewed, comments, IG likes per video) | `python tools/yt_snapshot.py` → `config/analytics_log.json` (used by `/youtube-analytics`) |
+| Rank videos and formats, give verdicts | `python tools/analytics_report.py` → `PERFORMANCE.md` (used by `/youtube-analytics`) |
+| Quick channel numbers: YouTube Studio / Instagram | `python tools/yt_analytics.py` / `python tools/instagram_publish.py stats` (log them in `ANALYTICS.md`) |
 | Rebuild the old preview dashboard | `python tools/build.py` → `index.html` |
 
 New video: copy a spec in `specs/v1/`, change title / hook / params / music / `meta`, then **qa → seed_search → render → publish_prep → upload**,
@@ -53,12 +58,42 @@ The website picks up a new spec automatically (page, sitemap entry, quiz round f
 
 | Platform | How | State |
 |---|---|---|
-| YouTube | `tools/youtube_upload.py` drives Studio in Chrome, one video at a time, scheduled | 01–10 scheduled Oct 22–26; **11–16 not uploaded** |
-| Instagram | **GitHub Actions** (`.github/workflows/instagram-due.yml`) posts each video at its `ig_slot` time; works with the PC off | 01, 02, 03, 08 posted; 04–07, 09–10 queued Oct 24–26; 11–16 queued Oct 27–29 |
+| YouTube | `tools/youtube_upload.py` drives Studio in Chrome, one video at a time, scheduled | 01–16 live/scheduled; 17, 18, 20, 21 scheduled Oct 30–31; **19, 22–25 not scheduled yet**; 26 held for December (details in `PLAN.md`) |
+| Instagram | **GitHub Actions** (`.github/workflows/instagram-due.yml`) posts each video at its `ig_slot` time; works with the PC off | 01–10 and 16 posted at the last check; the rest queued through Nov 8. The video file must be attached to the `ig-videos` release before its slot (`INSTAGRAM_SETUP.md`) |
 | Website | Vercel builds from `main` (Root Directory `web`) | live; auto-rebuilds on every push to `main` |
 
 Instagram details, the schedule rules, adding a video and troubleshooting: **`INSTAGRAM_SETUP.md`**.
 The old Windows Task Scheduler timer is **disabled** — running it and the cloud together posts a video twice.
+
+## Claude skills (run them from Claude Code in this folder)
+Two skills live in `.claude/skills/`. You do not type commands: you start Claude Code in the project and say what you want, or type the skill name. Claude runs the tools, reads the results,
+thinks about them, and writes up what it found. **Read-only steps run by themselves; anything public (a reply on YouTube) waits for your "yes".**
+
+### `/youtube-comments` — "check the comments and reply"
+1. **Read:** Claude runs `tools/yt_comments_read.py`. It opens Chrome with the saved Studio login, visits every public video of the channel (the Loop Physics videos *and* the older March Shorts / long videos),
+   and writes `logs/comments.json`: author, text, age, likes, whether it is our own pinned comment, whether we already answered. Takes about 5–10 minutes; don't touch the Chrome window.
+2. **Decide:** Claude goes through every viewer comment that has no reply yet, with the rules in `.claude/skills/youtube-comments/SKILL.md`: confirm a correct song guess, nudge a wrong one without spoiling,
+   thank compliments, note ideas, answer simple questions truthfully from this repo, reply in Hindi / Indonesian / Vietnamese / Filipino when the comment is in that language. It never replies to spam, links, abuse,
+   criticism or questions it cannot answer — those go to a "needs your decision" list.
+3. **Show you the list:** a table with each comment and the exact reply it proposes. **Nothing is posted yet.**
+4. **You approve** ("all", the numbers you want, or edits). Claude writes `logs/reply_plan.json` and runs `tools/yt_comments_reply.py`: it opens the comment, types the reply, sends it, reads the page back to confirm the
+   reply is there, and records it in `config/comment_log.json` so nothing is answered twice. Up to 10 replies per run, 20–45 s apart, stops at the first problem, refuses links and duplicate wording.
+5. **Ideas:** viewer suggestions ("make one with…") can be added to the "Viewer ideas" list in `IDEAS.md` (with your OK) and feed the next batch of videos.
+Limits: it works through YouTube Studio's website (like the pinned-comment and translation tools), not the official API, so a Studio page change can make a step stop (it then posts nothing). Comments that YouTube
+holds for review or marks as likely spam are not on the public page — look at those in Studio → Comments. It does not "heart" comments.
+
+### `/youtube-analytics` — "which videos work, what do we make next"
+1. **Snapshot:** Claude runs `tools/yt_snapshot.py` (read-only, about a minute): per video the views, comments and average % viewed from Studio, plus Instagram likes, plus the channel totals. It appends one dated entry to
+   `config/analytics_log.json` — this file is the long-term memory; snapshots are never deleted.
+2. **Report:** `tools/analytics_report.py` rebuilds `PERFORMANCE.md`: videos ranked by views (only videos at least 3 days old, so new ones are not judged too early), the same numbers per **format**
+   (escape rings, multiplier plinko, break the core, guess the song, …), growth since the last snapshot, and a verdict per format — CONTINUE (at or above the channel median), WATCH (between half and the median),
+   DROP-CANDIDATE (below half) — only once a format has 3 ranked videos; before that it says "not enough data".
+3. **Interpretation and plan:** Claude explains the best and weakest videos and why, writes dated decisions into the notes block of `PERFORMANCE.md` (that block survives regeneration), adds the weekly row to
+   `ANALYTICS.md`, updates the format tracker in `FORMATS.md`, and proposes 3–6 concrete batch items for the next videos (`batches/*.json`, built with `tools/bulk_make.py`). It only edits or creates a batch file after you agree.
+Use it about once a week, a few days after new videos go live.
+
+Files the skills use: `.claude/skills/youtube-comments/SKILL.md`, `.claude/skills/youtube-analytics/SKILL.md` (the instructions Claude follows — edit them to change the rules),
+`logs/comments.json`, `logs/reply_plan.json` (temporary), `config/comment_log.json`, `config/analytics_log.json`, `PERFORMANCE.md`.
 
 ## Setup
 
@@ -84,6 +119,10 @@ cd web && npm install
 | `IDEAS.md` | growth levers, calendar (Halloween, Diwali, Christmas), ready-to-build ideas, how translations work |
 | `batches/*.json` | batch files for the video factory (`halloween.json`, `november.json`) |
 | `ANALYTICS.md` | latest numbers, what they mean, growth actions, weekly tracking table |
+| `PERFORMANCE.md` | generated ranking of videos and formats with verdicts, plus decision notes (from `config/analytics_log.json`) |
+| `.claude/skills/` | the two Claude skills: `youtube-comments`, `youtube-analytics` |
+| `config/analytics_log.json`, `config/comment_log.json` | long-term memory of the skills: dated per-video numbers; which comments were answered |
+| `config/translations.json` | translated titles/descriptions (hi, id, vi, fil) used by `tools/yt_translate.py` |
 | `FORMATS.md` | researched catalog of 25 video formats (evidence, layout, engine cost) + the test plan |
 | `CHANNEL_SEO.md` | channel description, keywords, playlist plan, how titles are written |
 | `INSTAGRAM_SETUP.md` | Instagram API setup, cloud posting, troubleshooting |
@@ -95,6 +134,8 @@ cd web && npm install
 - The music is synthesised (no recorded instruments); bounce notes are in key and on the beat, but rhythm follows the bounces.
 - YouTube Studio upload is browser automation: Google changes the page often, so it can break. The tool checks the title, date and
   button before it publishes anything, and stops if they do not match.
+- The skills and the upload / pin / translate tools drive YouTube Studio through the browser with your saved login. YouTube's terms generally do not allow automated access outside the official API
+  (I found no explicit ruling for owner-side Studio use), so they run slowly, one item at a time, and replies are only posted after you approve them.
 - Instagram has no "post later" setting in its API, so the cloud workflow checks every 15 min (GitHub may be 5–30 min late). The API cannot delete a post.
 - Titles and posting times follow general advice, not your own analytics. Re-check after a week (YouTube Studio → Analytics, Instagram → Most active times).
 - The website's per-video FAQs are templated per video type; hand-written copy ranks better.
