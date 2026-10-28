@@ -60,9 +60,12 @@ def add_language(num, code):
     boxes = [e for e in vis("div[contenteditable='true'], textarea") if e.size["height"] > 20]
     if len(boxes) < 2: raise RuntimeError(f"expected title + description boxes, found {len(boxes)}")
     type_into(boxes[0], tr[num][code]); type_into(boxes[1], tr["_description"][code]); time.sleep(1.5)
-    btn("Update").click(); time.sleep(5)
-    body = d.execute_script("return document.body.innerText")
-    if name not in body: raise RuntimeError("read-back: language row missing after Update")
+    btn("Update").click(); time.sleep(4)
+    for _ in range(12):                                          # Studio can take a while to refresh the table: wait up to ~25 s before calling it missing
+        body = d.execute_script("return document.body.innerText")
+        if name in body.split("Translations")[-1]: break
+        time.sleep(2)
+    else: raise RuntimeError("read-back: language row missing after Update")
     return "added"
 
 try:
