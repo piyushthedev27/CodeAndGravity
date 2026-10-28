@@ -338,6 +338,8 @@ def upload_video(driver, video_path, title, description, schedule_dt=None):
                     time.sleep(3)
         except Exception as e:
             print(f"Error clicking Next ({i+1}): {str(e)}")
+            try: driver.save_screenshot(os.path.join(SCRIPT_DIR, "logs", f"next_fail_{i+1}.png"))   # what the dialog looked like when 'Next' was not clickable
+            except Exception: pass
             # Try a click via JS as fallback
             try:
                 driver.execute_script("document.getElementById('next-button').click();")
@@ -491,7 +493,7 @@ def main():
         print("1. Direct Upload (Public)")
         print("2. Scheduled Upload (based on schedule.json)")
         print("="*30)
-        choice = input("Select mode (1 or 2): ").strip()
+        choice = os.environ.get("UPLOAD_MODE") or input("Select mode (1 or 2): ").strip()   # UPLOAD_MODE=2 -> scheduled, no prompt (used when run by Claude)
         mode = "SCHEDULED" if choice == "2" else "DIRECT"
         print(f"Mode set to: {mode}\n")
 
