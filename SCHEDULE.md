@@ -1,23 +1,20 @@
 # Posting schedule — what is posted and what is coming
 
-_Generated Wed 28 Oct 2026, 16:44 IST from `config/status.v1.json` (local working copy). All times are India time (IST)._
+_Generated Wed 28 Oct 2026, 17:01 IST from `config/status.v1.json` (local working copy). All times are India time (IST)._
 _It reads the status file, not the platforms themselves. Refresh it with `python tools/make_schedule.py --origin` after `git fetch`._
 
 ## At a glance
 
 | | Posted / live | Scheduled / queued | Waiting (no time set) |
 |---|---|---|---|
-| **YouTube** (26 videos) | 13 live | 12 scheduled | 1 not uploaded |
-| **Instagram** (26 videos) | 11 posted | 12 queued, 2 late | 1 without a time |
+| **YouTube** (26 videos) | 14 live | 11 scheduled | 1 not uploaded |
+| **Instagram** (26 videos) | 13 posted | 11 queued, 1 late | 1 without a time |
 
 ## Coming up next (both platforms, in time order)
 
 | When | Platform | # | Video |
 |---|---|---|---|
-| Tue 27 Oct 17:00 | Instagram | 14 | Guess the Nursery Rhyme: Bouncing Ball Music Game |
-| Wed 28 Oct 12:30 | Instagram | 11 | Guess the Song in 10 Seconds: Bouncing Ball Game |
 | Wed 28 Oct 17:00 | Instagram | 15 | Guess the Song in 15 Seconds: Bouncing Ball Game |
-| Wed 28 Oct 17:00 | YouTube | 15 | Guess the Song in 15 Seconds: Bouncing Ball Game |
 | Thu 29 Oct 12:30 | Instagram | 13 | Ball Escape: Can 1 Ball Beat 6 Spinning Rings? |
 | Thu 29 Oct 12:30 | YouTube | 13 | Ball Escape: Can 1 Ball Beat 6 Spinning Rings? |
 | Thu 29 Oct 17:00 | Instagram | 12 | Guess the Christmas Song: Bouncing Ball Music Game |
@@ -34,6 +31,9 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | Sun 01 Nov 12:30 | YouTube | 19 | Ball Speed Test: Starts at 2, Gets 30% Faster Every Attempt 🔥 | Loop Physics #19 |
 | Sun 01 Nov 17:00 | Instagram | 23 | Ball Multiplier Plinko: 5 Balls Become 300 Through 4 Gates 😱 | Loop Physics #23 |
 | Sun 01 Nov 17:00 | YouTube | 23 | Ball Multiplier Plinko: 5 Balls Become 300 Through 4 Gates 😱 | Loop Physics #23 |
+| Mon 02 Nov 12:30 | Instagram | 24 | Growing Ball Physics: It Gets Bigger Every Bounce in a Hexagon 🔷 | Loop Physics #24 |
+| Mon 02 Nov 12:30 | YouTube | 24 | Growing Ball Physics: It Gets Bigger Every Bounce in a Hexagon 🔷 | Loop Physics #24 |
+| Mon 02 Nov 17:00 | Instagram | 25 | Speeding Ball Physics: Faster Every Bounce in a Triangle ⚡ | Loop Physics #25 |
 
 ## YouTube
 
@@ -53,7 +53,7 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 12 | Guess the Christmas Song: Bouncing Ball Music Game | Thu 29 Oct 17:00 | Scheduled | [open](https://www.youtube.com/shorts/karticwF7y0) |
 | 13 | Ball Escape: Can 1 Ball Beat 6 Spinning Rings? | Thu 29 Oct 12:30 | Scheduled | [open](https://www.youtube.com/shorts/DqHir62T16w) |
 | 14 | Guess the Nursery Rhyme: Bouncing Ball Music Game | Tue 27 Oct 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/4fdkwc1bWY8) |
-| 15 | Guess the Song in 15 Seconds: Bouncing Ball Game | Wed 28 Oct 17:00 | Scheduled | [open](https://www.youtube.com/shorts/Aq6gWqqZHLQ) |
+| 15 | Guess the Song in 15 Seconds: Bouncing Ball Game | Wed 28 Oct 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/Aq6gWqqZHLQ) |
 | 16 | Ball Multiplier Plinko: 10 Balls Become 300 | Tue 27 Oct 12:30 | Live (time has passed) | [open](https://www.youtube.com/shorts/iYSGvwQdtAk) |
 | 17 | Can the Ball Reach the Core? Faster Every Attempt 💀 | Loop Physics #17 | Fri 30 Oct 12:30 | Scheduled | [open](https://www.youtube.com/shorts/4RI8SbOYU4U) |
 | 18 | Ball Physics: Can It Break 9 Spinning Layers? 🌀 | Loop Physics #18 | Fri 30 Oct 17:00 | Scheduled | [open](https://www.youtube.com/shorts/uparDO8_uPU) |
@@ -80,11 +80,11 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 08 | Ball Escape: 1 Ball vs 8 Spinning Rings (Satisfying) | Thu 22 Oct 19:00 | **Posted** Fri 23 Oct 13:47 |
 | 09 | Ball Escape x3: Every Escape Spawns 3 Balls | Sat 24 Oct 12:30 | **Posted** Sat 24 Oct 12:45 |
 | 10 | Speeding Ball Physics: Faster Every Bounce | Sat 24 Oct 16:00 | **Posted** Sat 24 Oct 22:36 |
-| 11 | Guess the Song in 10 Seconds: Bouncing Ball Game | Wed 28 Oct 12:30 | **Due now / late** (check the GitHub Actions run) |
+| 11 | Guess the Song in 10 Seconds: Bouncing Ball Game | Wed 28 Oct 12:30 | **Posted** Wed 28 Oct 13:13 |
 | 12 | Guess the Christmas Song: Bouncing Ball Music Game | Thu 29 Oct 17:00 | Queued |
 | 13 | Ball Escape: Can 1 Ball Beat 6 Spinning Rings? | Thu 29 Oct 12:30 | Queued |
-| 14 | Guess the Nursery Rhyme: Bouncing Ball Music Game | Tue 27 Oct 17:00 | **Due now / late** (check the GitHub Actions run) |
-| 15 | Guess the Song in 15 Seconds: Bouncing Ball Game | Wed 28 Oct 17:00 | Queued |
+| 14 | Guess the Nursery Rhyme: Bouncing Ball Music Game | Tue 27 Oct 17:00 | **Posted** Tue 27 Oct 19:15 |
+| 15 | Guess the Song in 15 Seconds: Bouncing Ball Game | Wed 28 Oct 17:00 | **Due now / late** (check the GitHub Actions run) |
 | 16 | Ball Multiplier Plinko: 10 Balls Become 300 | Tue 27 Oct 12:30 | **Posted** Tue 27 Oct 13:21 |
 | 17 | Can the Ball Reach the Core? Faster Every Attempt 💀 | Loop Physics #17 | Fri 30 Oct 12:30 | Queued |
 | 18 | Ball Physics: Can It Break 9 Spinning Layers? 🌀 | Loop Physics #18 | Fri 30 Oct 17:00 | Queued |
