@@ -56,7 +56,7 @@
           if (state === 'play') {
             tr++; for (let s = 0; s < 3; s++) step();
             balls.forEach(b => { const sp = Math.hypot(b.vx, b.vy); if (sp > P.maxSpeed) { b.vx *= P.maxSpeed / sp; b.vy *= P.maxSpeed / sp; } if (Math.hypot(b.x - cx, b.y - cy) > P.ringR + 60) outside++; });
-            if (balls.length >= P.target) { state = 'win'; stateF = 0; winTime = tr / 60; winFrame = E.frame; E.sfx('win', 0); burst(cx, cy, 140, 12, pal, 90); }
+            if (balls.length >= P.target) { state = 'win'; stateF = 0; winTime = tr / 60; if (winFrame === null) winFrame = E.frame; E.sfx('win', 0); burst(cx, cy, 140, 12, pal, 90); }
           } else if (state === 'win') { if (++stateF > P.winHold) { reset(); state = 'reform'; } }
           else if (++stateF >= P.resetFrames) state = 'play';
           gone.forEach(b => { b.vy += P.gravity; b.x += b.vx; b.y += b.vy; b.life--; }); gone = gone.filter(b => b.life > 0);

@@ -87,7 +87,7 @@ Two things need more permissions (checked 2026-10-26 with `debug_token`; no secr
 | Goal | Permission to add | Then |
 |---|---|---|
 | Post/schedule Reels on the Facebook Page `Codeandgravity` (large Facebook audience in India; TikTok is not available in India so it is not used) | `pages_manage_posts` | `python tools/facebook_publish.py check` → `schedule` (Facebook schedules natively, no timer) |
-| Read plays / reach / saves / shares of Instagram Reels | `instagram_manage_insights` | `python tools/instagram_publish.py stats` shows them automatically |
+| Read plays / reach / saves / shares / average watch time of Instagram Reels | `instagram_manage_insights` | `python tools/ig_snapshot.py` (and `instagram_publish.py stats`) records them automatically; `PERFORMANCE.md` gets the full Instagram table |
 How: developers.facebook.com → Tools → Graph API Explorer → pick your app → *Get Page Access Token* → tick the two new permissions as well as the old ones → log in → copy the new token →
 paste it into `config/instagram.json` (`access_token`) **and** update the GitHub secret `IG_ACCESS_TOKEN` (the credential check in the workflow prints its length: the old one was 208). The app is in Development mode,
 so these work for you without app review. Tell me when it is done and I run `facebook_publish.py check`.

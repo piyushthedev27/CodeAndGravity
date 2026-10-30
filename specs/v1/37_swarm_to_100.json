@@ -1,0 +1,63 @@
+{
+  "title": "Every escape spawns 2 balls",
+  "theme": "loop",
+  "physics": "swarm",
+  "seed": 21,
+  "duration": 38.38,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "spawn": 2,
+    "target": 100,
+    "gapDeg": 40
+  },
+  "music": {
+    "bpm": 104,
+    "key": "E",
+    "mode": "minor",
+    "prog": [
+      "Em",
+      "C",
+      "G",
+      "D"
+    ],
+    "drums": "bounce",
+    "arp": true,
+    "build": true
+  },
+  "meta": {
+    "title": "Ball Escape Multiplier: Every Escape Spawns 2 Balls, 100 Balls \ud83e\udd2f | Loop Physics #37",
+    "description": "Ball escape physics simulation: every ball that escapes the ring spawns 2 new balls. How long until there are 100 balls?",
+    "tags": [
+      "ball escape",
+      "ball physics",
+      "satisfying",
+      "physics simulation",
+      "asmr"
+    ],
+    "hashtags": [
+      "ballescape",
+      "ballphysics",
+      "satisfying",
+      "shorts",
+      "asmr"
+    ]
+  },
+  "qa": {
+    "winSec": [
+      14,
+      52
+    ]
+  },
+  "episode": 37,
+  "hook": "HOW LONG TO 100?"
+}

@@ -1,0 +1,72 @@
+{
+  "title": "The ball grows in an octagon",
+  "theme": "loop",
+  "physics": "ray",
+  "seed": 44,
+  "duration": 27.95,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "c1": "#4CC9F0",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "shape": "octagon",
+    "size": 410,
+    "cy": 950,
+    "ballSpeed": 18,
+    "ballR": 8,
+    "growth": 1.09,
+    "maxBallR": 320,
+    "maxHits": 9999,
+    "melody": "rise",
+    "banner": "FULL!",
+    "hudLabel": "SIZE"
+  },
+  "qa": {
+    "winSec": [
+      18,
+      40
+    ]
+  },
+  "music": {
+    "bpm": 108,
+    "key": "D",
+    "mode": "minor",
+    "prog": [
+      "Dm",
+      "Bb",
+      "F",
+      "C"
+    ],
+    "drums": "bounce",
+    "arp": true,
+    "build": true
+  },
+  "meta": {
+    "title": "Growing Ball Physics: It Gets Bigger Every Bounce in an Octagon \ud83d\uded1 | Loop Physics #34",
+    "description": "Growing ball physics: the ball starts tiny and gets bigger with every bounce inside an octagon. When does it fill the whole shape?",
+    "tags": [
+      "growing ball",
+      "ball physics",
+      "satisfying",
+      "bouncing ball",
+      "asmr"
+    ],
+    "hashtags": [
+      "satisfying",
+      "bouncingball",
+      "ballphysics",
+      "shorts",
+      "asmr"
+    ]
+  },
+  "episode": 34,
+  "hook": "HOW BIG CAN IT GET?"
+}

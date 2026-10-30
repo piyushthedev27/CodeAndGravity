@@ -13,6 +13,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.chrome.service import Service
 from webdriver_manager.chrome import ChromeDriverManager
+from chrome_driver import service as chrome_service
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 ROOT = Path(__file__).resolve().parent.parent
@@ -28,7 +29,7 @@ langs = [ONLY_LANG] if ONLY_LANG else list(NAMES)
 o = Options(); o.add_argument(f"--user-data-dir={ROOT / 'automation_profile'}"); o.add_argument("--profile-directory=AutomatedUpload")
 for a in ("--no-sandbox", "--disable-dev-shm-usage", "--remote-debugging-port=9237", "--window-size=1500,1300"): o.add_argument(a)
 o.add_experimental_option("excludeSwitches", ["enable-automation"]); o.add_experimental_option("useAutomationExtension", False)
-d = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=o)
+d = webdriver.Chrome(service=chrome_service(), options=o)
 vis = lambda css: [e for e in d.find_elements(By.CSS_SELECTOR, css) if e.is_displayed()]
 def btn(text):
     b = [e for e in vis("ytcp-button, button") if e.text.strip() == text]

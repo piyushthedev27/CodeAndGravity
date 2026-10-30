@@ -1,0 +1,100 @@
+{
+  "title": "Name this nursery song",
+  "hook": "CAN YOU NAME IT?",
+  "theme": "loop",
+  "physics": "ray",
+  "seed": 2,
+  "duration": 18.1,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#4CC9F0",
+      "#7CFFCB",
+      "#B388FF",
+      "#FFD166",
+      "#FF6BCB"
+    ],
+    "c1": "#4CC9F0"
+  },
+  "params": {
+    "shape": "square",
+    "cy": 950,
+    "ballSpeed": 12,
+    "ballR": 16,
+    "maxHits": 24,
+    "banner": "LONDON BRIDGE",
+    "hudLabel": "NOTE",
+    "melody": [
+      67,
+      69,
+      67,
+      65,
+      64,
+      65,
+      67,
+      62,
+      64,
+      65,
+      64,
+      65,
+      67,
+      67,
+      69,
+      67,
+      65,
+      64,
+      65,
+      67,
+      62,
+      67,
+      64,
+      60
+    ],
+    "size": 300
+  },
+  "music": {
+    "bpm": 104,
+    "key": "C",
+    "mode": "major",
+    "prog": [
+      "C",
+      "C",
+      "G",
+      "C",
+      "F",
+      "C",
+      "G",
+      "C"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "snap": false
+  },
+  "meta": {
+    "title": "Guess the Nursery Rhyme: Bouncing Ball Music Game \ud83c\udf09 | Loop Physics #27",
+    "description": "Guess the nursery rhyme: every bounce of the ball plays one note of a song you learned as a kid. Can you name it? Comment your answer!",
+    "tags": [
+      "guess the song",
+      "music game",
+      "bouncing ball",
+      "ball physics",
+      "satisfying",
+      "quiz"
+    ],
+    "hashtags": [
+      "guessthesong",
+      "musicquiz",
+      "satisfying",
+      "shorts",
+      "ballphysics"
+    ]
+  },
+  "qa": {
+    "winSec": [
+      8,
+      48
+    ]
+  },
+  "episode": 27
+}

@@ -1,0 +1,106 @@
+{
+  "title": "Name this old folk song",
+  "hook": "COMMENT YOUR GUESS",
+  "theme": "loop",
+  "physics": "ray",
+  "seed": 30,
+  "duration": 17.28,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#FFD166",
+      "#FF6BCB",
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF"
+    ],
+    "c1": "#FFD166"
+  },
+  "params": {
+    "shape": "triangle",
+    "cy": 950,
+    "ballSpeed": 12,
+    "ballR": 16,
+    "maxHits": 30,
+    "banner": "OH SUSANNA",
+    "hudLabel": "NOTE",
+    "melody": [
+      60,
+      62,
+      64,
+      67,
+      67,
+      69,
+      67,
+      64,
+      60,
+      62,
+      64,
+      64,
+      62,
+      60,
+      62,
+      60,
+      62,
+      64,
+      67,
+      67,
+      69,
+      67,
+      64,
+      60,
+      62,
+      64,
+      64,
+      62,
+      62,
+      60
+    ],
+    "size": 400
+  },
+  "music": {
+    "bpm": 112,
+    "key": "C",
+    "mode": "major",
+    "prog": [
+      "C",
+      "C",
+      "G",
+      "G",
+      "C",
+      "F",
+      "G",
+      "C"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "snap": false
+  },
+  "meta": {
+    "title": "Guess the Folk Song: Bouncing Ball Music Game \ud83e\ude95 | Loop Physics #29",
+    "description": "Guess the folk song: every bounce of the ball plays one note of a famous old tune. Can you name it? Comment your answer!",
+    "tags": [
+      "guess the song",
+      "music game",
+      "bouncing ball",
+      "ball physics",
+      "satisfying",
+      "quiz"
+    ],
+    "hashtags": [
+      "guessthesong",
+      "musicquiz",
+      "satisfying",
+      "shorts",
+      "ballphysics"
+    ]
+  },
+  "qa": {
+    "winSec": [
+      8,
+      48
+    ]
+  },
+  "episode": 29
+}

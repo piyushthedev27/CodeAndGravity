@@ -1,0 +1,115 @@
+{
+  "title": "Name this old English song",
+  "hook": "EASY, RIGHT?",
+  "theme": "loop",
+  "physics": "ray",
+  "seed": 36,
+  "duration": 32.97,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#B388FF",
+      "#FF6BCB",
+      "#4CC9F0",
+      "#7CFFCB",
+      "#FFD166"
+    ],
+    "c1": "#B388FF"
+  },
+  "params": {
+    "shape": "ellipse",
+    "cy": 950,
+    "ballSpeed": 12,
+    "ballR": 16,
+    "maxHits": 37,
+    "banner": "GREENSLEEVES",
+    "hudLabel": "NOTE",
+    "melody": [
+      69,
+      72,
+      74,
+      76,
+      77,
+      76,
+      74,
+      71,
+      67,
+      69,
+      71,
+      72,
+      69,
+      69,
+      68,
+      69,
+      71,
+      68,
+      64,
+      69,
+      72,
+      74,
+      76,
+      77,
+      76,
+      74,
+      71,
+      67,
+      69,
+      71,
+      72,
+      71,
+      69,
+      68,
+      66,
+      68,
+      69
+    ],
+    "size": 300,
+    "rx": 310,
+    "ry": 480
+  },
+  "music": {
+    "bpm": 76,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+      "Am",
+      "G",
+      "Am",
+      "E",
+      "Am",
+      "G",
+      "E",
+      "Am"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "snap": false
+  },
+  "meta": {
+    "title": "Guess the Classic Song: Bouncing Ball Melody \ud83c\udfbb | Loop Physics #33",
+    "description": "Guess the classic song: every bounce plays one note of a famous old English melody. Can you name it before the ball finishes? Drop your guess in the comments!",
+    "tags": [
+      "guess the song",
+      "music game",
+      "bouncing ball",
+      "ball physics",
+      "satisfying",
+      "quiz"
+    ],
+    "hashtags": [
+      "guessthesong",
+      "musicquiz",
+      "satisfying",
+      "shorts",
+      "ballphysics"
+    ]
+  },
+  "qa": {
+    "winSec": [
+      8,
+      48
+    ]
+  },
+  "episode": 33
+}

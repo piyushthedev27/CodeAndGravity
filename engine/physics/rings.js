@@ -34,7 +34,7 @@
           const a = gapAt(r) + r.gapHalf + (TAU - 2 * r.gapHalf) * i / 56, v = 3 + rng() * 5;
           parts.push({ x: cx + Math.cos(a) * r.r, y: cy + Math.sin(a) * r.r, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 50, max: 50, c: r.color, g: 0.1, s: 4 + rng() * 5 });
         }
-        if (++cur >= P.rings) { state = 'win'; stateF = 0; winTime = tr / 60; winFrame = E.frame; E.sfx('win', 0); burst(ball.x, ball.y, 120, 11, pal, 90, 0.18); }
+        if (++cur >= P.rings) { state = 'win'; stateF = 0; winTime = tr / 60; if (winFrame === null) winFrame = E.frame; E.sfx('win', 0); burst(ball.x, ball.y, 120, 11, pal, 90, 0.18); }
       }
 
       function collide() {
@@ -81,7 +81,7 @@
           if (state === 'win') theme.drawBanner(ctx, E, 'ESCAPED!', `IN ${mmss(winTime)}`, Math.min(stateF / 10, 1));
         },
 
-        hud: () => ({ title: spec.title.toUpperCase(), accent: pal[Math.min(cur, P.rings - 1)],
+        hud: () => ({ title: spec.title.toUpperCase(), accent: pal[Math.min(cur, P.rings - 1) % pal.length],
           stat1: state === 'win' ? 'ALL RINGS BROKEN' : `RING ${Math.min(cur + 1, P.rings)} / ${P.rings}`, stat2: `${bounces} BOUNCES  ·  ${mmss(tr / 60)}` }),
         debug: () => ({ ringsBroken: cur, bounces, state, winFrame, winSec: winFrame === null ? null : winFrame / 60, outside, nan: !isFinite(ball.x + ball.y + ball.vx + ball.vy) })
       };

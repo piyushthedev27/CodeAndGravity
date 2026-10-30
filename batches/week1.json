@@ -1,0 +1,870 @@
+{
+  "items": [
+    {
+      "base": "11_name_twinkle",
+      "name": "london_bridge",
+      "num": 27,
+      "episode": 27,
+      "target": 18,
+      "title": "Name this nursery song",
+      "hook": "CAN YOU NAME IT?",
+      "colors": {
+        "c1": "#4CC9F0",
+        "rings": [
+          "#4CC9F0",
+          "#7CFFCB",
+          "#B388FF",
+          "#FFD166",
+          "#FF6BCB"
+        ]
+      },
+      "params": {
+        "shape": "square",
+        "size": 300,
+        "banner": "LONDON BRIDGE",
+        "maxHits": 24,
+        "melody": [
+          67,
+          69,
+          67,
+          65,
+          64,
+          65,
+          67,
+          62,
+          64,
+          65,
+          64,
+          65,
+          67,
+          67,
+          69,
+          67,
+          65,
+          64,
+          65,
+          67,
+          62,
+          67,
+          64,
+          60
+        ]
+      },
+      "music": {
+        "bpm": 104,
+        "key": "C",
+        "mode": "major",
+        "prog": [
+          "C",
+          "C",
+          "G",
+          "C",
+          "F",
+          "C",
+          "G",
+          "C"
+        ],
+        "drums": "soft",
+        "arp": false
+      },
+      "qa": {
+        "winSec": [
+          8,
+          48
+        ]
+      },
+      "meta": {
+        "title": "Guess the Nursery Rhyme: Bouncing Ball Music Game 🌉 | Loop Physics #27",
+        "description": "Guess the nursery rhyme: every bounce of the ball plays one note of a song you learned as a kid. Can you name it? Comment your answer!",
+        "tags": [
+          "guess the song",
+          "music game",
+          "bouncing ball",
+          "ball physics",
+          "satisfying",
+          "quiz"
+        ],
+        "hashtags": [
+          "guessthesong",
+          "musicquiz",
+          "satisfying",
+          "shorts",
+          "ballphysics"
+        ]
+      }
+    },
+    {
+      "base": "17_breaker_core",
+      "name": "breaker_blue_14",
+      "num": 28,
+      "episode": 28,
+      "target": 32,
+      "title": "14 thin blue layers",
+      "hook": "CAN IT BREAK THEM?",
+      "params": {
+        "layers": 14,
+        "segs": 120,
+        "r0": 70,
+        "dr": 26,
+        "thick": 14,
+        "ballR": 10,
+        "hueBase": 205,
+        "hueSpan": 0,
+        "hueStep": 0,
+        "coreHue": 0,
+        "speed0": 5,
+        "speedGrow": 1.14,
+        "banner": "ALL 14 BROKEN"
+      },
+      "music": {
+        "bpm": 90,
+        "key": "E",
+        "mode": "minor",
+        "prog": [
+          "Em",
+          "C",
+          "G",
+          "D"
+        ],
+        "drums": "soft",
+        "arp": true
+      },
+      "qa": {
+        "winSec": [
+          16,
+          62
+        ]
+      },
+      "meta": {
+        "title": "Ball Physics: Can It Break 14 Thin Layers? 🔵 | Loop Physics #28",
+        "description": "Ball physics simulation: fourteen thin blue layers guard a red core. Every attempt the ball is launched faster. How many attempts does it need?",
+        "tags": [
+          "breaker",
+          "ball physics",
+          "satisfying",
+          "physics simulation",
+          "asmr"
+        ],
+        "hashtags": [
+          "satisfying",
+          "ballphysics",
+          "simulation",
+          "shorts",
+          "asmr"
+        ]
+      }
+    },
+    {
+      "base": "11_name_twinkle",
+      "name": "oh_susanna",
+      "num": 29,
+      "episode": 29,
+      "target": 18,
+      "title": "Name this old folk song",
+      "hook": "COMMENT YOUR GUESS",
+      "colors": {
+        "c1": "#FFD166",
+        "rings": [
+          "#FFD166",
+          "#FF6BCB",
+          "#7CFFCB",
+          "#4CC9F0",
+          "#B388FF"
+        ]
+      },
+      "params": {
+        "shape": "triangle",
+        "size": 400,
+        "banner": "OH SUSANNA",
+        "maxHits": 30,
+        "melody": [
+          60,
+          62,
+          64,
+          67,
+          67,
+          69,
+          67,
+          64,
+          60,
+          62,
+          64,
+          64,
+          62,
+          60,
+          62,
+          60,
+          62,
+          64,
+          67,
+          67,
+          69,
+          67,
+          64,
+          60,
+          62,
+          64,
+          64,
+          62,
+          62,
+          60
+        ]
+      },
+      "music": {
+        "bpm": 112,
+        "key": "C",
+        "mode": "major",
+        "prog": [
+          "C",
+          "C",
+          "G",
+          "G",
+          "C",
+          "F",
+          "G",
+          "C"
+        ],
+        "drums": "soft",
+        "arp": false
+      },
+      "qa": {
+        "winSec": [
+          8,
+          48
+        ]
+      },
+      "meta": {
+        "title": "Guess the Folk Song: Bouncing Ball Music Game 🪕 | Loop Physics #29",
+        "description": "Guess the folk song: every bounce of the ball plays one note of a famous old tune. Can you name it? Comment your answer!",
+        "tags": [
+          "guess the song",
+          "music game",
+          "bouncing ball",
+          "ball physics",
+          "satisfying",
+          "quiz"
+        ],
+        "hashtags": [
+          "guessthesong",
+          "musicquiz",
+          "satisfying",
+          "shorts",
+          "ballphysics"
+        ]
+      }
+    },
+    {
+      "base": "16_multiplier_plinko",
+      "name": "multiplier_1000",
+      "num": 30,
+      "episode": 30,
+      "target": 20,
+      "title": "4 balls become 1000",
+      "hook": "THROUGH 4 GATES",
+      "params": {
+        "start": 4,
+        "dropEvery": 200,
+        "gates": [
+          {
+            "row": 1,
+            "mult": 2
+          },
+          {
+            "row": 3,
+            "mult": 5
+          },
+          {
+            "row": 6,
+            "mult": 5
+          },
+          {
+            "row": 9,
+            "mult": 5
+          }
+        ],
+        "banner": "1000 BALLS",
+        "rowStep": 4
+      },
+      "qa": {
+        "winSec": [
+          12,
+          42
+        ]
+      },
+      "meta": {
+        "title": "Ball Multiplier Plinko: 4 Balls Become 1000 🤯 | Loop Physics #30",
+        "description": "Plinko multiplier simulation: 4 balls fall through four gates that multiply them by 2, 5, 5 and 5. Can you guess how many reach the bottom?",
+        "tags": [
+          "plinko",
+          "multiplier",
+          "ball physics",
+          "satisfying",
+          "asmr"
+        ],
+        "hashtags": [
+          "plinko",
+          "multiplier",
+          "satisfying",
+          "shorts",
+          "ballphysics"
+        ]
+      }
+    },
+    {
+      "base": "17_breaker_core",
+      "name": "breaker_giant_3",
+      "num": 31,
+      "episode": 31,
+      "target": 26,
+      "title": "3 giant layers",
+      "hook": "SPEED +25% EVERY ATTEMPT",
+      "params": {
+        "layers": 3,
+        "segs": 24,
+        "r0": 150,
+        "dr": 120,
+        "thick": 90,
+        "ballR": 18,
+        "hueBase": 300,
+        "hueSpan": 120,
+        "hueStep": 40,
+        "coreHue": 160,
+        "speed0": 2,
+        "speedGrow": 1.25,
+        "maxSpeed": 40,
+        "banner": "THROUGH!"
+      },
+      "music": {
+        "bpm": 100,
+        "key": "A",
+        "mode": "minor",
+        "prog": [
+          "Am",
+          "F",
+          "C",
+          "G"
+        ],
+        "drums": "soft",
+        "arp": true
+      },
+      "qa": {
+        "winSec": [
+          16,
+          62
+        ]
+      },
+      "meta": {
+        "title": "Ball Physics: 3 Giant Layers, How Many Attempts? 🟣 | Loop Physics #31",
+        "description": "Ball physics simulation: three giant layers of tiles guard the core. Every attempt the ball is 25% faster. How many attempts until it gets through?",
+        "tags": [
+          "breaker",
+          "ball physics",
+          "satisfying",
+          "physics simulation",
+          "asmr"
+        ],
+        "hashtags": [
+          "satisfying",
+          "ballphysics",
+          "simulation",
+          "shorts",
+          "asmr"
+        ]
+      }
+    },
+    {
+      "base": "01_escape_five_rings",
+      "name": "escape_three_fast",
+      "num": 32,
+      "episode": 32,
+      "target": 22,
+      "title": "3 fast rings. 1 ball.",
+      "hook": "WILL IT ESCAPE?",
+      "params": {
+        "rings": 3,
+        "gapDeg": [
+          90,
+          80,
+          70
+        ],
+        "spin": [
+          0.03,
+          -0.035,
+          0.04
+        ]
+      },
+      "qa": {
+        "winSec": [
+          8,
+          40
+        ]
+      },
+      "meta": {
+        "title": "Ball Escape: Can 1 Ball Beat 3 Super Fast Rings? 💨 | Loop Physics #32",
+        "description": "Ball escape simulation: one ball must break out of three very fast spinning rings, and every bounce plays a note. How long will it take?",
+        "tags": [
+          "ball escape",
+          "ball physics",
+          "satisfying",
+          "physics simulation",
+          "asmr"
+        ],
+        "hashtags": [
+          "ballescape",
+          "ballphysics",
+          "satisfying",
+          "shorts",
+          "asmr"
+        ]
+      }
+    },
+    {
+      "base": "11_name_twinkle",
+      "name": "greensleeves",
+      "num": 33,
+      "episode": 33,
+      "target": 18,
+      "title": "Name this old English song",
+      "hook": "EASY, RIGHT?",
+      "colors": {
+        "c1": "#B388FF",
+        "rings": [
+          "#B388FF",
+          "#FF6BCB",
+          "#4CC9F0",
+          "#7CFFCB",
+          "#FFD166"
+        ]
+      },
+      "params": {
+        "shape": "ellipse",
+        "banner": "GREENSLEEVES",
+        "maxHits": 37,
+        "melody": [
+          69,
+          72,
+          74,
+          76,
+          77,
+          76,
+          74,
+          71,
+          67,
+          69,
+          71,
+          72,
+          69,
+          69,
+          68,
+          69,
+          71,
+          68,
+          64,
+          69,
+          72,
+          74,
+          76,
+          77,
+          76,
+          74,
+          71,
+          67,
+          69,
+          71,
+          72,
+          71,
+          69,
+          68,
+          66,
+          68,
+          69
+        ],
+        "rx": 310,
+        "ry": 480
+      },
+      "music": {
+        "bpm": 76,
+        "key": "A",
+        "mode": "minor",
+        "prog": [
+          "Am",
+          "G",
+          "Am",
+          "E",
+          "Am",
+          "G",
+          "E",
+          "Am"
+        ],
+        "drums": "soft",
+        "arp": false
+      },
+      "qa": {
+        "winSec": [
+          8,
+          48
+        ]
+      },
+      "meta": {
+        "title": "Guess the Classic Song: Bouncing Ball Melody 🎻 | Loop Physics #33",
+        "description": "Guess the classic song: every bounce plays one note of a famous old English melody. Can you name it before the ball finishes? Drop your guess in the comments!",
+        "tags": [
+          "guess the song",
+          "music game",
+          "bouncing ball",
+          "ball physics",
+          "satisfying",
+          "quiz"
+        ],
+        "hashtags": [
+          "guessthesong",
+          "musicquiz",
+          "satisfying",
+          "shorts",
+          "ballphysics"
+        ]
+      }
+    },
+    {
+      "base": "03_every_bounce_bigger",
+      "name": "growing_octagon",
+      "num": 34,
+      "episode": 34,
+      "title": "The ball grows in an octagon",
+      "hook": "HOW BIG CAN IT GET?",
+      "params": {
+        "shape": "octagon",
+        "size": 410,
+        "growth": 1.09
+      },
+      "target": 26,
+      "meta": {
+        "title": "Growing Ball Physics: It Gets Bigger Every Bounce in an Octagon 🛑 | Loop Physics #34",
+        "description": "Growing ball physics: the ball starts tiny and gets bigger with every bounce inside an octagon. When does it fill the whole shape?",
+        "tags": [
+          "growing ball",
+          "ball physics",
+          "satisfying",
+          "bouncing ball",
+          "asmr"
+        ],
+        "hashtags": [
+          "satisfying",
+          "bouncingball",
+          "ballphysics",
+          "shorts",
+          "asmr"
+        ]
+      }
+    },
+    {
+      "base": "17_breaker_core",
+      "name": "breaker_gold_spin",
+      "num": 35,
+      "episode": 35,
+      "target": 32,
+      "title": "8 golden layers that spin",
+      "hook": "THE GOLD KEEPS TURNING",
+      "params": {
+        "layers": 8,
+        "segs": 72,
+        "r0": 120,
+        "dr": 46,
+        "thick": 30,
+        "hueBase": 25,
+        "hueSpan": 14,
+        "hueStep": 2,
+        "coreHue": 48,
+        "spin": 0.008,
+        "speed0": 6,
+        "speedGrow": 1.12,
+        "banner": "GOLD BROKEN"
+      },
+      "music": {
+        "bpm": 96,
+        "key": "D",
+        "mode": "major",
+        "prog": [
+          "D",
+          "Bm",
+          "G",
+          "A"
+        ],
+        "drums": "soft",
+        "arp": true
+      },
+      "qa": {
+        "winSec": [
+          16,
+          62
+        ]
+      },
+      "meta": {
+        "title": "Ball Physics: Can It Break 8 Spinning Golden Layers? 🟡 | Loop Physics #35",
+        "description": "Ball physics simulation: eight golden layers spin in opposite directions around a core. Every attempt the ball is launched faster. Can it break through?",
+        "tags": [
+          "breaker",
+          "ball physics",
+          "satisfying",
+          "physics simulation",
+          "asmr"
+        ],
+        "hashtags": [
+          "satisfying",
+          "ballphysics",
+          "simulation",
+          "shorts",
+          "asmr"
+        ]
+      }
+    },
+    {
+      "base": "16_multiplier_plinko",
+      "name": "multiplier_one_gate",
+      "num": 36,
+      "episode": 36,
+      "target": 18,
+      "title": "One gate. x50.",
+      "hook": "WATCH THE GATE",
+      "params": {
+        "start": 6,
+        "dropEvery": 100,
+        "gates": [
+          {
+            "row": 5,
+            "mult": 50
+          }
+        ],
+        "banner": "300 BALLS"
+      },
+      "qa": {
+        "winSec": [
+          12,
+          42
+        ]
+      },
+      "meta": {
+        "title": "Ball Multiplier Plinko: One Gate Multiplies by 50 😱 | Loop Physics #36",
+        "description": "Plinko multiplier simulation: 6 balls fall through one gate that multiplies every ball by 50. How many balls land at the bottom?",
+        "tags": [
+          "plinko",
+          "multiplier",
+          "ball physics",
+          "satisfying",
+          "asmr"
+        ],
+        "hashtags": [
+          "plinko",
+          "multiplier",
+          "satisfying",
+          "shorts",
+          "ballphysics"
+        ]
+      }
+    },
+    {
+      "base": "09_escape_spawns_three",
+      "name": "swarm_to_100",
+      "num": 37,
+      "episode": 37,
+      "target": 30,
+      "title": "Every escape spawns 2 balls",
+      "hook": "HOW LONG TO 100?",
+      "params": {
+        "spawn": 2,
+        "target": 100,
+        "gapDeg": 40
+      },
+      "qa": {
+        "winSec": [
+          14,
+          52
+        ]
+      },
+      "meta": {
+        "title": "Ball Escape Multiplier: Every Escape Spawns 2 Balls, 100 Balls 🤯 | Loop Physics #37",
+        "description": "Ball escape physics simulation: every ball that escapes the ring spawns 2 new balls. How long until there are 100 balls?",
+        "tags": [
+          "ball escape",
+          "ball physics",
+          "satisfying",
+          "physics simulation",
+          "asmr"
+        ],
+        "hashtags": [
+          "ballescape",
+          "ballphysics",
+          "satisfying",
+          "shorts",
+          "asmr"
+        ]
+      }
+    },
+    {
+      "base": "11_name_twinkle",
+      "name": "amazing_grace",
+      "num": 38,
+      "episode": 38,
+      "target": 18,
+      "title": "Name this famous hymn",
+      "hook": "CAN YOU NAME IT?",
+      "colors": {
+        "c1": "#7CFFCB",
+        "rings": [
+          "#7CFFCB",
+          "#4CC9F0",
+          "#FFD166",
+          "#B388FF",
+          "#FF6BCB"
+        ]
+      },
+      "params": {
+        "shape": "hexagon",
+        "size": 310,
+        "banner": "AMAZING GRACE",
+        "maxHits": 27,
+        "melody": [
+          62,
+          67,
+          71,
+          67,
+          71,
+          69,
+          67,
+          64,
+          62,
+          62,
+          67,
+          71,
+          67,
+          71,
+          69,
+          74,
+          74,
+          71,
+          74,
+          71,
+          67,
+          62,
+          64,
+          67,
+          67,
+          64,
+          62
+        ]
+      },
+      "music": {
+        "bpm": 70,
+        "key": "G",
+        "mode": "major",
+        "prog": [
+          "G",
+          "G",
+          "C",
+          "G",
+          "G",
+          "Em",
+          "D",
+          "G"
+        ],
+        "drums": "soft",
+        "arp": false
+      },
+      "qa": {
+        "winSec": [
+          8,
+          48
+        ]
+      },
+      "meta": {
+        "title": "Guess the Famous Hymn: Bouncing Ball Music Game 🕊️ | Loop Physics #38",
+        "description": "Guess the famous hymn: every bounce of the ball plays one note of a well-known melody. Can you name it? Comment your answer!",
+        "tags": [
+          "guess the song",
+          "music game",
+          "bouncing ball",
+          "ball physics",
+          "satisfying",
+          "quiz"
+        ],
+        "hashtags": [
+          "guessthesong",
+          "musicquiz",
+          "satisfying",
+          "shorts",
+          "ballphysics"
+        ]
+      }
+    },
+    {
+      "base": "10_ball_speeds_up",
+      "name": "speeding_pentagon",
+      "num": 39,
+      "episode": 39,
+      "title": "The ball speeds up in a pentagon",
+      "hook": "HOW FAST CAN IT GO?",
+      "params": {
+        "shape": "pentagon",
+        "size": 440,
+        "accel": 1.04
+      },
+      "target": 26,
+      "meta": {
+        "title": "Speeding Ball Physics: Faster Every Bounce in a Pentagon ⚡ | Loop Physics #39",
+        "description": "Speeding ball physics: the ball gets 4% faster with every bounce inside a pentagon while the notes climb higher. How fast does it get?",
+        "tags": [
+          "speeding ball",
+          "ball physics",
+          "satisfying",
+          "bouncing ball",
+          "asmr"
+        ],
+        "hashtags": [
+          "satisfying",
+          "bouncingball",
+          "ballphysics",
+          "shorts",
+          "asmr"
+        ]
+      }
+    },
+    {
+      "base": "08_escape_eight_rings",
+      "name": "escape_ten_rings",
+      "num": 40,
+      "episode": 40,
+      "target": 38,
+      "title": "10 rings. 1 ball. Can it escape?",
+      "hook": "10 RINGS. 1 BALL.",
+      "params": {
+        "rings": 10,
+        "r0": 90,
+        "dr": 38
+      },
+      "qa": {
+        "winSec": [
+          18,
+          62
+        ]
+      },
+      "meta": {
+        "title": "Ball Escape: 1 Ball vs 10 Spinning Rings 😳 | Loop Physics #40",
+        "description": "Ball escape simulation: one ball must break out of ten spinning rings, and every bounce plays a note. How long will it take?",
+        "tags": [
+          "ball escape",
+          "ball physics",
+          "satisfying",
+          "physics simulation",
+          "asmr"
+        ],
+        "hashtags": [
+          "ballescape",
+          "ballphysics",
+          "satisfying",
+          "shorts",
+          "asmr"
+        ]
+      }
+    }
+  ]
+}

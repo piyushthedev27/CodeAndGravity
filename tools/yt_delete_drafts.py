@@ -10,6 +10,7 @@ from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.chrome.service import Service
 from webdriver_manager.chrome import ChromeDriverManager
+from chrome_driver import service as chrome_service
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 ROOT = Path(__file__).resolve().parent.parent; (ROOT / "logs").mkdir(exist_ok=True)
@@ -18,7 +19,7 @@ if not nums: raise SystemExit(__doc__)
 o = Options(); o.add_argument(f"--user-data-dir={ROOT / 'automation_profile'}"); o.add_argument("--profile-directory=AutomatedUpload")
 for a in ("--no-sandbox", "--disable-dev-shm-usage", "--remote-debugging-port=9255", "--window-size=1500,1400"): o.add_argument(a)
 o.add_experimental_option("excludeSwitches", ["enable-automation"]); o.add_experimental_option("useAutomationExtension", False)
-d = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=o)
+d = webdriver.Chrome(service=chrome_service(), options=o)
 LIST = "https://studio.youtube.com/channel/UCBdYaXe_y7O38bzZJSzQxTA/videos/short"
 ROWS = r"""return [...document.querySelectorAll('ytcp-video-row')].map((r, i) => ({i, text: r.innerText, draft: /\bDraft\b/.test(r.innerText) && !/Scheduled|Published|Public/.test(r.innerText.split('\n').slice(0, 14).join(' '))}));"""
 def draft_rows():

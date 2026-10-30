@@ -1,0 +1,75 @@
+{
+  "title": "14 thin blue layers",
+  "hook": "CAN IT BREAK THEM?",
+  "theme": "loop",
+  "physics": "breaker",
+  "seed": 40,
+  "duration": 36.03,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "banner": "ALL 14 BROKEN",
+    "layers": 14,
+    "segs": 120,
+    "r0": 70,
+    "dr": 26,
+    "thick": 14,
+    "cy": 1000,
+    "speed0": 5,
+    "speedGrow": 1.14,
+    "ballR": 10,
+    "hueBase": 205,
+    "hueSpan": 0,
+    "hueStep": 0,
+    "coreHue": 0
+  },
+  "qa": {
+    "winSec": [
+      16,
+      62
+    ]
+  },
+  "music": {
+    "bpm": 90,
+    "key": "E",
+    "mode": "minor",
+    "prog": [
+      "Em",
+      "C",
+      "G",
+      "D"
+    ],
+    "drums": "soft",
+    "arp": true,
+    "swing": 0.08,
+    "build": true
+  },
+  "meta": {
+    "title": "Ball Physics: Can It Break 14 Thin Layers? \ud83d\udd35 | Loop Physics #28",
+    "description": "Ball physics simulation: fourteen thin blue layers guard a red core. Every attempt the ball is launched faster. How many attempts does it need?",
+    "tags": [
+      "breaker",
+      "ball physics",
+      "satisfying",
+      "physics simulation",
+      "asmr"
+    ],
+    "hashtags": [
+      "satisfying",
+      "ballphysics",
+      "simulation",
+      "shorts",
+      "asmr"
+    ]
+  },
+  "episode": 28
+}

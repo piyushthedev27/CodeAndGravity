@@ -48,8 +48,10 @@ for item in batch["items"]:
     if "target" in item:                                                      # pick the seed whose payoff lands at the target second
         code, out = run("tools/seed_search.py", f"{VER}/{stem}", "--target", str(item["target"]), "--seeds", "60", "--max-sec", "70", "--write")
         m = re.search(r"wrote seed=(\d+) duration=([\d.]+)", out); row["seed"] = m.groups() if m else ("none found", "")
-    code, out = run("tools/qa.py", f"{VER}/{stem}", "--frames", "4800")
-    row["qa"] = "ok" if code == 0 else "FAIL: " + (re.findall(r"\[(.*?)\]", out.splitlines()[-3] if len(out.splitlines()) > 2 else "") or ["see qa.py output"])[0][:80]
+    dur = json.loads(path.read_text(encoding="utf-8"))["duration"]                  # QA only through the first loop (win + 2 s): a longer run reads later loops / the instant after a reset
+    code, out = run("tools/qa.py", f"{VER}/{stem}", "--frames", str(max(600, int((dur - 2) // 1 * 60))))
+    fail = next((l for l in out.splitlines() if l.startswith("FAIL")), "")
+    row["qa"] = "ok" if code == 0 else "FAIL: " + (re.findall(r"\[(.*?)\]\s*$", fail) or [fail[:100] or "see qa.py output"])[0][:100]
     if code == 0 and not a.no_render:
         code, out = run("tools/render.py", f"{VER}/{stem}"); row["render"] = "ok" if code == 0 else "FAIL"
     results.append(row); print(row, flush=True)

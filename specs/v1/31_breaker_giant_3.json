@@ -1,0 +1,76 @@
+{
+  "title": "3 giant layers",
+  "hook": "SPEED +25% EVERY ATTEMPT",
+  "theme": "loop",
+  "physics": "breaker",
+  "seed": 28,
+  "duration": 30.05,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "banner": "THROUGH!",
+    "layers": 3,
+    "segs": 24,
+    "r0": 150,
+    "dr": 120,
+    "thick": 90,
+    "cy": 1000,
+    "speed0": 2,
+    "speedGrow": 1.25,
+    "ballR": 18,
+    "hueBase": 300,
+    "hueSpan": 120,
+    "hueStep": 40,
+    "coreHue": 160,
+    "maxSpeed": 40
+  },
+  "qa": {
+    "winSec": [
+      16,
+      62
+    ]
+  },
+  "music": {
+    "bpm": 100,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+      "Am",
+      "F",
+      "C",
+      "G"
+    ],
+    "drums": "soft",
+    "arp": true,
+    "swing": 0.08,
+    "build": true
+  },
+  "meta": {
+    "title": "Ball Physics: 3 Giant Layers, How Many Attempts? \ud83d\udfe3 | Loop Physics #31",
+    "description": "Ball physics simulation: three giant layers of tiles guard the core. Every attempt the ball is 25% faster. How many attempts until it gets through?",
+    "tags": [
+      "breaker",
+      "ball physics",
+      "satisfying",
+      "physics simulation",
+      "asmr"
+    ],
+    "hashtags": [
+      "satisfying",
+      "ballphysics",
+      "simulation",
+      "shorts",
+      "asmr"
+    ]
+  },
+  "episode": 31
+}

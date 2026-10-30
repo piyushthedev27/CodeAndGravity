@@ -1,0 +1,72 @@
+{
+  "title": "3 fast rings. 1 ball.",
+  "theme": "loop",
+  "physics": "rings",
+  "seed": 49,
+  "duration": 26.23,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "rings": 3,
+    "gapDeg": [
+      90,
+      80,
+      70
+    ],
+    "spin": [
+      0.03,
+      -0.035,
+      0.04
+    ]
+  },
+  "qa": {
+    "winSec": [
+      8,
+      40
+    ]
+  },
+  "music": {
+    "bpm": 92,
+    "key": "C",
+    "mode": "major",
+    "prog": [
+      "C",
+      "Am",
+      "F",
+      "G"
+    ],
+    "drums": "lofi",
+    "arp": true,
+    "swing": 0.1,
+    "snap": false
+  },
+  "meta": {
+    "title": "Ball Escape: Can 1 Ball Beat 3 Super Fast Rings? \ud83d\udca8 | Loop Physics #32",
+    "description": "Ball escape simulation: one ball must break out of three very fast spinning rings, and every bounce plays a note. How long will it take?",
+    "tags": [
+      "ball escape",
+      "ball physics",
+      "satisfying",
+      "physics simulation",
+      "asmr"
+    ],
+    "hashtags": [
+      "ballescape",
+      "ballphysics",
+      "satisfying",
+      "shorts",
+      "asmr"
+    ]
+  },
+  "episode": 32,
+  "hook": "WILL IT ESCAPE?"
+}

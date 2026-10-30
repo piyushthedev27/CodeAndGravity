@@ -1,0 +1,72 @@
+{
+  "title": "The ball speeds up in a pentagon",
+  "theme": "loop",
+  "physics": "ray",
+  "seed": 42,
+  "duration": 29.98,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ],
+    "c1": "#FFD166"
+  },
+  "params": {
+    "shape": "pentagon",
+    "size": 440,
+    "cy": 950,
+    "ballSpeed": 7,
+    "ballR": 14,
+    "accel": 1.04,
+    "maxSpeed": 32,
+    "maxHits": 9999,
+    "melody": "rise",
+    "banner": "MAX SPEED!",
+    "hudLabel": "SPEED"
+  },
+  "music": {
+    "bpm": 112,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+      "Am",
+      "F",
+      "C",
+      "G"
+    ],
+    "drums": "bounce",
+    "arp": true,
+    "build": true
+  },
+  "meta": {
+    "title": "Speeding Ball Physics: Faster Every Bounce in a Pentagon \u26a1 | Loop Physics #39",
+    "description": "Speeding ball physics: the ball gets 4% faster with every bounce inside a pentagon while the notes climb higher. How fast does it get?",
+    "tags": [
+      "speeding ball",
+      "ball physics",
+      "satisfying",
+      "bouncing ball",
+      "asmr"
+    ],
+    "hashtags": [
+      "satisfying",
+      "bouncingball",
+      "ballphysics",
+      "shorts",
+      "asmr"
+    ]
+  },
+  "qa": {
+    "winSec": [
+      14,
+      44
+    ]
+  },
+  "episode": 39,
+  "hook": "HOW FAST CAN IT GO?"
+}

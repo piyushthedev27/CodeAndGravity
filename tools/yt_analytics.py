@@ -10,13 +10,14 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.chrome.service import Service
 from webdriver_manager.chrome import ChromeDriverManager
+from chrome_driver import service as chrome_service
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 ROOT = Path(__file__).resolve().parent.parent; OUT = ROOT / "logs"; OUT.mkdir(exist_ok=True)
 o = Options(); o.add_argument(f"--user-data-dir={ROOT / 'automation_profile'}"); o.add_argument("--profile-directory=AutomatedUpload")
 for a in ("--no-sandbox", "--disable-dev-shm-usage", "--remote-debugging-port=9229", "--window-size=1500,1300"): o.add_argument(a)
 o.add_experimental_option("excludeSwitches", ["enable-automation"]); o.add_experimental_option("useAutomationExtension", False)
-d = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=o)
+d = webdriver.Chrome(service=chrome_service(), options=o)
 stamp = date.today().isoformat(); texts = {}
 
 def grab(name):

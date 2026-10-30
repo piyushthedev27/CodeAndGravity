@@ -84,12 +84,12 @@ YouTube's current policy), so every variant must feel different, not just recolo
 ### Tracker (update after each batch)
 | Format | Built? | Videos made | Scheduled / posted | Result after 7 days (views, swipe-away %, avg % viewed) |
 |---|---|---|---|---|
-| 7/8 Escalating attempts (`breaker`) | yes | 17 baseline, 18 spinning layers, 19 speed test (rendered) | not scheduled yet | – |
-| 3/4 Guess the song (numbered, difficulty) | yes | 05, 06, 07, 11, 12, 14, 15 (no numbering yet) | all scheduled (Oct 25–29) | – |
-| 17 Multiplier gates | yes | 16 | Oct 27 | – |
-| 5 Growing ball | yes | 03 | posted | – |
-| 6 Speeding ball | yes | 10 | Oct 24 | – |
-| 1 / 2 Escape (extreme scale, clock) | small change | 01, 08, 13 (plain rings) | posted / scheduled | – |
+| 7/8 Escalating attempts (`breaker`) | yes | 17, 18, 19, 20, 21(song), 22, 28, 31, 35 | 17-22 scheduled Oct 30-Nov 8; 28, 31, 35 made (week 1) | none live yet (first live: 17, Oct 30) |
+| 3/4 Guess the song (numbered, difficulty) | yes | 05-07, 11, 12, 14, 15, 21, 26, 27, 29, 33, 38 | 05-15 live/scheduled | 2026-10-30, 4 ranked videos: median 1,269 views, avg viewed 56%: **WATCH** (all formats sit at 1,100-2,000 views; Instagram median score only 6) |
+| 17 Multiplier gates | yes | 16, 23, 30, 36 | 16 live | 2026-10-30: video 16 only **22 views** (outlier; watch 23, 30, 36 before judging the format) |
+| 5 Growing ball | yes | 03, 24, 34 | 03 live | 03: 1,670 views, avg viewed 54.7% (1 ranked video: not enough data) |
+| 6 Speeding ball | yes | 10, 25, 39 | 10 live | 10: 1,592 views, avg viewed 56.2% (1 ranked video: not enough data) |
+| 1 / 2 Escape (extreme scale, clock) | small change | rings: 01, 08, 13, 32, 40; swarm: 02, 09, 37 | 01-13 live/scheduled | rings: median 1,406 views, **Instagram's best format** (median score 18; video 13 = 71 likes); swarm: 02 is the channel's best (1,992) |
 | everything else in the catalog | no | – | – | – |
 
 ### Steps to add a video to a built format

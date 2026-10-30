@@ -45,7 +45,8 @@ Videos 01–10 were uploaded before this and have no `hook`, so re-rendering the
 | Read every comment on the channel (read-only) | `python tools/yt_comments_read.py` → `logs/comments.json` (used by `/youtube-comments`) |
 | Post replies you approved | `python tools/yt_comments_reply.py logs/reply_plan.json [--dry]` (used by `/youtube-comments`) |
 | Record a dated performance snapshot (views, avg % viewed, comments, IG likes per video) | `python tools/yt_snapshot.py` → `config/analytics_log.json` (used by `/youtube-analytics`) |
-| Rank videos and formats, give verdicts | `python tools/analytics_report.py` → `PERFORMANCE.md` (used by `/youtube-analytics`) |
+| Instagram Reels snapshot (followers, per-Reel likes/comments; plus views/reach/saves/shares/watch time once the insights permission is added) | `python tools/ig_snapshot.py` → `config/analytics_log.json` (used by `/youtube-analytics`) |
+| Rank videos and formats (YouTube and Instagram), give verdicts | `python tools/analytics_report.py` → `PERFORMANCE.md` (used by `/youtube-analytics`) |
 | Quick channel numbers: YouTube Studio / Instagram | `python tools/yt_analytics.py` / `python tools/instagram_publish.py stats` (log them in `ANALYTICS.md`) |
 | Rebuild the old preview dashboard | `python tools/build.py` → `index.html` |
 
@@ -82,10 +83,10 @@ thinks about them, and writes up what it found. **Read-only steps run by themsel
 Limits: it works through YouTube Studio's website (like the pinned-comment and translation tools), not the official API, so a Studio page change can make a step stop (it then posts nothing). Comments that YouTube
 holds for review or marks as likely spam are not on the public page — look at those in Studio → Comments. It does not "heart" comments.
 
-### `/youtube-analytics` — "which videos work, what do we make next"
-1. **Snapshot:** Claude runs `tools/yt_snapshot.py` (read-only, about a minute): per video the views, comments and average % viewed from Studio, plus Instagram likes, plus the channel totals. It appends one dated entry to
+### `/youtube-analytics` — "which videos and Reels work, what do we make next"
+1. **Snapshots:** Claude runs `tools/yt_snapshot.py` (read-only, about a minute, uses Chrome): per video the views, comments and average % viewed from Studio, plus the channel totals. Then `tools/ig_snapshot.py` (read-only, a few seconds, official Instagram API): followers, and per Reel the likes and comments — and views, reach, saves, shares and average watch time as soon as the token has the `instagram_manage_insights` permission. It appends one dated entry to
    `config/analytics_log.json` — this file is the long-term memory; snapshots are never deleted.
-2. **Report:** `tools/analytics_report.py` rebuilds `PERFORMANCE.md`: videos ranked by views (only videos at least 3 days old, so new ones are not judged too early), the same numbers per **format**
+2. **Report:** `tools/analytics_report.py` rebuilds `PERFORMANCE.md`, now with an **Instagram** section (followers trend, Reels ranked by a likes/comments/saves/shares score, formats compared on Instagram) next to: videos ranked by views (only videos at least 3 days old, so new ones are not judged too early), the same numbers per **format**
    (escape rings, multiplier plinko, break the core, guess the song, …), growth since the last snapshot, and a verdict per format — CONTINUE (at or above the channel median), WATCH (between half and the median),
    DROP-CANDIDATE (below half) — only once a format has 3 ranked videos; before that it says "not enough data".
 3. **Interpretation and plan:** Claude explains the best and weakest videos and why, writes dated decisions into the notes block of `PERFORMANCE.md` (that block survives regeneration), adds the weekly row to

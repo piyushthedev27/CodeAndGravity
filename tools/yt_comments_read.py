@@ -11,6 +11,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.chrome.service import Service
 from webdriver_manager.chrome import ChromeDriverManager
+from chrome_driver import service as chrome_service
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 ROOT = Path(__file__).resolve().parent.parent; (ROOT / "logs").mkdir(exist_ok=True)
@@ -30,7 +31,7 @@ vids = [(k, v) for k, v in sorted(status.items()) if live(v) and (not want or k 
 o = Options(); o.add_argument(f"--user-data-dir={ROOT / 'automation_profile'}"); o.add_argument("--profile-directory=AutomatedUpload")
 for a in ("--no-sandbox", "--disable-dev-shm-usage", "--remote-debugging-port=9251", "--window-size=1400,1300"): o.add_argument(a)
 o.add_experimental_option("excludeSwitches", ["enable-automation"]); o.add_experimental_option("useAutomationExtension", False)
-d = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=o)
+d = webdriver.Chrome(service=chrome_service(), options=o)
 
 JS = r"""return [...document.querySelectorAll('ytd-comment-thread-renderer')].map((t, i) => {
   const q = s => { const e = t.querySelector(s); return e ? e.innerText.trim() : ''; };

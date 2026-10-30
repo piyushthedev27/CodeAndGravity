@@ -62,12 +62,32 @@ for f, rs in sorted(formats.items(), key=lambda kv: -statistics.median([r["views
     v = "NOT ENOUGH DATA (need %d)" % MIN_VIDEOS if len(rs) < MIN_VIDEOS else ("CONTINUE" if m >= med else "WATCH" if m >= med / 2 else "DROP-CANDIDATE")
     verdicts[f] = (v, m, len(rs))
     add(f"| {f} | {len(rs)} | {int(m):,} | {best['n']} ({best['views']:,}) | {round(statistics.median(avgs), 1) if avgs else '–'} | **{v}** |")
+# ---------- Instagram ----------
+igs = cur.get("instagram", {}); iv = [(n, v) for n, v in cur["videos"].items() if v.get("ig_likes") is not None and n in status]
+if igs.get("followers") is not None or iv:
+    add(""); add("## Instagram"); add("")
+    pf = prev.get("instagram", {}).get("followers") if prev else None; fo = igs.get("followers")
+    add(f"- **Followers:** {fo}" + (f" ({fo - pf:+d} since {prev['date']})" if pf is not None and fo is not None else "") + f" · posts: {igs.get('posts', '?')} · Reels matched to our videos: {len(iv)}")
+    full = bool(igs.get("insights_available"))
+    if not full: add("- Views, reach, saves and shares are **not available**: the access token lacks `instagram_manage_insights` (see `INSTAGRAM_SETUP.md`). Likes and comments only; read plays in the Instagram app -> Professional dashboard.")
+    def score(v): return (v.get("ig_likes") or 0) + 2 * (v.get("ig_comments") or 0) + 3 * (v.get("ig_saved") or 0) + 3 * (v.get("ig_shares") or 0)
+    add(""); add("| # | Video | Format | Likes | Comments |" + (" Views | Reach | Saves | Shares | Avg watch (s) |" if full else "") + " Score | YouTube views |"); add("|---|---|---|---|---|" + ("---|---|---|---|---|" if full else "") + "---|---|")
+    for n, v in sorted(iv, key=lambda x: -score(x[1])):
+        yt = cur["videos"].get(n, {}).get("views")
+        add(f"| {n} | {re.sub(r'\s*\|\s*Loop Physics #\d+', '', status[n]['title'])[:40]} | {fmt_of(n)} | {v.get('ig_likes')} | {v.get('ig_comments')} |" +
+            (f" {v.get('ig_views', '–')} | {v.get('ig_reach', '–')} | {v.get('ig_saved', '–')} | {v.get('ig_shares', '–')} | {v.get('ig_avg_watch_s', '–')} |" if full else "") + f" {score(v)} | {yt if yt is not None else '–'} |")
+    add(""); add("_Score = likes + 2 x comments" + (" + 3 x saves + 3 x shares" if full else "") + ". Small numbers: with only a handful of followers one like moves the ranking, so read Instagram as a rough signal until reach data exists._")
+    byf = {}
+    for n, v in iv: byf.setdefault(fmt_of(n), []).append(score(v))
+    if byf:
+        add(""); add("| Format on Instagram | Reels | Median score | Best |"); add("|---|---|---|---|")
+        for f, sc in sorted(byf.items(), key=lambda kv: -statistics.median(kv[1])): add(f"| {f} | {len(sc)} | {statistics.median(sc)} | {max(sc)} |")
 add(""); add("## What this means for the content plan"); add("")
 if ranked:
     top = max(ranked, key=lambda r: r["views"]); low = min(ranked, key=lambda r: r["views"])
     add(f"- **Best video:** {top['n']} \"{top['title']}\" ({top['views']:,} views, {top['fmt']}). **Weakest:** {low['n']} ({low['views']:,}, {low['fmt']}).")
     enough = {f: v for f, v in verdicts.items() if v[2] >= MIN_VIDEOS}
-    if enough:
+    if len(enough) >= 2:
         bf = max(enough, key=lambda f: enough[f][1]); wf = min(enough, key=lambda f: enough[f][1])
         add(f"- **Formats with enough videos:** best median = {bf} ({int(enough[bf][1]):,}), lowest = {wf} ({int(enough[wf][1]):,}).")
     for f, (v, m, k) in verdicts.items():

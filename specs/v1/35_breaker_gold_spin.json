@@ -1,0 +1,75 @@
+{
+  "title": "8 golden layers that spin",
+  "hook": "THE GOLD KEEPS TURNING",
+  "theme": "loop",
+  "physics": "breaker",
+  "seed": 20,
+  "duration": 26.58,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "banner": "GOLD BROKEN",
+    "layers": 8,
+    "segs": 72,
+    "r0": 120,
+    "dr": 46,
+    "thick": 30,
+    "cy": 1000,
+    "speed0": 6,
+    "speedGrow": 1.12,
+    "hueBase": 25,
+    "hueSpan": 14,
+    "hueStep": 2,
+    "coreHue": 48,
+    "spin": 0.008
+  },
+  "qa": {
+    "winSec": [
+      16,
+      62
+    ]
+  },
+  "music": {
+    "bpm": 96,
+    "key": "D",
+    "mode": "major",
+    "prog": [
+      "D",
+      "Bm",
+      "G",
+      "A"
+    ],
+    "drums": "soft",
+    "arp": true,
+    "swing": 0.08,
+    "build": true
+  },
+  "meta": {
+    "title": "Ball Physics: Can It Break 8 Spinning Golden Layers? \ud83d\udfe1 | Loop Physics #35",
+    "description": "Ball physics simulation: eight golden layers spin in opposite directions around a core. Every attempt the ball is launched faster. Can it break through?",
+    "tags": [
+      "breaker",
+      "ball physics",
+      "satisfying",
+      "physics simulation",
+      "asmr"
+    ],
+    "hashtags": [
+      "satisfying",
+      "ballphysics",
+      "simulation",
+      "shorts",
+      "asmr"
+    ]
+  },
+  "episode": 35
+}

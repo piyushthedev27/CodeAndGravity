@@ -19,6 +19,7 @@ from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.common.by import By
 from webdriver_manager.chrome import ChromeDriverManager
+from chrome_driver import service as chrome_service
 
 status_path = ROOT / "config" / f"status.{ver}.json"
 status = json.loads(status_path.read_text(encoding="utf-8"))
@@ -29,7 +30,7 @@ if not todo: raise SystemExit
 o = Options(); o.add_argument(f"--user-data-dir={U.CHROME_PROFILE_PATH}"); o.add_argument("--profile-directory=AutomatedUpload")
 o.add_argument("--no-sandbox"); o.add_argument("--disable-dev-shm-usage"); o.add_argument("--remote-debugging-port=9222"); o.add_argument("--window-size=1500,1000")
 o.add_experimental_option("excludeSwitches", ["enable-automation"]); o.add_experimental_option("useAutomationExtension", False)
-d = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=o)
+d = webdriver.Chrome(service=chrome_service(), options=o)
 (ROOT / "qa_out").mkdir(exist_ok=True)
 
 def box(sel): return d.find_element(By.CSS_SELECTOR, sel)

@@ -9,6 +9,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.chrome.service import Service
 from webdriver_manager.chrome import ChromeDriverManager
+from chrome_driver import service as chrome_service
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 ROOT = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT / "tools"))
@@ -23,8 +24,11 @@ def num_for(title):
 o = Options(); o.add_argument(f"--user-data-dir={ROOT / 'automation_profile'}"); o.add_argument("--profile-directory=AutomatedUpload")
 for a in ("--no-sandbox", "--disable-dev-shm-usage", "--remote-debugging-port=9253", "--window-size=1500,1300"): o.add_argument(a)
 o.add_experimental_option("excludeSwitches", ["enable-automation"]); o.add_experimental_option("useAutomationExtension", False)
-d = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=o)
-ints = lambda s: int(s.replace(",", "")) if re.fullmatch(r"[\d,]+", s.strip()) else None
+d = webdriver.Chrome(service=chrome_service(), options=o)
+def ints(s):
+    s = (s or "").strip().replace(",", "")
+    m = re.fullmatch(r"([\d.]+)([KM]?)", s)
+    return round(float(m.group(1)) * {"": 1, "K": 1e3, "M": 1e6}[m.group(2)]) if m else None          # Studio writes 12K / 1.2M once numbers grow
 vids = {}; channel = {}
 try:
     # 1) Shorts list: duration | title | description | - | visibility | date | state | views | comments
@@ -44,8 +48,9 @@ try:
     d.get("https://studio.youtube.com"); time.sleep(6)
     d.execute_script("arguments[0].click()", d.find_elements(By.CSS_SELECTOR, 'a[href*="/analytics"]')[0]); time.sleep(10)
     t = d.execute_script("return document.body.innerText")
+    (ROOT / "logs").mkdir(exist_ok=True); (ROOT / "logs" / "snapshot_overview.txt").write_text(t, encoding="utf-8")      # raw page text, to diagnose a parse that comes back empty
     g = lambda pat: (re.search(pat, t, re.S).group(1) if re.search(pat, t, re.S) else None)
-    channel = {"views_28d": ints(g(r"got ([\d,]+) views") or ""), "watch_hours_28d": g(r"Watch time \(hours\)\n([\d.,]+)"), "subscribers": ints(g(r"Realtime.*?\n(\d[\d,]*)\nSubscribers") or ""),
+    channel = {"views_28d": ints(g(r"got\s+([\d.,]+[KM]?)\s+views") or g(r"\nViews\n([\d.,]+[KM]?)\n") or ""), "watch_hours_28d": g(r"Watch time \(hours\)\n([\d.,]+)"), "subscribers": ints(g(r"Realtime.*?\n(\d[\d,]*)\nSubscribers") or ""),
                "subs_change_28d": g(r"Subscribers\n([+\-]\d+)"), "views_48h": ints(g(r"([\d,]+)\nViews · Last 48 hours") or "")}
     for m in re.finditer(r"\n\d+\n(.+?)\n[A-Z][a-z]{2} \d+, \d{4}\n(?:Recent upload\n)?([\d:]+)\n\(([\d.]+)%\)\n([\d,]+)", t):
         n = num_for(m.group(1))
@@ -64,9 +69,8 @@ try:                                                                            
         if n: vids.setdefault(n, {}).update(ig_likes=p.get("like_count", 0), ig_comments=p.get("comments_count", 0))
 except BaseException as e: print("Instagram part skipped:", str(e)[:100])
 
-log = json.loads(LOG.read_text(encoding="utf-8")) if LOG.exists() else {"snapshots": []}
-today = datetime.date.today().isoformat()
-log["snapshots"] = [s for s in log["snapshots"] if s["date"] != today] + [{"date": today, "channel": channel, "instagram": ig, "videos": vids}]
-LOG.write_text(json.dumps(log, indent=1, ensure_ascii=False), encoding="utf-8")
-print(f"snapshot {today}: {len(vids)} videos, channel {channel}, IG followers {ig.get('followers')} -> {LOG.name} ({len(log['snapshots'])} snapshots)")
+import analytics_store as store                                              # add to today's entry (keeps the Instagram part if ig_snapshot.py ran first)
+snap, k = store.merge_today(channel=channel, instagram=ig, videos=vids)
+today = snap["date"]
+print(f"snapshot {today}: {len(vids)} videos, channel {channel}, IG followers {ig.get('followers')} -> {LOG.name} ({k} snapshots)")
 for n, v in sorted(vids.items(), key=lambda x: -(x[1].get("views") or 0))[:8]: print(f"  {n} views {v.get('views')}  avg viewed {v.get('avg_viewed_pct', '-')}%  comments {v.get('comments')}  IG likes {v.get('ig_likes', '-')}")

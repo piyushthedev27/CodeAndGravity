@@ -12,6 +12,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.keys import Keys
 from webdriver_manager.chrome import ChromeDriverManager
+from chrome_driver import service as chrome_service
 try: sys.stdout.reconfigure(encoding='utf-8', errors='replace')  # titles contain emoji; cp1252 consoles crash on them
 except Exception: pass
 # --- CONFIGURATION ---
@@ -480,7 +481,7 @@ def main():
     options.add_experimental_option("excludeSwitches", ["enable-automation"])
     options.add_experimental_option('useAutomationExtension', False)
     
-    service = Service(ChromeDriverManager().install())
+    service = chrome_service()
     driver = webdriver.Chrome(service=service, options=options)
     
     try:

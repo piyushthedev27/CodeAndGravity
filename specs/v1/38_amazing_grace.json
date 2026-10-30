@@ -1,0 +1,103 @@
+{
+  "title": "Name this famous hymn",
+  "hook": "CAN YOU NAME IT?",
+  "theme": "loop",
+  "physics": "ray",
+  "seed": 13,
+  "duration": 20.37,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#FFD166",
+      "#B388FF",
+      "#FF6BCB"
+    ],
+    "c1": "#7CFFCB"
+  },
+  "params": {
+    "shape": "hexagon",
+    "cy": 950,
+    "ballSpeed": 12,
+    "ballR": 16,
+    "maxHits": 27,
+    "banner": "AMAZING GRACE",
+    "hudLabel": "NOTE",
+    "melody": [
+      62,
+      67,
+      71,
+      67,
+      71,
+      69,
+      67,
+      64,
+      62,
+      62,
+      67,
+      71,
+      67,
+      71,
+      69,
+      74,
+      74,
+      71,
+      74,
+      71,
+      67,
+      62,
+      64,
+      67,
+      67,
+      64,
+      62
+    ],
+    "size": 310
+  },
+  "music": {
+    "bpm": 70,
+    "key": "G",
+    "mode": "major",
+    "prog": [
+      "G",
+      "G",
+      "C",
+      "G",
+      "G",
+      "Em",
+      "D",
+      "G"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "snap": false
+  },
+  "meta": {
+    "title": "Guess the Famous Hymn: Bouncing Ball Music Game \ud83d\udd4a\ufe0f | Loop Physics #38",
+    "description": "Guess the famous hymn: every bounce of the ball plays one note of a well-known melody. Can you name it? Comment your answer!",
+    "tags": [
+      "guess the song",
+      "music game",
+      "bouncing ball",
+      "ball physics",
+      "satisfying",
+      "quiz"
+    ],
+    "hashtags": [
+      "guessthesong",
+      "musicquiz",
+      "satisfying",
+      "shorts",
+      "ballphysics"
+    ]
+  },
+  "qa": {
+    "winSec": [
+      8,
+      48
+    ]
+  },
+  "episode": 38
+}

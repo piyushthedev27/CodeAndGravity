@@ -1,0 +1,82 @@
+{
+  "title": "4 balls become 1000",
+  "theme": "loop",
+  "physics": "plinko",
+  "seed": 20,
+  "duration": 20.28,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "start": 4,
+    "dropEvery": 200,
+    "gates": [
+      {
+        "row": 1,
+        "mult": 2
+      },
+      {
+        "row": 3,
+        "mult": 5
+      },
+      {
+        "row": 6,
+        "mult": 5
+      },
+      {
+        "row": 9,
+        "mult": 5
+      }
+    ],
+    "banner": "1000 BALLS",
+    "rowStep": 4
+  },
+  "qa": {
+    "winSec": [
+      12,
+      42
+    ]
+  },
+  "music": {
+    "bpm": 112,
+    "key": "G",
+    "mode": "major",
+    "prog": [
+      "G",
+      "Em",
+      "C",
+      "D"
+    ],
+    "drums": "bounce",
+    "arp": true,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "Ball Multiplier Plinko: 4 Balls Become 1000 \ud83e\udd2f | Loop Physics #30",
+    "description": "Plinko multiplier simulation: 4 balls fall through four gates that multiply them by 2, 5, 5 and 5. Can you guess how many reach the bottom?",
+    "tags": [
+      "plinko",
+      "multiplier",
+      "ball physics",
+      "satisfying",
+      "asmr"
+    ],
+    "hashtags": [
+      "plinko",
+      "multiplier",
+      "satisfying",
+      "shorts",
+      "ballphysics"
+    ]
+  },
+  "hook": "THROUGH 4 GATES",
+  "episode": 30
+}
