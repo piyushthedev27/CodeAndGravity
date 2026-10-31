@@ -1,16 +1,16 @@
-"""Build PERFORMANCE.md from config/analytics_log.json (made by tools/yt_snapshot.py): which videos and which FORMATS perform, and what that means for the content plan.
-   python tools/analytics_report.py                      # writes PERFORMANCE.md
+"""Build docs/PERFORMANCE.md from config/analytics_log.json (made by tools/yt_snapshot.py): which videos and which FORMATS perform, and what that means for the content plan.
+   python tools/analytics_report.py                      # writes docs/PERFORMANCE.md
    python tools/analytics_report.py --log other.json --out other.md     # (for tests)
 Everything above the notes marker is regenerated every time; what you or Claude write between <!-- NOTES START --> and <!-- NOTES END --> is kept.
 Fair comparison: only videos at least MIN_AGE days old are ranked (a Short's views arrive in the first days); a format needs MIN_VIDEOS such videos before it gets a verdict.
-Verdict rule (from FORMATS.md): >= channel median -> CONTINUE, between half and the median -> WATCH, below half -> DROP-CANDIDATE."""
+Verdict rule (from docs/FORMATS.md): >= channel median -> CONTINUE, between half and the median -> WATCH, below half -> DROP-CANDIDATE."""
 import datetime, json, re, statistics, sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 ROOT = Path(__file__).resolve().parent.parent
 a = sys.argv[1:]; LOG = Path(a[a.index("--log") + 1]) if "--log" in a else ROOT / "config" / "analytics_log.json"
-OUT = Path(a[a.index("--out") + 1]) if "--out" in a else ROOT / "PERFORMANCE.md"
+OUT = Path(a[a.index("--out") + 1]) if "--out" in a else ROOT / "docs/PERFORMANCE.md"
 MIN_AGE, MIN_VIDEOS = 3, 3
 NS, NE = "<!-- NOTES START -->", "<!-- NOTES END -->"
 status = json.loads((ROOT / "config" / "status.v1.json").read_text(encoding="utf-8"))
@@ -69,7 +69,7 @@ if igs.get("followers") is not None or iv:
     pf = prev.get("instagram", {}).get("followers") if prev else None; fo = igs.get("followers")
     add(f"- **Followers:** {fo}" + (f" ({fo - pf:+d} since {prev['date']})" if pf is not None and fo is not None else "") + f" · posts: {igs.get('posts', '?')} · Reels matched to our videos: {len(iv)}")
     full = bool(igs.get("insights_available"))
-    if not full: add("- Views, reach, saves and shares are **not available**: the access token lacks `instagram_manage_insights` (see `INSTAGRAM_SETUP.md`). Likes and comments only; read plays in the Instagram app -> Professional dashboard.")
+    if not full: add("- Views, reach, saves and shares are **not available**: the access token lacks `instagram_manage_insights` (see `docs/INSTAGRAM_SETUP.md`). Likes and comments only; read plays in the Instagram app -> Professional dashboard.")
     def score(v): return (v.get("ig_likes") or 0) + 2 * (v.get("ig_comments") or 0) + 3 * (v.get("ig_saved") or 0) + 3 * (v.get("ig_shares") or 0)
     add(""); add("| # | Video | Format | Likes | Comments |" + (" Views | Reach | Saves | Shares | Avg watch (s) |" if full else "") + " Score | YouTube views |"); add("|---|---|---|---|---|" + ("---|---|---|---|---|" if full else "") + "---|---|")
     for n, v in sorted(iv, key=lambda x: -score(x[1])):

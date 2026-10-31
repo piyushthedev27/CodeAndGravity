@@ -56,3 +56,8 @@ Why: 99.7% of views have no subtitles/translations, and India + Indonesia + Viet
 **Automatic version (built and tested on 2026-10-26):** `python tools/yt_translate.py v1 16` (one video) or `python tools/yt_translate.py v1 all` adds the four languages through Studio, sets English as the
 original language if needed, and reads each row back (the saved Hindi title was compared character by character with `translations.json`). Run it for new videos after they are uploaded: add their titles to
 `config/translations.json` first. Undo: Studio → Languages → the language → Delete.
+
+## Viewer ideas (from comments, 2026-10-31)
+- Video 04 (plinko bell curve), @Firexdragon19: "Whats a bell curve" -> a short explainer / on-screen caption "the bell curve: most balls land in the middle" in the next plinko video.
+- Several commenters on the guess-the-song videos count the notes ("Note 1", "2 note"): the note counter works; keep it, and consider a pinned comment asking for the guess *before* the reveal.
+- Cross-checked trend: "Will the ball escape?" style videos with multiplying balls and big numbers (1 ball becomes 100 / 1,000) are the direction to test next (`FORMATS.md`, keep/drop rule).

@@ -35,16 +35,16 @@
     ]
   },
   "music": {
-    "bpm": 92,
-    "key": "C",
+    "bpm": 118,
+    "key": "A",
     "mode": "major",
     "prog": [
-      "C",
-      "Am",
-      "F",
-      "G"
+      "A",
+      "F#m",
+      "D",
+      "E"
     ],
-    "drums": "lofi",
+    "drums": "bounce",
     "arp": true,
     "swing": 0.1,
     "snap": false
@@ -60,11 +60,11 @@
       "asmr"
     ],
     "hashtags": [
-      "ballescape",
-      "ballphysics",
       "satisfying",
+      "simulation",
       "shorts",
-      "asmr"
+      "ballescape",
+      "viral"
     ]
   },
   "episode": 32,

@@ -39,14 +39,14 @@
     ]
   },
   "music": {
-    "bpm": 96,
-    "key": "D",
+    "bpm": 104,
+    "key": "E",
     "mode": "major",
     "prog": [
-      "D",
-      "Bm",
-      "G",
-      "A"
+      "E",
+      "C#m",
+      "A",
+      "B"
     ],
     "drums": "soft",
     "arp": true,
@@ -65,10 +65,10 @@
     ],
     "hashtags": [
       "satisfying",
-      "ballphysics",
       "simulation",
       "shorts",
-      "asmr"
+      "asmr",
+      "viral"
     ]
   },
   "episode": 35

@@ -1,4 +1,4 @@
-"""Write SCHEDULE.md: which videos are posted / scheduled on YouTube and Instagram, from config/status.v1.json.
+"""Write docs/SCHEDULE.md: which videos are posted / scheduled on YouTube and Instagram, from config/status.v1.json.
    python tools/make_schedule.py            # reads the local status file
    python tools/make_schedule.py --origin   # reads origin/main (has the posts the GitHub workflow saved) -- run `git fetch` first
 It reads the status file, not the platforms: a video marked 'posted' is one our tools recorded as posted. Times are India time (IST)."""
@@ -59,5 +59,5 @@ L += ["", "## How to read this", "",
       "- **Live (time has passed)** — YouTube publishes at the scheduled time; check Studio to confirm.",
       "- **Instagram Queued** — posts by itself within ~30 min after the planned time (the cloud checks every 15 min; GitHub can be late).",
       "- **Not uploaded / No time set** — nothing will happen until you upload it (`tools/youtube_upload.py`) or set `ig_slot` in `config/status.v1.json` and merge to `main`.",
-      "- **Due now / late** — the time passed but it is not posted: open GitHub → Actions → *Instagram due* and read the failed step (see `INSTAGRAM_SETUP.md`).", ""]
-(ROOT / "SCHEDULE.md").write_text("\n".join(L), encoding="utf-8"); print("wrote SCHEDULE.md", source)
+      "- **Due now / late** — the time passed but it is not posted: open GitHub → Actions → *Instagram due* and read the failed step (see `docs/INSTAGRAM_SETUP.md`).", ""]
+(ROOT / "docs/SCHEDULE.md").write_text("\n".join(L), encoding="utf-8"); print("wrote docs/SCHEDULE.md", source)

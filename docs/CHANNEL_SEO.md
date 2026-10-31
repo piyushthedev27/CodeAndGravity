@@ -53,3 +53,7 @@ Analytics → Reach → **Traffic source: YouTube search** and **Search terms** 
 phrases into titles of the next videos; replace the ones that never show up.
 Also read **Viewed vs. Swiped away** and **Engaged views** (Advanced mode): they decide whether a Short keeps getting shown. Note: since 2025-03-31 a loop replay
 counts as a view, so the old "engaged views" number is the one that matches the old definition.
+
+## Hashtags (set 2026-10-31, applies to videos 27+; videos 01-26 were not changed)
+- Research: viral "will the ball escape" Shorts mostly carry #shorts #satisfying #simulation #viral (plus #asmr #oddlysatisfying #melody); hashtags are only a minor ranking signal, the first 3 show above the title, more than 15 makes YouTube ignore all of them.
+- Rule: 5 per video in the spec's `meta.hashtags` -> `#satisfying #simulation #shorts` + one format tag (#ballescape for escape/swarm, #asmr for break-the-core, #oddlysatisfying for growing/speeding, #guessthesong for songs, #plinko for plinko/multiplier) + `#viral`. Test: compare first-day views of 27-40 with 17-18 in `PERFORMANCE.md`.

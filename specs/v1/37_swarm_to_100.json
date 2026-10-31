@@ -21,14 +21,14 @@
     "gapDeg": 40
   },
   "music": {
-    "bpm": 104,
-    "key": "E",
+    "bpm": 94,
+    "key": "C",
     "mode": "minor",
     "prog": [
-      "Em",
-      "C",
-      "G",
-      "D"
+      "Cm",
+      "Ab",
+      "Eb",
+      "Bb"
     ],
     "drums": "bounce",
     "arp": true,
@@ -45,11 +45,11 @@
       "asmr"
     ],
     "hashtags": [
-      "ballescape",
-      "ballphysics",
       "satisfying",
+      "simulation",
       "shorts",
-      "asmr"
+      "ballescape",
+      "viral"
     ]
   },
   "qa": {

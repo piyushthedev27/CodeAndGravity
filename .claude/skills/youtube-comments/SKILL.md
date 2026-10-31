@@ -21,7 +21,7 @@ so **nothing is posted until the user has seen the exact text and said yes.**
 4. **Show the user a table** — video, author, the comment, your proposed reply (or "no reply" and why) — plus a short list of comments that need *their* decision (questions you cannot answer from the repo, complaints, anything sensitive).
    End with: "Post these N replies? (all / the numbers you want / edit)". **Wait for the answer.**
 5. **Post:** write the approved items to `logs/reply_plan.json` and run `yt_comments_reply.py` (add `--dry` first if the user asks to preview, or if the last run failed). Report each result; if one fails, stop and show the screenshot path.
-6. **Save ideas:** viewer suggestions ("make one with...") — with the user's OK, append them under a "Viewer ideas" heading in `IDEAS.md` (date, video, idea). They feed the next batch of videos.
+6. **Save ideas:** viewer suggestions ("make one with...") — with the user's OK, append them under a "Viewer ideas" heading in `docs/IDEAS.md` (date, video, idea). They feed the next batch of videos.
 7. Never commit or push anything unless asked; `config/comment_log.json` is the memory of what was answered.
 
 ## Which comments get a reply, and what to say

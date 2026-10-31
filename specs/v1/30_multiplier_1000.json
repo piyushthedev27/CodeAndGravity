@@ -46,14 +46,14 @@
     ]
   },
   "music": {
-    "bpm": 112,
-    "key": "G",
-    "mode": "major",
+    "bpm": 106,
+    "key": "B",
+    "mode": "minor",
     "prog": [
+      "Bm",
       "G",
-      "Em",
-      "C",
-      "D"
+      "D",
+      "A"
     ],
     "drums": "bounce",
     "arp": true,
@@ -70,11 +70,11 @@
       "asmr"
     ],
     "hashtags": [
-      "plinko",
-      "multiplier",
       "satisfying",
+      "simulation",
       "shorts",
-      "ballphysics"
+      "plinko",
+      "viral"
     ]
   },
   "hook": "THROUGH 4 GATES",

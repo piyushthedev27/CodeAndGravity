@@ -2,7 +2,7 @@
    python tools/ig_snapshot.py
 Records: followers, following, number of posts, and per Reel (matched to our video number by its caption): likes, comments and -- when the access token has the
 `instagram_manage_insights` permission -- views, reach, saves, shares, total interactions and average watch time. Without that permission it still records likes and comments
-and says so (see INSTAGRAM_SETUP.md, 'two extra permissions'). It never posts or edits anything. Then run: python tools/analytics_report.py"""
+and says so (see docs/INSTAGRAM_SETUP.md, 'two extra permissions'). It never posts or edits anything. Then run: python tools/analytics_report.py"""
 import json, re, sys
 from pathlib import Path
 

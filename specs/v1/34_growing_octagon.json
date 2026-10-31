@@ -36,16 +36,16 @@
     ]
   },
   "music": {
-    "bpm": 108,
-    "key": "D",
+    "bpm": 110,
+    "key": "G",
     "mode": "minor",
     "prog": [
-      "Dm",
+      "Gm",
+      "Eb",
       "Bb",
-      "F",
-      "C"
+      "F"
     ],
-    "drums": "bounce",
+    "drums": "soft",
     "arp": true,
     "build": true
   },
@@ -61,10 +61,10 @@
     ],
     "hashtags": [
       "satisfying",
-      "bouncingball",
-      "ballphysics",
+      "simulation",
       "shorts",
-      "asmr"
+      "oddlysatisfying",
+      "viral"
     ]
   },
   "episode": 34,

@@ -2,7 +2,7 @@
    python tools/facebook_publish.py check              # token works? shows the Page name + whether the permission pages_manage_posts is present
    python tools/facebook_publish.py post 08            # publish one video now
    python tools/facebook_publish.py schedule           # schedule every video that has an ig_slot in the future (10 min .. 75 days ahead) and no fb_id yet
-Needs the permission `pages_manage_posts` on the token (see INSTAGRAM_SETUP.md, "Facebook Reels"). Videos are read from exports/ig_<name>.mp4 (the same files
+Needs the permission `pages_manage_posts` on the token (see docs/INSTAGRAM_SETUP.md, "Facebook Reels"). Videos are read from exports/ig_<name>.mp4 (the same files
 as Instagram; locally they exist after the first Instagram post or `instagram_publish.prepare`). The result is saved as `fb_id` / `fb_scheduled` in config/status.v1.json.
 Flow (Meta Reels Publishing API): 1) POST /{page}/video_reels upload_phase=start  2) upload the bytes to the returned upload_url  3) POST finish with
 video_state=PUBLISHED or SCHEDULED (+ scheduled_publish_time)."""

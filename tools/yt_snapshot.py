@@ -1,5 +1,5 @@
 """READ-ONLY performance snapshot: per-video numbers from YouTube Studio (views, comments, average % viewed) + Instagram likes/comments, appended to
-config/analytics_log.json (one entry per day; running it twice in a day replaces that day's entry). Then run `python tools/analytics_report.py` to rebuild PERFORMANCE.md.
+config/analytics_log.json (one entry per day; running it twice in a day replaces that day's entry). Then run `python tools/analytics_report.py` to rebuild docs/PERFORMANCE.md.
    python tools/yt_snapshot.py
 Uses the saved upload login (opens Chrome for about a minute; do not touch it). Never edits anything on YouTube/Instagram."""
 import datetime, json, re, sys, time

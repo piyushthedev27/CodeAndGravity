@@ -5,7 +5,7 @@
    python tools/instagram_publish.py stats            # followers + likes/comments per Reel (plays/reach need the instagram_manage_insights permission)
    python tools/instagram_publish.py next             # print the ig_*.mp4 file name of the next due video (used by the GitHub workflow)
    python tools/instagram_publish.py due              # post every video whose ig_slot has passed (run this every ~15 min, e.g. Windows Task Scheduler)
-Setup + credentials: see INSTAGRAM_SETUP.md. Credentials live in config/instagram.json (gitignored) or env vars IG_USER_ID / IG_ACCESS_TOKEN.
+Setup + credentials: see docs/INSTAGRAM_SETUP.md. Credentials live in config/instagram.json (gitignored) or env vars IG_USER_ID / IG_ACCESS_TOKEN.
 Flow per video (documented by Meta): 1) POST /{ig-user-id}/media  media_type=REELS & upload_type=resumable -> container id
   2) POST rupload.facebook.com/ig-api-upload/{ver}/{container}  (raw bytes, headers offset + file_size)
   3) poll the container until status_code == FINISHED   4) POST /{ig-user-id}/media_publish  creation_id=container."""
@@ -19,7 +19,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 STATUS = Path(os.environ.get("IG_STATUS_FILE", ROOT / "config" / "status.v1.json"))
 GRAPH = os.environ.get("IG_GRAPH_BASE", "https://graph.facebook.com")          # overridable so the tool can be tested against a mock
 RUPLOAD = os.environ.get("IG_RUPLOAD_BASE", "https://rupload.facebook.com")
-IG_TAGS = ["reels", "satisfying", "oddlysatisfying", "ballphysics", "physics", "asmr", "simulation"]
+IG_TAGS = ["satisfying", "simulation", "ballphysics", "oddlysatisfying"]            # 4 fixed + the video's own format tag = 5 (Instagram says hashtags do not add reach; more than 5 only looks spammy)
 
 def config():
     p = ROOT / "config" / "instagram.json"
@@ -28,17 +28,18 @@ def config():
     c["access_token"] = os.environ.get("IG_ACCESS_TOKEN", c.get("access_token", ""))
     c.setdefault("api_version", "v26.0")
     if not c["ig_user_id"] or not c["access_token"]:
-        raise SystemExit("Missing credentials. Fill config/instagram.json (see INSTAGRAM_SETUP.md).")
+        raise SystemExit("Missing credentials. Fill config/instagram.json (see docs/INSTAGRAM_SETUP.md).")
     return c
 
 def load(): return json.loads(STATUS.read_text(encoding="utf-8"))
 def save(d): STATUS.write_text(json.dumps(d, indent=4, ensure_ascii=False), encoding="utf-8")
 
 def caption(v):
-    """Instagram caption: hook title, first description sentence, then hashtags (IG shows ~125 chars before 'more')."""
+    """Instagram caption: hook title, first description sentence, a line that asks for a send (shares by message are a top Reels signal), then 5 hashtags (IG shows ~125 chars before 'more')."""
     first = v["description"].split("\n")[0]
-    tags = list(dict.fromkeys(["#" + t for t in IG_TAGS] + [w for w in v["description"].split() if w.startswith("#") and w != "#shorts"]))[:10]
-    return f'{v["title"]}\n\n{first}\n\n' + " ".join(tags)
+    own = [w for w in v["description"].split() if w.startswith("#") and w[1:] not in ("shorts", "viral", "reels") + tuple(IG_TAGS)]
+    tags = (["#" + t for t in IG_TAGS] + own[:1])[:5]
+    return f'{v["title"]}\n\n{first}\n\nSend this to someone who would watch it twice. New loop every day: follow @codeandgravity\n\n' + " ".join(tags)
 
 def prepare(v):
     """Re-encode to what Instagram wants: H.264 + AAC, yuv420p limited range, 30 fps, faststart. Returns the file path."""

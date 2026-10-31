@@ -85,11 +85,11 @@
           "quiz"
         ],
         "hashtags": [
-          "guessthesong",
-          "musicquiz",
           "satisfying",
+          "simulation",
           "shorts",
-          "ballphysics"
+          "guessthesong",
+          "viral"
         ]
       }
     },
@@ -117,14 +117,14 @@
         "banner": "ALL 14 BROKEN"
       },
       "music": {
-        "bpm": 90,
-        "key": "E",
-        "mode": "minor",
+        "bpm": 98,
+        "key": "F",
+        "mode": "major",
         "prog": [
-          "Em",
-          "C",
-          "G",
-          "D"
+          "F",
+          "Dm",
+          "Bb",
+          "C"
         ],
         "drums": "soft",
         "arp": true
@@ -147,10 +147,10 @@
         ],
         "hashtags": [
           "satisfying",
-          "ballphysics",
           "simulation",
           "shorts",
-          "asmr"
+          "asmr",
+          "viral"
         ]
       }
     },
@@ -245,11 +245,11 @@
           "quiz"
         ],
         "hashtags": [
-          "guessthesong",
-          "musicquiz",
           "satisfying",
+          "simulation",
           "shorts",
-          "ballphysics"
+          "guessthesong",
+          "viral"
         ]
       }
     },
@@ -302,12 +302,25 @@
           "asmr"
         ],
         "hashtags": [
-          "plinko",
-          "multiplier",
           "satisfying",
+          "simulation",
           "shorts",
-          "ballphysics"
+          "plinko",
+          "viral"
         ]
+      },
+      "music": {
+        "bpm": 106,
+        "key": "B",
+        "mode": "minor",
+        "prog": [
+          "Bm",
+          "G",
+          "D",
+          "A"
+        ],
+        "drums": "bounce",
+        "arp": true
       }
     },
     {
@@ -335,14 +348,14 @@
         "banner": "THROUGH!"
       },
       "music": {
-        "bpm": 100,
-        "key": "A",
-        "mode": "minor",
+        "bpm": 90,
+        "key": "Eb",
+        "mode": "major",
         "prog": [
-          "Am",
-          "F",
-          "C",
-          "G"
+          "Eb",
+          "Cm",
+          "Ab",
+          "Bb"
         ],
         "drums": "soft",
         "arp": true
@@ -365,10 +378,10 @@
         ],
         "hashtags": [
           "satisfying",
-          "ballphysics",
           "simulation",
           "shorts",
-          "asmr"
+          "asmr",
+          "viral"
         ]
       }
     },
@@ -410,12 +423,25 @@
           "asmr"
         ],
         "hashtags": [
-          "ballescape",
-          "ballphysics",
           "satisfying",
+          "simulation",
           "shorts",
-          "asmr"
+          "ballescape",
+          "viral"
         ]
+      },
+      "music": {
+        "bpm": 118,
+        "key": "A",
+        "mode": "major",
+        "prog": [
+          "A",
+          "F#m",
+          "D",
+          "E"
+        ],
+        "drums": "bounce",
+        "arp": true
       }
     },
     {
@@ -517,11 +543,11 @@
           "quiz"
         ],
         "hashtags": [
-          "guessthesong",
-          "musicquiz",
           "satisfying",
+          "simulation",
           "shorts",
-          "ballphysics"
+          "guessthesong",
+          "viral"
         ]
       }
     },
@@ -550,11 +576,24 @@
         ],
         "hashtags": [
           "satisfying",
-          "bouncingball",
-          "ballphysics",
+          "simulation",
           "shorts",
-          "asmr"
+          "oddlysatisfying",
+          "viral"
         ]
+      },
+      "music": {
+        "bpm": 110,
+        "key": "G",
+        "mode": "minor",
+        "prog": [
+          "Gm",
+          "Eb",
+          "Bb",
+          "F"
+        ],
+        "drums": "soft",
+        "arp": true
       }
     },
     {
@@ -581,14 +620,14 @@
         "banner": "GOLD BROKEN"
       },
       "music": {
-        "bpm": 96,
-        "key": "D",
+        "bpm": 104,
+        "key": "E",
         "mode": "major",
         "prog": [
-          "D",
-          "Bm",
-          "G",
-          "A"
+          "E",
+          "C#m",
+          "A",
+          "B"
         ],
         "drums": "soft",
         "arp": true
@@ -611,10 +650,10 @@
         ],
         "hashtags": [
           "satisfying",
-          "ballphysics",
           "simulation",
           "shorts",
-          "asmr"
+          "asmr",
+          "viral"
         ]
       }
     },
@@ -654,12 +693,25 @@
           "asmr"
         ],
         "hashtags": [
-          "plinko",
-          "multiplier",
           "satisfying",
+          "simulation",
           "shorts",
-          "ballphysics"
+          "plinko",
+          "viral"
         ]
+      },
+      "music": {
+        "bpm": 102,
+        "key": "F#",
+        "mode": "minor",
+        "prog": [
+          "F#m",
+          "D",
+          "A",
+          "E"
+        ],
+        "drums": "bounce",
+        "arp": true
       }
     },
     {
@@ -692,12 +744,25 @@
           "asmr"
         ],
         "hashtags": [
-          "ballescape",
-          "ballphysics",
           "satisfying",
+          "simulation",
           "shorts",
-          "asmr"
+          "ballescape",
+          "viral"
         ]
+      },
+      "music": {
+        "bpm": 94,
+        "key": "C",
+        "mode": "minor",
+        "prog": [
+          "Cm",
+          "Ab",
+          "Eb",
+          "Bb"
+        ],
+        "drums": "bounce",
+        "arp": true
       }
     },
     {
@@ -788,11 +853,11 @@
           "quiz"
         ],
         "hashtags": [
-          "guessthesong",
-          "musicquiz",
           "satisfying",
+          "simulation",
           "shorts",
-          "ballphysics"
+          "guessthesong",
+          "viral"
         ]
       }
     },
@@ -821,11 +886,24 @@
         ],
         "hashtags": [
           "satisfying",
-          "bouncingball",
-          "ballphysics",
+          "simulation",
           "shorts",
-          "asmr"
+          "oddlysatisfying",
+          "viral"
         ]
+      },
+      "music": {
+        "bpm": 96,
+        "key": "Bb",
+        "mode": "major",
+        "prog": [
+          "Bb",
+          "Gm",
+          "Eb",
+          "F"
+        ],
+        "drums": "bounce",
+        "arp": true
       }
     },
     {
@@ -858,12 +936,25 @@
           "asmr"
         ],
         "hashtags": [
-          "ballescape",
-          "ballphysics",
           "satisfying",
+          "simulation",
           "shorts",
-          "asmr"
+          "ballescape",
+          "viral"
         ]
+      },
+      "music": {
+        "bpm": 120,
+        "key": "D",
+        "mode": "minor",
+        "prog": [
+          "Dm",
+          "Bb",
+          "F",
+          "C"
+        ],
+        "drums": "bounce",
+        "arp": true
       }
     }
   ]

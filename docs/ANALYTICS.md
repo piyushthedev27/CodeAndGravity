@@ -98,3 +98,5 @@ Sources are marketing blogs, so treat the numbers as directional: [PostEverywher
 | Date | Subscribers | Views (28 d) | Views (last 48 h) | Avg viewed % (top video) | IG followers | Best video | Notes |
 |---|---|---|---|---|---|---|---|
 | 2026-10-26 | 27 | 9,449 | ~6,000 | 69% | 4 | 02 multiplier (1,924) | first snapshot |
+| 2026-10-30 | 31 | 18,100 | 5,578 | 68.9% (video 02) | 6 | 02 multiplier (1,992) | 2nd snapshot; video 16 outlier (22 views); IG likes strongest on escape rings (13: 71) |
+| 2026-10-31 | 34 | 21,016 | 5,103 | 68.9% (video 02) | 7 | 02 multiplier (1,993) | older videos gain ~1 view/day (all views in first 2-3 days); new-design break-the-core videos 17/18 reached 1,170/1,425 in one day; swarm/songs/rings all within noise; video 16 still 23 |

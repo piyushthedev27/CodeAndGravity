@@ -44,16 +44,16 @@
     "transpose": 2
   },
   "music": {
-    "bpm": 100,
+    "bpm": 120,
     "key": "D",
-    "mode": "major",
+    "mode": "minor",
     "prog": [
-      "D",
-      "Bm",
-      "G",
-      "A"
+      "Dm",
+      "Bb",
+      "F",
+      "C"
     ],
-    "drums": "lofi",
+    "drums": "bounce",
     "arp": true,
     "swing": 0.1,
     "snap": false
@@ -69,11 +69,11 @@
       "asmr"
     ],
     "hashtags": [
-      "ballescape",
-      "ballphysics",
       "satisfying",
+      "simulation",
       "shorts",
-      "asmr"
+      "ballescape",
+      "viral"
     ]
   },
   "qa": {

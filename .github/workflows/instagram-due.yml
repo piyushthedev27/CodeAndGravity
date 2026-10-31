@@ -1,5 +1,5 @@
 # Posts the next due Instagram Reel from the cloud (replaces the Windows Task Scheduler timer).
-# Needs (see INSTAGRAM_SETUP.md, "Cloud posting"): repo secrets IG_USER_ID + IG_ACCESS_TOKEN, and a release tagged `ig-videos`
+# Needs (see docs/INSTAGRAM_SETUP.md, "Cloud posting"): repo secrets IG_USER_ID + IG_ACCESS_TOKEN, and a release tagged `ig-videos`
 # holding the ig_v1_*.mp4 files. Posts at most ONE video per run; state is saved by committing config/status.v1.json to main.
 name: Instagram due
 

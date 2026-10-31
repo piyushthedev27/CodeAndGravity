@@ -92,6 +92,11 @@ YouTube's current policy), so every variant must feel different, not just recolo
 | 1 / 2 Escape (extreme scale, clock) | small change | rings: 01, 08, 13, 32, 40; swarm: 02, 09, 37 | 01-13 live/scheduled | rings: median 1,406 views, **Instagram's best format** (median score 18; video 13 = 71 likes); swarm: 02 is the channel's best (1,992) |
 | everything else in the catalog | no | – | – | – |
 
+### Keep / drop rule and batch mix (set 2026-10-31)
+- **Judge** a format only when 3 videos have each been live 7 days. **Drop** it if its median views are under half the channel median (about 680 on 2026-10-31) **and** its average % viewed is below the channel's. **Watch** it in between: change the hook or title before the next video. **Keep** it otherwise. One bad video is not a verdict (multiplier gates: video 16 has 23 views while its format has 3 more videos to come; 30 and 36 are held until video 23 reports on Nov 8).
+- **Mix:** guess-the-song was a third of all videos (13 of 40) and its median (1,270) is below the channel's (1,365): cap it at about 1 video in 5; give escape/swarm and break-the-core more videos. The research behind "escape with multiplying balls" is the 2023-24 "Will the ball escape?" trend (some videos at tens of millions of views, most far less): a direction to test, not a promise.
+- **Music:** a different backing track on every video and a new melody for every song video: see `MUSIC.md`.
+
 ### Steps to add a video to a built format
 1. Copy a spec in `specs/v1/` (next number), change title, `hook`, `params`, `music`, `meta`, and set `"episode": N` (the series number; add ` | Loop Physics #N` to `meta.title`).
 2. `python tools/qa.py v1/NN` → `python tools/seed_search.py v1/NN_name --target <sec> --write` → `python tools/render.py v1/NN_name`.

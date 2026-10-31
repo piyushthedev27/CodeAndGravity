@@ -177,7 +177,7 @@ def set_schedule(driver, date_str, time_str):
     print(f"Schedule set and verified: {want_date} {got_time}")
 
 
-def upload_video(driver, video_path, title, description, schedule_dt=None):
+def upload_video(driver, video_path, title, description, schedule_dt=None, visibility="PUBLIC"):   # visibility: PUBLIC / UNLISTED / PRIVATE (long videos use tools/upload_long.py)
     """Automation logic for YouTube Studio upload (Direct or Scheduled)."""
     print(f"\n--- Processing: {os.path.basename(video_path)} ---")
     
@@ -365,9 +365,8 @@ def upload_video(driver, video_path, title, description, schedule_dt=None):
                 pass
 
             public_radio_xpaths = [
-                "//tp-yt-paper-radio-button[@name='PUBLIC']",
-                "//tp-yt-paper-radio-button[contains(., 'Public')]",
-                "//*[@id='public-radio-button']"
+                f"//tp-yt-paper-radio-button[@name='{visibility}']",
+                f"//tp-yt-paper-radio-button[contains(., '{visibility.title()}')]"
             ]
             
             public_radio = None
@@ -389,6 +388,7 @@ def upload_video(driver, video_path, title, description, schedule_dt=None):
     print("Waiting for upload, processing, and CHECKS to finish...")
     start_wait = time.time()
     while True:
+        if time.time() - start_wait > 1200: raise Exception("upload/checks did not finish in 20 minutes; NOT publishing (stalled upload)")   # a stalled upload used to hang the whole run
         try:
             # More aggressive XPATHs for the status info
             status_xpaths = [
@@ -446,7 +446,7 @@ def upload_video(driver, video_path, title, description, schedule_dt=None):
         raise Exception(f"Title not shown in the upload dialog; NOT publishing.")
     btn_text = driver.execute_script("return document.querySelector('#done-button').innerText;").strip().lower()
     want = "schedule" if schedule_dt else "publish"
-    if want not in btn_text and not (not schedule_dt and btn_text == "done"):
+    if want not in btn_text and not (not schedule_dt and (btn_text == "done" or (visibility != "PUBLIC" and btn_text == "save"))):
         raise Exception(f"Primary button says {btn_text!r}, expected {want!r}; NOT clicking it.")
     print(f"Verified: title is in the dialog and the button says {btn_text!r}.")
 

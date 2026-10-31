@@ -33,14 +33,14 @@
     ]
   },
   "music": {
-    "bpm": 112,
-    "key": "G",
-    "mode": "major",
+    "bpm": 102,
+    "key": "F#",
+    "mode": "minor",
     "prog": [
-      "G",
-      "Em",
-      "C",
-      "D"
+      "F#m",
+      "D",
+      "A",
+      "E"
     ],
     "drums": "bounce",
     "arp": true,
@@ -57,11 +57,11 @@
       "asmr"
     ],
     "hashtags": [
-      "plinko",
-      "multiplier",
       "satisfying",
+      "simulation",
       "shorts",
-      "ballphysics"
+      "plinko",
+      "viral"
     ]
   },
   "hook": "WATCH THE GATE",
