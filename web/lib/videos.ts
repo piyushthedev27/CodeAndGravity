@@ -31,7 +31,8 @@ function kindOf(physics: string, p: Video['params']): Kind {
 
 export function getVideos(): Video[] {
   const status = JSON.parse(readFileSync(join(ROOT, 'config/status.v1.json'), 'utf-8')) as Record<string, { yt_id?: string; scheduled_at?: string }>;
-  return readdirSync(join(ROOT, 'specs/v1')).filter(f => f.endsWith('.json')).sort().map(f => {
+  const live = (id: string) => { const at = status[id]?.scheduled_at; return !!status[id]?.yt_id && !!at && new Date(at.replace(' ', 'T') + ':00+05:30') <= new Date(Number(process.env.BUILD_TIME)); };
+  return readdirSync(join(ROOT, 'specs/v1')).filter(f => f.endsWith('.json') && live(f.slice(0, 2))).sort().map(f => {
     const s = JSON.parse(readFileSync(join(ROOT, 'specs/v1', f), 'utf-8')), id = f.slice(0, 2), name = f.replace('.json', '');
     return { slug: name.slice(3).replace(/_/g, '-'), id, title: s.title, hook: s.hook, kind: kindOf(s.physics, s.params), duration: s.duration,
       seoTitle: s.meta?.title ?? s.title, description: s.meta?.description?.split('\n')[0] ?? '', ytId: status[id]?.yt_id,

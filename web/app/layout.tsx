@@ -41,12 +41,13 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             <Link href="/learn" className="hover:text-mint">Learn</Link>
             <Link href="/play" className="hover:text-mint">Play</Link>
             <Link href="/videos" className="hover:text-mint">Videos</Link>
-            <a href={SITE.youtube} className="hover:text-mint">YouTube</a>
-            <a href={SITE.instagram} className="hover:text-pink">Instagram</a>
+            <a href={SITE.instagram} className="hidden hover:text-pink sm:inline">Instagram</a>
+            <a href={SITE.subscribe} className="border border-mint px-2 text-mint hover:bg-mint hover:text-ink">Subscribe</a>
           </nav>
         </header>
         <main className="flex-1">{children}</main>
         <footer className="mx-auto w-full max-w-6xl border-t border-border px-5 py-8 font-mono text-xs text-muted-foreground">
+          <p className="mb-3 text-sm text-foreground">A new ball-physics loop every day. <a href={SITE.subscribe} className="text-mint underline underline-offset-4">Subscribe on YouTube</a> · <a href={SITE.instagram} className="text-pink underline underline-offset-4">Follow on Instagram</a></p>
           © {SITE.name} · <Link href="/about" className="hover:text-mint">About</Link> · every video is made from a JSON file and a physics engine.
         </footer>
       </body>

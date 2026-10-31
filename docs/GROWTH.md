@@ -41,7 +41,7 @@ Written 2026-10-31 from the channel's own numbers (`PERFORMANCE.md`) and web res
 | Default upload settings | to do: category, tags, "not made for kids" so uploads need fewer clicks |
 
 ## 5. Website
-`https://www.codeandgravity.me` is live on Vercel and linked from the YouTube description, the channel Links and the website section of this plan. Nothing to fix. Optional check later: the bare `codeandgravity.me` (without www) should redirect to `www`; it did not answer from the PC on 2026-10-31, which may only be a local network hiccup.
+`https://www.codeandgravity.me` is live on Vercel and linked from the YouTube description and the channel Links. On 2026-10-31 the live pages named `localhost:3000` as their address and showed 26 videos; fixed in the code (see `WEBSITE_PLAN.md`, update 2026-10-31), takes effect after the next push. Optional check later: the bare `codeandgravity.me` (without www) should redirect to `www`; it did not answer from the PC on 2026-10-31, which may only be a local network hiccup.
 
 ## 6. Experiments (one change at a time, read after 7 days with `/youtube-analytics` and `/instagram-analytics`)
 | Date | Change | Measure |

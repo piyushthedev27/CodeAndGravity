@@ -47,7 +47,11 @@ export default async function VideoPage(props: PageProps<'/videos/[slug]'>) {
         <dl className="mt-3 divide-y divide-border border-y border-border">
           {c.faq.map(f => <div key={f.q} className="py-4"><dt className="font-medium">{f.q}</dt><dd className="mt-1 text-muted-foreground">{f.a}</dd></div>)}
         </dl>
-        {v.ytId && <a href={`https://www.youtube.com/shorts/${v.ytId}`} className="mt-8 inline-block border border-mint px-4 py-3 font-mono text-xs uppercase tracking-widest text-mint hover:bg-mint hover:text-ink">Watch on YouTube →</a>}
+        <div className="mt-8 flex flex-wrap gap-3 font-mono text-xs uppercase tracking-widest">
+          {v.ytId && <a href={`https://www.youtube.com/shorts/${v.ytId}`} className="border border-mint px-4 py-3 text-mint hover:bg-mint hover:text-ink">Watch on YouTube →</a>}
+          <Link href={`/play?spec=${v.spec}`} className="border border-border px-4 py-3 hover:border-mint hover:text-mint">Change it yourself</Link>
+          <a href={SITE.subscribe} className="bg-mint px-4 py-3 text-ink hover:opacity-90">Subscribe for a new loop every day</a>
+        </div>
       </div>
       <aside className="md:sticky md:top-6 md:self-start">
         <div className="overflow-hidden rounded-sm ring-1 ring-mint/30"><SimFrame spec={v.spec} /></div>

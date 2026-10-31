@@ -21,6 +21,13 @@ How the site gets the engine: `npm run dev` / `build` first runs `web/scripts/sy
 `web/public/sim/` (gitignored). Adding a spec adds a page automatically. YouTube ids come from `config/status.v1.json` at build time.
 Run locally: `cd web && npm run dev`. Search Console token: `NEXT_PUBLIC_GSC_TOKEN`.
 
+### Update 2026-10-31 (local, not yet deployed)
+- Bug found on the live site: canonical, sitemap, robots, JSON-LD and share image all said `http://localhost:3000` (`NEXT_PUBLIC_SITE_URL` was not set on Vercel). `web/lib/site.ts` now defaults to `https://www.codeandgravity.me` in production builds.
+- The live site was stuck at 26 videos. `getVideos()` now lists only videos that are uploaded **and** whose YouTube time has passed (IST, compared with the build time `BUILD_TIME` set in `next.config.ts`). A scheduled video appears on the next deploy after its time; Cache Components forbids `revalidate`, so a daily Vercel deploy hook is the follow-up.
+- Home hero: one-line explanation, buttons Subscribe (`?sub_confirmation=1`) / Play it yourself / Instagram; header Subscribe pill; footer line. Video pages: Watch, "Change it yourself" (`/play?spec=`), Subscribe.
+- Icons: the only icon the pages link to is `web/app/icon.svg` (bold rings + ball, sharp at any size). `web/public/favicon.ico` stays only for old crawlers that request `/favicon.ico`; `web/app/apple-icon.png` is the iPhone icon (iOS needs a PNG).
+- To do by the owner: Search Console (add the sitemap, verification token in `NEXT_PUBLIC_GSC_TOKEN`), UTM tags on the YouTube/Instagram links to the site. Later: Vercel Analytics, hand-written video copy, a "beat the ball" prompt on `/play`.
+
 ## 1. Why this is worth doing (and what it will not do)
 - It will **not** bring views fast. New sites need weeks to months to rank. YouTube/Instagram stay the main growth engine.
 - It **is** an asset you own: search traffic, email/subscribe list later, and a place no algorithm can hide.

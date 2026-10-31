@@ -1,6 +1,8 @@
 'use client';
 import { motion, useScroll, useTransform } from 'motion/react';
+import Link from 'next/link';
 import { SimFrame } from '@/components/sim-frame';
+import { SITE } from '@/lib/site';
 
 const WORDS = ['Will', 'the', 'ball', 'escape?'];
 
@@ -21,9 +23,14 @@ export function Hero({ spec, stats }: { spec: string; stats: string[][] }) {
           ))}
         </h1>
         <p className="mt-6 max-w-md text-lg text-muted-foreground">
-          Real physics, a melody on every bounce, and a payoff you can&apos;t look away from. Watch the live loop. Tap it for sound.
+          A new ball-physics loop every day: balls escaping spinning rings, plinko bell curves, and songs played by bounces. Made with code, so you can play every one here.
         </p>
-        <dl className="mt-8 flex gap-8 font-mono">
+        <div className="mt-6 flex flex-wrap gap-3 font-mono text-xs uppercase tracking-widest">
+          <a href={SITE.subscribe} className="bg-mint px-4 py-3 text-ink hover:opacity-90">Subscribe on YouTube</a>
+          <Link href="/play" className="border border-mint px-4 py-3 text-mint hover:bg-mint hover:text-ink">Play it yourself</Link>
+          <a href={SITE.instagram} className="border border-pink px-4 py-3 text-pink hover:bg-pink hover:text-ink">Instagram</a>
+        </div>
+        <dl className="mt-10 flex gap-8 font-mono">
           {stats.map(([n, l]) => (
             <div key={l}><dt className="text-2xl text-gold">{n}</dt><dd className="text-[11px] uppercase tracking-widest text-muted-foreground">{l}</dd></div>
           ))}
