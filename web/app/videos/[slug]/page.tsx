@@ -41,6 +41,8 @@ export default async function VideoPage(props: PageProps<'/videos/[slug]'>) {
             <p className="mt-3 font-display text-3xl uppercase">{String(v.params.banner)}</p>
           </details>
         )}
+        {v.ytId && <iframe src={`https://www.youtube.com/embed/${v.ytId}`} title={v.seoTitle} loading="lazy" allow="encrypted-media; picture-in-picture" allowFullScreen
+          className="mt-8 aspect-[9/16] w-full max-w-[280px] border-0 ring-1 ring-border" />}
         <h2 className="mt-10 font-display text-2xl uppercase">How it works</h2>
         <p className="mt-2 max-w-prose text-muted-foreground">{c.how}</p>
         <h2 className="mt-10 font-display text-2xl uppercase">Questions</h2>
