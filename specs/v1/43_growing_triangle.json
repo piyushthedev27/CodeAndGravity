@@ -1,0 +1,72 @@
+{
+  "title": "It grows on every hit",
+  "theme": "loop",
+  "physics": "ray",
+  "seed": 23,
+  "duration": 27.73,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "c1": "#4CC9F0",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "shape": "triangle",
+    "size": 450,
+    "cy": 950,
+    "ballSpeed": 15,
+    "ballR": 8,
+    "growth": 1.045,
+    "maxBallR": 320,
+    "maxHits": 9999,
+    "melody": "rise",
+    "banner": "FULL!",
+    "hudLabel": "SIZE"
+  },
+  "qa": {
+    "winSec": [
+      16,
+      45
+    ]
+  },
+  "music": {
+    "bpm": 108,
+    "key": "Ab",
+    "mode": "major",
+    "prog": [
+      "Ab",
+      "Fm",
+      "Db",
+      "Eb"
+    ],
+    "drums": "soft",
+    "arp": true,
+    "build": true
+  },
+  "meta": {
+    "title": "It grows every time it hits the wall \ud83d\udd3a | Loop Physics #43",
+    "description": "Growing ball physics simulation: the ball gets bigger every time it hits the wall of a triangle. How big can it get before it fills the shape?",
+    "tags": [
+      "growing ball",
+      "ball physics",
+      "satisfying",
+      "physics simulation",
+      "asmr"
+    ],
+    "hashtags": [
+      "satisfying",
+      "simulation",
+      "shorts",
+      "growingball",
+      "viral"
+    ]
+  },
+  "episode": 43,
+  "hook": "GROWS ON EVERY HIT"
+}

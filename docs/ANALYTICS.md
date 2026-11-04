@@ -100,3 +100,5 @@ Sources are marketing blogs, so treat the numbers as directional: [PostEverywher
 | 2026-10-26 | 27 | 9,449 | ~6,000 | 69% | 4 | 02 multiplier (1,924) | first snapshot |
 | 2026-10-30 | 31 | 18,100 | 5,578 | 68.9% (video 02) | 6 | 02 multiplier (1,992) | 2nd snapshot; video 16 outlier (22 views); IG likes strongest on escape rings (13: 71) |
 | 2026-10-31 | 34 | 21,016 | 5,103 | 68.9% (video 02) | 7 | 02 multiplier (1,993) | older videos gain ~1 view/day (all views in first 2-3 days); new-design break-the-core videos 17/18 reached 1,170/1,425 in one day; swarm/songs/rings all within noise; video 16 still 23 |
+| 2026-11-02 | 38 | 29,505 | 5,260 | 68.9% (video 02) | 7 | 02 multiplier (1,994); 18 break the core (1,896 in 3 d) | every video lands at 1,000-2,000 views in 2-3 days (19-23 new: 989-1,311 in 1-2 d); video 23 (multiplier) got 989 in a day, so 16 is an outlier; week-1 experiments start Nov 3 |
+| 2026-11-04 | 41 | 32,320 | 5,741 | 68.9% (video 02) | 9 | 18 break the core (2,063 in 5 d) | week-1 first day: 28 = 1,168, 32 = 1,180 (17/18/19 had 1,170/1,425/1,173): no change yet; 23 = 1,205 at 3 d; Instagram posting stuck since Nov 3 (28, 32, 37 overdue) |

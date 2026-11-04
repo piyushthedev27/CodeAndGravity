@@ -55,3 +55,22 @@ Written 2026-10-31 from the channel's own numbers (`PERFORMANCE.md`) and web res
 
 ## 7. The weekly routine
 Run by hand or by the growth agent (`.claude/agents/growth-agent.md`): internet check, `/youtube-analytics` and `/instagram-analytics` snapshots, update the notes in `PERFORMANCE.md`, read the experiments table above, propose the next batch from the results (rules in `FORMATS.md`), report to the owner in plain words. Nothing is posted or deleted publicly without the owner's yes, except the reversible channel settings listed in section 4.
+
+## 8. Niche research with the viral finder (2026-11-04)
+Tool: `.claude/skills/yt-viral` (from github.com/Jakeschincariol/youtube-agent-skill, MIT; only this skill installed). Data: the last 30 Shorts of 8 channels in our genre, public listings read with `yt-dlp` (not installed in the project), saved in `config/niche_swipe_2026-11-04.json` (view counts of 1K+ are rounded by YouTube's listing). Each video is ranked by its multiple over **its own channel's median**.
+| Channel | Median views of 30 Shorts | Best Short |
+|---|---|---|
+| CodeCraftedPhysics | 304,000 | 19,000,000 ("How did the 4th ball even miss it?") |
+| visualizing magic | 241,000 | 4,000,000 ("will the polygon escape?") |
+| satisfying.ba11s (the 2023 origin of the genre) | 62,500 | 164,000 |
+| Yeetus | 20,500 | 3,100,000 ("When the triangle turns red, a new triangle spawns.") |
+| Satisfying 2D Sims | 15,000 | 110,000 |
+| Dreamers Horizon (multiplying balls, like our swarm) | 14,000 | 58,000 |
+| BBounce / Bounce Botics (small) | 565 / 191 | 1,400 / 5,600 |
+What the outliers (4x or more over the channel median: 26 of 240 Shorts) have in common:
+- **Hits are rare and huge, medians are modest.** Even CodeCraftedPhysics has a 19M video next to a 304K median. A channel is not "consistent 1,400 views" for ever: a few videos carry it. We have about 40 videos and no outlier on YouTube yet, so more distinct attempts matter more than polishing one format.
+- **One clear, strange mechanic per video**, each phrased as a question about what happens next: "Can it break the whole spiral?" (11M), "Can they break all the glass?" (6.7M), "will the polygon escape?" (4M), "When the triangle turns red, a new triangle spawns." (3.1M), "gravity flips every bounce", "it grows when it hits the border". These are our break-the-core, escape, swarm and growing ideas, so the formats are right; the difference is **novelty of the object and the rule** (glass, spiral, triangles, graphs), not the number of rings.
+- **Short titles.** The median hit title is about 32 characters (so is the median of the rest), ours are about 60-70 with a series suffix. 12 of 26 hits (46%) contain a question mark against 26% of the others: a weak signal. Test: one or two videos per batch with a title under 40 characters in the question form, no keyword prefix.
+- Caveats: these channels are older and bigger than ours, so their feed audience differs; the multiple shows what beat the channel's own normal, not why. "Question" is a label of the wording of the title only.
+- Test list: (1) a break-everything variant with a new object (spiral, glass panes, bricks) as a title question; (2) a spawn-on-event variant (new ball every time one touches a colour); (3) one growing-on-border-hit. Same engine, new rule or object; decide after 7 days against the 1,400 baseline.
+- **Made 2026-11-04 (`batches/week2.json`, rendered, not scheduled or uploaded):** 41 "Can it break all 12 glass layers?" (break the core, 12 thin icy layers), 42 "Can 1 ball turn into 200?" (swarm, 3 balls per escape), 43 "It grows every time it hits the wall" (growing ball in a triangle). All titles show about 33-36 characters before the series suffix. Not possible with the current engine: a spiral, real glass panes, spawning on touching a colour (would need new physics). Read after 7 days against the 1,400-view baseline; if none beats it, the novelty has to come from new engine rules, not new skins.

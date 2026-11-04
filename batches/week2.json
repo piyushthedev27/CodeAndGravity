@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "base": "18_breaker_spinning",
+      "name": "breaker_glass_12",
+      "num": 41,
+      "episode": 41,
+      "target": 32,
+      "title": "12 layers of glass",
+      "hook": "BREAK ALL THE GLASS?",
+      "params": {
+        "layers": 12,
+        "segs": 96,
+        "r0": 110,
+        "dr": 34,
+        "thick": 20,
+        "hueBase": 190,
+        "hueSpan": 22,
+        "hueStep": 2,
+        "coreHue": 200,
+        "spin": 0.005,
+        "speed0": 4,
+        "speedGrow": 1.16,
+        "banner": "ALL GLASS BROKEN"
+      },
+      "music": {"bpm": 100, "key": "A", "mode": "minor", "prog": ["Am", "F", "C", "G"], "drums": "soft", "arp": true},
+      "qa": {"winSec": [16, 62]},
+      "meta": {
+        "title": "Can it break all 12 glass layers? 🧊 | Loop Physics #41",
+        "description": "Ball physics simulation: twelve layers of glass tiles spin around a core. Every attempt the ball is launched faster. Can it break all the glass?",
+        "tags": ["breaker", "ball physics", "satisfying", "physics simulation", "glass"],
+        "hashtags": ["satisfying", "simulation", "shorts", "oddlysatisfying", "viral"]
+      }
+    },
+    {
+      "base": "37_swarm_to_100",
+      "name": "swarm_to_200",
+      "num": 42,
+      "episode": 42,
+      "target": 32,
+      "title": "Every escape spawns 3 balls",
+      "hook": "1 BALL TO 200?",
+      "params": {"spawn": 3, "target": 200, "gapDeg": 36},
+      "music": {"bpm": 100, "key": "D", "mode": "major", "prog": ["D", "Bm", "G", "A"], "drums": "bounce", "arp": true},
+      "qa": {"winSec": [16, 60]},
+      "meta": {
+        "title": "Can 1 ball turn into 200? 🤯 | Loop Physics #42",
+        "description": "Ball escape physics simulation: every ball that escapes the ring spawns 3 new balls. Can 1 ball turn into 200?",
+        "tags": ["ball escape", "ball physics", "satisfying", "physics simulation", "asmr"],
+        "hashtags": ["satisfying", "simulation", "shorts", "ballescape", "viral"]
+      }
+    },
+    {
+      "base": "34_growing_octagon",
+      "name": "growing_triangle",
+      "num": 43,
+      "episode": 43,
+      "target": 27,
+      "title": "It grows on every hit",
+      "hook": "GROWS ON EVERY HIT",
+      "params": {"shape": "triangle", "size": 450, "growth": 1.045, "ballSpeed": 15},
+      "music": {"bpm": 108, "key": "Ab", "mode": "major", "prog": ["Ab", "Fm", "Db", "Eb"], "drums": "soft", "arp": true},
+      "qa": {"winSec": [16, 45]},
+      "meta": {
+        "title": "It grows every time it hits the wall 🔺 | Loop Physics #43",
+        "description": "Growing ball physics simulation: the ball gets bigger every time it hits the wall of a triangle. How big can it get before it fills the shape?",
+        "tags": ["growing ball", "ball physics", "satisfying", "physics simulation", "asmr"],
+        "hashtags": ["satisfying", "simulation", "shorts", "growingball", "viral"]
+      }
+    }
+  ]
+}

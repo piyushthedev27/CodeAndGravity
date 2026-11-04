@@ -1093,5 +1093,68 @@
         "scheduled_at": "2026-11-05 12:30",
         "yt_title": "Ball Escape: 1 Ball vs 10 Spinning Rings 😳 | Loop Physics #40",
         "yt_id": "J5lKe9hhAko"
+    },
+    "41": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Can it break all 12 glass layers? 🧊 | Loop Physics #41",
+        "description": "Ball physics simulation: twelve layers of glass tiles spin around a core. Every attempt the ball is launched faster. Can it break all the glass?\n\n#satisfying #simulation #shorts #oddlysatisfying #viral",
+        "tags": [
+            "breaker",
+            "ball physics",
+            "satisfying",
+            "physics simulation",
+            "glass",
+            "shorts",
+            "physics",
+            "simulation",
+            "codeandgravity"
+        ],
+        "file": "v1_41_breaker_glass_12.mp4",
+        "export_path": "exports/v1_41_breaker_glass_12.mp4",
+        "recorded": true,
+        "spec": "v1/41_breaker_glass_12"
+    },
+    "42": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Can 1 ball turn into 200? 🤯 | Loop Physics #42",
+        "description": "Ball escape physics simulation: every ball that escapes the ring spawns 3 new balls. Can 1 ball turn into 200?\n\n#satisfying #simulation #shorts #ballescape #viral",
+        "tags": [
+            "ball escape",
+            "ball physics",
+            "satisfying",
+            "physics simulation",
+            "asmr",
+            "shorts",
+            "physics",
+            "simulation",
+            "codeandgravity"
+        ],
+        "file": "v1_42_swarm_to_200.mp4",
+        "export_path": "exports/v1_42_swarm_to_200.mp4",
+        "recorded": true,
+        "spec": "v1/42_swarm_to_200"
+    },
+    "43": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "It grows every time it hits the wall 🔺 | Loop Physics #43",
+        "description": "Growing ball physics simulation: the ball gets bigger every time it hits the wall of a triangle. How big can it get before it fills the shape?\n\n#satisfying #simulation #shorts #growingball #viral",
+        "tags": [
+            "growing ball",
+            "ball physics",
+            "satisfying",
+            "physics simulation",
+            "asmr",
+            "shorts",
+            "physics",
+            "simulation",
+            "codeandgravity"
+        ],
+        "file": "v1_43_growing_triangle.mp4",
+        "export_path": "exports/v1_43_growing_triangle.mp4",
+        "recorded": true,
+        "spec": "v1/43_growing_triangle"
     }
 }

@@ -84,12 +84,12 @@ YouTube's current policy), so every variant must feel different, not just recolo
 ### Tracker (update after each batch)
 | Format | Built? | Videos made | Scheduled / posted | Result after 7 days (views, swipe-away %, avg % viewed) |
 |---|---|---|---|---|
-| 7/8 Escalating attempts (`breaker`) | yes | 17, 18, 19, 20, 21(song), 22, 28, 31, 35 | 17-22 scheduled Oct 30-Nov 8; 28, 31, 35 made (week 1) | none live yet (first live: 17, Oct 30) |
+| 7/8 Escalating attempts (`breaker`) | yes | 17, 18, 19, 20, 21(song), 22, 28, 31, 35, 41 (glass test) | 17-22 scheduled Oct 30-Nov 8; 28, 31, 35 made (week 1) | 2026-11-04: 17 = 1,260, 18 = 2,063 (avg viewed 59%), 19 = 1,230, 20 = 1,323: median about 1,290 vs channel 1,328: **WATCH** (even with the channel, not above it); 28 = 1,168 after 1 day |
 | 3/4 Guess the song (numbered, difficulty) | yes | 05-07, 11, 12, 14, 15, 21, 26, 27, 29, 33, 38 | 05-15 live/scheduled | 2026-10-30, 4 ranked videos: median 1,269 views, avg viewed 56%: **WATCH** (all formats sit at 1,100-2,000 views; Instagram median score only 6) |
-| 17 Multiplier gates | yes | 16, 23, 30, 36 | 16 live | 2026-10-30: video 16 only **22 views** (outlier; watch 23, 30, 36 before judging the format) |
-| 5 Growing ball | yes | 03, 24, 34 | 03 live | 03: 1,670 views, avg viewed 54.7% (1 ranked video: not enough data) |
+| 17 Multiplier gates | yes | 16, 23, 30, 36 | 16 live | 2026-11-04: 16 = 27 views, but **23 = 1,205 views at 3 days**: video 16 is an outlier, not the format. Judge after 23 is 7 days old (Nov 8); 30 and 36 stay held |
+| 5 Growing ball | yes | 03, 24, 34, 43 (triangle test) | 03 live | 03: 1,672 views, avg viewed 54.7%; 24 = 695 in its first hours (2026-11-02; 1 ranked video: not enough data) |
 | 6 Speeding ball | yes | 10, 25, 39 | 10 live | 10: 1,592 views, avg viewed 56.2% (1 ranked video: not enough data) |
-| 1 / 2 Escape (extreme scale, clock) | small change | rings: 01, 08, 13, 32, 40; swarm: 02, 09, 37 | 01-13 live/scheduled | rings: median 1,406 views, **Instagram's best format** (median score 18; video 13 = 71 likes); swarm: 02 is the channel's best (1,992) |
+| 1 / 2 Escape (extreme scale, clock) | small change | rings: 01, 08, 13, 32, 40; swarm: 02, 09, 37, 42 (1 ball to 200 test) | 01-13 live/scheduled | rings: median 1,406 views, **Instagram's best format** (median score 18; video 13 = 71 likes); swarm: 02 is the channel's best (1,992) |
 | everything else in the catalog | no | – | – | – |
 
 ### Keep / drop rule and batch mix (set 2026-10-31)

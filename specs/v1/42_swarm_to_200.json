@@ -1,0 +1,63 @@
+{
+  "title": "Every escape spawns 3 balls",
+  "theme": "loop",
+  "physics": "swarm",
+  "seed": 37,
+  "duration": 35.87,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "spawn": 3,
+    "target": 200,
+    "gapDeg": 36
+  },
+  "music": {
+    "bpm": 100,
+    "key": "D",
+    "mode": "major",
+    "prog": [
+      "D",
+      "Bm",
+      "G",
+      "A"
+    ],
+    "drums": "bounce",
+    "arp": true,
+    "build": true
+  },
+  "meta": {
+    "title": "Can 1 ball turn into 200? \ud83e\udd2f | Loop Physics #42",
+    "description": "Ball escape physics simulation: every ball that escapes the ring spawns 3 new balls. Can 1 ball turn into 200?",
+    "tags": [
+      "ball escape",
+      "ball physics",
+      "satisfying",
+      "physics simulation",
+      "asmr"
+    ],
+    "hashtags": [
+      "satisfying",
+      "simulation",
+      "shorts",
+      "ballescape",
+      "viral"
+    ]
+  },
+  "qa": {
+    "winSec": [
+      16,
+      60
+    ]
+  },
+  "episode": 42,
+  "hook": "1 BALL TO 200?"
+}

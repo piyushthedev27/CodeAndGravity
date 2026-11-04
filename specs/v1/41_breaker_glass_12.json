@@ -1,0 +1,75 @@
+{
+  "title": "12 layers of glass",
+  "hook": "BREAK ALL THE GLASS?",
+  "theme": "loop",
+  "physics": "breaker",
+  "seed": 56,
+  "duration": 34.57,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "banner": "ALL GLASS BROKEN",
+    "layers": 12,
+    "segs": 96,
+    "r0": 110,
+    "dr": 34,
+    "thick": 20,
+    "cy": 1000,
+    "speed0": 4,
+    "speedGrow": 1.16,
+    "spin": 0.005,
+    "hueBase": 190,
+    "hueSpan": 22,
+    "coreHue": 200,
+    "hueStep": 2
+  },
+  "qa": {
+    "winSec": [
+      16,
+      62
+    ]
+  },
+  "music": {
+    "bpm": 100,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+      "Am",
+      "F",
+      "C",
+      "G"
+    ],
+    "drums": "soft",
+    "arp": true,
+    "swing": 0.08,
+    "build": true
+  },
+  "meta": {
+    "title": "Can it break all 12 glass layers? \ud83e\uddca | Loop Physics #41",
+    "description": "Ball physics simulation: twelve layers of glass tiles spin around a core. Every attempt the ball is launched faster. Can it break all the glass?",
+    "tags": [
+      "breaker",
+      "ball physics",
+      "satisfying",
+      "physics simulation",
+      "glass"
+    ],
+    "hashtags": [
+      "satisfying",
+      "simulation",
+      "shorts",
+      "oddlysatisfying",
+      "viral"
+    ]
+  },
+  "episode": 41
+}
