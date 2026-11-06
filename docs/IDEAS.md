@@ -47,6 +47,9 @@ formats we already have. Always change at least two "dials" between videos of th
 14. Two balls: one grows, one shrinks.
 **Escape rings** — base `01`
 15. 3 / 10 / 12 rings, faster spin, bigger gaps.
+**Made 2026-11-06 from the analytics (`batches/week3.json`, videos 46-49):** 46 tiny-gap escape ("Can it fit through that gap?"), 47 breaker with 20 thin layers (idea 2 above), 48 five-ball race, 49 swarm with 5 balls per escape (target 300). Titles are short questions (the niche research found ~32-char question titles on the hits). Chosen because escape rings lead on Instagram (13: 82 likes, 32: 37) and breaker 18 / swarm 02 lead on YouTube.
+**Next, needs a small engine change (one strange mechanic per video, from the niche research):** gravity flips every N seconds; spikes that pop a ball; a ball changes colour and spawns when it touches a coloured wall; spiral instead of rings.
+
 **Needs new physics (see `FORMATS.md`)**: escape against a clock, last ball standing, duel with hearts, marble race, domino chain, planets, pendulum wave, hypnotic geometry loop.
 
 ## 4. Translations: how to add them (Studio, about 1 minute per language per video)

@@ -28,6 +28,10 @@ Format of an entry: `{"bpm", "key", "mode", "prog": [chords], "drums": "lofi|bou
 | 43 | Ab major, 108 bpm, Ab Fm Db Eb, soft |
 | 44 | E minor, 104 bpm, Em C G D, bounce |
 | 45 | C major, 112 bpm, C Am F G, soft |
+| 46 | G major, 114 bpm, G Em C D, bounce |
+| 47 | C# minor, 98 bpm, C#m A E B, soft |
+| 48 | F minor, 108 bpm, Fm Db Ab Eb, soft |
+| 49 | A minor, 112 bpm, Am F C G, bounce |
 
 Song videos 27, 29, 33, 38 keep their own backing and melody (London Bridge, Oh Susanna, Greensleeves, Amazing Grace).
 For the next batches pick the next unused key/progression; keep a track at least 3 videos away from its last use, and write the result into the table above.

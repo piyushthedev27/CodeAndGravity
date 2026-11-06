@@ -1,0 +1,63 @@
+{
+  "title": "Can 1 ball become 300?",
+  "theme": "loop",
+  "physics": "swarm",
+  "seed": 2,
+  "duration": 33.92,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "spawn": 5,
+    "target": 300,
+    "gapDeg": 44
+  },
+  "music": {
+    "bpm": 112,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+      "Am",
+      "F",
+      "C",
+      "G"
+    ],
+    "drums": "bounce",
+    "arp": true,
+    "build": true
+  },
+  "meta": {
+    "title": "Can 1 ball become 300? \ud83e\udd2f | Loop Physics #49",
+    "description": "Ball escape physics simulation: every ball that escapes the ring spawns 5 new balls. Can 1 ball become 300?",
+    "tags": [
+      "ball escape",
+      "ball physics",
+      "satisfying",
+      "physics simulation",
+      "asmr"
+    ],
+    "hashtags": [
+      "satisfying",
+      "simulation",
+      "shorts",
+      "ballescape",
+      "viral"
+    ]
+  },
+  "qa": {
+    "winSec": [
+      14,
+      60
+    ]
+  },
+  "episode": 49,
+  "hook": "5 BALLS PER ESCAPE"
+}

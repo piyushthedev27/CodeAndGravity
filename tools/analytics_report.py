@@ -16,7 +16,11 @@ NS, NE = "<!-- NOTES START -->", "<!-- NOTES END -->"
 status = json.loads((ROOT / "config" / "status.v1.json").read_text(encoding="utf-8"))
 log = json.loads(LOG.read_text(encoding="utf-8")); snaps = log["snapshots"]
 if not snaps: raise SystemExit("no snapshots yet: run python tools/yt_snapshot.py first")
-cur = snaps[-1]; prev = snaps[-2] if len(snaps) > 1 else None; today = datetime.date.fromisoformat(cur["date"])
+cur = snaps[-1]
+yt = next((s for s in reversed(snaps) if any(v.get("views") is not None for v in s["videos"].values())), cur)
+if yt is not cur:   # Instagram-only snapshot today: YouTube numbers come from the newest snapshot that has them, Instagram fields from today's
+    cur = {**cur, "channel": yt.get("channel", {}), "videos": {n: {**v, **{k: x for k, x in cur["videos"].get(n, {}).items() if k.startswith("ig_")}} for n, v in yt["videos"].items()}}
+prev = snaps[-2] if len(snaps) > 1 else None; today = datetime.date.fromisoformat(cur["date"])
 
 def fmt_of(num):
     f = ROOT / "specs" / f"{status[num]['spec']}.json"; s = json.loads(f.read_text(encoding="utf-8")); p = s.get("params", {}); ph = s["physics"]

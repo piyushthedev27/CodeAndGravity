@@ -1,0 +1,74 @@
+{
+  "title": "Can it break 20 layers?",
+  "hook": "20 LAYERS. 1 BALL.",
+  "theme": "loop",
+  "physics": "breaker",
+  "seed": 33,
+  "duration": 40.08,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "banner": "ALL 20 BROKEN",
+    "layers": 20,
+    "segs": 90,
+    "r0": 90,
+    "dr": 18,
+    "thick": 11,
+    "cy": 1000,
+    "speed0": 4,
+    "speedGrow": 1.12,
+    "spin": 0.004,
+    "hueBase": 170,
+    "hueSpan": 130,
+    "coreHue": 190
+  },
+  "qa": {
+    "winSec": [
+      16,
+      70
+    ]
+  },
+  "music": {
+    "bpm": 98,
+    "key": "C#",
+    "mode": "minor",
+    "prog": [
+      "C#m",
+      "A",
+      "E",
+      "B"
+    ],
+    "drums": "soft",
+    "arp": true,
+    "swing": 0.08,
+    "build": true
+  },
+  "meta": {
+    "title": "Can it break 20 layers? \ud83d\udca5 | Loop Physics #47",
+    "description": "Ball physics simulation: twenty thin layers spin around a core. Every attempt the ball launches faster. Can it break all 20 layers?",
+    "tags": [
+      "breaker",
+      "ball physics",
+      "satisfying",
+      "physics simulation",
+      "break"
+    ],
+    "hashtags": [
+      "satisfying",
+      "simulation",
+      "shorts",
+      "oddlysatisfying",
+      "viral"
+    ]
+  },
+  "episode": 47
+}

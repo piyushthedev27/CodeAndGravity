@@ -1119,7 +1119,7 @@
         "ig_posted_at": "2026-11-06 15:36"
     },
     "41": {
-        "uploaded": false,
+        "uploaded": true,
         "uploaded_at": "",
         "title": "Can it break all 12 glass layers? 🧊 | Loop Physics #41",
         "description": "Ball physics simulation: twelve layers of glass tiles spin around a core. Every attempt the ball is launched faster. Can it break all the glass?\n\n#satisfying #simulation #shorts #oddlysatisfying #viral",
@@ -1137,10 +1137,16 @@
         "file": "v1_41_breaker_glass_12.mp4",
         "export_path": "exports/v1_41_breaker_glass_12.mp4",
         "recorded": true,
-        "spec": "v1/41_breaker_glass_12"
+        "spec": "v1/41_breaker_glass_12",
+        "plan_slot": "2026-11-09 12:30",
+        "ig_slot": "2026-11-09 12:30",
+        "scheduled": true,
+        "scheduled_at": "2026-11-09 12:30",
+        "yt_title": "Can it break all 12 glass layers? 🧊 | Loop Physics #41",
+        "yt_id": "rr3Q1XCFH_g"
     },
     "42": {
-        "uploaded": false,
+        "uploaded": true,
         "uploaded_at": "",
         "title": "Can 1 ball turn into 200? 🤯 | Loop Physics #42",
         "description": "Ball escape physics simulation: every ball that escapes the ring spawns 3 new balls. Can 1 ball turn into 200?\n\n#satisfying #simulation #shorts #ballescape #viral",
@@ -1158,10 +1164,16 @@
         "file": "v1_42_swarm_to_200.mp4",
         "export_path": "exports/v1_42_swarm_to_200.mp4",
         "recorded": true,
-        "spec": "v1/42_swarm_to_200"
+        "spec": "v1/42_swarm_to_200",
+        "plan_slot": "2026-11-08 17:00",
+        "ig_slot": "2026-11-08 17:00",
+        "scheduled": true,
+        "scheduled_at": "2026-11-08 17:00",
+        "yt_title": "Can 1 ball turn into 200? 🤯 | Loop Physics #42",
+        "yt_id": "8L7MyeGJbPA"
     },
     "43": {
-        "uploaded": false,
+        "uploaded": true,
         "uploaded_at": "",
         "title": "It grows every time it hits the wall 🔺 | Loop Physics #43",
         "description": "Growing ball physics simulation: the ball gets bigger every time it hits the wall of a triangle. How big can it get before it fills the shape?\n\n#satisfying #simulation #shorts #growingball #viral",
@@ -1179,10 +1191,16 @@
         "file": "v1_43_growing_triangle.mp4",
         "export_path": "exports/v1_43_growing_triangle.mp4",
         "recorded": true,
-        "spec": "v1/43_growing_triangle"
+        "spec": "v1/43_growing_triangle",
+        "plan_slot": "2026-11-09 17:00",
+        "ig_slot": "2026-11-09 17:00",
+        "scheduled": true,
+        "scheduled_at": "2026-11-09 17:00",
+        "yt_title": "It grows every time it hits the wall 🔺 | Loop Physics #43",
+        "yt_id": "TFpPaz-13z8"
     },
     "44": {
-        "uploaded": false,
+        "uploaded": true,
         "uploaded_at": "",
         "title": "When two balls touch, they split 🤯 | Loop Physics #44",
         "description": "Ball physics simulation: two balls bounce in a circle and every time two balls touch, a new ball is born. How long until there are 150 balls?\n\n#satisfying #simulation #shorts #ballsplit #viral",
@@ -1200,10 +1218,16 @@
         "file": "v1_44_split_on_touch.mp4",
         "export_path": "exports/v1_44_split_on_touch.mp4",
         "recorded": true,
-        "spec": "v1/44_split_on_touch"
+        "spec": "v1/44_split_on_touch",
+        "plan_slot": "2026-11-07 17:00",
+        "ig_slot": "2026-11-07 17:00",
+        "scheduled": true,
+        "scheduled_at": "2026-11-07 17:00",
+        "yt_title": "When two balls touch, they split 🤯 | Loop Physics #44",
+        "yt_id": "SPUwI08FBjQ"
     },
     "45": {
-        "uploaded": false,
+        "uploaded": true,
         "uploaded_at": "",
         "title": "Which ball escapes first? 🏁 | Loop Physics #45",
         "description": "Ball escape race: four coloured balls are trapped in one ring with a moving gap. Pick a colour, comment it, then watch which ball escapes first.\n\n#satisfying #simulation #shorts #ballescape #viral",
@@ -1221,6 +1245,102 @@
         "file": "v1_45_race_four_balls.mp4",
         "export_path": "exports/v1_45_race_four_balls.mp4",
         "recorded": true,
-        "spec": "v1/45_race_four_balls"
+        "spec": "v1/45_race_four_balls",
+        "plan_slot": "2026-11-07 12:30",
+        "ig_slot": "2026-11-07 12:30",
+        "scheduled": true,
+        "scheduled_at": "2026-11-07 12:30"
+    },
+    "46": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Can it fit this gap? 🕳️ | Loop Physics #46",
+        "description": "Ball escape physics simulation: four spinning rings, each gap smaller than the last. Can 1 ball fit through every gap?\n\n#satisfying #simulation #shorts #ballescape #viral",
+        "tags": [
+            "ball escape",
+            "ball physics",
+            "satisfying",
+            "physics simulation",
+            "asmr",
+            "shorts",
+            "physics",
+            "simulation",
+            "codeandgravity"
+        ],
+        "file": "v1_46_escape_tiny_gap.mp4",
+        "export_path": "exports/v1_46_escape_tiny_gap.mp4",
+        "recorded": true,
+        "spec": "v1/46_escape_tiny_gap",
+        "ig_slot": "2026-11-10 12:30",
+        "plan_slot": "2026-11-10 12:30"
+    },
+    "47": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Can it break 20 layers? 💥 | Loop Physics #47",
+        "description": "Ball physics simulation: twenty thin layers spin around a core. Every attempt the ball launches faster. Can it break all 20 layers?\n\n#satisfying #simulation #shorts #oddlysatisfying #viral",
+        "tags": [
+            "breaker",
+            "ball physics",
+            "satisfying",
+            "physics simulation",
+            "break",
+            "shorts",
+            "physics",
+            "simulation",
+            "codeandgravity"
+        ],
+        "file": "v1_47_breaker_twenty_layers.mp4",
+        "export_path": "exports/v1_47_breaker_twenty_layers.mp4",
+        "recorded": true,
+        "spec": "v1/47_breaker_twenty_layers",
+        "ig_slot": "2026-11-10 17:00",
+        "plan_slot": "2026-11-10 17:00"
+    },
+    "48": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Which of 5 balls escapes first? 🏁 | Loop Physics #48",
+        "description": "Ball escape race: five coloured balls are trapped in one ring with a small moving gap. Pick a colour, comment it, then watch which ball escapes first.\n\n#satisfying #simulation #shorts #ballescape #viral",
+        "tags": [
+            "ball escape",
+            "ball race",
+            "ball physics",
+            "satisfying",
+            "physics simulation",
+            "shorts",
+            "physics",
+            "simulation",
+            "codeandgravity"
+        ],
+        "file": "v1_48_race_five_balls.mp4",
+        "export_path": "exports/v1_48_race_five_balls.mp4",
+        "recorded": true,
+        "spec": "v1/48_race_five_balls",
+        "ig_slot": "2026-11-11 12:30",
+        "plan_slot": "2026-11-11 12:30"
+    },
+    "49": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Can 1 ball become 300? 🤯 | Loop Physics #49",
+        "description": "Ball escape physics simulation: every ball that escapes the ring spawns 5 new balls. Can 1 ball become 300?\n\n#satisfying #simulation #shorts #ballescape #viral",
+        "tags": [
+            "ball escape",
+            "ball physics",
+            "satisfying",
+            "physics simulation",
+            "asmr",
+            "shorts",
+            "physics",
+            "simulation",
+            "codeandgravity"
+        ],
+        "file": "v1_49_swarm_five_per_escape.mp4",
+        "export_path": "exports/v1_49_swarm_five_per_escape.mp4",
+        "recorded": true,
+        "spec": "v1/49_swarm_five_per_escape",
+        "ig_slot": "2026-11-11 17:00",
+        "plan_slot": "2026-11-11 17:00"
     }
 }

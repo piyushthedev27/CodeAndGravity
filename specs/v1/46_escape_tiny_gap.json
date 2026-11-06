@@ -1,0 +1,74 @@
+{
+  "title": "Can it fit this gap?",
+  "theme": "loop",
+  "physics": "rings",
+  "seed": 37,
+  "duration": 26.92,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "rings": 4,
+    "gapDeg": [
+      44,
+      38,
+      33,
+      28
+    ],
+    "spin": [
+      0.026,
+      -0.03,
+      0.034,
+      -0.038
+    ]
+  },
+  "qa": {
+    "winSec": [
+      12,
+      55
+    ]
+  },
+  "music": {
+    "bpm": 114,
+    "key": "G",
+    "mode": "major",
+    "prog": [
+      "G",
+      "Em",
+      "C",
+      "D"
+    ],
+    "drums": "bounce",
+    "arp": true,
+    "swing": 0.1,
+    "snap": false
+  },
+  "meta": {
+    "title": "Can it fit this gap? \ud83d\udd73\ufe0f | Loop Physics #46",
+    "description": "Ball escape physics simulation: four spinning rings, each gap smaller than the last. Can 1 ball fit through every gap?",
+    "tags": [
+      "ball escape",
+      "ball physics",
+      "satisfying",
+      "physics simulation",
+      "asmr"
+    ],
+    "hashtags": [
+      "satisfying",
+      "simulation",
+      "shorts",
+      "ballescape",
+      "viral"
+    ]
+  },
+  "episode": 46,
+  "hook": "TINY GAP. WILL IT FIT?"
+}

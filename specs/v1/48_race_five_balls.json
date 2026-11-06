@@ -1,0 +1,65 @@
+{
+  "title": "Which of 5 balls escapes first?",
+  "theme": "loop",
+  "physics": "swarm",
+  "seed": 15,
+  "duration": 17.12,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "spawn": 2,
+    "target": 100,
+    "gapDeg": 34,
+    "race": 5,
+    "spin": 0.016
+  },
+  "music": {
+    "bpm": 108,
+    "key": "F",
+    "mode": "minor",
+    "prog": [
+      "Fm",
+      "Db",
+      "Ab",
+      "Eb"
+    ],
+    "drums": "soft",
+    "arp": true,
+    "build": true
+  },
+  "meta": {
+    "title": "Which of 5 balls escapes first? \ud83c\udfc1 | Loop Physics #48",
+    "description": "Ball escape race: five coloured balls are trapped in one ring with a small moving gap. Pick a colour, comment it, then watch which ball escapes first.",
+    "tags": [
+      "ball escape",
+      "ball race",
+      "ball physics",
+      "satisfying",
+      "physics simulation"
+    ],
+    "hashtags": [
+      "satisfying",
+      "simulation",
+      "shorts",
+      "ballescape",
+      "viral"
+    ]
+  },
+  "qa": {
+    "winSec": [
+      8,
+      40
+    ]
+  },
+  "episode": 48,
+  "hook": "PICK YOUR BALL"
+}

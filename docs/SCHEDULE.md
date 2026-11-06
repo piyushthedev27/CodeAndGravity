@@ -1,39 +1,21 @@
 # Posting schedule — what is posted and what is coming
 
-_Generated Sat 31 Oct 2026, 15:33 IST from `config/status.v1.json` (local working copy). All times are India time (IST)._
+_Generated Fri 06 Nov 2026, 16:22 IST from `config/status.v1.json` (origin/main). All times are India time (IST)._
 _It reads the status file, not the platforms themselves. Refresh it with `python tools/make_schedule.py --origin` after `git fetch`._
 
 ## At a glance
 
 | | Posted / live | Scheduled / queued | Waiting (no time set) |
 |---|---|---|---|
-| **YouTube** (40 videos) | 19 live | 13 scheduled | 8 not uploaded |
-| **Instagram** (40 videos) | 13 posted | 13 queued, 6 late | 8 without a time |
+| **YouTube** (45 videos) | 31 live | 1 scheduled | 13 not uploaded |
+| **Instagram** (45 videos) | 31 posted | 1 queued | 13 without a time |
 
 ## Coming up next (both platforms, in time order)
 
 | When | Platform | # | Video |
 |---|---|---|---|
-| Wed 28 Oct 17:00 | Instagram | 15 | Guess the Song in 15 Seconds: Bouncing Ball Game |
-| Thu 29 Oct 12:30 | Instagram | 13 | Ball Escape: Can 1 Ball Beat 6 Spinning Rings? |
-| Thu 29 Oct 17:00 | Instagram | 12 | Guess the Christmas Song: Bouncing Ball Music Game |
-| Fri 30 Oct 12:30 | Instagram | 17 | Can the Ball Reach the Core? Faster Every Attempt 💀 | Loop Physics #17 |
-| Fri 30 Oct 17:00 | Instagram | 18 | Ball Physics: Can It Break 9 Spinning Layers? 🌀 | Loop Physics #18 |
-| Sat 31 Oct 12:30 | Instagram | 20 | Halloween Ball Physics: Can It Break 13 Haunted Layers? 🎃 | Loop Physics #20 |
-| Sat 31 Oct 17:00 | Instagram | 21 | Guess the Spooky Song: Bouncing Ball Halloween Music Game 🎃 | Loop Physics #21 |
-| Sat 31 Oct 17:00 | YouTube | 21 | Guess the Spooky Song: Bouncing Ball Halloween Music Game 🎃 | Loop Physics #21 |
-| Sun 01 Nov 12:30 | Instagram | 19 | Ball Speed Test: Starts at 2, Gets 30% Faster Every Attempt 🔥 | Loop Physics #19 |
-| Sun 01 Nov 12:30 | YouTube | 19 | Ball Speed Test: Starts at 2, Gets 30% Faster Every Attempt 🔥 | Loop Physics #19 |
-| Sun 01 Nov 17:00 | Instagram | 23 | Ball Multiplier Plinko: 5 Balls Become 300 Through 4 Gates 😱 | Loop Physics #23 |
-| Sun 01 Nov 17:00 | YouTube | 23 | Ball Multiplier Plinko: 5 Balls Become 300 Through 4 Gates 😱 | Loop Physics #23 |
-| Mon 02 Nov 12:30 | Instagram | 24 | Growing Ball Physics: It Gets Bigger Every Bounce in a Hexagon 🔷 | Loop Physics #24 |
-| Mon 02 Nov 12:30 | YouTube | 24 | Growing Ball Physics: It Gets Bigger Every Bounce in a Hexagon 🔷 | Loop Physics #24 |
-| Mon 02 Nov 17:00 | Instagram | 25 | Speeding Ball Physics: Faster Every Bounce in a Triangle ⚡ | Loop Physics #25 |
-| Mon 02 Nov 17:00 | YouTube | 25 | Speeding Ball Physics: Faster Every Bounce in a Triangle ⚡ | Loop Physics #25 |
-| Tue 03 Nov 12:30 | Instagram | 32 | Ball Escape: Can 1 Ball Beat 3 Super Fast Rings? 💨 | Loop Physics #32 |
-| Tue 03 Nov 12:30 | YouTube | 32 | Ball Escape: Can 1 Ball Beat 3 Super Fast Rings? 💨 | Loop Physics #32 |
-| Tue 03 Nov 17:00 | Instagram | 28 | Ball Physics: Can It Break 14 Thin Layers? 🔵 | Loop Physics #28 |
-| Tue 03 Nov 17:00 | YouTube | 28 | Ball Physics: Can It Break 14 Thin Layers? 🔵 | Loop Physics #28 |
+| Sun 08 Nov 12:30 | Instagram | 22 | Diwali Ball Physics: Can It Break 11 Layers of Lights? 🪔 | Loop Physics #22 |
+| Sun 08 Nov 12:30 | YouTube | 22 | Diwali Ball Physics: Can It Break 11 Layers of Lights? 🪔 | Loop Physics #22 |
 
 ## YouTube
 
@@ -57,28 +39,33 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 16 | Ball Multiplier Plinko: 10 Balls Become 300 | Tue 27 Oct 12:30 | Live (time has passed) | [open](https://www.youtube.com/shorts/iYSGvwQdtAk) |
 | 17 | Can the Ball Reach the Core? Faster Every Attempt 💀 | Loop Physics #17 | Fri 30 Oct 12:30 | Live (time has passed) | [open](https://www.youtube.com/shorts/4RI8SbOYU4U) |
 | 18 | Ball Physics: Can It Break 9 Spinning Layers? 🌀 | Loop Physics #18 | Fri 30 Oct 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/uparDO8_uPU) |
-| 19 | Ball Speed Test: Starts at 2, Gets 30% Faster Every Attempt 🔥 | Loop Physics #19 | Sun 01 Nov 12:30 | Scheduled | [open](https://www.youtube.com/shorts/ZtfkZM9H6UE) |
+| 19 | Ball Speed Test: Starts at 2, Gets 30% Faster Every Attempt 🔥 | Loop Physics #19 | Sun 01 Nov 12:30 | Live (time has passed) | [open](https://www.youtube.com/shorts/ZtfkZM9H6UE) |
 | 20 | Halloween Ball Physics: Can It Break 13 Haunted Layers? 🎃 | Loop Physics #20 | Sat 31 Oct 12:30 | Live (time has passed) | [open](https://www.youtube.com/shorts/63kBtvrNdNA) |
-| 21 | Guess the Spooky Song: Bouncing Ball Halloween Music Game 🎃 | Loop Physics #21 | Sat 31 Oct 17:00 | Scheduled | [open](https://www.youtube.com/shorts/f8jYqfiq3Cs) |
+| 21 | Guess the Spooky Song: Bouncing Ball Halloween Music Game 🎃 | Loop Physics #21 | Sat 31 Oct 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/f8jYqfiq3Cs) |
 | 22 | Diwali Ball Physics: Can It Break 11 Layers of Lights? 🪔 | Loop Physics #22 | Sun 08 Nov 12:30 | Scheduled | [open](https://www.youtube.com/shorts/ba2GhClZ8wA) |
-| 23 | Ball Multiplier Plinko: 5 Balls Become 300 Through 4 Gates 😱 | Loop Physics #23 | Sun 01 Nov 17:00 | Scheduled | [open](https://www.youtube.com/shorts/FFgmRI4Nlj8) |
-| 24 | Growing Ball Physics: It Gets Bigger Every Bounce in a Hexagon 🔷 | Loop Physics #24 | Mon 02 Nov 12:30 | Scheduled | [open](https://www.youtube.com/shorts/W-D-hLMmIhc) |
-| 25 | Speeding Ball Physics: Faster Every Bounce in a Triangle ⚡ | Loop Physics #25 | Mon 02 Nov 17:00 | Scheduled | [open](https://www.youtube.com/shorts/xX07Va582Ic) |
+| 23 | Ball Multiplier Plinko: 5 Balls Become 300 Through 4 Gates 😱 | Loop Physics #23 | Sun 01 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/FFgmRI4Nlj8) |
+| 24 | Growing Ball Physics: It Gets Bigger Every Bounce in a Hexagon 🔷 | Loop Physics #24 | Mon 02 Nov 12:30 | Live (time has passed) | [open](https://www.youtube.com/shorts/W-D-hLMmIhc) |
+| 25 | Speeding Ball Physics: Faster Every Bounce in a Triangle ⚡ | Loop Physics #25 | Mon 02 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/xX07Va582Ic) |
 | 26 | Guess the Christmas Carol: Bouncing Ball Music Game 🎄 | Loop Physics #26 | – | **Not uploaded yet** |  |
-| 27 | Guess the Nursery Rhyme: Bouncing Ball Music Game 🌉 | Loop Physics #27 | Wed 04 Nov 17:00 | Scheduled | [open](https://www.youtube.com/shorts/UOM-tmn3RfI) |
-| 28 | Ball Physics: Can It Break 14 Thin Layers? 🔵 | Loop Physics #28 | Tue 03 Nov 17:00 | Scheduled | [open](https://www.youtube.com/shorts/EbCRoHTQUW0) |
+| 27 | Guess the Nursery Rhyme: Bouncing Ball Music Game 🌉 | Loop Physics #27 | Wed 04 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/UOM-tmn3RfI) |
+| 28 | Ball Physics: Can It Break 14 Thin Layers? 🔵 | Loop Physics #28 | Tue 03 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/EbCRoHTQUW0) |
 | 29 | Guess the Folk Song: Bouncing Ball Music Game 🪕 | Loop Physics #29 | – | **Not uploaded yet** |  |
 | 30 | Ball Multiplier Plinko: 4 Balls Become 1000 🤯 | Loop Physics #30 | – | **Not uploaded yet** |  |
-| 31 | Ball Physics: 3 Giant Layers, How Many Attempts? 🟣 | Loop Physics #31 | Fri 06 Nov 12:30 | Scheduled | [open](https://www.youtube.com/shorts/J5HGTLgYbFg) |
-| 32 | Ball Escape: Can 1 Ball Beat 3 Super Fast Rings? 💨 | Loop Physics #32 | Tue 03 Nov 12:30 | Scheduled | [open](https://www.youtube.com/shorts/P845Y1uipUo) |
+| 31 | Ball Physics: 3 Giant Layers, How Many Attempts? 🟣 | Loop Physics #31 | Fri 06 Nov 12:30 | Live (time has passed) | [open](https://www.youtube.com/shorts/J5HGTLgYbFg) |
+| 32 | Ball Escape: Can 1 Ball Beat 3 Super Fast Rings? 💨 | Loop Physics #32 | Tue 03 Nov 12:30 | Live (time has passed) | [open](https://www.youtube.com/shorts/P845Y1uipUo) |
 | 33 | Guess the Classic Song: Bouncing Ball Melody 🎻 | Loop Physics #33 | – | **Not uploaded yet** |  |
-| 34 | Growing Ball Physics: It Gets Bigger Every Bounce in an Octagon 🛑 | Loop Physics #34 | Thu 05 Nov 17:00 | Scheduled | [open](https://www.youtube.com/shorts/Mw3kSccTyEU) |
+| 34 | Growing Ball Physics: It Gets Bigger Every Bounce in an Octagon 🛑 | Loop Physics #34 | Thu 05 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/Mw3kSccTyEU) |
 | 35 | Ball Physics: Can It Break 8 Spinning Golden Layers? 🟡 | Loop Physics #35 | – | **Not uploaded yet** |  |
 | 36 | Ball Multiplier Plinko: One Gate Multiplies by 50 😱 | Loop Physics #36 | – | **Not uploaded yet** |  |
-| 37 | Ball Escape Multiplier: Every Escape Spawns 2 Balls, 100 Balls 🤯 | Loop Physics #37 | Wed 04 Nov 12:30 | Scheduled | [open](https://www.youtube.com/shorts/oe19zyPqkXk) |
+| 37 | Ball Escape Multiplier: Every Escape Spawns 2 Balls, 100 Balls 🤯 | Loop Physics #37 | Wed 04 Nov 12:30 | Live (time has passed) | [open](https://www.youtube.com/shorts/oe19zyPqkXk) |
 | 38 | Guess the Famous Hymn: Bouncing Ball Music Game 🕊️ | Loop Physics #38 | – | **Not uploaded yet** |  |
 | 39 | Speeding Ball Physics: Faster Every Bounce in a Pentagon ⚡ | Loop Physics #39 | – | **Not uploaded yet** |  |
-| 40 | Ball Escape: 1 Ball vs 10 Spinning Rings 😳 | Loop Physics #40 | Thu 05 Nov 12:30 | Scheduled | [open](https://www.youtube.com/shorts/J5lKe9hhAko) |
+| 40 | Ball Escape: 1 Ball vs 10 Spinning Rings 😳 | Loop Physics #40 | Thu 05 Nov 12:30 | Live (time has passed) | [open](https://www.youtube.com/shorts/J5lKe9hhAko) |
+| 41 | Can it break all 12 glass layers? 🧊 | Loop Physics #41 | – | **Not uploaded yet** |  |
+| 42 | Can 1 ball turn into 200? 🤯 | Loop Physics #42 | – | **Not uploaded yet** |  |
+| 43 | It grows every time it hits the wall 🔺 | Loop Physics #43 | – | **Not uploaded yet** |  |
+| 44 | When two balls touch, they split 🤯 | Loop Physics #44 | – | **Not uploaded yet** |  |
+| 45 | Which ball escapes first? 🏁 | Loop Physics #45 | – | **Not uploaded yet** |  |
 
 ## Instagram (posted automatically by GitHub Actions at each time below)
 
@@ -95,35 +82,40 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 09 | Ball Escape x3: Every Escape Spawns 3 Balls | Sat 24 Oct 12:30 | **Posted** Sat 24 Oct 12:45 |
 | 10 | Speeding Ball Physics: Faster Every Bounce | Sat 24 Oct 16:00 | **Posted** Sat 24 Oct 22:36 |
 | 11 | Guess the Song in 10 Seconds: Bouncing Ball Game | Wed 28 Oct 12:30 | **Posted** Wed 28 Oct 13:13 |
-| 12 | Guess the Christmas Song: Bouncing Ball Music Game | Thu 29 Oct 17:00 | **Due now / late** (check the GitHub Actions run) |
-| 13 | Ball Escape: Can 1 Ball Beat 6 Spinning Rings? | Thu 29 Oct 12:30 | **Due now / late** (check the GitHub Actions run) |
+| 12 | Guess the Christmas Song: Bouncing Ball Music Game | Thu 29 Oct 17:00 | **Posted** Thu 29 Oct 21:34 |
+| 13 | Ball Escape: Can 1 Ball Beat 6 Spinning Rings? | Thu 29 Oct 12:30 | **Posted** Thu 29 Oct 14:36 |
 | 14 | Guess the Nursery Rhyme: Bouncing Ball Music Game | Tue 27 Oct 17:00 | **Posted** Tue 27 Oct 19:15 |
-| 15 | Guess the Song in 15 Seconds: Bouncing Ball Game | Wed 28 Oct 17:00 | **Due now / late** (check the GitHub Actions run) |
+| 15 | Guess the Song in 15 Seconds: Bouncing Ball Game | Wed 28 Oct 17:00 | **Posted** Wed 28 Oct 20:01 |
 | 16 | Ball Multiplier Plinko: 10 Balls Become 300 | Tue 27 Oct 12:30 | **Posted** Tue 27 Oct 13:21 |
-| 17 | Can the Ball Reach the Core? Faster Every Attempt 💀 | Loop Physics #17 | Fri 30 Oct 12:30 | **Due now / late** (check the GitHub Actions run) |
-| 18 | Ball Physics: Can It Break 9 Spinning Layers? 🌀 | Loop Physics #18 | Fri 30 Oct 17:00 | **Due now / late** (check the GitHub Actions run) |
-| 19 | Ball Speed Test: Starts at 2, Gets 30% Faster Every Attempt 🔥 | Loop Physics #19 | Sun 01 Nov 12:30 | Queued |
-| 20 | Halloween Ball Physics: Can It Break 13 Haunted Layers? 🎃 | Loop Physics #20 | Sat 31 Oct 12:30 | **Due now / late** (check the GitHub Actions run) |
-| 21 | Guess the Spooky Song: Bouncing Ball Halloween Music Game 🎃 | Loop Physics #21 | Sat 31 Oct 17:00 | Queued |
+| 17 | Can the Ball Reach the Core? Faster Every Attempt 💀 | Loop Physics #17 | Fri 30 Oct 12:30 | **Posted** Fri 30 Oct 19:03 |
+| 18 | Ball Physics: Can It Break 9 Spinning Layers? 🌀 | Loop Physics #18 | Fri 30 Oct 17:00 | **Posted** Sat 31 Oct 00:21 |
+| 19 | Ball Speed Test: Starts at 2, Gets 30% Faster Every Attempt 🔥 | Loop Physics #19 | Sun 01 Nov 12:30 | **Posted** Mon 02 Nov 00:10 |
+| 20 | Halloween Ball Physics: Can It Break 13 Haunted Layers? 🎃 | Loop Physics #20 | Sat 31 Oct 12:30 | **Posted** Sat 31 Oct 13:14 |
+| 21 | Guess the Spooky Song: Bouncing Ball Halloween Music Game 🎃 | Loop Physics #21 | Sat 31 Oct 17:00 | **Posted** Sat 31 Oct 19:24 |
 | 22 | Diwali Ball Physics: Can It Break 11 Layers of Lights? 🪔 | Loop Physics #22 | Sun 08 Nov 12:30 | Queued |
-| 23 | Ball Multiplier Plinko: 5 Balls Become 300 Through 4 Gates 😱 | Loop Physics #23 | Sun 01 Nov 17:00 | Queued |
-| 24 | Growing Ball Physics: It Gets Bigger Every Bounce in a Hexagon 🔷 | Loop Physics #24 | Mon 02 Nov 12:30 | Queued |
-| 25 | Speeding Ball Physics: Faster Every Bounce in a Triangle ⚡ | Loop Physics #25 | Mon 02 Nov 17:00 | Queued |
+| 23 | Ball Multiplier Plinko: 5 Balls Become 300 Through 4 Gates 😱 | Loop Physics #23 | Sun 01 Nov 17:00 | **Posted** Mon 02 Nov 03:55 |
+| 24 | Growing Ball Physics: It Gets Bigger Every Bounce in a Hexagon 🔷 | Loop Physics #24 | Mon 02 Nov 12:30 | **Posted** Mon 02 Nov 13:47 |
+| 25 | Speeding Ball Physics: Faster Every Bounce in a Triangle ⚡ | Loop Physics #25 | Mon 02 Nov 17:00 | **Posted** Tue 03 Nov 00:07 |
 | 26 | Guess the Christmas Carol: Bouncing Ball Music Game 🎄 | Loop Physics #26 | – | No time set (will not post) |
-| 27 | Guess the Nursery Rhyme: Bouncing Ball Music Game 🌉 | Loop Physics #27 | Wed 04 Nov 17:00 | Queued |
-| 28 | Ball Physics: Can It Break 14 Thin Layers? 🔵 | Loop Physics #28 | Tue 03 Nov 17:00 | Queued |
+| 27 | Guess the Nursery Rhyme: Bouncing Ball Music Game 🌉 | Loop Physics #27 | Wed 04 Nov 17:00 | **Posted** Wed 04 Nov 18:12 |
+| 28 | Ball Physics: Can It Break 14 Thin Layers? 🔵 | Loop Physics #28 | Tue 03 Nov 17:00 | **Posted** Thu 05 Nov 03:21 |
 | 29 | Guess the Folk Song: Bouncing Ball Music Game 🪕 | Loop Physics #29 | – | No time set (will not post) |
 | 30 | Ball Multiplier Plinko: 4 Balls Become 1000 🤯 | Loop Physics #30 | – | No time set (will not post) |
-| 31 | Ball Physics: 3 Giant Layers, How Many Attempts? 🟣 | Loop Physics #31 | Fri 06 Nov 12:30 | Queued |
-| 32 | Ball Escape: Can 1 Ball Beat 3 Super Fast Rings? 💨 | Loop Physics #32 | Tue 03 Nov 12:30 | Queued |
+| 31 | Ball Physics: 3 Giant Layers, How Many Attempts? 🟣 | Loop Physics #31 | Fri 06 Nov 12:30 | **Posted** Fri 06 Nov 13:59 |
+| 32 | Ball Escape: Can 1 Ball Beat 3 Super Fast Rings? 💨 | Loop Physics #32 | Tue 03 Nov 12:30 | **Posted** Thu 05 Nov 07:24 |
 | 33 | Guess the Classic Song: Bouncing Ball Melody 🎻 | Loop Physics #33 | – | No time set (will not post) |
-| 34 | Growing Ball Physics: It Gets Bigger Every Bounce in an Octagon 🛑 | Loop Physics #34 | Thu 05 Nov 17:00 | Queued |
+| 34 | Growing Ball Physics: It Gets Bigger Every Bounce in an Octagon 🛑 | Loop Physics #34 | Thu 05 Nov 17:00 | **Posted** Thu 05 Nov 22:21 |
 | 35 | Ball Physics: Can It Break 8 Spinning Golden Layers? 🟡 | Loop Physics #35 | – | No time set (will not post) |
 | 36 | Ball Multiplier Plinko: One Gate Multiplies by 50 😱 | Loop Physics #36 | – | No time set (will not post) |
-| 37 | Ball Escape Multiplier: Every Escape Spawns 2 Balls, 100 Balls 🤯 | Loop Physics #37 | Wed 04 Nov 12:30 | Queued |
+| 37 | Ball Escape Multiplier: Every Escape Spawns 2 Balls, 100 Balls 🤯 | Loop Physics #37 | Wed 04 Nov 12:30 | **Posted** Thu 05 Nov 14:13 |
 | 38 | Guess the Famous Hymn: Bouncing Ball Music Game 🕊️ | Loop Physics #38 | – | No time set (will not post) |
 | 39 | Speeding Ball Physics: Faster Every Bounce in a Pentagon ⚡ | Loop Physics #39 | – | No time set (will not post) |
-| 40 | Ball Escape: 1 Ball vs 10 Spinning Rings 😳 | Loop Physics #40 | Thu 05 Nov 12:30 | Queued |
+| 40 | Ball Escape: 1 Ball vs 10 Spinning Rings 😳 | Loop Physics #40 | Thu 05 Nov 12:30 | **Posted** Fri 06 Nov 15:36 |
+| 41 | Can it break all 12 glass layers? 🧊 | Loop Physics #41 | – | No time set (will not post) |
+| 42 | Can 1 ball turn into 200? 🤯 | Loop Physics #42 | – | No time set (will not post) |
+| 43 | It grows every time it hits the wall 🔺 | Loop Physics #43 | – | No time set (will not post) |
+| 44 | When two balls touch, they split 🤯 | Loop Physics #44 | – | No time set (will not post) |
+| 45 | Which ball escapes first? 🏁 | Loop Physics #45 | – | No time set (will not post) |
 
 ## How to read this
 

@@ -42,13 +42,13 @@ def caption(v):
     return f'{v["title"]}\n\n{first}\n\nSend this to someone who would watch it twice. New loop every day: follow @codeandgravity\n\n' + " ".join(tags)
 
 def prepare(v):
-    """Re-encode to what Instagram wants: H.264 + AAC, yuv420p limited range, 30 fps, faststart. Returns the file path."""
+    """Re-encode to what Instagram wants (constant ~4 Mb/s: the crf 20 file of video 40 was rejected by Instagram with ProcessingFailedError every time, the same clip at constant 4 Mb/s was accepted; exact trigger unknown): H.264 + AAC, yuv420p limited range, 30 fps, faststart. Returns the file path."""
     import imageio_ffmpeg
     src, dst = ROOT / v["export_path"], ROOT / "exports" / ("ig_" + Path(v["export_path"]).name)
     if dst.exists() and not src.exists(): return dst                        # cloud run: only the ready-made ig_ file is downloaded
     if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:
         subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-i", str(src), "-vf", "scale=in_range=pc:out_range=tv,format=yuv420p",
-                        "-r", "30", "-c:v", "libx264", "-profile:v", "high", "-crf", "20", "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
+                        "-r", "30", "-c:v", "libx264", "-profile:v", "high", "-b:v", "4000k", "-maxrate", "4000k", "-bufsize", "8000k", "-x264-params", "nal-hrd=cbr:force-cbr=1", "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
                         "-movflags", "+faststart", str(dst)], check=True)
     return dst
 

@@ -1,0 +1,224 @@
+{
+ "items": [
+  {
+   "base": "32_escape_three_fast",
+   "name": "escape_tiny_gap",
+   "num": 46,
+   "target": 24,
+   "title": "Can it fit this gap?",
+   "hook": "TINY GAP. WILL IT FIT?",
+   "params": {
+    "rings": 4,
+    "gapDeg": [
+     44,
+     38,
+     33,
+     28
+    ],
+    "spin": [
+     0.026,
+     -0.03,
+     0.034,
+     -0.038
+    ]
+   },
+   "music": {
+    "bpm": 114,
+    "key": "G",
+    "mode": "major",
+    "prog": [
+     "G",
+     "Em",
+     "C",
+     "D"
+    ],
+    "drums": "bounce",
+    "arp": true
+   },
+   "qa": {
+    "winSec": [
+     12,
+     55
+    ]
+   },
+   "episode": 46,
+   "meta": {
+    "title": "Can it fit this gap? 🕳️ | Loop Physics #46",
+    "description": "Ball escape physics simulation: four spinning rings, each gap smaller than the last. Can 1 ball fit through every gap?",
+    "tags": [
+     "ball escape",
+     "ball physics",
+     "satisfying",
+     "physics simulation",
+     "asmr"
+    ],
+    "hashtags": [
+     "satisfying",
+     "simulation",
+     "shorts",
+     "ballescape",
+     "viral"
+    ]
+   }
+  },
+  {
+   "base": "18_breaker_spinning",
+   "name": "breaker_twenty_layers",
+   "num": 47,
+   "target": 36,
+   "title": "Can it break 20 layers?",
+   "hook": "20 LAYERS. 1 BALL.",
+   "params": {
+    "layers": 20,
+    "segs": 90,
+    "r0": 90,
+    "dr": 18,
+    "thick": 11,
+    "spin": 0.004,
+    "speed0": 4,
+    "speedGrow": 1.12,
+    "banner": "ALL 20 BROKEN"
+   },
+   "music": {
+    "bpm": 98,
+    "key": "C#",
+    "mode": "minor",
+    "prog": [
+     "C#m",
+     "A",
+     "E",
+     "B"
+    ],
+    "drums": "soft",
+    "arp": true
+   },
+   "qa": {
+    "winSec": [
+     16,
+     70
+    ]
+   },
+   "episode": 47,
+   "meta": {
+    "title": "Can it break 20 layers? 💥 | Loop Physics #47",
+    "description": "Ball physics simulation: twenty thin layers spin around a core. Every attempt the ball launches faster. Can it break all 20 layers?",
+    "tags": [
+     "breaker",
+     "ball physics",
+     "satisfying",
+     "physics simulation",
+     "break"
+    ],
+    "hashtags": [
+     "satisfying",
+     "simulation",
+     "shorts",
+     "oddlysatisfying",
+     "viral"
+    ]
+   }
+  },
+  {
+   "base": "37_swarm_to_100",
+   "name": "race_five_balls",
+   "num": 48,
+   "target": 20,
+   "title": "Which of 5 balls escapes first?",
+   "hook": "PICK YOUR BALL",
+   "params": {
+    "race": 5,
+    "gapDeg": 34,
+    "spin": 0.016
+   },
+   "music": {
+    "bpm": 108,
+    "key": "F",
+    "mode": "minor",
+    "prog": [
+     "Fm",
+     "Db",
+     "Ab",
+     "Eb"
+    ],
+    "drums": "soft",
+    "arp": true
+   },
+   "qa": {
+    "winSec": [
+     8,
+     40
+    ]
+   },
+   "episode": 48,
+   "meta": {
+    "title": "Which of 5 balls escapes first? 🏁 | Loop Physics #48",
+    "description": "Ball escape race: five coloured balls are trapped in one ring with a small moving gap. Pick a colour, comment it, then watch which ball escapes first.",
+    "tags": [
+     "ball escape",
+     "ball race",
+     "ball physics",
+     "satisfying",
+     "physics simulation"
+    ],
+    "hashtags": [
+     "satisfying",
+     "simulation",
+     "shorts",
+     "ballescape",
+     "viral"
+    ]
+   }
+  },
+  {
+   "base": "37_swarm_to_100",
+   "name": "swarm_five_per_escape",
+   "num": 49,
+   "target": 30,
+   "title": "Can 1 ball become 300?",
+   "hook": "5 BALLS PER ESCAPE",
+   "params": {
+    "spawn": 5,
+    "target": 300,
+    "gapDeg": 44
+   },
+   "music": {
+    "bpm": 112,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+     "Am",
+     "F",
+     "C",
+     "G"
+    ],
+    "drums": "bounce",
+    "arp": true
+   },
+   "qa": {
+    "winSec": [
+     14,
+     60
+    ]
+   },
+   "episode": 49,
+   "meta": {
+    "title": "Can 1 ball become 300? 🤯 | Loop Physics #49",
+    "description": "Ball escape physics simulation: every ball that escapes the ring spawns 5 new balls. Can 1 ball become 300?",
+    "tags": [
+     "ball escape",
+     "ball physics",
+     "satisfying",
+     "physics simulation",
+     "asmr"
+    ],
+    "hashtags": [
+     "satisfying",
+     "simulation",
+     "shorts",
+     "ballescape",
+     "viral"
+    ]
+   }
+  }
+ ]
+}
