@@ -1,0 +1,68 @@
+{
+  "title": "When they touch, they split",
+  "theme": "loop",
+  "physics": "swarm",
+  "seed": 50,
+  "duration": 22.03,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "spawn": 2,
+    "target": 150,
+    "gapDeg": 0,
+    "split": true,
+    "cooldown": 90,
+    "ballR": 18,
+    "ringR": 400,
+    "gravity": 0.12
+  },
+  "music": {
+    "bpm": 104,
+    "key": "E",
+    "mode": "minor",
+    "prog": [
+      "Em",
+      "C",
+      "G",
+      "D"
+    ],
+    "drums": "bounce",
+    "arp": true,
+    "build": true
+  },
+  "meta": {
+    "title": "When two balls touch, they split \ud83e\udd2f | Loop Physics #44",
+    "description": "Ball physics simulation: two balls bounce in a circle and every time two balls touch, a new ball is born. How long until there are 150 balls?",
+    "tags": [
+      "ball physics",
+      "satisfying",
+      "physics simulation",
+      "balls multiply",
+      "asmr"
+    ],
+    "hashtags": [
+      "satisfying",
+      "simulation",
+      "shorts",
+      "ballsplit",
+      "viral"
+    ]
+  },
+  "qa": {
+    "winSec": [
+      12,
+      50
+    ]
+  },
+  "episode": 44,
+  "hook": "2 BALLS. TOUCH = SPLIT"
+}

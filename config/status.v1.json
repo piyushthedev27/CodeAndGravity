@@ -1178,5 +1178,47 @@
         "export_path": "exports/v1_43_growing_triangle.mp4",
         "recorded": true,
         "spec": "v1/43_growing_triangle"
+    },
+    "44": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "When two balls touch, they split 🤯 | Loop Physics #44",
+        "description": "Ball physics simulation: two balls bounce in a circle and every time two balls touch, a new ball is born. How long until there are 150 balls?\n\n#satisfying #simulation #shorts #ballsplit #viral",
+        "tags": [
+            "ball physics",
+            "satisfying",
+            "physics simulation",
+            "balls multiply",
+            "asmr",
+            "shorts",
+            "physics",
+            "simulation",
+            "codeandgravity"
+        ],
+        "file": "v1_44_split_on_touch.mp4",
+        "export_path": "exports/v1_44_split_on_touch.mp4",
+        "recorded": true,
+        "spec": "v1/44_split_on_touch"
+    },
+    "45": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Which ball escapes first? 🏁 | Loop Physics #45",
+        "description": "Ball escape race: four coloured balls are trapped in one ring with a moving gap. Pick a colour, comment it, then watch which ball escapes first.\n\n#satisfying #simulation #shorts #ballescape #viral",
+        "tags": [
+            "ball escape",
+            "ball race",
+            "ball physics",
+            "satisfying",
+            "physics simulation",
+            "shorts",
+            "physics",
+            "simulation",
+            "codeandgravity"
+        ],
+        "file": "v1_45_race_four_balls.mp4",
+        "export_path": "exports/v1_45_race_four_balls.mp4",
+        "recorded": true,
+        "spec": "v1/45_race_four_balls"
     }
 }

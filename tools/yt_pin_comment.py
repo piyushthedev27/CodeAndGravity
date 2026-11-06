@@ -19,18 +19,21 @@ VER = sys.argv[1] if len(sys.argv) > 1 else "v1"; WANT = sys.argv[2:] or ["all"]
 STATUS = ROOT / "config" / f"status.{VER}.json"
 CTA = "New Loop Physics video every day - subscribe so you don't miss the next one. Play them yourself: codeandgravity.me"
 Q = {"song": "Which song is this? Drop your guess below. The answer is on codeandgravity.me/guess-the-song.",
-     "escape": "How long do you think it takes the ball to escape? Guess the seconds below.",
-     "swarm": "How many balls will there be at the end? Guess below before you watch.",
-     "plinko": "Will 300 balls really make a bell curve? Tell us what you think.",
-     "multiplier": "How many balls reach the bottom? Guess first, then watch.",
-     "growth": "At which bounce does the ball fill the whole circle? Guess below.",
-     "speed": "How fast does the ball get by the end? Guess the top speed below.",
-     "breaker": "On which attempt does it reach the core? Guess below."}
+     "escape": "Does the ball escape in under 20 seconds? Comment FAST or SLOW before you watch.",
+     "swarm": "Will it reach the target in under 30 seconds? Comment YES or NO before you watch.",
+     "race": "Which colour escapes first? Comment GREEN, BLUE, PURPLE or PINK before you watch.",
+     "split": "How many balls after 10 seconds: under 50 or over 50? Comment UNDER or OVER.",
+     "plinko": "Which bin gets the most balls: left, middle or right? Comment your pick.",
+     "multiplier": "Guess the final number of balls and comment it before the end.",
+     "growth": "Does it fill the shape before bounce 30 or after? Comment BEFORE or AFTER.",
+     "speed": "Will the ball get faster than it looks right now? Comment YES or NO, then watch the speed number.",
+     "breaker": "Attempt 5 or attempt 10: when does it break through? Comment 5 or 10."}
 
 def kind(spec):
     p, ph = spec.get("params", {}), spec["physics"]
     if ph == "rings": return "escape"
-    if ph in ("swarm", "breaker"): return ph
+    if ph == "swarm": return "race" if p.get("race") else "split" if p.get("split") else "swarm"
+    if ph == "breaker": return ph
     if ph == "plinko": return "multiplier" if "gates" in p else "plinko"
     return "growth" if "growth" in p else "speed" if "accel" in p else "song"
 

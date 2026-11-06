@@ -14,7 +14,7 @@ Why: Shorts viewers rarely subscribe (about 0.4-0.7 new subscribers per 1,000 vi
 - Title: **9 Satisfying Ball Physics Loops (Compilation)** (chosen over "Ball Escape, Plinko and Guess the Song: Loop Physics Best Of #1": shorter, closer to what people search for).
 - 4 min 38 s, 1920x1080, videos grouped by format: escape rings (01, 08, 13), swarm (02, 09), growing and speeding (03, 10), songs (05, 07).
 - Link: https://youtu.be/W7VZOjzCN_0 . Waiting for the owner to watch it and make it public.
-- Not done yet: intro title card, end card ("subscribe"), "Related video" links from the Shorts (needs it public first), the unrelated KINETIX long video is still public (recommended: unlist it; not changed without the owner's yes).
+- Not done yet: intro title card, end card ("subscribe"), "Related video" links from the Shorts (needs it public first), the KINETIX long video is already unlisted (checked 2026-11-04). **Compilation 1 (`W7VZOjzCN_0`, "Satisfying Ball Physics Loops (Compilation)") is PUBLIC** (yt-dlp `availability: public`, 8 views on 2026-11-04), not unlisted as first assumed: the upload tool could not read the visibility back.
 
 ## Plan
 1. One compilation per week from that week's new Shorts, grouped by format, never the same group twice in a row; title pattern `N Satisfying <what it is> (Compilation)`; chapters in the description.

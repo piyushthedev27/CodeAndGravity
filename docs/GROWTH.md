@@ -37,7 +37,7 @@ Written 2026-10-31 from the channel's own numbers (`PERFORMANCE.md`) and web res
 | Links (Studio -> Customization -> Profile -> Links) | set: Instagram, Facebook, Website (the website link works) |
 | Keywords (Settings -> Channel -> Basic info) | list in `CHANNEL_SEO.md`: check it is entered |
 | Playlists | plan in `CHANNEL_SEO.md` (5 by format) |
-| Home tab: trailer + featured sections | to do: best video as trailer for new visitors, "Popular Shorts" and one section per playlist |
+| Home tab: trailer + featured sections | done 2026-11-06 (see section 9) |
 | Default upload settings | to do: category, tags, "not made for kids" so uploads need fewer clicks |
 
 ## 5. Website
@@ -74,3 +74,18 @@ What the outliers (4x or more over the channel median: 26 of 240 Shorts) have in
 - Caveats: these channels are older and bigger than ours, so their feed audience differs; the multiple shows what beat the channel's own normal, not why. "Question" is a label of the wording of the title only.
 - Test list: (1) a break-everything variant with a new object (spiral, glass panes, bricks) as a title question; (2) a spawn-on-event variant (new ball every time one touches a colour); (3) one growing-on-border-hit. Same engine, new rule or object; decide after 7 days against the 1,400 baseline.
 - **Made 2026-11-04 (`batches/week2.json`, rendered, not scheduled or uploaded):** 41 "Can it break all 12 glass layers?" (break the core, 12 thin icy layers), 42 "Can 1 ball turn into 200?" (swarm, 3 balls per escape), 43 "It grows every time it hits the wall" (growing ball in a triangle). All titles show about 33-36 characters before the series suffix. Not possible with the current engine: a spiral, real glass panes, spawning on touching a colour (would need new physics). Read after 7 days against the 1,400-view baseline; if none beats it, the novelty has to come from new engine rules, not new skins.
+
+## 9. Checklist from the 2026-11-04 plan (status)
+| Item | Who | Status |
+|---|---|---|
+| New-rule videos: split on touch (44), race (45), glass (41), swarm 1 to 200 (42), growing triangle (43) | me | rendered locally, not scheduled; 44 and 45 needed new engine modes (`split`, `race` in `engine/physics/swarm.js`, off by default; existing swarm videos checked identical) |
+| First-second / one-number / loop rules | me | written in `FORMATS.md` ("Design rules") |
+| Pinned comment = a real pick-a-side question | me | `tools/yt_pin_comment.py` updated for all formats incl. race and split; run it only after each video is live |
+| Instagram: unblock the queue | you | attach the 7 `ig_v1_*` files (27, 28, 31, 32, 34, 37, 40) to the `ig-videos` release, then run the workflow |
+| Instagram: lead with escape rings, ask for a send | me | send prompt is in the caption since 2026-10-31; ordering: put escape (32, 40) and race (45) first when scheduling |
+| Playlists (6) | me | done 2026-11-06 with `tools/yt_playlists.py`, checked in Studio and on the public pages: Ball Escape Challenges 8, Guess the Song 9, Break the Core 7, Growing & Speeding 5, Plinko/Galton/Multiplier 3, Early Experiments 36 (the March Shorts). New videos are added by re-running the tool (`--dry` first) |
+| Channel trailer, Popular Shorts section, one section per playlist | me | done 2026-11-06 with `tools/yt_home_tab.py`, checked on the public channel page: the Home tab was switched OFF before (nobody saw any sections); now trailer = video 02, a "Most Watched Loop Physics" playlist (top 8 by views, `yt_playlists.py --only popular`) and a "Loop Physics by format" section with the 5 format playlists. Removed: the old long videos, all 65 Shorts and all-playlists sections and "For You". Early Experiments and KINETIX are not on the Home tab. Undo: Studio -> Customization -> Home tab |
+| Unlist the KINETIX long video; one "early experiments" playlist for the March Shorts | me | KINETIX was already unlisted (checked 2026-11-04); playlists created with `tools/yt_playlists.py` (see its log) |
+| Compilation 1 public + "Related video" link on the best Shorts | you say yes | waiting until you have watched it |
+| Reply to every comment in the first hour | you + me | `/youtube-comments` drafts, you approve; 8 drafts are waiting |
+| Read "viewed vs swiped away" 48 h after each video | you | Studio -> the video -> Analytics -> Engagement (Advanced mode); send a screenshot and I record it |

@@ -46,6 +46,8 @@ Videos 01–10 were uploaded before this and have no `hook`, so re-rendering the
 | Add translated titles (hi, id, vi, fil) in Studio | `python tools/yt_translate.py v1 all` |
 | Facebook Reels: check / schedule | `python tools/facebook_publish.py check` / `schedule` (needs `pages_manage_posts`) |
 | Pin a question comment on each published Short | `python tools/yt_pin_comment.py v1 all` (run after new videos go live) |
+| Put Shorts into playlists by format (creates missing playlists, checks the selection before saving) | `python tools/yt_playlists.py --dry`, then `python tools/yt_playlists.py` (`--only song`, `--delete song` to rebuild one) |
+| Set up the channel Home tab (trailer, Most Watched, by-format sections; dry run unless `--publish`) | `python tools/yt_home_tab.py`, then `python tools/yt_home_tab.py --publish` |
 | Read every comment on the channel (read-only) | `python tools/yt_comments_read.py` → `logs/comments.json` (used by `/youtube-comments`) |
 | Post replies you approved | `python tools/yt_comments_reply.py logs/reply_plan.json [--dry]` (used by `/youtube-comments`) |
 | Record a dated performance snapshot (views, avg % viewed, comments, IG likes per video) | `python tools/yt_snapshot.py` → `config/analytics_log.json` (used by `/youtube-analytics`) |

@@ -89,7 +89,7 @@ YouTube's current policy), so every variant must feel different, not just recolo
 | 17 Multiplier gates | yes | 16, 23, 30, 36 | 16 live | 2026-11-04: 16 = 27 views, but **23 = 1,205 views at 3 days**: video 16 is an outlier, not the format. Judge after 23 is 7 days old (Nov 8); 30 and 36 stay held |
 | 5 Growing ball | yes | 03, 24, 34, 43 (triangle test) | 03 live | 03: 1,672 views, avg viewed 54.7%; 24 = 695 in its first hours (2026-11-02; 1 ranked video: not enough data) |
 | 6 Speeding ball | yes | 10, 25, 39 | 10 live | 10: 1,592 views, avg viewed 56.2% (1 ranked video: not enough data) |
-| 1 / 2 Escape (extreme scale, clock) | small change | rings: 01, 08, 13, 32, 40; swarm: 02, 09, 37, 42 (1 ball to 200 test) | 01-13 live/scheduled | rings: median 1,406 views, **Instagram's best format** (median score 18; video 13 = 71 likes); swarm: 02 is the channel's best (1,992) |
+| 1 / 2 Escape (extreme scale, clock) | small change | rings: 01, 08, 13, 32, 40; swarm: 02, 09, 37, 42 (1 ball to 200 test), 44 (split on touch), 45 (race: first ball out wins) | 01-13 live/scheduled | rings: median 1,406 views, **Instagram's best format** (median score 18; video 13 = 71 likes); swarm: 02 is the channel's best (1,992) |
 | everything else in the catalog | no | – | – | – |
 
 ### Keep / drop rule and batch mix (set 2026-10-31)
@@ -118,3 +118,11 @@ breaker → song → multiplier → breaker (variant) → escape → song … Pu
 5. **Decide:** a format gets 3 more videos if its median beats our channel median; drop it after 3 videos if it's below half. Record results in `PLAN.md`.
 6. **Packaging per video:** one rule/question line on top (not a full title card), a visible moving number, an ending that's the biggest moment, a short reaction title with an emoji,
    and the SEO keywords in the description and hashtags.
+
+### Design rules for every new video (set 2026-11-04)
+1. **Frame one:** the ball is already moving; no title card. The hook is a question of 5 words or fewer in the top safe area (shown for 3 s).
+2. **One number changes all the time** (balls alive, layers or tiles left, size %, speed, splits). It is the HUD line under the shape.
+3. **A choice on screen where it fits:** race videos (45) ask "which ball escapes first?" in the hook; swarm/split/escape videos get the pick-a-side question in the pinned comment (`tools/yt_pin_comment.py`: FAST or SLOW, YES or NO, UNDER or OVER, a colour).
+4. **Biggest moment last,** then the loop returns to frame one (`end: loop`).
+5. **Titles:** one or two videos per batch with a title of about 30-35 characters before the series suffix, in question form, no keyword prefix (41, 42, 43, 45 follow this; 44 is "When two balls touch, they split").
+6. **New rules, not new skins:** the engine's `swarm` physics now has `split` (a touch spawns a ball, video 44) and `race` (first ball through the gap wins, video 45). Still not built: gravity flip, spikes that freeze balls, colour-touch spawns, spiral.

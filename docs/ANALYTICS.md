@@ -87,7 +87,7 @@ Sources are marketing blogs, so treat the numbers as directional: [PostEverywher
 ## 5. Decisions (answered 2026-10-26)
 1. **Old videos on the channel page** — recommendation: do **not delete** anything; keep the 36 March Shorts public but stop featuring them (put them in one "Early experiments"
    playlist and feature Loop Physics first); keep "3 Mind-Blowing Physics Simulations"; make the unrelated "KINETIX" long video **unlisted** if it is not meant for this channel.
-   Nothing was changed yet — waiting for the answer about KINETIX.
+   Checked 2026-11-04 with yt-dlp: the KINETIX long video (`Wol3kNen8As`, 21 views) is already **unlisted**; "3 Mind-Blowing Physics Simulations" (`KI63V8hySUY`) is public and stays. The 36 March Shorts go into the "Early Experiments" playlist (`tools/yt_playlists.py`).
 2. **Pinned comments — approved and done** for the 9 videos that were live (01-04, 06-10), each verified by reloading the page. The tool is `tools/yt_pin_comment.py`:
    `python tools/yt_pin_comment.py v1 all` pins every published video that is not pinned yet (it skips scheduled ones until 30 min after their time, and never posts twice).
    **Run it again after videos 05 and 11-16 go live.**

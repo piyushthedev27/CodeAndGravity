@@ -31,6 +31,7 @@ satisfying, oddly satisfying, ball physics, ball escape, bouncing ball, plinko, 
 ```
 
 ## Playlists (group by search topic; Shorts in a playlist also get found through playlist search)
+_Created 2026-11-06 with `tools/yt_playlists.py` (six playlists, titles in the script; plinko and multiplier merged into one, "Break the Core" and "Early Experiments" added). The table below is the original plan._
 | Playlist title | Description (first line = keyword) | Videos |
 |---|---|---|
 | Ball Escape Challenges (Satisfying Physics) | Satisfying ball escape simulations: can the ball break out of the rings? | 01, 08, 13, 02, 09 |

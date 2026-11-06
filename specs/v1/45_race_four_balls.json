@@ -1,0 +1,64 @@
+{
+  "title": "Pick a ball: first out wins",
+  "theme": "loop",
+  "physics": "swarm",
+  "seed": 50,
+  "duration": 17.73,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "spawn": 2,
+    "target": 100,
+    "gapDeg": 38,
+    "race": 4
+  },
+  "music": {
+    "bpm": 112,
+    "key": "C",
+    "mode": "major",
+    "prog": [
+      "C",
+      "Am",
+      "F",
+      "G"
+    ],
+    "drums": "soft",
+    "arp": true,
+    "build": true
+  },
+  "meta": {
+    "title": "Which ball escapes first? \ud83c\udfc1 | Loop Physics #45",
+    "description": "Ball escape race: four coloured balls are trapped in one ring with a moving gap. Pick a colour, comment it, then watch which ball escapes first.",
+    "tags": [
+      "ball escape",
+      "ball race",
+      "ball physics",
+      "satisfying",
+      "physics simulation"
+    ],
+    "hashtags": [
+      "satisfying",
+      "simulation",
+      "shorts",
+      "ballescape",
+      "viral"
+    ]
+  },
+  "qa": {
+    "winSec": [
+      8,
+      40
+    ]
+  },
+  "episode": 45,
+  "hook": "WHICH BALL ESCAPES FIRST?"
+}

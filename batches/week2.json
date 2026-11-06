@@ -67,6 +67,42 @@
         "tags": ["growing ball", "ball physics", "satisfying", "physics simulation", "asmr"],
         "hashtags": ["satisfying", "simulation", "shorts", "growingball", "viral"]
       }
+    },
+    {
+      "base": "37_swarm_to_100",
+      "name": "split_on_touch",
+      "num": 44,
+      "episode": 44,
+      "target": 18,
+      "title": "When they touch, they split",
+      "hook": "2 BALLS. TOUCH = SPLIT",
+      "params": {"split": true, "gapDeg": 0, "target": 150, "cooldown": 90, "ballR": 18, "ringR": 400, "gravity": 0.12},
+      "music": {"bpm": 104, "key": "E", "mode": "minor", "prog": ["Em", "C", "G", "D"], "drums": "bounce", "arp": true},
+      "qa": {"winSec": [12, 50]},
+      "meta": {
+        "title": "When two balls touch, they split 🤯 | Loop Physics #44",
+        "description": "Ball physics simulation: two balls bounce in a circle and every time two balls touch, a new ball is born. How long until there are 150 balls?",
+        "tags": ["ball physics", "satisfying", "physics simulation", "balls multiply", "asmr"],
+        "hashtags": ["satisfying", "simulation", "shorts", "ballsplit", "viral"]
+      }
+    },
+    {
+      "base": "37_swarm_to_100",
+      "name": "race_four_balls",
+      "num": 45,
+      "episode": 45,
+      "target": 20,
+      "title": "Pick a ball: first out wins",
+      "hook": "WHICH BALL ESCAPES FIRST?",
+      "params": {"race": 4, "gapDeg": 38},
+      "music": {"bpm": 112, "key": "C", "mode": "major", "prog": ["C", "Am", "F", "G"], "drums": "soft", "arp": true},
+      "qa": {"winSec": [8, 40]},
+      "meta": {
+        "title": "Which ball escapes first? 🏁 | Loop Physics #45",
+        "description": "Ball escape race: four coloured balls are trapped in one ring with a moving gap. Pick a colour, comment it, then watch which ball escapes first.",
+        "tags": ["ball escape", "ball race", "ball physics", "satisfying", "physics simulation"],
+        "hashtags": ["satisfying", "simulation", "shorts", "ballescape", "viral"]
+      }
     }
   ]
 }
