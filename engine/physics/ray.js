@@ -78,7 +78,7 @@
 
   E.physics.ray = {
     create(spec, E) {
-      const P = Object.assign({ shape: 'circle', size: 460, cy: H / 2 + 80, ballSpeed: 9, ballR: 20, maxHits: 200, hudLabel: 'HITS', growth: 1, maxBallR: 0, accel: 1, maxSpeed: 0, transpose: 0, melody: null, banner: null }, spec.params);
+      const P = Object.assign({ shape: 'circle', size: 460, cy: H / 2 + 80, ballSpeed: 9, ballR: 20, maxHits: 200, hudLabel: 'HITS', growth: 1, maxBallR: 0, flip: false, gravity: 0.3, vmax: 20, multi: false, maxBalls: 30, accel: 1, maxSpeed: 0, transpose: 0, melody: null, banner: null }, spec.params);
       if (!SHAPES[P.shape]) throw new Error('unknown shape ' + P.shape);
       P.ballR0 = P.ballR; P.ballSpeed0 = P.ballSpeed;
       const rng = E.rng, theme = E.themes[spec.theme];
@@ -94,7 +94,7 @@
       const clearLayer = () => { lctx.fillStyle = '#000'; lctx.fillRect(0, 0, W, H); };
       clearLayer();
 
-      let ball = { x: 0, y: 0, vx: 0, vy: 0 }, hue = E.hexToHue(spec.colors.c1);
+      let ball = { x: 0, y: 0, vx: 0, vy: 0 }, balls = [ball], gdir = 1, hue = E.hexToHue(spec.colors.c1);
       let winFrame = null, hits = 0, cycles = 0, outside = 0, state = 'draw', stateF = 0, fadeAlpha = 0;
 
       // melody: array of MIDI notes, or 'rise' = pentatonic climbing with each bounce
@@ -107,12 +107,12 @@
         }
         let a; do { a = rng() * TAU; } while (Math.abs(Math.sin(a)) < 0.18 || Math.abs(Math.cos(a)) < 0.18);  // no axis-locked starts
         ball.vx = Math.cos(a) * P.ballSpeed; ball.vy = Math.sin(a) * P.ballSpeed;
-        hits = 0;
+        hits = 0; ball.h = 0; balls = [ball]; gdir = 1;
       }
 
       function segment(x1, y1, x2, y2) {                       // 3-pass glow, drawn incrementally onto the persistent layer
-        const col = `hsl(${hue},100%,55%)`;
-        [[9, 22, 0.35, col], [4.5, 10, 0.75, col], [1.8, 0, 1, `hsl(${hue},100%,82%)`]].forEach(([w, blur, al, c]) => {
+        const hh = (hue + (ball.h || 0)) % 360, col = `hsl(${hh},100%,55%)`;
+        [[9, 22, 0.35, col], [4.5, 10, 0.75, col], [1.8, 0, 1, `hsl(${hh},100%,82%)`]].forEach(([w, blur, al, c]) => {
           lctx.save(); lctx.shadowBlur = blur; lctx.shadowColor = col; lctx.strokeStyle = c;
           lctx.lineWidth = w; lctx.lineCap = 'round'; lctx.globalAlpha = al;
           lctx.beginPath(); lctx.moveTo(x1, y1); lctx.lineTo(x2, y2); lctx.stroke(); lctx.restore();
@@ -124,27 +124,31 @@
         const gl = Math.hypot(gx, gy) || 1, nx = gx / gl, ny = gy / gl, dot = ball.vx * nx + ball.vy * ny;
         if (dot >= 0) return;                                  // already leaving the wall
         ball.vx -= 2 * dot * nx; ball.vy -= 2 * dot * ny;
-        const s = Math.hypot(ball.vx, ball.vy);                // RULE: renormalise speed after every bounce
-        ball.vx = ball.vx / s * P.ballSpeed; ball.vy = ball.vy / s * P.ballSpeed;
+        const s = Math.hypot(ball.vx, ball.vy);                // RULE: renormalise speed after every bounce (flip mode: keep energy, cap at vmax)
+        if (P.flip) { if (s > P.vmax) { ball.vx *= P.vmax / s; ball.vy *= P.vmax / s; } gdir = -gdir; } else { ball.vx = ball.vx / s * P.ballSpeed; ball.vy = ball.vy / s * P.ballSpeed; }
         ball.x += nx * (P.ballR - d + 1); ball.y += ny * (P.ballR - d + 1);
-        hits++;
+        hits++; if (P.multi && balls.length < P.maxBalls) { let a = rng() * TAU, ax = Math.cos(a), ay = Math.sin(a); if (ax * nx + ay * ny < 0) { ax = -ax; ay = -ay; } balls.push({ x: ball.x, y: ball.y, vx: ax * P.ballSpeed, vy: ay * P.ballSpeed, h: balls.length * 47 % 360 }); }
         if (P.melody) E.sfx('note', noteFor(hits)); else E.sfx('ping', hue);
         if (P.growth !== 1) P.ballR *= P.growth;                // growth video: every bounce makes the ball bigger
         if (P.accel !== 1) P.ballSpeed *= P.accel;              // speed-up video: every bounce makes it faster
-        if (hits >= P.maxHits || (P.maxBallR && P.ballR >= P.maxBallR) || (P.maxSpeed && P.ballSpeed >= P.maxSpeed)) { state = 'pause'; stateF = 0; if (winFrame === null) winFrame = E.frame; }
+        if (hits >= P.maxHits || (P.multi && balls.length >= P.maxBalls) || (P.maxBallR && P.ballR >= P.maxBallR) || (P.maxSpeed && P.ballSpeed >= P.maxSpeed)) { state = 'pause'; stateF = 0; if (winFrame === null) winFrame = E.frame; }
       }
 
       initBall();
       return {
         update() {
           if (state === 'draw') {
-            const px = ball.x, py = ball.y;
-            ball.x += ball.vx; ball.y += ball.vy;
             hue = (hue + 0.8) % 360;                           // RULE: hue advances every frame, not per bounce
-            const d = f(ball.x, ball.y);
-            if (d < P.ballR) bounce(d);
-            if (f(ball.x, ball.y) < 0) outside++;
-            segment(px, py, ball.x, ball.y);
+            for (const b of balls) {
+              ball = b; const px = ball.x, py = ball.y;
+              if (P.flip) ball.vy += P.gravity * gdir;
+              ball.x += ball.vx; ball.y += ball.vy;
+              const d = f(ball.x, ball.y);
+              if (d < P.ballR) bounce(d);
+              if (f(ball.x, ball.y) < 0) outside++;
+              segment(px, py, ball.x, ball.y);
+            }
+            ball = balls[0];
             lctx.fillStyle = 'rgba(0,0,0,0.003)'; lctx.fillRect(0, 0, W, H);
           } else if (state === 'pause') {
             if (++stateF > 180) { state = 'fade'; fadeAlpha = 0; }          // 3 s
@@ -156,7 +160,8 @@
         draw(ctx) {
           ctx.save(); ctx.clip(clip); ctx.drawImage(layer, 0, 0); ctx.restore();
           theme.drawFrame(ctx, pts, hue);
-          if (state === 'fade') return;
+          if (state === 'fade') return; const HUE = hue;
+          for (const b of balls) { const ball = b, hue = (HUE + (b.h || 0)) % 360;
           const R = P.ballR, col = `hsl(${hue},100%,60%)`;
           const g = ctx.createRadialGradient(ball.x, ball.y, 0, ball.x, ball.y, R * 4);
           g.addColorStop(0, `hsla(${hue},100%,70%,0.55)`); g.addColorStop(0.4, `hsla(${hue},100%,55%,0.2)`); g.addColorStop(1, `hsla(${hue},100%,40%,0)`);
@@ -170,15 +175,16 @@
             ctx.save(); ctx.globalAlpha = 0.28 - i * 0.055; ctx.shadowBlur = 10; ctx.shadowColor = ctx.fillStyle = `hsl(${gh},100%,60%)`;
             ctx.beginPath(); ctx.arc(gx, gy, R * (1 - i * 0.18), 0, TAU); ctx.fill(); ctx.restore();
           }
+          }
         },
         overlay(ctx) {
           if (state === 'fade') { ctx.fillStyle = `rgba(0,0,0,${fadeAlpha})`; ctx.fillRect(0, 0, W, H); }
-          else if (state === 'pause' && P.banner && theme.drawBanner) theme.drawBanner(ctx, E, P.banner, `${hits} BOUNCES`, Math.min(stateF / 10, 1));
+          else if (state === 'pause' && P.banner && theme.drawBanner) theme.drawBanner(ctx, E, P.banner, P.multi ? `${balls.length} BALLS` : `${hits} BOUNCES`, Math.min(stateF / 10, 1));
         },
         hud: () => ({ hue, label: P.hudLabel, value: hits, max: P.maxHits, name: spec.title.toUpperCase(), state,
           title: spec.title.toUpperCase(), accent: `hsl(${hue},100%,65%)`,       // fields for theme loop
-          stat1: P.maxBallR ? `SIZE ${Math.round(P.ballR / P.maxBallR * 100)}%` : P.maxSpeed ? `SPEED ${Math.min(Math.round(P.ballSpeed / P.maxSpeed * 100), 100)}%` : `${P.hudLabel} ${hits}`, stat2: `${hits} BOUNCES` }),
-        debug: () => ({ hits, cycles, state, outside, winSec: winFrame === null ? null : winFrame / 60, d: f(ball.x, ball.y), nan: !isFinite(ball.x + ball.y + ball.vx + ball.vy) })
+          stat1: P.maxBallR ? `SIZE ${Math.round(P.ballR / P.maxBallR * 100)}%` : P.maxSpeed ? `SPEED ${Math.min(Math.round(P.ballSpeed / P.maxSpeed * 100), 100)}%` : `${P.hudLabel} ${hits}`, stat2: P.flip ? `GRAVITY ${gdir > 0 ? 'DOWN' : 'UP'}  ·  ${hits} BOUNCES` : P.multi ? `${balls.length} BALLS  ·  ${hits} BOUNCES` : `${hits} BOUNCES` }),
+        debug: () => ({ balls: balls.length, hits, cycles, state, outside, winSec: winFrame === null ? null : winFrame / 60, d: f(ball.x, ball.y), nan: !isFinite(ball.x + ball.y + ball.vx + ball.vy) })
       };
     }
   };

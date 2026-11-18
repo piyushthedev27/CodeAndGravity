@@ -1,0 +1,123 @@
+{
+ "items": [
+  {
+   "base": "25_speeding_triangle",
+   "name": "gravity_flip_hexagon",
+   "num": 50,
+   "episode": 50,
+   "target": 30,
+   "title": "Gravity flips on every bounce",
+   "hook": "GRAVITY FLIPS EVERY BOUNCE",
+   "params": {
+    "shape": "hexagon",
+    "size": 440,
+    "ballSpeed": 7,
+    "ballR": 16,
+    "flip": true,
+    "gravity": 0.34,
+    "vmax": 19,
+    "maxHits": 45,
+    "accel": 1,
+    "maxSpeed": 0,
+    "hudLabel": "FLIPS",
+    "banner": "45 FLIPS"
+   },
+   "music": {
+    "bpm": 100,
+    "key": "Bb",
+    "mode": "minor",
+    "prog": [
+     "Bbm",
+     "Gb",
+     "Db",
+     "Ab"
+    ],
+    "drums": "soft",
+    "arp": true
+   },
+   "qa": {
+    "winSec": [
+     12,
+     60
+    ]
+   },
+   "meta": {
+    "title": "Gravity flips on every bounce 🙃 | Loop Physics #50",
+    "description": "Ball physics simulation: every time the ball hits the wall, gravity flips between up and down. Where does the ball end up?",
+    "tags": [
+     "gravity",
+     "ball physics",
+     "satisfying",
+     "physics simulation",
+     "asmr"
+    ],
+    "hashtags": [
+     "satisfying",
+     "simulation",
+     "shorts",
+     "gravity",
+     "viral"
+    ]
+   }
+  },
+  {
+   "base": "25_speeding_triangle",
+   "name": "every_hit_adds_a_ball",
+   "num": 51,
+   "episode": 51,
+   "target": 24,
+   "title": "Every wall hit adds a ball",
+   "hook": "HIT A WALL = NEW BALL",
+   "params": {
+    "shape": "pentagon",
+    "size": 440,
+    "ballSpeed": 5,
+    "ballR": 11,
+    "multi": true,
+    "maxBalls": 80,
+    "maxHits": 9999,
+    "accel": 1,
+    "maxSpeed": 0,
+    "hudLabel": "BALLS",
+    "banner": "PACKED"
+   },
+   "music": {
+    "bpm": 116,
+    "key": "G",
+    "mode": "minor",
+    "prog": [
+     "Gm",
+     "Eb",
+     "Bb",
+     "F"
+    ],
+    "drums": "bounce",
+    "arp": true
+   },
+   "qa": {
+    "winSec": [
+     12,
+     60
+    ]
+   },
+   "meta": {
+    "title": "Every wall hit adds a ball ➕ | Loop Physics #51",
+    "description": "Ball physics simulation: one ball bounces inside a pentagon and every time it hits a wall, a new ball is born. How long until there are 80?",
+    "tags": [
+     "ball physics",
+     "satisfying",
+     "physics simulation",
+     "balls multiply",
+     "asmr"
+    ],
+    "hashtags": [
+     "satisfying",
+     "simulation",
+     "shorts",
+     "ballsplit",
+     "viral"
+    ]
+   }
+  }
+ ]
+}

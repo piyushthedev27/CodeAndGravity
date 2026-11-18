@@ -1,0 +1,74 @@
+{
+  "title": "Every wall hit adds a ball",
+  "theme": "loop",
+  "physics": "ray",
+  "seed": 45,
+  "duration": 16.42,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ],
+    "c1": "#FFD166"
+  },
+  "params": {
+    "shape": "pentagon",
+    "size": 440,
+    "cy": 950,
+    "ballSpeed": 5,
+    "ballR": 11,
+    "accel": 1,
+    "maxSpeed": 0,
+    "maxHits": 9999,
+    "melody": "rise",
+    "banner": "PACKED",
+    "hudLabel": "BALLS",
+    "multi": true,
+    "maxBalls": 80
+  },
+  "music": {
+    "bpm": 116,
+    "key": "G",
+    "mode": "minor",
+    "prog": [
+      "Gm",
+      "Eb",
+      "Bb",
+      "F"
+    ],
+    "drums": "bounce",
+    "arp": true,
+    "build": true
+  },
+  "meta": {
+    "title": "Every wall hit adds a ball \u2795 | Loop Physics #51",
+    "description": "Ball physics simulation: one ball bounces inside a pentagon and every time it hits a wall, a new ball is born. How long until there are 80?",
+    "tags": [
+      "ball physics",
+      "satisfying",
+      "physics simulation",
+      "balls multiply",
+      "asmr"
+    ],
+    "hashtags": [
+      "satisfying",
+      "simulation",
+      "shorts",
+      "ballsplit",
+      "viral"
+    ]
+  },
+  "qa": {
+    "winSec": [
+      12,
+      60
+    ]
+  },
+  "episode": 51,
+  "hook": "HIT A WALL = NEW BALL"
+}

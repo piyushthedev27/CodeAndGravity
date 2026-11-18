@@ -1,21 +1,25 @@
 # Posting schedule — what is posted and what is coming
 
-_Generated Fri 06 Nov 2026, 16:22 IST from `config/status.v1.json` (origin/main). All times are India time (IST)._
+_Generated Tue 17 Nov 2026, 12:53 IST from `config/status.v1.json` (origin/main). All times are India time (IST)._
 _It reads the status file, not the platforms themselves. Refresh it with `python tools/make_schedule.py --origin` after `git fetch`._
 
 ## At a glance
 
 | | Posted / live | Scheduled / queued | Waiting (no time set) |
 |---|---|---|---|
-| **YouTube** (45 videos) | 31 live | 1 scheduled | 13 not uploaded |
-| **Instagram** (45 videos) | 31 posted | 1 queued | 13 without a time |
+| **YouTube** (49 videos) | 36 live | 0 scheduled | 13 not uploaded |
+| **Instagram** (49 videos) | 35 posted | 0 queued, 6 late | 8 without a time |
 
 ## Coming up next (both platforms, in time order)
 
 | When | Platform | # | Video |
 |---|---|---|---|
-| Sun 08 Nov 12:30 | Instagram | 22 | Diwali Ball Physics: Can It Break 11 Layers of Lights? 🪔 | Loop Physics #22 |
-| Sun 08 Nov 12:30 | YouTube | 22 | Diwali Ball Physics: Can It Break 11 Layers of Lights? 🪔 | Loop Physics #22 |
+| Sat 07 Nov 12:30 | Instagram | 45 | Which ball escapes first? 🏁 | Loop Physics #45 |
+| Sat 07 Nov 17:00 | Instagram | 44 | When two balls touch, they split 🤯 | Loop Physics #44 |
+| Tue 10 Nov 12:30 | Instagram | 46 | Can it fit this gap? 🕳️ | Loop Physics #46 |
+| Tue 10 Nov 17:00 | Instagram | 47 | Can it break 20 layers? 💥 | Loop Physics #47 |
+| Wed 11 Nov 12:30 | Instagram | 48 | Which of 5 balls escapes first? 🏁 | Loop Physics #48 |
+| Wed 11 Nov 17:00 | Instagram | 49 | Can 1 ball become 300? 🤯 | Loop Physics #49 |
 
 ## YouTube
 
@@ -42,7 +46,7 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 19 | Ball Speed Test: Starts at 2, Gets 30% Faster Every Attempt 🔥 | Loop Physics #19 | Sun 01 Nov 12:30 | Live (time has passed) | [open](https://www.youtube.com/shorts/ZtfkZM9H6UE) |
 | 20 | Halloween Ball Physics: Can It Break 13 Haunted Layers? 🎃 | Loop Physics #20 | Sat 31 Oct 12:30 | Live (time has passed) | [open](https://www.youtube.com/shorts/63kBtvrNdNA) |
 | 21 | Guess the Spooky Song: Bouncing Ball Halloween Music Game 🎃 | Loop Physics #21 | Sat 31 Oct 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/f8jYqfiq3Cs) |
-| 22 | Diwali Ball Physics: Can It Break 11 Layers of Lights? 🪔 | Loop Physics #22 | Sun 08 Nov 12:30 | Scheduled | [open](https://www.youtube.com/shorts/ba2GhClZ8wA) |
+| 22 | Diwali Ball Physics: Can It Break 11 Layers of Lights? 🪔 | Loop Physics #22 | Sun 08 Nov 12:30 | Live (time has passed) | [open](https://www.youtube.com/shorts/ba2GhClZ8wA) |
 | 23 | Ball Multiplier Plinko: 5 Balls Become 300 Through 4 Gates 😱 | Loop Physics #23 | Sun 01 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/FFgmRI4Nlj8) |
 | 24 | Growing Ball Physics: It Gets Bigger Every Bounce in a Hexagon 🔷 | Loop Physics #24 | Mon 02 Nov 12:30 | Live (time has passed) | [open](https://www.youtube.com/shorts/W-D-hLMmIhc) |
 | 25 | Speeding Ball Physics: Faster Every Bounce in a Triangle ⚡ | Loop Physics #25 | Mon 02 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/xX07Va582Ic) |
@@ -61,11 +65,15 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 38 | Guess the Famous Hymn: Bouncing Ball Music Game 🕊️ | Loop Physics #38 | – | **Not uploaded yet** |  |
 | 39 | Speeding Ball Physics: Faster Every Bounce in a Pentagon ⚡ | Loop Physics #39 | – | **Not uploaded yet** |  |
 | 40 | Ball Escape: 1 Ball vs 10 Spinning Rings 😳 | Loop Physics #40 | Thu 05 Nov 12:30 | Live (time has passed) | [open](https://www.youtube.com/shorts/J5lKe9hhAko) |
-| 41 | Can it break all 12 glass layers? 🧊 | Loop Physics #41 | – | **Not uploaded yet** |  |
-| 42 | Can 1 ball turn into 200? 🤯 | Loop Physics #42 | – | **Not uploaded yet** |  |
-| 43 | It grows every time it hits the wall 🔺 | Loop Physics #43 | – | **Not uploaded yet** |  |
-| 44 | When two balls touch, they split 🤯 | Loop Physics #44 | – | **Not uploaded yet** |  |
+| 41 | Can it break all 12 glass layers? 🧊 | Loop Physics #41 | Mon 09 Nov 12:30 | Live (time has passed) | [open](https://www.youtube.com/shorts/rr3Q1XCFH_g) |
+| 42 | Can 1 ball turn into 200? 🤯 | Loop Physics #42 | Sun 08 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/8L7MyeGJbPA) |
+| 43 | It grows every time it hits the wall 🔺 | Loop Physics #43 | Mon 09 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/TFpPaz-13z8) |
+| 44 | When two balls touch, they split 🤯 | Loop Physics #44 | Sat 07 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/SPUwI08FBjQ) |
 | 45 | Which ball escapes first? 🏁 | Loop Physics #45 | – | **Not uploaded yet** |  |
+| 46 | Can it fit this gap? 🕳️ | Loop Physics #46 | – | **Not uploaded yet** |  |
+| 47 | Can it break 20 layers? 💥 | Loop Physics #47 | – | **Not uploaded yet** |  |
+| 48 | Which of 5 balls escapes first? 🏁 | Loop Physics #48 | – | **Not uploaded yet** |  |
+| 49 | Can 1 ball become 300? 🤯 | Loop Physics #49 | – | **Not uploaded yet** |  |
 
 ## Instagram (posted automatically by GitHub Actions at each time below)
 
@@ -92,7 +100,7 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 19 | Ball Speed Test: Starts at 2, Gets 30% Faster Every Attempt 🔥 | Loop Physics #19 | Sun 01 Nov 12:30 | **Posted** Mon 02 Nov 00:10 |
 | 20 | Halloween Ball Physics: Can It Break 13 Haunted Layers? 🎃 | Loop Physics #20 | Sat 31 Oct 12:30 | **Posted** Sat 31 Oct 13:14 |
 | 21 | Guess the Spooky Song: Bouncing Ball Halloween Music Game 🎃 | Loop Physics #21 | Sat 31 Oct 17:00 | **Posted** Sat 31 Oct 19:24 |
-| 22 | Diwali Ball Physics: Can It Break 11 Layers of Lights? 🪔 | Loop Physics #22 | Sun 08 Nov 12:30 | Queued |
+| 22 | Diwali Ball Physics: Can It Break 11 Layers of Lights? 🪔 | Loop Physics #22 | Sun 08 Nov 12:30 | **Posted** Sun 08 Nov 20:57 |
 | 23 | Ball Multiplier Plinko: 5 Balls Become 300 Through 4 Gates 😱 | Loop Physics #23 | Sun 01 Nov 17:00 | **Posted** Mon 02 Nov 03:55 |
 | 24 | Growing Ball Physics: It Gets Bigger Every Bounce in a Hexagon 🔷 | Loop Physics #24 | Mon 02 Nov 12:30 | **Posted** Mon 02 Nov 13:47 |
 | 25 | Speeding Ball Physics: Faster Every Bounce in a Triangle ⚡ | Loop Physics #25 | Mon 02 Nov 17:00 | **Posted** Tue 03 Nov 00:07 |
@@ -111,11 +119,15 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 38 | Guess the Famous Hymn: Bouncing Ball Music Game 🕊️ | Loop Physics #38 | – | No time set (will not post) |
 | 39 | Speeding Ball Physics: Faster Every Bounce in a Pentagon ⚡ | Loop Physics #39 | – | No time set (will not post) |
 | 40 | Ball Escape: 1 Ball vs 10 Spinning Rings 😳 | Loop Physics #40 | Thu 05 Nov 12:30 | **Posted** Fri 06 Nov 15:36 |
-| 41 | Can it break all 12 glass layers? 🧊 | Loop Physics #41 | – | No time set (will not post) |
-| 42 | Can 1 ball turn into 200? 🤯 | Loop Physics #42 | – | No time set (will not post) |
-| 43 | It grows every time it hits the wall 🔺 | Loop Physics #43 | – | No time set (will not post) |
-| 44 | When two balls touch, they split 🤯 | Loop Physics #44 | – | No time set (will not post) |
-| 45 | Which ball escapes first? 🏁 | Loop Physics #45 | – | No time set (will not post) |
+| 41 | Can it break all 12 glass layers? 🧊 | Loop Physics #41 | Mon 09 Nov 12:30 | **Posted** Mon 09 Nov 16:06 |
+| 42 | Can 1 ball turn into 200? 🤯 | Loop Physics #42 | Sun 08 Nov 17:00 | **Posted** Mon 09 Nov 01:21 |
+| 43 | It grows every time it hits the wall 🔺 | Loop Physics #43 | Mon 09 Nov 17:00 | **Posted** Tue 10 Nov 02:34 |
+| 44 | When two balls touch, they split 🤯 | Loop Physics #44 | Sat 07 Nov 17:00 | **Due now / late** (check the GitHub Actions run) |
+| 45 | Which ball escapes first? 🏁 | Loop Physics #45 | Sat 07 Nov 12:30 | **Due now / late** (check the GitHub Actions run) |
+| 46 | Can it fit this gap? 🕳️ | Loop Physics #46 | Tue 10 Nov 12:30 | **Due now / late** (check the GitHub Actions run) |
+| 47 | Can it break 20 layers? 💥 | Loop Physics #47 | Tue 10 Nov 17:00 | **Due now / late** (check the GitHub Actions run) |
+| 48 | Which of 5 balls escapes first? 🏁 | Loop Physics #48 | Wed 11 Nov 12:30 | **Due now / late** (check the GitHub Actions run) |
+| 49 | Can 1 ball become 300? 🤯 | Loop Physics #49 | Wed 11 Nov 17:00 | **Due now / late** (check the GitHub Actions run) |
 
 ## How to read this
 

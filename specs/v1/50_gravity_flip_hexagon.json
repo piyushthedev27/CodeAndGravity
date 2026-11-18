@@ -1,0 +1,75 @@
+{
+  "title": "Gravity flips on every bounce",
+  "theme": "loop",
+  "physics": "ray",
+  "seed": 52,
+  "duration": 30.6,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ],
+    "c1": "#FFD166"
+  },
+  "params": {
+    "shape": "hexagon",
+    "size": 440,
+    "cy": 950,
+    "ballSpeed": 7,
+    "ballR": 16,
+    "accel": 1,
+    "maxSpeed": 0,
+    "maxHits": 45,
+    "melody": "rise",
+    "banner": "45 FLIPS",
+    "hudLabel": "FLIPS",
+    "flip": true,
+    "gravity": 0.34,
+    "vmax": 19
+  },
+  "music": {
+    "bpm": 100,
+    "key": "Bb",
+    "mode": "minor",
+    "prog": [
+      "Bbm",
+      "Gb",
+      "Db",
+      "Ab"
+    ],
+    "drums": "soft",
+    "arp": true,
+    "build": true
+  },
+  "meta": {
+    "title": "Gravity flips on every bounce \ud83d\ude43 | Loop Physics #50",
+    "description": "Ball physics simulation: every time the ball hits the wall, gravity flips between up and down. Where does the ball end up?",
+    "tags": [
+      "gravity",
+      "ball physics",
+      "satisfying",
+      "physics simulation",
+      "asmr"
+    ],
+    "hashtags": [
+      "satisfying",
+      "simulation",
+      "shorts",
+      "gravity",
+      "viral"
+    ]
+  },
+  "qa": {
+    "winSec": [
+      12,
+      60
+    ]
+  },
+  "episode": 50,
+  "hook": "GRAVITY FLIPS EVERY BOUNCE"
+}

@@ -1249,10 +1249,12 @@
         "plan_slot": "2026-11-07 12:30",
         "ig_slot": "2026-11-07 12:30",
         "scheduled": true,
-        "scheduled_at": "2026-11-07 12:30"
+        "scheduled_at": "2026-11-07 12:30",
+        "yt_title": "Which ball escapes first? 🏁 | Loop Physics #45",
+        "yt_id": "Sej1o34anmQ"
     },
     "46": {
-        "uploaded": false,
+        "uploaded": true,
         "uploaded_at": "",
         "title": "Can it fit this gap? 🕳️ | Loop Physics #46",
         "description": "Ball escape physics simulation: four spinning rings, each gap smaller than the last. Can 1 ball fit through every gap?\n\n#satisfying #simulation #shorts #ballescape #viral",
@@ -1271,11 +1273,15 @@
         "export_path": "exports/v1_46_escape_tiny_gap.mp4",
         "recorded": true,
         "spec": "v1/46_escape_tiny_gap",
-        "ig_slot": "2026-11-10 12:30",
-        "plan_slot": "2026-11-10 12:30"
+        "ig_slot": "2026-11-18 17:00",
+        "plan_slot": "2026-11-18 17:00",
+        "scheduled": true,
+        "scheduled_at": "2026-11-18 17:00",
+        "yt_title": "Can it fit this gap? 🕳️ | Loop Physics #46",
+        "yt_id": "7Ir0gsPSKhM"
     },
     "47": {
-        "uploaded": false,
+        "uploaded": true,
         "uploaded_at": "",
         "title": "Can it break 20 layers? 💥 | Loop Physics #47",
         "description": "Ball physics simulation: twenty thin layers spin around a core. Every attempt the ball launches faster. Can it break all 20 layers?\n\n#satisfying #simulation #shorts #oddlysatisfying #viral",
@@ -1294,11 +1300,15 @@
         "export_path": "exports/v1_47_breaker_twenty_layers.mp4",
         "recorded": true,
         "spec": "v1/47_breaker_twenty_layers",
-        "ig_slot": "2026-11-10 17:00",
-        "plan_slot": "2026-11-10 17:00"
+        "ig_slot": "2026-11-19 12:30",
+        "plan_slot": "2026-11-19 12:30",
+        "scheduled": true,
+        "scheduled_at": "2026-11-19 12:30",
+        "yt_title": "Can it break 20 layers? 💥 | Loop Physics #47",
+        "yt_id": "EMpzM_iplFE"
     },
     "48": {
-        "uploaded": false,
+        "uploaded": true,
         "uploaded_at": "",
         "title": "Which of 5 balls escapes first? 🏁 | Loop Physics #48",
         "description": "Ball escape race: five coloured balls are trapped in one ring with a small moving gap. Pick a colour, comment it, then watch which ball escapes first.\n\n#satisfying #simulation #shorts #ballescape #viral",
@@ -1317,11 +1327,15 @@
         "export_path": "exports/v1_48_race_five_balls.mp4",
         "recorded": true,
         "spec": "v1/48_race_five_balls",
-        "ig_slot": "2026-11-11 12:30",
-        "plan_slot": "2026-11-11 12:30"
+        "ig_slot": "2026-11-19 17:00",
+        "plan_slot": "2026-11-19 17:00",
+        "scheduled": true,
+        "scheduled_at": "2026-11-19 17:00",
+        "yt_title": "Which of 5 balls escapes first? 🏁 | Loop Physics #48",
+        "yt_id": "_yYNnIlae7w"
     },
     "49": {
-        "uploaded": false,
+        "uploaded": true,
         "uploaded_at": "",
         "title": "Can 1 ball become 300? 🤯 | Loop Physics #49",
         "description": "Ball escape physics simulation: every ball that escapes the ring spawns 5 new balls. Can 1 ball become 300?\n\n#satisfying #simulation #shorts #ballescape #viral",
@@ -1340,7 +1354,65 @@
         "export_path": "exports/v1_49_swarm_five_per_escape.mp4",
         "recorded": true,
         "spec": "v1/49_swarm_five_per_escape",
-        "ig_slot": "2026-11-11 17:00",
-        "plan_slot": "2026-11-11 17:00"
+        "ig_slot": "2026-11-20 12:30",
+        "plan_slot": "2026-11-20 12:30",
+        "scheduled": true,
+        "scheduled_at": "2026-11-20 12:30",
+        "yt_title": "Can 1 ball become 300? 🤯 | Loop Physics #49",
+        "yt_id": "tR9sM61XJSk"
+    },
+    "50": {
+        "uploaded": true,
+        "uploaded_at": "",
+        "title": "Gravity flips on every bounce 🙃 | Loop Physics #50",
+        "description": "Ball physics simulation: every time the ball hits the wall, gravity flips between up and down. Where does the ball end up?\n\n#satisfying #simulation #shorts #gravity #viral",
+        "tags": [
+            "gravity",
+            "ball physics",
+            "satisfying",
+            "physics simulation",
+            "asmr",
+            "shorts",
+            "physics",
+            "simulation",
+            "codeandgravity"
+        ],
+        "file": "v1_50_gravity_flip_hexagon.mp4",
+        "export_path": "exports/v1_50_gravity_flip_hexagon.mp4",
+        "recorded": true,
+        "spec": "v1/50_gravity_flip_hexagon",
+        "plan_slot": "2026-11-17 17:00",
+        "ig_slot": "2026-11-17 17:00",
+        "scheduled": true,
+        "scheduled_at": "2026-11-17 17:00",
+        "yt_title": "Gravity flips on every bounce 🙃 | Loop Physics #50",
+        "yt_id": "kigS4lIw0M0"
+    },
+    "51": {
+        "uploaded": true,
+        "uploaded_at": "",
+        "title": "Every wall hit adds a ball ➕ | Loop Physics #51",
+        "description": "Ball physics simulation: one ball bounces inside a pentagon and every time it hits a wall, a new ball is born. How long until there are 80?\n\n#satisfying #simulation #shorts #ballsplit #viral",
+        "tags": [
+            "ball physics",
+            "satisfying",
+            "physics simulation",
+            "balls multiply",
+            "asmr",
+            "shorts",
+            "physics",
+            "simulation",
+            "codeandgravity"
+        ],
+        "file": "v1_51_every_hit_adds_a_ball.mp4",
+        "export_path": "exports/v1_51_every_hit_adds_a_ball.mp4",
+        "recorded": true,
+        "spec": "v1/51_every_hit_adds_a_ball",
+        "plan_slot": "2026-11-18 12:30",
+        "ig_slot": "2026-11-18 12:30",
+        "scheduled": true,
+        "scheduled_at": "2026-11-18 12:30",
+        "yt_title": "Every wall hit adds a ball ➕ | Loop Physics #51",
+        "yt_id": "oAffS55xQwA"
     }
 }
