@@ -1,0 +1,66 @@
+{
+  "title": "100 dominoes, each one bigger",
+  "theme": "loop",
+  "physics": "dominoes",
+  "seed": 1,
+  "duration": 27.48,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "n": 100,
+    "fall0": 10,
+    "fallK": 0.17
+  },
+  "qa": {
+    "winSec": [
+      10,
+      80
+    ]
+  },
+  "music": {
+    "bpm": 104,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+      "Am",
+      "F",
+      "C",
+      "G"
+    ],
+    "drums": "soft",
+    "arp": true,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "1 domino to 100, each one bigger 🧩",
+    "description": "A spiral of 100 dominoes, each one bigger than the last. Tip the first one and watch the chain reaction slow down to a giant final topple.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "dominoes",
+      "domino chain",
+      "satisfying",
+      "chain reaction",
+      "asmr"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#asmr",
+      "#shorts"
+    ]
+  },
+  "episode": 60,
+  "bg": {
+    "top": "#3a1408",
+    "bottom": "#0b0402",
+    "style": "stripes",
+    "tint": "rgba(255,170,90,0.045)"
+  }
+}

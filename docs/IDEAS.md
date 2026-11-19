@@ -49,6 +49,9 @@ formats we already have. Always change at least two "dials" between videos of th
 15. 3 / 10 / 12 rings, faster spin, bigger gaps.
 **Made 2026-11-06 from the analytics (`batches/week3.json`, videos 46-49):** 46 tiny-gap escape ("Can it fit through that gap?"), 47 breaker with 20 thin layers (idea 2 above), 48 five-ball race, 49 swarm with 5 balls per escape (target 300). Titles are short questions (the niche research found ~32-char question titles on the hits). Chosen because escape rings lead on Instagram (13: 82 likes, 32: 37) and breaker 18 / swarm 02 lead on YouTube.
 **Built 2026-11-17 (`batches/week4.json`, videos 50-51):** gravity flips on every bounce (50) and every wall hit adds a ball (51); engine params `flip` and `multi` in `ray.js`. See `docs/GROWTH.md` section 8b.
+**Built 2026-11-19 (`batches/week5.json`, 52-56):** Paint the Picture (new `paint.js`), see `docs/NEW_FORMATS.md`.
+**Built 2026-11-19 (`batches/week6.json`, 57-59):** teams (infect / red vs blue) and split (1 ball -> 256).
+**Built 2026-11-19 (`batches/week7.json`, 60-61):** dominoes spiral and pendulum wave.
 **Next, needs a small engine change (one strange mechanic per video, from the niche research):** spikes that pop a ball; a ball changes colour and spawns when it touches a coloured wall; spiral instead of rings.
 
 **Needs new physics (see `FORMATS.md`)**: escape against a clock, last ball standing, duel with hearts, marble race, domino chain, planets, pendulum wave, hypnotic geometry loop.

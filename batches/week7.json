@@ -1,0 +1,113 @@
+{
+ "items": [
+  {
+   "base": "04_plinko_bell_curve",
+   "name": "dominoes_one_to_hundred",
+   "num": 60,
+   "episode": 60,
+   "physics": "dominoes",
+   "title": "100 dominoes, each one bigger",
+   "params": {
+    "n": 100,
+    "fall0": 10,
+    "fallK": 0.17
+   },
+   "duration": 40,
+   "music": {
+    "bpm": 104,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+     "Am",
+     "F",
+     "C",
+     "G"
+    ],
+    "drums": "soft",
+    "arp": true
+   },
+   "qa": {
+    "winSec": [
+     10,
+     80
+    ]
+   },
+   "meta": {
+    "title": "1 domino to 100, each one bigger 🧩",
+    "description": "A spiral of 100 dominoes, each one bigger than the last. Tip the first one and watch the chain reaction slow down to a giant final topple.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+     "dominoes",
+     "domino chain",
+     "satisfying",
+     "chain reaction",
+     "asmr"
+    ],
+    "hashtags": [
+     "#satisfying",
+     "#asmr",
+     "#shorts"
+    ]
+   },
+   "bg": {
+    "top": "#3a1408",
+    "bottom": "#0b0402",
+    "style": "stripes",
+    "tint": "rgba(255,170,90,0.045)"
+   }
+  },
+  {
+   "base": "04_plinko_bell_curve",
+   "name": "pendulum_wave",
+   "num": 61,
+   "episode": 61,
+   "physics": "pendulum",
+   "title": "21 pendulums, out of sync",
+   "params": {
+    "n": 21,
+    "cyc": 36
+   },
+   "duration": 36,
+   "music": {
+    "bpm": 96,
+    "key": "D",
+    "mode": "major",
+    "prog": [
+     "D",
+     "Bm",
+     "G",
+     "A"
+    ],
+    "drums": "soft",
+    "arp": true
+   },
+   "qa": {
+    "winSec": [
+     30,
+     36
+    ]
+   },
+   "meta": {
+    "title": "21 pendulums fall out of sync, then line up again 🌊",
+    "description": "Pendulum wave from above: 21 pendulums swing at slightly different speeds and drift into waves and chaos, then snap back in sync at the end. Loop it.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+     "pendulum wave",
+     "satisfying",
+     "physics",
+     "hypnotic",
+     "asmr"
+    ],
+    "hashtags": [
+     "#satisfying",
+     "#asmr",
+     "#shorts"
+    ]
+   },
+   "bg": {
+    "top": "#05323a",
+    "bottom": "#010b0e",
+    "style": "grid",
+    "tint": "rgba(120,255,240,0.06)"
+   }
+  }
+ ]
+}

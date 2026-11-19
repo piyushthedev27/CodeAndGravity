@@ -26,10 +26,18 @@
       ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.stroke(); ctx.restore();
     },
 
-    drawBg(ctx, E) {
-      const g = ctx.createLinearGradient(0, 0, 0, E.H);
-      g.addColorStop(0, '#0e1530'); g.addColorStop(1, '#04060d');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, E.W, E.H);
+    drawBg(ctx, E) {                                        // spec.bg = {top, bottom, style: grid|dots|stripes|rays|stars, tint}; absent = the original navy look
+      const b = (E.spec && E.spec.bg) || {}, W = E.W, H = E.H, g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, b.top || '#0e1530'); g.addColorStop(1, b.bottom || '#04060d');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      if (!b.style) return;
+      ctx.save(); ctx.strokeStyle = ctx.fillStyle = b.tint || 'rgba(255,255,255,0.06)'; ctx.lineWidth = 2;
+      if (b.style === 'grid') { for (let x = 0; x <= W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); } for (let y = 0; y <= H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); } }
+      else if (b.style === 'dots') { for (let x = 30; x < W; x += 60) for (let y = 30; y < H; y += 60) { ctx.beginPath(); ctx.arc(x, y, 3, 0, 6.2832); ctx.fill(); } }
+      else if (b.style === 'stripes') { ctx.lineWidth = 18; for (let k = -H; k < W; k += 90) { ctx.beginPath(); ctx.moveTo(k, 0); ctx.lineTo(k + H, H); ctx.stroke(); } }
+      else if (b.style === 'rays') { for (let a = 0; a < 6.2832; a += 6.2832 / 24) { ctx.beginPath(); ctx.moveTo(W / 2, H / 2); ctx.lineTo(W / 2 + Math.cos(a) * 2400, H / 2 + Math.sin(a) * 2400); ctx.lineTo(W / 2 + Math.cos(a + 0.09) * 2400, H / 2 + Math.sin(a + 0.09) * 2400); ctx.closePath(); ctx.fill(); } }
+      else if (b.style === 'stars') { for (let i = 0; i < 140; i++) { const x = (i * 7919) % W, y = (i * 104729) % H; ctx.globalAlpha = 0.25 + (i % 5) * 0.12; ctx.beginPath(); ctx.arc(x, y, 1 + (i % 3), 0, 6.2832); ctx.fill(); } }
+      ctx.restore();
     },
 
     // info = { title, stat1, stat2, accent }

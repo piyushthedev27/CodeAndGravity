@@ -45,4 +45,59 @@ Measure per video at 48 h: views, viewed-vs-swiped (Studio, Advanced), comments,
 
 ## Build order
 1. A (new file `paint.js`, 1 day), 2. B (specs only), 3. C (specs + slow motion), 4. D (engine change).
-Not built yet. Nothing here has been posted or scheduled.
+**Built 2026-11-19:** format A as `engine/physics/paint.js` + `batches/week5.json`: videos 52 heart, 53 cat, 54 India flag, 55 smiley, 56 earth (QA ok, rendered, no slots, not uploaded). B, C, D not built. Nothing posted or scheduled.
+
+**Built 2026-11-19 (second set, `batches/week6.json`, rendered, not uploaded):** `teams.js` = Pick a Side / infection (57 one red ball vs 99 blue, 58 red vs blue 60/60); `split.js` = Shrink to Dust (59, 1 ball -> 256). Still unbuilt: Which Door (C).
+
+---
+## More formats and ideas (2026-11-19, batch 2: 24 ideas)
+Effort: **spec** = only a new spec/batch, **small** = a param in an existing engine, **new** = new physics file (about a day). Viewer job = what the viewer does in the first second.
+
+### Built engines, new videos (spec only: fastest to test)
+| # | Idea | Engine | Viewer job |
+|---|---|---|---|
+| 1 | Paint: more pictures (rocket, pizza, Pikachu-style blob, Indonesia / Philippines / Vietnam flags, letters "SUBSCRIBE", the viewer's name idea from comments) | paint | guess |
+| 2 | Paint a flag series: "Which flag is it? #n" (India done; Japan, Brazil, Germany, France, Indonesia) | paint | guess (country comments = global reach) |
+| 3 | Infection with 2 / 5 starters: "2 red balls vs 98" | teams | predict |
+| 4 | Three teams: red / blue / green, last team wins | teams (3 colours) | pick a side |
+| 5 | Teams of different size: "10 red vs 100 blue: can the small team win?" | teams | underdog bet |
+| 6 | Split with bigger cap (1,024) or tiny arena | split | count |
+| 7 | Escape rings with the paint idea: each ring pass paints one pixel | rings + paint | guess |
+| 8 | Guess the song with a hidden picture painting at the same time | song + paint | two guesses |
+
+### Small engine changes
+| # | Idea | Change | Viewer job |
+|---|---|---|---|
+| 9 | **Which Door? A / B / C** one ball, plinko pegs, slow motion at the deciding peg | plinko: labels + time scale | predict |
+| 10 | **Colour change spawns a shape** (ball touches a red wall -> turns red and spawns a copy) | ray: colour walls | watch the rule |
+| 11 | **Spikes pop balls**: 100 balls fall, spikes remove them, last ball wins | ray / swarm: spikes | last survivor |
+| 12 | **Shrinking arena**: wall moves in every hit, ball must survive | ray: arena scale | will it escape? |
+| 13 | **Ball gets heavier**: size and gravity grow, floor cracks | ray: mass param | escalation |
+| 14 | **Mirror twins**: two balls start mirrored; one tiny nudge (0.01) and they split apart (chaos) | ray: 2 balls | spot the difference |
+| 15 | **Slow-mo payoff replay**: any video ends with a 2 s slow motion of the winning moment | runtime time scale | rewatch |
+
+### New physics (a day each, ranked by my guess of upside)
+| # | Idea | What you see | Viewer job |
+|---|---|---|---|
+| 16 | **Sort race**: bars sort themselves (bubble vs quick) with sound per swap; "Which sorts first?" | `sort.js`: bars + sound | predict |
+| 17 | **Domino chain 1 -> 100** growing sizes (catalog #16, 146M-326M views in the niche) | `dominoes.js` | watch |
+| 18 | **Marble race, teams** (catalog #11, 37M): 2 teams on a track | `track.js` | pick a side |
+| 19 | **Pendulum wave** (catalog #19, 17M): 15 pendulums drifting in and out of sync, calm ASMR | `pendulum.js` | relax / loop |
+| 20 | **Orbit / gravity breaks**: planets orbit, add mass until the system flies apart (catalog #18, 16M-19M) | `orbit.js` | what happens? |
+| 21 | **Gravity well pool**: balls roll into a hole; the hole count shown, "1,000 balls fall in" | `well.js` | count |
+| 22 | **Dice roll / coin flip streak**: "How many heads in a row?" with a running record | `coin.js` | predict |
+| 23 | **Reverse physics**: the video plays backwards and balls un-paint a picture | paint reversed | guess |
+| 24 | **Hypnotic loop** (catalog #20, 9M-51M): neon polygon layers morph, no ball at all, numbered series | `pattern.js` | calm loop |
+
+### My ranking for the next 2 weeks
+1. **Spec-only (fastest, no code):** ideas 1-6 (more flags, 3 teams, underdog, bigger split). Cost: minutes each.
+2. **Small:** 9 (Which Door), 11 (spikes last-survivor), 12 (shrinking arena).
+3. **New:** 17 (dominoes) and 19 (pendulum wave): both have 100M-scale proof in the niche and are about a day each.
+Rule stays the same: never two of one format back to back, test 3 per format, keep what beats the 1,330 median.
+
+### EXCLUDED by the owner (2026-11-19): the "one glowing ball inside one outlined polygon/circle" look
+Do not build ideas 10, 12, 13, 14 above (colour walls, shrinking arena, heavier ball, mirror twins) and no more videos of growing / speeding / gravity-flip ball in a shape. Build only visually different engines: paint, teams, plinko doors, dominoes, pendulum wave, sort bars, orbit, marble track, hypnotic pattern.
+
+**Built 2026-11-19 (third set, `batches/week7.json`, rendered, not uploaded, no slots):** `dominoes.js` = 60 "100 dominoes, each one bigger" (top-down outward spiral, bigger dominoes fall slower, 27.5 s loop); `pendulum.js` = 61 "21 pendulums, out of sync" (pendulum wave from above, each dot plays a note at the middle, 36 s, ends aligned = seamless loop). Both avoid the banned ball-in-polygon look.
+
+**Backgrounds (2026-11-19):** `spec.bg = {top, bottom, style, tint}` (styles grid, dots, stripes, rays, stars) in `engine/themes/loop.js`; give every new video its own. 60 = warm brown stripes, 61 = teal grid. 52-59 are already in Studio with the old navy.

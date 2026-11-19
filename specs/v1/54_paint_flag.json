@@ -1,0 +1,94 @@
+{
+  "title": "Which flag is it?",
+  "theme": "loop",
+  "physics": "paint",
+  "seed": 36,
+  "duration": 21.38,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "image": [
+      "oooooooooooooooooooooooooooooo",
+      "oooooooooooooooooooooooooooooo",
+      "oooooooooooooooooooooooooooooo",
+      "oooooooooooooooooooooooooooooo",
+      "oooooooooooooooooooooooooooooo",
+      "oooooooooooooooooooooooooooooo",
+      "oooooooooooooooooooooooooooooo",
+      "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+      "wwwwwwwwwwwwbbwwbbwwwwwwwwwwww",
+      "wwwwwwwwwwwbwwbbwwbwwwwwwwwwww",
+      "wwwwwwwwwwwbwwbbwwbwwwwwwwwwww",
+      "wwwwwwwwwwwwbbwwbbwwwwwwwwwwww",
+      "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+      "gggggggggggggggggggggggggggggg",
+      "gggggggggggggggggggggggggggggg",
+      "gggggggggggggggggggggggggggggg",
+      "gggggggggggggggggggggggggggggg",
+      "gggggggggggggggggggggggggggggg",
+      "gggggggggggggggggggggggggggggg",
+      "gggggggggggggggggggggggggggggg"
+    ],
+    "legend": {
+      "o": "#FF9933",
+      "w": "#FFFFFF",
+      "g": "#138808",
+      "b": "#000080"
+    },
+    "cell": 32,
+    "balls": 14,
+    "done": "INDIA",
+    "sub": "Which flag is it?",
+    "home": 0.1,
+    "homeAfter": 0.7,
+    "gravity": 0.2
+  },
+  "qa": {
+    "winSec": [
+      12,
+      45
+    ]
+  },
+  "music": {
+    "bpm": 108,
+    "key": "C",
+    "mode": "major",
+    "prog": [
+      "C",
+      "Am",
+      "F",
+      "G"
+    ],
+    "drums": "soft",
+    "arp": true,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "Which flag is it? Paint #03 \ud83c\udfa8",
+    "description": "Hundreds of balls light up a hidden picture. What is it? Comment your guess before the end!\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "guess the picture",
+      "satisfying",
+      "ball physics",
+      "simulation",
+      "hidden picture",
+      "paint"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#guess",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 54
+}

@@ -1,0 +1,172 @@
+{
+ "items": [
+  {
+   "base": "04_plinko_bell_curve",
+   "name": "infect_one_red",
+   "num": 57,
+   "episode": 57,
+   "target": 25,
+   "physics": "teams",
+   "title": "1 red ball vs 99 blue. Who wins?",
+   "params": {
+    "start": [
+     1,
+     99
+    ],
+    "names": [
+     "RED",
+     "BLUE"
+    ],
+    "sure": true,
+    "sub": "INFECTED EVERYONE"
+   },
+   "music": {
+    "bpm": 120,
+    "key": "C",
+    "mode": "minor",
+    "prog": [
+     "Cm",
+     "Ab",
+     "Eb",
+     "Bb"
+    ],
+    "drums": "soft",
+    "arp": true
+   },
+   "qa": {
+    "winSec": [
+     8,
+     60
+    ]
+   },
+   "meta": {
+    "title": "One red ball infects the rest 🔴",
+    "description": "One red ball turns every ball it touches red. Can 1 take over 100? Comment before the end.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+     "satisfying",
+     "ball physics",
+     "simulation",
+     "who wins",
+     "oddly satisfying"
+    ],
+    "hashtags": [
+     "#satisfying",
+     "#simulation",
+     "#shorts"
+    ]
+   },
+   "colors": {
+    "bg": "#0e1530",
+    "rings": [
+     "#FF3B4E",
+     "#3B8BFF"
+    ]
+   }
+  },
+  {
+   "base": "04_plinko_bell_curve",
+   "name": "red_vs_blue",
+   "num": 58,
+   "episode": 58,
+   "target": 30,
+   "physics": "teams",
+   "title": "Red or blue? Pick one",
+   "params": {
+    "start": [
+     60,
+     60
+    ]
+   },
+   "music": {
+    "bpm": 116,
+    "key": "D",
+    "mode": "major",
+    "prog": [
+     "D",
+     "Bm",
+     "G",
+     "A"
+    ],
+    "drums": "soft",
+    "arp": true
+   },
+   "qa": {
+    "winSec": [
+     8,
+     70
+    ]
+   },
+   "meta": {
+    "title": "Red vs Blue: who takes over? 🔴🔵",
+    "description": "60 red balls vs 60 blue balls. When two touch, one converts the other. Which team takes over? Comment your pick before the end.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+     "satisfying",
+     "ball physics",
+     "simulation",
+     "who wins",
+     "oddly satisfying"
+    ],
+    "hashtags": [
+     "#satisfying",
+     "#simulation",
+     "#shorts"
+    ]
+   },
+   "colors": {
+    "bg": "#0e1530",
+    "rings": [
+     "#FF3B4E",
+     "#3B8BFF"
+    ]
+   }
+  },
+  {
+   "base": "04_plinko_bell_curve",
+   "name": "split_to_dust",
+   "num": 59,
+   "episode": 59,
+   "target": 20,
+   "physics": "split",
+   "title": "1 giant ball splits into 256",
+   "params": {
+    "cap": 256,
+    "minR": 1
+   },
+   "music": {
+    "bpm": 112,
+    "key": "F",
+    "mode": "major",
+    "prog": [
+     "F",
+     "Dm",
+     "Bb",
+     "C"
+    ],
+    "drums": "soft",
+    "arp": true
+   },
+   "qa": {
+    "winSec": [
+     8,
+     60
+    ]
+   },
+   "meta": {
+    "title": "It splits in half on every hit 🤯",
+    "description": "One giant ball splits into two on every wall hit. How many does it become? Watch to the end.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+     "satisfying",
+     "ball physics",
+     "simulation",
+     "who wins",
+     "oddly satisfying"
+    ],
+    "hashtags": [
+     "#satisfying",
+     "#simulation",
+     "#shorts"
+    ]
+   }
+  }
+ ]
+}

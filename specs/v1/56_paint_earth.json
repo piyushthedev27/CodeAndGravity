@@ -1,0 +1,98 @@
+{
+  "title": "What is it? Guess before the end",
+  "theme": "loop",
+  "physics": "paint",
+  "seed": 13,
+  "duration": 25.7,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "image": [
+      "                          ",
+      "         bbbbbbbb         ",
+      "       gbbbbbbbbbbb       ",
+      "     gggbbbbbbbbbbbbb     ",
+      "    gggbbbbbbbbbbbbbbb    ",
+      "   bbbbbbbbbbbbbbbbbbbb   ",
+      "   bbbbbbbbbbbbbbbbbbbb   ",
+      "  bbbbbbbbbbbbbbbbbbbbbb  ",
+      "  bbbbbbbbbbbbbbbbbbbbbb  ",
+      " bbbbbbbbbbbbbbbbbbbbbbbb ",
+      " bbbbbbbbbbbbbbbbbbbbbbbb ",
+      " bbbbbbbbbbbbbbbbbbbbbbbb ",
+      " bbbbbbbbbbggggggbbbbbbbb ",
+      " bbbbbbbbgggggggggbbbbbbb ",
+      " bbbbbbbbggggggggggbbbbbb ",
+      " bbbbbbbbgggggggggggbbbbb ",
+      " bbbbbbbbbggggggggggbbbbb ",
+      "  bbbbbbbbbbbbgggggggbbb  ",
+      "  bbbbbbbbbbbbbbbbbbbbbb  ",
+      "   bbbbbbbbbbbbbbbbbbbb   ",
+      "   bbbbbbbbbbbbbbbbbbbb   ",
+      "    bbbbbbbbbbbbbbbbbb    ",
+      "     gbbbbbbbbbbbbbbb     ",
+      "       bbbbbbbbbbbb       ",
+      "         bbbbbbbb         ",
+      "                          "
+    ],
+    "legend": {
+      "g": "#3DDC84",
+      "b": "#2D8CFF"
+    },
+    "cell": 34,
+    "balls": 14,
+    "done": "EARTH",
+    "sub": "Guess before the end",
+    "home": 0.05,
+    "homeAfter": 0.75,
+    "gravity": 0.18
+  },
+  "qa": {
+    "winSec": [
+      14,
+      47
+    ]
+  },
+  "music": {
+    "bpm": 100,
+    "key": "E",
+    "mode": "minor",
+    "prog": [
+      "Em",
+      "C",
+      "G",
+      "D"
+    ],
+    "drums": "soft",
+    "arp": true,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "What is it? Guess before the end Paint #05 \ud83c\udfa8",
+    "description": "Hundreds of balls light up a hidden picture. What is it? Comment your guess before the end!\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "guess the picture",
+      "satisfying",
+      "ball physics",
+      "simulation",
+      "hidden picture",
+      "paint"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#guess",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 56
+}

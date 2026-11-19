@@ -1,0 +1,65 @@
+{
+  "title": "21 pendulums, out of sync",
+  "theme": "loop",
+  "physics": "pendulum",
+  "seed": 1,
+  "duration": 36,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "n": 21,
+    "cyc": 36
+  },
+  "qa": {
+    "winSec": [
+      30,
+      36
+    ]
+  },
+  "music": {
+    "bpm": 96,
+    "key": "D",
+    "mode": "major",
+    "prog": [
+      "D",
+      "Bm",
+      "G",
+      "A"
+    ],
+    "drums": "soft",
+    "arp": true,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "21 pendulums fall out of sync, then line up again 🌊",
+    "description": "Pendulum wave from above: 21 pendulums swing at slightly different speeds and drift into waves and chaos, then snap back in sync at the end. Loop it.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "pendulum wave",
+      "satisfying",
+      "physics",
+      "hypnotic",
+      "asmr"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#asmr",
+      "#shorts"
+    ]
+  },
+  "episode": 61,
+  "bg": {
+    "top": "#05323a",
+    "bottom": "#010b0e",
+    "style": "grid",
+    "tint": "rgba(120,255,240,0.06)"
+  }
+}

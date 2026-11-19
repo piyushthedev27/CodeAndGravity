@@ -1,0 +1,58 @@
+{
+  "title": "Red or blue? Pick one",
+  "theme": "loop",
+  "physics": "teams",
+  "seed": 2,
+  "duration": 18.67,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#FF3B4E",
+      "#3B8BFF"
+    ]
+  },
+  "params": {
+    "start": [
+      60,
+      60
+    ]
+  },
+  "qa": {
+    "winSec": [
+      8,
+      70
+    ]
+  },
+  "music": {
+    "bpm": 116,
+    "key": "D",
+    "mode": "major",
+    "prog": [
+      "D",
+      "Bm",
+      "G",
+      "A"
+    ],
+    "drums": "soft",
+    "arp": true,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "Red vs Blue: who takes over? \ud83d\udd34\ud83d\udd35",
+    "description": "60 red balls vs 60 blue balls. When two touch, one converts the other. Which team takes over? Comment your pick before the end.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "satisfying",
+      "ball physics",
+      "simulation",
+      "who wins",
+      "oddly satisfying"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 58
+}

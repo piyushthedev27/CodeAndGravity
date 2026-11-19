@@ -1,0 +1,64 @@
+{
+  "title": "1 red ball vs 99 blue. Who wins?",
+  "theme": "loop",
+  "physics": "teams",
+  "seed": 7,
+  "duration": 19.23,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#FF3B4E",
+      "#3B8BFF"
+    ]
+  },
+  "params": {
+    "start": [
+      1,
+      99
+    ],
+    "names": [
+      "RED",
+      "BLUE"
+    ],
+    "sure": true,
+    "sub": "INFECTED EVERYONE"
+  },
+  "qa": {
+    "winSec": [
+      8,
+      60
+    ]
+  },
+  "music": {
+    "bpm": 120,
+    "key": "C",
+    "mode": "minor",
+    "prog": [
+      "Cm",
+      "Ab",
+      "Eb",
+      "Bb"
+    ],
+    "drums": "soft",
+    "arp": true,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "One red ball infects the rest \ud83d\udd34",
+    "description": "One red ball turns every ball it touches red. Can 1 take over 100? Comment before the end.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "satisfying",
+      "ball physics",
+      "simulation",
+      "who wins",
+      "oddly satisfying"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 57
+}

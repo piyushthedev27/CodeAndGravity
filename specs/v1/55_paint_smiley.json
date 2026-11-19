@@ -1,0 +1,95 @@
+{
+  "title": "What is it? Guess before the end",
+  "theme": "loop",
+  "physics": "paint",
+  "seed": 43,
+  "duration": 22.12,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "image": [
+      "                          ",
+      "         ########         ",
+      "       ############       ",
+      "     ################     ",
+      "    ##################    ",
+      "   ####################   ",
+      "   ####################   ",
+      "  ###### ######## ######  ",
+      "  #####   ######   #####  ",
+      " #####     ####     ##### ",
+      " #####     ####     ##### ",
+      " ######   ######   ###### ",
+      " ######################## ",
+      " ######################## ",
+      " ######################## ",
+      " ######################## ",
+      " #####   ########   ##### ",
+      "  #####    ####    #####  ",
+      "  ######          ######  ",
+      "   ######        ######   ",
+      "   ########    ########   ",
+      "    ##################    ",
+      "     ################     ",
+      "       ############       ",
+      "         ########         ",
+      "                          "
+    ],
+    "legend": {},
+    "cell": 34,
+    "balls": 14,
+    "done": "A SMILEY",
+    "sub": "Can you guess it before the end?",
+    "home": 0.05,
+    "homeAfter": 0.75,
+    "gravity": 0.18
+  },
+  "qa": {
+    "winSec": [
+      10,
+      43
+    ]
+  },
+  "music": {
+    "bpm": 116,
+    "key": "A",
+    "mode": "major",
+    "prog": [
+      "A",
+      "F#m",
+      "D",
+      "E"
+    ],
+    "drums": "soft",
+    "arp": true,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "What is it? Guess before the end Paint #04 \ud83c\udfa8",
+    "description": "Hundreds of balls light up a hidden picture. What is it? Comment your guess before the end!\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "guess the picture",
+      "satisfying",
+      "ball physics",
+      "simulation",
+      "hidden picture",
+      "paint"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#guess",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 55
+}

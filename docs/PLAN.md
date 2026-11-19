@@ -63,3 +63,5 @@ safe areas for Shorts/Reels UI (title in the top 330 px, stats above the bottom 
 - Public actions (YouTube/Instagram uploads) are confirmed first and verified by reading the result back from the platform.
 - `git pull` before editing `config/status.v1.json` (the workflow commits to it).
 - Secrets live in `config/instagram*.json` (local) and GitHub secrets (cloud); the Meta `app_secret` never goes anywhere but that local file.
+
+- 2026-11-19: scheduled 52-59 on YouTube, one per day at 17:00 (Nov 20 heart 52, 21 red vs blue 58, 22 infect 57, 23 split 59, 24 flag 54, 25 cat 53, 26 smiley 55, 27 earth 56); ids saved. New formats paint/teams/split: docs/NEW_FORMATS.md.

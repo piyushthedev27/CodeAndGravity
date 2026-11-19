@@ -1,0 +1,420 @@
+{
+ "items": [
+  {
+   "base": "04_plinko_bell_curve",
+   "name": "paint_heart",
+   "num": 52,
+   "episode": 52,
+   "target": 18,
+   "physics": "paint",
+   "title": "What is it? Guess before the end",
+   "params": {
+    "image": [
+     "                            ",
+     "                            ",
+     "      ####        ####      ",
+     "    #########  #########    ",
+     "   ######################   ",
+     "  ########################  ",
+     "  ########################  ",
+     " ########################## ",
+     " ########################## ",
+     " ########################## ",
+     " ########################## ",
+     " ########################## ",
+     "  ########################  ",
+     "  ########################  ",
+     "   ######################   ",
+     "   ######################   ",
+     "    ####################    ",
+     "    ####################    ",
+     "     ##################     ",
+     "      ################      ",
+     "       ##############       ",
+     "         ##########         ",
+     "          ########          ",
+     "            ####            ",
+     "             ##             ",
+     "                            "
+    ],
+    "legend": {},
+    "cell": 34,
+    "balls": 40,
+    "done": "A HEART",
+    "sub": "Can you guess it before the end?"
+   },
+   "music": {
+    "bpm": 112,
+    "key": "G",
+    "mode": "major",
+    "prog": [
+     "G",
+     "Em",
+     "C",
+     "D"
+    ],
+    "drums": "soft",
+    "arp": true
+   },
+   "qa": {
+    "winSec": [
+     10,
+     43
+    ]
+   },
+   "meta": {
+    "title": "What is it? Guess before the end Paint #01 🎨",
+    "description": "Hundreds of balls light up a hidden picture. What is it? Comment your guess before the end!\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+     "guess the picture",
+     "satisfying",
+     "ball physics",
+     "simulation",
+     "hidden picture",
+     "paint"
+    ],
+    "hashtags": [
+     "#satisfying",
+     "#guess",
+     "#simulation",
+     "#shorts"
+    ]
+   }
+  },
+  {
+   "base": "04_plinko_bell_curve",
+   "name": "paint_cat",
+   "num": 53,
+   "episode": 53,
+   "target": 20,
+   "physics": "paint",
+   "title": "What is it? Guess before the end",
+   "params": {
+    "image": [
+     "                            ",
+     "                            ",
+     "      ##            ##      ",
+     "      ##            ##      ",
+     "     ####          ####     ",
+     "     ####          ####     ",
+     "    ####################    ",
+     "    ####################    ",
+     "   ######################   ",
+     "   ######################   ",
+     "  ########################  ",
+     "   ######################   ",
+     "   ###### ######## ######   ",
+     "  ######   ######   ######  ",
+     "  #####    ######    #####  ",
+     "  ######   ######   ######  ",
+     "  ###########  ###########  ",
+     "   ##########  ##########   ",
+     "   ######################   ",
+     "    ####################    ",
+     "     ##################     ",
+     "      ################      ",
+     "       ##############       ",
+     "          ########          ",
+     "                            ",
+     "                            "
+    ],
+    "legend": {},
+    "cell": 34,
+    "balls": 40,
+    "done": "A CAT",
+    "sub": "Can you guess it before the end?"
+   },
+   "music": {
+    "bpm": 104,
+    "key": "D",
+    "mode": "minor",
+    "prog": [
+     "Dm",
+     "Bb",
+     "F",
+     "C"
+    ],
+    "drums": "soft",
+    "arp": true
+   },
+   "qa": {
+    "winSec": [
+     12,
+     45
+    ]
+   },
+   "meta": {
+    "title": "What is it? Guess before the end Paint #02 🎨",
+    "description": "Hundreds of balls light up a hidden picture. What is it? Comment your guess before the end!\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+     "guess the picture",
+     "satisfying",
+     "ball physics",
+     "simulation",
+     "hidden picture",
+     "paint"
+    ],
+    "hashtags": [
+     "#satisfying",
+     "#guess",
+     "#simulation",
+     "#shorts"
+    ]
+   }
+  },
+  {
+   "base": "04_plinko_bell_curve",
+   "name": "paint_flag",
+   "num": 54,
+   "episode": 54,
+   "target": 20,
+   "physics": "paint",
+   "title": "Which flag is it?",
+   "params": {
+    "image": [
+     "oooooooooooooooooooooooooooooo",
+     "oooooooooooooooooooooooooooooo",
+     "oooooooooooooooooooooooooooooo",
+     "oooooooooooooooooooooooooooooo",
+     "oooooooooooooooooooooooooooooo",
+     "oooooooooooooooooooooooooooooo",
+     "oooooooooooooooooooooooooooooo",
+     "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+     "wwwwwwwwwwwwbbwwbbwwwwwwwwwwww",
+     "wwwwwwwwwwwbwwbbwwbwwwwwwwwwww",
+     "wwwwwwwwwwwbwwbbwwbwwwwwwwwwww",
+     "wwwwwwwwwwwwbbwwbbwwwwwwwwwwww",
+     "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+     "gggggggggggggggggggggggggggggg",
+     "gggggggggggggggggggggggggggggg",
+     "gggggggggggggggggggggggggggggg",
+     "gggggggggggggggggggggggggggggg",
+     "gggggggggggggggggggggggggggggg",
+     "gggggggggggggggggggggggggggggg",
+     "gggggggggggggggggggggggggggggg"
+    ],
+    "legend": {
+     "o": "#FF9933",
+     "w": "#FFFFFF",
+     "g": "#138808",
+     "b": "#000080"
+    },
+    "cell": 32,
+    "balls": 14,
+    "done": "INDIA",
+    "sub": "Which flag is it?",
+    "home": 0.1,
+    "homeAfter": 0.7,
+    "gravity": 0.2
+   },
+   "music": {
+    "bpm": 108,
+    "key": "C",
+    "mode": "major",
+    "prog": [
+     "C",
+     "Am",
+     "F",
+     "G"
+    ],
+    "drums": "soft",
+    "arp": true
+   },
+   "qa": {
+    "winSec": [
+     12,
+     45
+    ]
+   },
+   "meta": {
+    "title": "Which flag is it? Paint #03 🎨",
+    "description": "Hundreds of balls light up a hidden picture. What is it? Comment your guess before the end!\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+     "guess the picture",
+     "satisfying",
+     "ball physics",
+     "simulation",
+     "hidden picture",
+     "paint"
+    ],
+    "hashtags": [
+     "#satisfying",
+     "#guess",
+     "#simulation",
+     "#shorts"
+    ]
+   }
+  },
+  {
+   "base": "04_plinko_bell_curve",
+   "name": "paint_smiley",
+   "num": 55,
+   "episode": 55,
+   "target": 18,
+   "physics": "paint",
+   "title": "What is it? Guess before the end",
+   "params": {
+    "image": [
+     "                          ",
+     "         ########         ",
+     "       ############       ",
+     "     ################     ",
+     "    ##################    ",
+     "   ####################   ",
+     "   ####################   ",
+     "  ###### ######## ######  ",
+     "  #####   ######   #####  ",
+     " #####     ####     ##### ",
+     " #####     ####     ##### ",
+     " ######   ######   ###### ",
+     " ######################## ",
+     " ######################## ",
+     " ######################## ",
+     " ######################## ",
+     " #####   ########   ##### ",
+     "  #####    ####    #####  ",
+     "  ######          ######  ",
+     "   ######        ######   ",
+     "   ########    ########   ",
+     "    ##################    ",
+     "     ################     ",
+     "       ############       ",
+     "         ########         ",
+     "                          "
+    ],
+    "legend": {},
+    "cell": 34,
+    "balls": 14,
+    "done": "A SMILEY",
+    "sub": "Can you guess it before the end?",
+    "home": 0.05,
+    "homeAfter": 0.75,
+    "gravity": 0.18
+   },
+   "music": {
+    "bpm": 116,
+    "key": "A",
+    "mode": "major",
+    "prog": [
+     "A",
+     "F#m",
+     "D",
+     "E"
+    ],
+    "drums": "soft",
+    "arp": true
+   },
+   "qa": {
+    "winSec": [
+     10,
+     43
+    ]
+   },
+   "meta": {
+    "title": "What is it? Guess before the end Paint #04 🎨",
+    "description": "Hundreds of balls light up a hidden picture. What is it? Comment your guess before the end!\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+     "guess the picture",
+     "satisfying",
+     "ball physics",
+     "simulation",
+     "hidden picture",
+     "paint"
+    ],
+    "hashtags": [
+     "#satisfying",
+     "#guess",
+     "#simulation",
+     "#shorts"
+    ]
+   }
+  },
+  {
+   "base": "04_plinko_bell_curve",
+   "name": "paint_earth",
+   "num": 56,
+   "episode": 56,
+   "target": 22,
+   "physics": "paint",
+   "title": "What is it? Guess before the end",
+   "params": {
+    "image": [
+     "                          ",
+     "         bbbbbbbb         ",
+     "       gbbbbbbbbbbb       ",
+     "     gggbbbbbbbbbbbbb     ",
+     "    gggbbbbbbbbbbbbbbb    ",
+     "   bbbbbbbbbbbbbbbbbbbb   ",
+     "   bbbbbbbbbbbbbbbbbbbb   ",
+     "  bbbbbbbbbbbbbbbbbbbbbb  ",
+     "  bbbbbbbbbbbbbbbbbbbbbb  ",
+     " bbbbbbbbbbbbbbbbbbbbbbbb ",
+     " bbbbbbbbbbbbbbbbbbbbbbbb ",
+     " bbbbbbbbbbbbbbbbbbbbbbbb ",
+     " bbbbbbbbbbggggggbbbbbbbb ",
+     " bbbbbbbbgggggggggbbbbbbb ",
+     " bbbbbbbbggggggggggbbbbbb ",
+     " bbbbbbbbgggggggggggbbbbb ",
+     " bbbbbbbbbggggggggggbbbbb ",
+     "  bbbbbbbbbbbbgggggggbbb  ",
+     "  bbbbbbbbbbbbbbbbbbbbbb  ",
+     "   bbbbbbbbbbbbbbbbbbbb   ",
+     "   bbbbbbbbbbbbbbbbbbbb   ",
+     "    bbbbbbbbbbbbbbbbbb    ",
+     "     gbbbbbbbbbbbbbbb     ",
+     "       bbbbbbbbbbbb       ",
+     "         bbbbbbbb         ",
+     "                          "
+    ],
+    "legend": {
+     "g": "#3DDC84",
+     "b": "#2D8CFF"
+    },
+    "cell": 34,
+    "balls": 14,
+    "done": "EARTH",
+    "sub": "Guess before the end",
+    "home": 0.05,
+    "homeAfter": 0.75,
+    "gravity": 0.18
+   },
+   "music": {
+    "bpm": 100,
+    "key": "E",
+    "mode": "minor",
+    "prog": [
+     "Em",
+     "C",
+     "G",
+     "D"
+    ],
+    "drums": "soft",
+    "arp": true
+   },
+   "qa": {
+    "winSec": [
+     14,
+     47
+    ]
+   },
+   "meta": {
+    "title": "What is it? Guess before the end Paint #05 🎨",
+    "description": "Hundreds of balls light up a hidden picture. What is it? Comment your guess before the end!\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+     "guess the picture",
+     "satisfying",
+     "ball physics",
+     "simulation",
+     "hidden picture",
+     "paint"
+    ],
+    "hashtags": [
+     "#satisfying",
+     "#guess",
+     "#simulation",
+     "#shorts"
+    ]
+   }
+  }
+ ]
+}
