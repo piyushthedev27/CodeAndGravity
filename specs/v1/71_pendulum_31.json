@@ -1,0 +1,67 @@
+{
+  "title": "31 pendulums, one rhythm",
+  "theme": "loop",
+  "physics": "pendulum",
+  "seed": 1,
+  "duration": 40,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "n": 31,
+    "n0": 12,
+    "cyc": 40,
+    "dotR": 13
+  },
+  "qa": {
+    "winSec": [
+      34,
+      40
+    ]
+  },
+  "music": {
+    "bpm": 96,
+    "key": "C",
+    "mode": "major",
+    "prog": [
+      "C",
+      "Am",
+      "F",
+      "G"
+    ],
+    "drums": "soft",
+    "arp": true,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "31 pendulums fall into chaos and back 🌊",
+    "description": "Thirty one pendulums seen from above turn into chaos, then line up again.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "pendulum wave",
+      "satisfying",
+      "physics",
+      "hypnotic",
+      "asmr"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 71,
+  "bg": {
+    "top": "#061c3a",
+    "bottom": "#01060f",
+    "style": "stars",
+    "tint": "rgba(200,220,255,0.5)"
+  }
+}

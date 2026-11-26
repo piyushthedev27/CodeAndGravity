@@ -1,0 +1,72 @@
+{
+  "title": "3 teams. Only 1 survives",
+  "theme": "loop",
+  "physics": "teams",
+  "seed": 52,
+  "duration": 15.92,
+  "end": "loop",
+  "colors": {
+    "bg": "#16181d",
+    "rings": [
+      "#FF3B4E",
+      "#3B8BFF",
+      "#FFC531"
+    ]
+  },
+  "params": {
+    "start": [
+      45,
+      45,
+      45
+    ],
+    "names": [
+      "RED",
+      "BLUE",
+      "GOLD"
+    ],
+    "boxH": 1090
+  },
+  "qa": {
+    "winSec": [
+      8,
+      70
+    ]
+  },
+  "music": {
+    "bpm": 120,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+      "Am",
+      "F",
+      "C",
+      "G"
+    ],
+    "drums": "soft",
+    "arp": true,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "Red, blue or gold: pick one \ud83d\udd34\ud83d\udd35\ud83d\udfe1",
+    "description": "Three teams of 45. Each touch converts a ball. Comment your team before the end.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "satisfying",
+      "ball physics",
+      "simulation",
+      "who wins",
+      "oddly satisfying"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 67,
+  "bg": {
+    "top": "#16181d",
+    "bottom": "#040506",
+    "style": "stripes",
+    "tint": "rgba(255,255,255,0.025)"
+  }
+}

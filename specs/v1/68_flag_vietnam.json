@@ -1,0 +1,94 @@
+{
+  "title": "Which flag is it? Guess early",
+  "theme": "loop",
+  "physics": "paint",
+  "seed": 31,
+  "duration": 18.33,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "image": [
+      "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+      "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+      "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+      "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+      "RRRRRRRRRRRRRYYRRRRRRRRRRRRR",
+      "RRRRRRRRRRRRRYYRRRRRRRRRRRRR",
+      "RRRRRRRRRRRRRYYRRRRRRRRRRRRR",
+      "RRRRRRRRYYYYYYYYYYYYRRRRRRRR",
+      "RRRRRRRRRYYYYYYYYYYRRRRRRRRR",
+      "RRRRRRRRRRYYYYYYYYRRRRRRRRRR",
+      "RRRRRRRRRRRYYYYYYRRRRRRRRRRR",
+      "RRRRRRRRRRRYYYYYYRRRRRRRRRRR",
+      "RRRRRRRRRRRYYYYYYRRRRRRRRRRR",
+      "RRRRRRRRRRYYRRRRYYRRRRRRRRRR",
+      "RRRRRRRRRRYRRRRRRYRRRRRRRRRR",
+      "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+      "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+      "RRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+    ],
+    "legend": {
+      "R": "#DA251D",
+      "Y": "#FFFF00"
+    },
+    "cell": 32,
+    "balls": 14,
+    "home": 0.1,
+    "homeAfter": 0.7,
+    "gravity": 0.2,
+    "done": "VIETNAM",
+    "sub": "Did you guess it?"
+  },
+  "qa": {
+    "winSec": [
+      10,
+      55
+    ]
+  },
+  "music": {
+    "bpm": 112,
+    "key": "F",
+    "mode": "major",
+    "prog": [
+      "F",
+      "Dm",
+      "Bb",
+      "C"
+    ],
+    "drums": "soft",
+    "arp": true,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "Which flag is it? Flag #04 \ud83c\udf8c",
+    "description": "Bouncing balls paint a hidden flag. Which country is it? Comment your guess before the end!\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "guess the flag",
+      "flag quiz",
+      "satisfying",
+      "ball physics",
+      "simulation"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 68,
+  "bg": {
+    "top": "#082630",
+    "bottom": "#01090c",
+    "style": "stars",
+    "tint": "rgba(190,240,255,0.5)"
+  }
+}

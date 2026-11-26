@@ -1,0 +1,69 @@
+{
+  "title": "The last domino is huge",
+  "theme": "loop",
+  "physics": "dominoes",
+  "seed": 1,
+  "duration": 19.88,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "n": 60,
+    "b": 22,
+    "lmin": 8,
+    "lmax": 130,
+    "fall0": 10,
+    "fallK": 0.35
+  },
+  "qa": {
+    "winSec": [
+      10,
+      80
+    ]
+  },
+  "music": {
+    "bpm": 104,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+      "Am",
+      "F",
+      "C",
+      "G"
+    ],
+    "drums": "soft",
+    "arp": true,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "Tiny domino knocks down a giant \ud83e\udde9",
+    "description": "Sixty dominoes grow from tiny to giant. Wait for the last one.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "dominoes",
+      "domino chain",
+      "satisfying",
+      "chain reaction",
+      "asmr"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 69,
+  "bg": {
+    "top": "#2a2205",
+    "bottom": "#0a0801",
+    "style": "rays",
+    "tint": "rgba(255,230,120,0.04)"
+  }
+}

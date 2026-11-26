@@ -1,33 +1,39 @@
 # Posting schedule — what is posted and what is coming
 
-_Generated Thu 19 Nov 2026, 15:18 IST from `config/status.v1.json` (origin/main). All times are India time (IST)._
+_Generated Thu 26 Nov 2026, 17:55 IST from `config/status.v1.json` (local working copy). All times are India time (IST)._
 _It reads the status file, not the platforms themselves. Refresh it with `python tools/make_schedule.py --origin` after `git fetch`._
 
 ## At a glance
 
 | | Posted / live | Scheduled / queued | Waiting (no time set) |
 |---|---|---|---|
-| **YouTube** (51 videos) | 41 live | 2 scheduled | 8 not uploaded |
-| **Instagram** (51 videos) | 31 posted | 2 queued, 10 late | 8 without a time |
+| **YouTube** (71 videos) | 50 live | 13 scheduled | 8 not uploaded |
+| **Instagram** (71 videos) | 49 posted | 13 queued, 1 late | 8 without a time |
 
 ## Coming up next (both platforms, in time order)
 
 | When | Platform | # | Video |
 |---|---|---|---|
-| Sat 07 Nov 12:30 | Instagram | 45 | Which ball escapes first? 🏁 | Loop Physics #45 |
-| Sat 07 Nov 17:00 | Instagram | 44 | When two balls touch, they split 🤯 | Loop Physics #44 |
-| Sun 08 Nov 12:30 | Instagram | 22 | Diwali Ball Physics: Can It Break 11 Layers of Lights? 🪔 | Loop Physics #22 |
-| Sun 08 Nov 17:00 | Instagram | 42 | Can 1 ball turn into 200? 🤯 | Loop Physics #42 |
-| Mon 09 Nov 12:30 | Instagram | 41 | Can it break all 12 glass layers? 🧊 | Loop Physics #41 |
-| Mon 09 Nov 17:00 | Instagram | 43 | It grows every time it hits the wall 🔺 | Loop Physics #43 |
-| Tue 17 Nov 17:00 | Instagram | 50 | Gravity flips on every bounce 🙃 | Loop Physics #50 |
-| Wed 18 Nov 12:30 | Instagram | 51 | Every wall hit adds a ball ➕ | Loop Physics #51 |
-| Wed 18 Nov 17:00 | Instagram | 46 | Can it fit this gap? 🕳️ | Loop Physics #46 |
-| Thu 19 Nov 12:30 | Instagram | 47 | Can it break 20 layers? 💥 | Loop Physics #47 |
-| Thu 19 Nov 17:00 | Instagram | 48 | Which of 5 balls escapes first? 🏁 | Loop Physics #48 |
-| Thu 19 Nov 17:00 | YouTube | 48 | Which of 5 balls escapes first? 🏁 | Loop Physics #48 |
-| Fri 20 Nov 12:30 | Instagram | 49 | Can 1 ball become 300? 🤯 | Loop Physics #49 |
-| Fri 20 Nov 12:30 | YouTube | 49 | Can 1 ball become 300? 🤯 | Loop Physics #49 |
+| Thu 26 Nov 17:00 | Instagram | 55 | What is it? Guess before the end Paint #04 |
+| Fri 27 Nov 17:00 | Instagram | 56 | What is it? Guess before the end Paint #05 |
+| Fri 27 Nov 17:00 | YouTube | 56 | What is it? Guess before the end Paint #05 |
+| Sat 28 Nov 17:00 | Instagram | 60 | 1 domino to 100, each one bigger |
+| Sat 28 Nov 17:00 | YouTube | 60 | 1 domino to 100, each one bigger |
+| Sun 29 Nov 17:00 | Instagram | 61 | 21 pendulums fall out of sync, then line up again |
+| Sun 29 Nov 17:00 | YouTube | 61 | 21 pendulums fall out of sync, then line up again |
+| Mon 30 Nov 17:00 | Instagram | 62 | Which flag is it? Flag #02 |
+| Mon 30 Nov 17:00 | YouTube | 62 | Which flag is it? Flag #02 |
+| Tue 01 Dec 17:00 | Instagram | 63 | 1 vs 199: can one ball take over? |
+| Tue 01 Dec 17:00 | YouTube | 63 | 1 vs 199: can one ball take over? |
+| Wed 02 Dec 17:00 | Instagram | 64 | 200 dominoes, one tiny push |
+| Wed 02 Dec 17:00 | YouTube | 64 | 200 dominoes, one tiny push |
+| Thu 03 Dec 17:00 | Instagram | 65 | Which flag is it? Flag #03 |
+| Thu 03 Dec 17:00 | YouTube | 65 | Which flag is it? Flag #03 |
+| Fri 04 Dec 17:00 | Instagram | 66 | 15 pendulums make waves, then reset |
+| Fri 04 Dec 17:00 | YouTube | 66 | 15 pendulums make waves, then reset |
+| Sat 05 Dec 17:00 | Instagram | 67 | Red, blue or gold: pick one |
+| Sat 05 Dec 17:00 | YouTube | 67 | Red, blue or gold: pick one |
+| Sun 06 Dec 17:00 | Instagram | 68 | Which flag is it? Flag #04 |
 
 ## YouTube
 
@@ -80,10 +86,30 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 45 | Which ball escapes first? 🏁 | Loop Physics #45 | Sat 07 Nov 12:30 | Live (time has passed) | [open](https://www.youtube.com/shorts/Sej1o34anmQ) |
 | 46 | Can it fit this gap? 🕳️ | Loop Physics #46 | Wed 18 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/7Ir0gsPSKhM) |
 | 47 | Can it break 20 layers? 💥 | Loop Physics #47 | Thu 19 Nov 12:30 | Live (time has passed) | [open](https://www.youtube.com/shorts/EMpzM_iplFE) |
-| 48 | Which of 5 balls escapes first? 🏁 | Loop Physics #48 | Thu 19 Nov 17:00 | Scheduled | [open](https://www.youtube.com/shorts/_yYNnIlae7w) |
-| 49 | Can 1 ball become 300? 🤯 | Loop Physics #49 | Fri 20 Nov 12:30 | Scheduled | [open](https://www.youtube.com/shorts/tR9sM61XJSk) |
+| 48 | Which of 5 balls escapes first? 🏁 | Loop Physics #48 | Thu 19 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/_yYNnIlae7w) |
+| 49 | Can 1 ball become 300? 🤯 | Loop Physics #49 | Fri 20 Nov 12:30 | Live (time has passed) | [open](https://www.youtube.com/shorts/tR9sM61XJSk) |
 | 50 | Gravity flips on every bounce 🙃 | Loop Physics #50 | Tue 17 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/kigS4lIw0M0) |
 | 51 | Every wall hit adds a ball ➕ | Loop Physics #51 | Wed 18 Nov 12:30 | Live (time has passed) | [open](https://www.youtube.com/shorts/oAffS55xQwA) |
+| 52 | What is it? Guess before the end Paint #01 | Fri 20 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/l4q0yJ7Pg-k) |
+| 53 | What is it? Guess before the end Paint #02 | Wed 25 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/V0_-tZvwSUM) |
+| 54 | Which flag is it? Paint #03 | Tue 24 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/xdaohqhAVuo) |
+| 55 | What is it? Guess before the end Paint #04 | Thu 26 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/i90y_7Lx5aA) |
+| 56 | What is it? Guess before the end Paint #05 | Fri 27 Nov 17:00 | Scheduled | [open](https://www.youtube.com/shorts/Murx4OPCbs8) |
+| 57 | One red ball infects the rest | Sun 22 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/X8WaArKvDhw) |
+| 58 | Red vs Blue: who takes over? | Sat 21 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/uwROi_bTvoM) |
+| 59 | It splits in half on every hit | Mon 23 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/Ax2sOI2M93M) |
+| 60 | 1 domino to 100, each one bigger | Sat 28 Nov 17:00 | Scheduled | [open](https://www.youtube.com/shorts/-3s7RftjzsI) |
+| 61 | 21 pendulums fall out of sync, then line up again | Sun 29 Nov 17:00 | Scheduled | [open](https://www.youtube.com/shorts/SfG5v8DNO-4) |
+| 62 | Which flag is it? Flag #02 | Mon 30 Nov 17:00 | Scheduled | [open](https://www.youtube.com/shorts/ZFUpBTM2L8Q) |
+| 63 | 1 vs 199: can one ball take over? | Tue 01 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/lKND3Ues7P0) |
+| 64 | 200 dominoes, one tiny push | Wed 02 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/BaIaSYKX6Ms) |
+| 65 | Which flag is it? Flag #03 | Thu 03 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/xDE5mEpUqvE) |
+| 66 | 15 pendulums make waves, then reset | Fri 04 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/smV2BYGhhf8) |
+| 67 | Red, blue or gold: pick one | Sat 05 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/oaeQbeeB8dc) |
+| 68 | Which flag is it? Flag #04 | Sun 06 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/MOQR7lmEq9k) |
+| 69 | Tiny domino knocks down a giant | Mon 07 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/htYOIyhFdOg) |
+| 70 | 4 teams, 1 winner. Pick yours | Tue 08 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/dyuouMP5r3E) |
+| 71 | 31 pendulums fall into chaos and back | Wed 09 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/KdlhVa1ODyM) |
 
 ## Instagram (posted automatically by GitHub Actions at each time below)
 
@@ -110,7 +136,7 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 19 | Ball Speed Test: Starts at 2, Gets 30% Faster Every Attempt 🔥 | Loop Physics #19 | Sun 01 Nov 12:30 | **Posted** Mon 02 Nov 00:10 |
 | 20 | Halloween Ball Physics: Can It Break 13 Haunted Layers? 🎃 | Loop Physics #20 | Sat 31 Oct 12:30 | **Posted** Sat 31 Oct 13:14 |
 | 21 | Guess the Spooky Song: Bouncing Ball Halloween Music Game 🎃 | Loop Physics #21 | Sat 31 Oct 17:00 | **Posted** Sat 31 Oct 19:24 |
-| 22 | Diwali Ball Physics: Can It Break 11 Layers of Lights? 🪔 | Loop Physics #22 | Sun 08 Nov 12:30 | **Due now / late** (check the GitHub Actions run) |
+| 22 | Diwali Ball Physics: Can It Break 11 Layers of Lights? 🪔 | Loop Physics #22 | Sun 08 Nov 12:30 | **Posted** Wed 18 Nov 16:13 |
 | 23 | Ball Multiplier Plinko: 5 Balls Become 300 Through 4 Gates 😱 | Loop Physics #23 | Sun 01 Nov 17:00 | **Posted** Mon 02 Nov 03:55 |
 | 24 | Growing Ball Physics: It Gets Bigger Every Bounce in a Hexagon 🔷 | Loop Physics #24 | Mon 02 Nov 12:30 | **Posted** Mon 02 Nov 13:47 |
 | 25 | Speeding Ball Physics: Faster Every Bounce in a Triangle ⚡ | Loop Physics #25 | Mon 02 Nov 17:00 | **Posted** Tue 03 Nov 00:07 |
@@ -129,17 +155,37 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 38 | Guess the Famous Hymn: Bouncing Ball Music Game 🕊️ | Loop Physics #38 | – | No time set (will not post) |
 | 39 | Speeding Ball Physics: Faster Every Bounce in a Pentagon ⚡ | Loop Physics #39 | – | No time set (will not post) |
 | 40 | Ball Escape: 1 Ball vs 10 Spinning Rings 😳 | Loop Physics #40 | Thu 05 Nov 12:30 | **Posted** Fri 06 Nov 15:36 |
-| 41 | Can it break all 12 glass layers? 🧊 | Loop Physics #41 | Mon 09 Nov 12:30 | **Due now / late** (check the GitHub Actions run) |
-| 42 | Can 1 ball turn into 200? 🤯 | Loop Physics #42 | Sun 08 Nov 17:00 | **Due now / late** (check the GitHub Actions run) |
-| 43 | It grows every time it hits the wall 🔺 | Loop Physics #43 | Mon 09 Nov 17:00 | **Due now / late** (check the GitHub Actions run) |
-| 44 | When two balls touch, they split 🤯 | Loop Physics #44 | Sat 07 Nov 17:00 | **Due now / late** (check the GitHub Actions run) |
-| 45 | Which ball escapes first? 🏁 | Loop Physics #45 | Sat 07 Nov 12:30 | **Due now / late** (check the GitHub Actions run) |
-| 46 | Can it fit this gap? 🕳️ | Loop Physics #46 | Wed 18 Nov 17:00 | **Due now / late** (check the GitHub Actions run) |
-| 47 | Can it break 20 layers? 💥 | Loop Physics #47 | Thu 19 Nov 12:30 | **Due now / late** (check the GitHub Actions run) |
-| 48 | Which of 5 balls escapes first? 🏁 | Loop Physics #48 | Thu 19 Nov 17:00 | Queued |
-| 49 | Can 1 ball become 300? 🤯 | Loop Physics #49 | Fri 20 Nov 12:30 | Queued |
-| 50 | Gravity flips on every bounce 🙃 | Loop Physics #50 | Tue 17 Nov 17:00 | **Due now / late** (check the GitHub Actions run) |
-| 51 | Every wall hit adds a ball ➕ | Loop Physics #51 | Wed 18 Nov 12:30 | **Due now / late** (check the GitHub Actions run) |
+| 41 | Can it break all 12 glass layers? 🧊 | Loop Physics #41 | Mon 09 Nov 12:30 | **Posted** Thu 19 Nov 00:34 |
+| 42 | Can 1 ball turn into 200? 🤯 | Loop Physics #42 | Sun 08 Nov 17:00 | **Posted** Thu 19 Nov 06:40 |
+| 43 | It grows every time it hits the wall 🔺 | Loop Physics #43 | Mon 09 Nov 17:00 | **Posted** Thu 19 Nov 14:13 |
+| 44 | When two balls touch, they split 🤯 | Loop Physics #44 | Sat 07 Nov 17:00 | **Posted** Thu 19 Nov 23:10 |
+| 45 | Which ball escapes first? 🏁 | Loop Physics #45 | Sat 07 Nov 12:30 | **Posted** Fri 20 Nov 05:19 |
+| 46 | Can it fit this gap? 🕳️ | Loop Physics #46 | Wed 18 Nov 17:00 | **Posted** Fri 20 Nov 10:20 |
+| 47 | Can it break 20 layers? 💥 | Loop Physics #47 | Thu 19 Nov 12:30 | **Posted** Sat 21 Nov 03:03 |
+| 48 | Which of 5 balls escapes first? 🏁 | Loop Physics #48 | Thu 19 Nov 17:00 | **Posted** Sat 21 Nov 08:19 |
+| 49 | Can 1 ball become 300? 🤯 | Loop Physics #49 | Fri 20 Nov 12:30 | **Posted** Sat 21 Nov 15:56 |
+| 50 | Gravity flips on every bounce 🙃 | Loop Physics #50 | Tue 17 Nov 17:00 | **Posted** Sat 21 Nov 23:12 |
+| 51 | Every wall hit adds a ball ➕ | Loop Physics #51 | Wed 18 Nov 12:30 | **Posted** Sun 22 Nov 03:54 |
+| 52 | What is it? Guess before the end Paint #01 | Fri 20 Nov 17:00 | **Posted** Sun 22 Nov 07:56 |
+| 53 | What is it? Guess before the end Paint #02 | Wed 25 Nov 17:00 | **Posted** Thu 26 Nov 04:17 |
+| 54 | Which flag is it? Paint #03 | Tue 24 Nov 17:00 | **Posted** Wed 25 Nov 02:26 |
+| 55 | What is it? Guess before the end Paint #04 | Thu 26 Nov 17:00 | **Due now / late** (check the GitHub Actions run) |
+| 56 | What is it? Guess before the end Paint #05 | Fri 27 Nov 17:00 | Queued |
+| 57 | One red ball infects the rest | Sun 22 Nov 17:00 | **Posted** Sun 22 Nov 23:10 |
+| 58 | Red vs Blue: who takes over? | Sat 21 Nov 17:00 | **Posted** Sun 22 Nov 15:30 |
+| 59 | It splits in half on every hit | Mon 23 Nov 17:00 | **Posted** Mon 23 Nov 18:52 |
+| 60 | 1 domino to 100, each one bigger | Sat 28 Nov 17:00 | Queued |
+| 61 | 21 pendulums fall out of sync, then line up again | Sun 29 Nov 17:00 | Queued |
+| 62 | Which flag is it? Flag #02 | Mon 30 Nov 17:00 | Queued |
+| 63 | 1 vs 199: can one ball take over? | Tue 01 Dec 17:00 | Queued |
+| 64 | 200 dominoes, one tiny push | Wed 02 Dec 17:00 | Queued |
+| 65 | Which flag is it? Flag #03 | Thu 03 Dec 17:00 | Queued |
+| 66 | 15 pendulums make waves, then reset | Fri 04 Dec 17:00 | Queued |
+| 67 | Red, blue or gold: pick one | Sat 05 Dec 17:00 | Queued |
+| 68 | Which flag is it? Flag #04 | Sun 06 Dec 17:00 | Queued |
+| 69 | Tiny domino knocks down a giant | Mon 07 Dec 17:00 | Queued |
+| 70 | 4 teams, 1 winner. Pick yours | Tue 08 Dec 17:00 | Queued |
+| 71 | 31 pendulums fall into chaos and back | Wed 09 Dec 17:00 | Queued |
 
 ## How to read this
 

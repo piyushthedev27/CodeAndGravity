@@ -1,0 +1,66 @@
+{
+  "title": "15 pendulums drift apart",
+  "theme": "loop",
+  "physics": "pendulum",
+  "seed": 1,
+  "duration": 24,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "n": 15,
+    "n0": 8,
+    "cyc": 24
+  },
+  "qa": {
+    "winSec": [
+      18,
+      24
+    ]
+  },
+  "music": {
+    "bpm": 96,
+    "key": "G",
+    "mode": "major",
+    "prog": [
+      "G",
+      "Em",
+      "C",
+      "D"
+    ],
+    "drums": "soft",
+    "arp": true,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "15 pendulums make waves, then reset 🌊",
+    "description": "Fifteen pendulums seen from above drift into waves and return to one line. Loop it.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "pendulum wave",
+      "satisfying",
+      "physics",
+      "hypnotic",
+      "asmr"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 66,
+  "bg": {
+    "top": "#2a0a1c",
+    "bottom": "#090206",
+    "style": "rays",
+    "tint": "rgba(255,140,200,0.04)"
+  }
+}

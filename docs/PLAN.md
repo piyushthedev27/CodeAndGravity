@@ -65,3 +65,6 @@ safe areas for Shorts/Reels UI (title in the top 330 px, stats above the bottom 
 - Secrets live in `config/instagram*.json` (local) and GitHub secrets (cloud); the Meta `app_secret` never goes anywhere but that local file.
 
 - 2026-11-19: scheduled 52-59 on YouTube, one per day at 17:00 (Nov 20 heart 52, 21 red vs blue 58, 22 infect 57, 23 split 59, 24 flag 54, 25 cat 53, 26 smiley 55, 27 earth 56); ids saved. New formats paint/teams/split: docs/NEW_FORMATS.md.
+- 2026-11-26: scheduled 60 (Nov 28) and 61 (Nov 29) at 17:00 on YouTube (ids -3s7RftjzsI, SfG5v8DNO-4). Built 62-71 (batches/week8.json), not scheduled.
+- 2026-11-26: scheduled 62-71 on YouTube, one a day at 17:00, Nov 30 - Dec 9 (ids in config/status.v1.json).
+- 2026-11-26: 62's first upload stayed a Studio draft although youtube_upload.py logged 'Scheduled'; re-uploaded (ZFUpBTM2L8Q). Always read the Studio list back. The old draft can be deleted by hand.

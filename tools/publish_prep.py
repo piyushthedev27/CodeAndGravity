@@ -15,7 +15,7 @@ for p in sorted((ROOT / "specs" / ver).glob("*.json")):
     video = ROOT / "exports" / f"{ver}_{p.stem}.mp4"
     tags = list(dict.fromkeys(meta.get("tags", []) + BASE_TAGS))
     hashtags = meta.get("hashtags") or [t.replace(" ", "") for t in tags[:5]]   # 3-5 hashtags only: more looks spammy
-    desc = meta.get("description", spec["title"]) + "\n\n" + " ".join("#" + h for h in hashtags)
+    desc = meta.get("description", spec["title"]) + "\n\n" + " ".join("#" + h.lstrip("#") for h in hashtags)
     e = status.setdefault(num, {"uploaded": False, "uploaded_at": ""})
     e.update(title=meta.get("title", spec["title"]), description=desc, tags=tags, file=video.name,
              export_path=f"exports/{video.name}", recorded=video.exists(), spec=f"{ver}/{p.stem}")

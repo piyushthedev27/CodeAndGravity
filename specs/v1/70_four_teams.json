@@ -1,0 +1,76 @@
+{
+  "title": "4 colors. Who takes over?",
+  "theme": "loop",
+  "physics": "teams",
+  "seed": 59,
+  "duration": 16.82,
+  "end": "loop",
+  "colors": {
+    "bg": "#1a1030",
+    "rings": [
+      "#FF3B4E",
+      "#3B8BFF",
+      "#FFC531",
+      "#2EE06B"
+    ]
+  },
+  "params": {
+    "start": [
+      35,
+      35,
+      35,
+      35
+    ],
+    "names": [
+      "RED",
+      "BLUE",
+      "GOLD",
+      "GREEN"
+    ],
+    "boxH": 1090,
+    "ballR": 14
+  },
+  "qa": {
+    "winSec": [
+      8,
+      70
+    ]
+  },
+  "music": {
+    "bpm": 120,
+    "key": "D",
+    "mode": "minor",
+    "prog": [
+      "Dm",
+      "Bb",
+      "F",
+      "C"
+    ],
+    "drums": "soft",
+    "arp": true,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "4 teams, 1 winner. Pick yours \ud83c\udfc6",
+    "description": "Four teams of 35. Each touch converts a ball. Which colour survives?\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "satisfying",
+      "ball physics",
+      "simulation",
+      "who wins",
+      "oddly satisfying"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 70,
+  "bg": {
+    "top": "#1a1030",
+    "bottom": "#05030c",
+    "style": "grid",
+    "tint": "rgba(190,170,255,0.05)"
+  }
+}

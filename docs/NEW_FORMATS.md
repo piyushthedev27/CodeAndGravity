@@ -101,3 +101,5 @@ Do not build ideas 10, 12, 13, 14 above (colour walls, shrinking arena, heavier 
 **Built 2026-11-19 (third set, `batches/week7.json`, rendered, not uploaded, no slots):** `dominoes.js` = 60 "100 dominoes, each one bigger" (top-down outward spiral, bigger dominoes fall slower, 27.5 s loop); `pendulum.js` = 61 "21 pendulums, out of sync" (pendulum wave from above, each dot plays a note at the middle, 36 s, ends aligned = seamless loop). Both avoid the banned ball-in-polygon look.
 
 **Backgrounds (2026-11-19):** `spec.bg = {top, bottom, style, tint}` (styles grid, dots, stripes, rays, stars) in `engine/themes/loop.js`; give every new video its own. 60 = warm brown stripes, 61 = teal grid. 52-59 are already in Studio with the old navy.
+
+**Built 2026-11-26 (`batches/week8.json`, rendered, QA ok; scheduled on YouTube Nov 30 - Dec 9 on 2026-11-26):** flags 62 Japan, 65 Brazil, 68 Vietnam; teams 63 1 vs 199, 67 three teams, 70 four teams; dominoes 64 (200), 69 (giant last one); pendulum 66 (15), 71 (31). Each has its own background. One a day at 17:00 in number order. 60 and 61 are scheduled Nov 28 and 29.

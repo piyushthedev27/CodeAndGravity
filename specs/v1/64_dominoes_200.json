@@ -1,0 +1,69 @@
+{
+  "title": "200 dominoes in one spiral",
+  "theme": "loop",
+  "physics": "dominoes",
+  "seed": 1,
+  "duration": 36.27,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "n": 200,
+    "b": 15,
+    "lmin": 7,
+    "lmax": 54,
+    "fall0": 7,
+    "fallK": 0.06
+  },
+  "qa": {
+    "winSec": [
+      10,
+      80
+    ]
+  },
+  "music": {
+    "bpm": 104,
+    "key": "E",
+    "mode": "minor",
+    "prog": [
+      "Em",
+      "C",
+      "G",
+      "D"
+    ],
+    "drums": "soft",
+    "arp": true,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "200 dominoes, one tiny push \ud83e\udde9",
+    "description": "200 dominoes in a spiral, each a bit bigger than the last. One push starts the whole chain.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "dominoes",
+      "domino chain",
+      "satisfying",
+      "chain reaction",
+      "asmr"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 64,
+  "bg": {
+    "top": "#0d2a14",
+    "bottom": "#020a04",
+    "style": "dots",
+    "tint": "rgba(160,255,170,0.06)"
+  }
+}

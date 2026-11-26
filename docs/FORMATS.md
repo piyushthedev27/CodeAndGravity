@@ -90,6 +90,10 @@ YouTube's current policy), so every variant must feel different, not just recolo
 | 5 Growing ball | yes | 03, 24, 34, 43 (triangle test) | 03 live | 03: 1,672 views, avg viewed 54.7%; 24 = 695 in its first hours (2026-11-02; 1 ranked video: not enough data) |
 | 6 Speeding ball | yes | 10, 25, 39 | 10 live | 10: 1,592 views, avg viewed 56.2% (1 ranked video: not enough data) |
 | 1 / 2 Escape (extreme scale, clock) | small change | rings: 01, 08, 13, 32, 40; swarm: 02, 09, 37, 42 (1 ball to 200 test), 44 (split on touch), 45 (race: first ball out wins) | 01-13 live/scheduled | rings: median 1,406 views, **Instagram's best format** (median score 18; video 13 = 71 likes); swarm: 02 is the channel's best (1,992) |
+| New: Paint the picture (`paint`) | yes | 52-56 | Nov 20-27 | 2026-11-26 (too early): 52 = 399, 53 = 1,206, 54 = 1,493; 55, 56 not live yet |
+| New: Teams / infection (`teams`) | yes | 57, 58 | Nov 21-22 | 2026-11-26: 57 = 1,354, 58 = 171 (2 videos: not enough data) |
+| New: Split to dust (`split`) | yes | 59 | Nov 23 | 2026-11-26: 1,281 at 3 d (1 video) |
+| New: Dominoes, Pendulum wave | yes | 60, 61 | not scheduled | - |
 | everything else in the catalog | no | – | – | – |
 
 ### Keep / drop rule and batch mix (set 2026-10-31)

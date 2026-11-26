@@ -71,7 +71,7 @@
 
       ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.font = `900 64px ${FONT}`; ctx.shadowBlur = 24; ctx.shadowColor = info.accent; ctx.fillStyle = info.accent;
-      ctx.fillText(info.stat1, W / 2, H - 400);
+      ctx.fillText(info.stat1, W / 2, H - 400, W - 80);   // squeeze long team counters to fit
       ctx.shadowBlur = 0; ctx.font = `700 34px ${FONT}`; ctx.fillStyle = 'rgba(255,255,255,0.75)';
       ctx.fillText(info.stat2, W / 2, H - 335);
       if (spec.episode) { ctx.font = `900 30px ${FONT}`; ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.fillText(`LOOP PHYSICS #${spec.episode}`, W / 2, H - 285); }   // numbered series (new videos only)

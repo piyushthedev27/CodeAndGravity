@@ -28,6 +28,9 @@ def fmt_of(num):
     if ph == "swarm": return "escape swarm (balls multiply)"
     if ph == "plinko": return "multiplier plinko" if "gates" in p else "plinko bell curve"
     if ph == "breaker": return "break the core"
+    if ph != "ray": return {"paint": "paint the picture", "teams": "teams / infection", "split": "split to dust", "dominoes": "dominoes", "pendulum": "pendulum wave"}.get(ph, ph)
+    if p.get("flip"): return "gravity flip"
+    if p.get("multi"): return "spawn on hit"
     if "growth" in p: return "growing ball"
     if "accel" in p: return "speeding ball"
     return "guess the song"

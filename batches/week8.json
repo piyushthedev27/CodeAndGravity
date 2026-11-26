@@ -1,0 +1,698 @@
+{
+ "items": [
+  {
+   "base": "04_plinko_bell_curve",
+   "name": "flag_japan",
+   "num": 62,
+   "episode": 62,
+   "physics": "paint",
+   "title": "Which flag is it? Guess early",
+   "params": {
+    "image": [
+     "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+     "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+     "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+     "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+     "WWWWWWWWWWWRRRRRRWWWWWWWWWWW",
+     "WWWWWWWWWWRRRRRRRRWWWWWWWWWW",
+     "WWWWWWWWWRRRRRRRRRRWWWWWWWWW",
+     "WWWWWWWWWRRRRRRRRRRWWWWWWWWW",
+     "WWWWWWWWWRRRRRRRRRRWWWWWWWWW",
+     "WWWWWWWWWRRRRRRRRRRWWWWWWWWW",
+     "WWWWWWWWWRRRRRRRRRRWWWWWWWWW",
+     "WWWWWWWWWRRRRRRRRRRWWWWWWWWW",
+     "WWWWWWWWWWRRRRRRRRWWWWWWWWWW",
+     "WWWWWWWWWWWRRRRRRWWWWWWWWWWW",
+     "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+     "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+     "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+     "WWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+    ],
+    "legend": {
+     "W": "#f2f2f2",
+     "R": "#BC002D"
+    },
+    "cell": 32,
+    "balls": 14,
+    "home": 0.1,
+    "homeAfter": 0.7,
+    "gravity": 0.2,
+    "done": "JAPAN",
+    "sub": "Did you guess it?"
+   },
+   "bg": {
+    "top": "#101a2e",
+    "bottom": "#03060c",
+    "style": "rays",
+    "tint": "rgba(150,190,255,0.035)"
+   },
+   "music": {
+    "bpm": 112,
+    "key": "G",
+    "mode": "major",
+    "prog": [
+     "G",
+     "Em",
+     "C",
+     "D"
+    ],
+    "drums": "soft",
+    "arp": true
+   },
+   "qa": {
+    "winSec": [
+     10,
+     55
+    ]
+   },
+   "meta": {
+    "title": "Which flag is it? Flag #02 🎌",
+    "description": "Bouncing balls paint a hidden flag. Which country is it? Comment your guess before the end!\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+     "guess the flag",
+     "flag quiz",
+     "satisfying",
+     "ball physics",
+     "simulation"
+    ],
+    "hashtags": [
+     "#satisfying",
+     "#simulation",
+     "#shorts"
+    ]
+   },
+   "target": 22
+  },
+  {
+   "base": "04_plinko_bell_curve",
+   "name": "one_vs_199",
+   "num": 63,
+   "episode": 63,
+   "physics": "teams",
+   "title": "1 red ball vs 199 blue",
+   "params": {
+    "start": [
+     1,
+     199
+    ],
+    "names": [
+     "RED",
+     "BLUE"
+    ],
+    "boxH": 1090,
+    "sure": true,
+    "ballR": 11,
+    "sub": "INFECTED EVERYONE"
+   },
+   "bg": {
+    "top": "#1c0a24",
+    "bottom": "#07020a",
+    "style": "dots",
+    "tint": "rgba(220,150,255,0.07)"
+   },
+   "music": {
+    "bpm": 120,
+    "key": "C",
+    "mode": "minor",
+    "prog": [
+     "Cm",
+     "Ab",
+     "Eb",
+     "Bb"
+    ],
+    "drums": "soft",
+    "arp": true
+   },
+   "qa": {
+    "winSec": [
+     8,
+     70
+    ]
+   },
+   "meta": {
+    "title": "1 vs 199: can one ball take over? 🔴",
+    "description": "One red ball against 199 blue. Every touch turns blue into red. Watch it spread.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+     "satisfying",
+     "ball physics",
+     "simulation",
+     "who wins",
+     "oddly satisfying"
+    ],
+    "hashtags": [
+     "#satisfying",
+     "#simulation",
+     "#shorts"
+    ]
+   },
+   "target": 28,
+   "colors": {
+    "bg": "#1c0a24",
+    "rings": [
+     "#FF3B4E",
+     "#3B8BFF"
+    ]
+   }
+  },
+  {
+   "base": "04_plinko_bell_curve",
+   "name": "dominoes_200",
+   "num": 64,
+   "episode": 64,
+   "physics": "dominoes",
+   "title": "200 dominoes in one spiral",
+   "params": {
+    "n": 200,
+    "b": 15,
+    "lmin": 7,
+    "lmax": 54,
+    "fall0": 7,
+    "fallK": 0.06
+   },
+   "bg": {
+    "top": "#0d2a14",
+    "bottom": "#020a04",
+    "style": "dots",
+    "tint": "rgba(160,255,170,0.06)"
+   },
+   "music": {
+    "bpm": 104,
+    "key": "E",
+    "mode": "minor",
+    "prog": [
+     "Em",
+     "C",
+     "G",
+     "D"
+    ],
+    "drums": "soft",
+    "arp": true
+   },
+   "qa": {
+    "winSec": [
+     10,
+     80
+    ]
+   },
+   "meta": {
+    "title": "200 dominoes, one tiny push 🧩",
+    "description": "200 dominoes in a spiral, each a bit bigger than the last. One push starts the whole chain.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+     "dominoes",
+     "domino chain",
+     "satisfying",
+     "chain reaction",
+     "asmr"
+    ],
+    "hashtags": [
+     "#satisfying",
+     "#simulation",
+     "#shorts"
+    ]
+   },
+   "target": 24
+  },
+  {
+   "base": "04_plinko_bell_curve",
+   "name": "flag_brazil",
+   "num": 65,
+   "episode": 65,
+   "physics": "paint",
+   "title": "Which flag is it? Guess early",
+   "params": {
+    "image": [
+     "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+     "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+     "GGGGGGGGGGGGYYYYGGGGGGGGGGGG",
+     "GGGGGGGGGGGYYYYYYGGGGGGGGGGG",
+     "GGGGGGGGGYYYYYYYYYYGGGGGGGGG",
+     "GGGGGGGGYYYYBBBBYYYYGGGGGGGG",
+     "GGGGGGYYYYYBBBBBBYYYYYGGGGGG",
+     "GGGGYYYYYYBBBBBBBBYYYYYYGGGG",
+     "GGGYYYYYYYBBBBBBBBYYYYYYYGGG",
+     "GGGYYYYYYYBBBBBBBBYYYYYYYGGG",
+     "GGGGYYYYYYBBBBBBBBYYYYYYGGGG",
+     "GGGGGGYYYYYBBBBBBYYYYYGGGGGG",
+     "GGGGGGGGYYYYBBBBYYYYGGGGGGGG",
+     "GGGGGGGGGYYYYYYYYYYGGGGGGGGG",
+     "GGGGGGGGGGGYYYYYYGGGGGGGGGGG",
+     "GGGGGGGGGGGGYYYYGGGGGGGGGGGG",
+     "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+     "GGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+    ],
+    "legend": {
+     "G": "#009C3B",
+     "Y": "#FFDF00",
+     "B": "#1b4fc0"
+    },
+    "cell": 32,
+    "balls": 14,
+    "home": 0.1,
+    "homeAfter": 0.7,
+    "gravity": 0.2,
+    "done": "BRAZIL",
+    "sub": "Did you guess it?"
+   },
+   "bg": {
+    "top": "#241505",
+    "bottom": "#080401",
+    "style": "grid",
+    "tint": "rgba(255,200,120,0.05)"
+   },
+   "music": {
+    "bpm": 112,
+    "key": "D",
+    "mode": "major",
+    "prog": [
+     "D",
+     "Bm",
+     "G",
+     "A"
+    ],
+    "drums": "soft",
+    "arp": true
+   },
+   "qa": {
+    "winSec": [
+     10,
+     55
+    ]
+   },
+   "meta": {
+    "title": "Which flag is it? Flag #03 🎌",
+    "description": "Bouncing balls paint a hidden flag. Which country is it? Comment your guess before the end!\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+     "guess the flag",
+     "flag quiz",
+     "satisfying",
+     "ball physics",
+     "simulation"
+    ],
+    "hashtags": [
+     "#satisfying",
+     "#simulation",
+     "#shorts"
+    ]
+   },
+   "target": 22
+  },
+  {
+   "base": "04_plinko_bell_curve",
+   "name": "pendulum_15",
+   "num": 66,
+   "episode": 66,
+   "physics": "pendulum",
+   "title": "15 pendulums drift apart",
+   "params": {
+    "n": 15,
+    "n0": 8,
+    "cyc": 24
+   },
+   "bg": {
+    "top": "#2a0a1c",
+    "bottom": "#090206",
+    "style": "rays",
+    "tint": "rgba(255,140,200,0.04)"
+   },
+   "music": {
+    "bpm": 96,
+    "key": "G",
+    "mode": "major",
+    "prog": [
+     "G",
+     "Em",
+     "C",
+     "D"
+    ],
+    "drums": "soft",
+    "arp": true
+   },
+   "qa": {
+    "winSec": [
+     18,
+     24
+    ]
+   },
+   "meta": {
+    "title": "15 pendulums make waves, then reset 🌊",
+    "description": "Fifteen pendulums seen from above drift into waves and return to one line. Loop it.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+     "pendulum wave",
+     "satisfying",
+     "physics",
+     "hypnotic",
+     "asmr"
+    ],
+    "hashtags": [
+     "#satisfying",
+     "#simulation",
+     "#shorts"
+    ]
+   },
+   "duration": 24
+  },
+  {
+   "base": "04_plinko_bell_curve",
+   "name": "three_teams",
+   "num": 67,
+   "episode": 67,
+   "physics": "teams",
+   "title": "3 teams. Only 1 survives",
+   "params": {
+    "start": [
+     45,
+     45,
+     45
+    ],
+    "names": [
+     "RED",
+     "BLUE",
+     "GOLD"
+    ],
+    "boxH": 1090
+   },
+   "bg": {
+    "top": "#16181d",
+    "bottom": "#040506",
+    "style": "stripes",
+    "tint": "rgba(255,255,255,0.025)"
+   },
+   "music": {
+    "bpm": 120,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+     "Am",
+     "F",
+     "C",
+     "G"
+    ],
+    "drums": "soft",
+    "arp": true
+   },
+   "qa": {
+    "winSec": [
+     8,
+     70
+    ]
+   },
+   "meta": {
+    "title": "Red, blue or gold: pick one 🔴🔵🟡",
+    "description": "Three teams of 45. Each touch converts a ball. Comment your team before the end.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+     "satisfying",
+     "ball physics",
+     "simulation",
+     "who wins",
+     "oddly satisfying"
+    ],
+    "hashtags": [
+     "#satisfying",
+     "#simulation",
+     "#shorts"
+    ]
+   },
+   "target": 30,
+   "colors": {
+    "bg": "#16181d",
+    "rings": [
+     "#FF3B4E",
+     "#3B8BFF",
+     "#FFC531"
+    ]
+   }
+  },
+  {
+   "base": "04_plinko_bell_curve",
+   "name": "flag_vietnam",
+   "num": 68,
+   "episode": 68,
+   "physics": "paint",
+   "title": "Which flag is it? Guess early",
+   "params": {
+    "image": [
+     "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+     "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+     "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+     "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+     "RRRRRRRRRRRRRYYRRRRRRRRRRRRR",
+     "RRRRRRRRRRRRRYYRRRRRRRRRRRRR",
+     "RRRRRRRRRRRRRYYRRRRRRRRRRRRR",
+     "RRRRRRRRYYYYYYYYYYYYRRRRRRRR",
+     "RRRRRRRRRYYYYYYYYYYRRRRRRRRR",
+     "RRRRRRRRRRYYYYYYYYRRRRRRRRRR",
+     "RRRRRRRRRRRYYYYYYRRRRRRRRRRR",
+     "RRRRRRRRRRRYYYYYYRRRRRRRRRRR",
+     "RRRRRRRRRRRYYYYYYRRRRRRRRRRR",
+     "RRRRRRRRRRYYRRRRYYRRRRRRRRRR",
+     "RRRRRRRRRRYRRRRRRYRRRRRRRRRR",
+     "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+     "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+     "RRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+    ],
+    "legend": {
+     "R": "#DA251D",
+     "Y": "#FFFF00"
+    },
+    "cell": 32,
+    "balls": 14,
+    "home": 0.1,
+    "homeAfter": 0.7,
+    "gravity": 0.2,
+    "done": "VIETNAM",
+    "sub": "Did you guess it?"
+   },
+   "bg": {
+    "top": "#082630",
+    "bottom": "#01090c",
+    "style": "stars",
+    "tint": "rgba(190,240,255,0.5)"
+   },
+   "music": {
+    "bpm": 112,
+    "key": "F",
+    "mode": "major",
+    "prog": [
+     "F",
+     "Dm",
+     "Bb",
+     "C"
+    ],
+    "drums": "soft",
+    "arp": true
+   },
+   "qa": {
+    "winSec": [
+     10,
+     55
+    ]
+   },
+   "meta": {
+    "title": "Which flag is it? Flag #04 🎌",
+    "description": "Bouncing balls paint a hidden flag. Which country is it? Comment your guess before the end!\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+     "guess the flag",
+     "flag quiz",
+     "satisfying",
+     "ball physics",
+     "simulation"
+    ],
+    "hashtags": [
+     "#satisfying",
+     "#simulation",
+     "#shorts"
+    ]
+   },
+   "target": 22
+  },
+  {
+   "base": "04_plinko_bell_curve",
+   "name": "dominoes_giant",
+   "num": 69,
+   "episode": 69,
+   "physics": "dominoes",
+   "title": "The last domino is huge",
+   "params": {
+    "n": 60,
+    "b": 22,
+    "lmin": 8,
+    "lmax": 130,
+    "fall0": 10,
+    "fallK": 0.35
+   },
+   "bg": {
+    "top": "#2a2205",
+    "bottom": "#0a0801",
+    "style": "rays",
+    "tint": "rgba(255,230,120,0.04)"
+   },
+   "music": {
+    "bpm": 104,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+     "Am",
+     "F",
+     "C",
+     "G"
+    ],
+    "drums": "soft",
+    "arp": true
+   },
+   "qa": {
+    "winSec": [
+     10,
+     80
+    ]
+   },
+   "meta": {
+    "title": "Tiny domino knocks down a giant 🧩",
+    "description": "Sixty dominoes grow from tiny to giant. Wait for the last one.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+     "dominoes",
+     "domino chain",
+     "satisfying",
+     "chain reaction",
+     "asmr"
+    ],
+    "hashtags": [
+     "#satisfying",
+     "#simulation",
+     "#shorts"
+    ]
+   },
+   "target": 24
+  },
+  {
+   "base": "04_plinko_bell_curve",
+   "name": "four_teams",
+   "num": 70,
+   "episode": 70,
+   "physics": "teams",
+   "title": "4 colors. Who takes over?",
+   "params": {
+    "start": [
+     35,
+     35,
+     35,
+     35
+    ],
+    "names": [
+     "RED",
+     "BLUE",
+     "GOLD",
+     "GREEN"
+    ],
+    "boxH": 1090,
+    "ballR": 14
+   },
+   "bg": {
+    "top": "#1a1030",
+    "bottom": "#05030c",
+    "style": "grid",
+    "tint": "rgba(190,170,255,0.05)"
+   },
+   "music": {
+    "bpm": 120,
+    "key": "D",
+    "mode": "minor",
+    "prog": [
+     "Dm",
+     "Bb",
+     "F",
+     "C"
+    ],
+    "drums": "soft",
+    "arp": true
+   },
+   "qa": {
+    "winSec": [
+     8,
+     70
+    ]
+   },
+   "meta": {
+    "title": "4 teams, 1 winner. Pick yours 🏆",
+    "description": "Four teams of 35. Each touch converts a ball. Which colour survives?\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+     "satisfying",
+     "ball physics",
+     "simulation",
+     "who wins",
+     "oddly satisfying"
+    ],
+    "hashtags": [
+     "#satisfying",
+     "#simulation",
+     "#shorts"
+    ]
+   },
+   "target": 35,
+   "colors": {
+    "bg": "#1a1030",
+    "rings": [
+     "#FF3B4E",
+     "#3B8BFF",
+     "#FFC531",
+     "#2EE06B"
+    ]
+   }
+  },
+  {
+   "base": "04_plinko_bell_curve",
+   "name": "pendulum_31",
+   "num": 71,
+   "episode": 71,
+   "physics": "pendulum",
+   "title": "31 pendulums, one rhythm",
+   "params": {
+    "n": 31,
+    "n0": 12,
+    "cyc": 40,
+    "dotR": 13
+   },
+   "bg": {
+    "top": "#061c3a",
+    "bottom": "#01060f",
+    "style": "stars",
+    "tint": "rgba(200,220,255,0.5)"
+   },
+   "music": {
+    "bpm": 96,
+    "key": "C",
+    "mode": "major",
+    "prog": [
+     "C",
+     "Am",
+     "F",
+     "G"
+    ],
+    "drums": "soft",
+    "arp": true
+   },
+   "qa": {
+    "winSec": [
+     34,
+     40
+    ]
+   },
+   "meta": {
+    "title": "31 pendulums fall into chaos and back 🌊",
+    "description": "Thirty one pendulums seen from above turn into chaos, then line up again.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+     "pendulum wave",
+     "satisfying",
+     "physics",
+     "hypnotic",
+     "asmr"
+    ],
+    "hashtags": [
+     "#satisfying",
+     "#simulation",
+     "#shorts"
+    ]
+   },
+   "duration": 40
+  }
+ ]
+}

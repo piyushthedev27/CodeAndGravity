@@ -24,7 +24,10 @@ def make_matcher(status):
 def collect(c=None, status=None):
     c = c or ig.config(); status = status or ig.load(); base = f"{ig.GRAPH}/{c['api_version']}"
     acc = ig.api("GET", f"{base}/{c['ig_user_id']}", c, params={"fields": "username,followers_count,follows_count,media_count"})
-    media = ig.api("GET", f"{base}/{c['ig_user_id']}/media", c, params={"fields": "id,timestamp,like_count,comments_count,caption,media_product_type,permalink", "limit": 50})["data"]
+    page = ig.api("GET", f"{base}/{c['ig_user_id']}/media", c, params={"fields": "id,timestamp,like_count,comments_count,caption,media_product_type,permalink", "limit": 50})
+    media = page["data"]
+    while page.get("paging", {}).get("next"):                                      # 50 per page: without this the oldest posts drop out
+        page = ig.api("GET", page["paging"]["next"], c); media += page["data"]
     match = make_matcher(status); videos = {}; insights_ok = None
     for m in media:
         n, exact = match(m)

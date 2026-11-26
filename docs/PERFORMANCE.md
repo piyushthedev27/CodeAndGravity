@@ -1,141 +1,176 @@
 # Performance — which videos and formats work
 
-_Generated from `config/analytics_log.json` (snapshot 2026-11-19, 7 snapshot(s)). Rebuild: `python tools/yt_snapshot.py` then `python tools/analytics_report.py`. Ranked = at least 3 days old._
+_Generated from `config/analytics_log.json` (snapshot 2026-11-26, 8 snapshot(s)). Rebuild: `python tools/yt_snapshot.py` then `python tools/analytics_report.py`. Ranked = at least 3 days old._
 
 ## Channel now
 
 | Subscribers | Views (28 d) | Views (last 48 h) | Watch hours (28 d) | IG followers | Median views of ranked videos |
 |---|---|---|---|---|---|
-| None (+30 in 28 d) | 51000 | None | 128.9 | 11 | 1330 |
+| None (+24 in 28 d) | 44800 | None | 110.5 | 12 | 1293 |
 
 ## Videos ranked by views
 
 | # | Video | Format | Views | Age (d) | Views/day | Avg viewed % | Comments | IG likes | Gain since last snapshot |
 |---|---|---|---|---|---|---|---|---|---|
-| 18 | Ball Physics: Can It Break 9 Spinning Layers?  | break the core | 2,081 | 20 | 104.0 | – | 0 | 8 | +2 |
-| 02 | Ball Escape Multiplier: Every Escape Spawns 2  | escape swarm (balls multiply) | 2,000 | 27 | 74.1 | – | 3 | 3 | +0 |
-| 13 | Ball Escape: Can 1 Ball Beat 6 Spinning Rings? | escape rings | 1,686 | 21 | 80.3 | – | 0 | 83 | +3 |
-| 03 | Growing Ball Physics: Gets Bigger Every Bounce | growing ball | 1,676 | 27 | 62.1 | – | 2 | 6 | +0 |
-| 11 | Guess the Song in 10 Seconds: Bouncing Ball Ga | guess the song | 1,613 | 22 | 73.3 | – | 4 | 3 | +1 |
-| 10 | Speeding Ball Physics: Faster Every Bounce ⚡ | speeding ball | 1,598 | 26 | 61.5 | – | 5 | 5 | +0 |
-| 42 | Can 1 ball turn into 200? 🤯 | escape swarm (balls multiply) | 1,488 | 11 | 135.3 | – | 0 | 9 | +0 |
-| 08 | Ball Escape: 1 Ball vs 8 Spinning Rings (Satis | escape rings | 1,434 | 28 | 51.2 | – | 3 | 18 | +0 |
-| 25 | Speeding Ball Physics: Faster Every Bounce in  | speeding ball | 1,411 | 17 | 83.0 | – | 0 | 8 | +0 |
-| 05 | Guess the Song: Bouncing Ball Music Game 🎹 | guess the song | 1,409 | 24 | 58.7 | – | 5 | 8 | +4 |
-| 31 | Ball Physics: 3 Giant Layers, How Many Attempt | break the core | 1,396 | 13 | 107.4 | – | 0 | 3 | +0 |
-| 01 | Satisfying Ball Escape: Can 1 Ball Beat 5 Ring | escape rings | 1,391 | 28 | 49.7 | – | 1 | 2 | +0 |
-| 37 | Ball Escape Multiplier: Every Escape Spawns 2  | escape swarm (balls multiply) | 1,387 | 15 | 92.5 | – | 0 | 3 | +0 |
-| 24 | Growing Ball Physics: It Gets Bigger Every Bou | growing ball | 1,387 | 17 | 81.6 | – | 1 | 3 | +0 |
-| 09 | Ball Escape x3: Every Escape Spawns 3 Balls 🤯 | escape swarm (balls multiply) | 1,360 | 26 | 52.3 | – | 5 | 3 | +0 |
-| 12 | Guess the Christmas Song: Bouncing Ball Music  | guess the song | 1,350 | 21 | 64.3 | – | 0 | 11 | +1 |
-| 32 | Ball Escape: Can 1 Ball Beat 3 Super Fast Ring | escape rings | 1,331 | 16 | 83.2 | – | 0 | 42 | +0 |
-| 07 | Easy Guess the Song: Bouncing Ball Music 🎂 | guess the song | 1,331 | 25 | 53.2 | – | 6 | 6 | +0 |
-| 20 | Halloween Ball Physics: Can It Break 13 Haunte | break the core | 1,330 | 19 | 70.0 | – | 0 | 3 | +0 |
-| 21 | Guess the Spooky Song: Bouncing Ball Halloween | guess the song | 1,295 | 19 | 68.2 | – | 0 | 2 | +0 |
-| 22 | Diwali Ball Physics: Can It Break 11 Layers of | break the core | 1,280 | 11 | 116.4 | – | 0 | 10 | +0 |
-| 44 | When two balls touch, they split 🤯 | escape swarm (balls multiply) | 1,279 | 12 | 106.6 | – | 0 | 3 | +0 |
-| 27 | Guess the Nursery Rhyme: Bouncing Ball Music G | guess the song | 1,268 | 15 | 84.5 | – | 0 | 4 | +1 |
-| 17 | Can the Ball Reach the Core? Faster Every Atte | break the core | 1,265 | 20 | 63.2 | – | 1 | 9 | +0 |
-| 19 | Ball Speed Test: Starts at 2, Gets 30% Faster  | break the core | 1,261 | 18 | 70.1 | – | 0 | 3 | +0 |
-| 23 | Ball Multiplier Plinko: 5 Balls Become 300 Thr | multiplier plinko | 1,242 | 18 | 69.0 | – | 0 | 2 | +0 |
-| 15 | Guess the Song in 15 Seconds: Bouncing Ball Ga | guess the song | 1,237 | 22 | 56.2 | – | 0 | 1 | +0 |
-| 06 | Guess the Classical Song: Bouncing Ball Melody | guess the song | 1,233 | 25 | 49.3 | – | 3 | 1 | +0 |
-| 43 | It grows every time it hits the wall 🔺 | growing ball | 1,216 | 10 | 121.6 | – | 0 | 2 | +0 |
-| 04 | Plinko Bell Curve: 300 Balls on a Galton Board | plinko bell curve | 1,211 | 24 | 50.5 | – | 3 | 5 | +2 |
-| 34 | Growing Ball Physics: It Gets Bigger Every Bou | growing ball | 1,202 | 14 | 85.9 | – | 0 | 4 | +0 |
-| 28 | Ball Physics: Can It Break 14 Thin Layers? 🔵 | break the core | 1,193 | 16 | 74.6 | – | 1 | 4 | +0 |
-| 45 | Which ball escapes first? 🏁 | escape swarm (balls multiply) | 1,173 | 12 | 97.8 | – | 0 | 3 | – |
-| 40 | Ball Escape: 1 Ball vs 10 Spinning Rings 😳 | escape rings | 1,154 | 14 | 82.4 | – | 0 | 41 | +0 |
-| 41 | Can it break all 12 glass layers? 🧊 | break the core | 1,105 | 10 | 110.5 | – | 0 | 2 | +0 |
-| 14 | Guess the Nursery Rhyme: Bouncing Ball Music G | guess the song | 1,102 | 23 | 47.9 | – | 1 | 8 | +0 |
+| 18 | Ball Physics: Can It Break 9 Spinning Layers?  | break the core | 2,097 | 27 | 77.7 | – | 0 | 8 | +16 |
+| 02 | Ball Escape Multiplier: Every Escape Spawns 2  | escape swarm (balls multiply) | 2,003 | 34 | 58.9 | – | 3 | 3 | +3 |
+| 13 | Ball Escape: Can 1 Ball Beat 6 Spinning Rings? | escape rings | 1,688 | 28 | 60.3 | – | 0 | 84 | +2 |
+| 03 | Growing Ball Physics: Gets Bigger Every Bounce | growing ball | 1,676 | 34 | 49.3 | – | 2 | 7 | +0 |
+| 11 | Guess the Song in 10 Seconds: Bouncing Ball Ga | guess the song | 1,615 | 29 | 55.7 | – | 4 | 3 | +2 |
+| 10 | Speeding Ball Physics: Faster Every Bounce ⚡ | speeding ball | 1,606 | 33 | 48.7 | – | 5 | 5 | +8 |
+| 42 | Can 1 ball turn into 200? 🤯 | escape swarm (balls multiply) | 1,491 | 18 | 82.8 | – | 0 | 2 | +3 |
+| 47 | Can it break 20 layers? 💥 | break the core | 1,480 | 7 | 211.4 | – | 0 | 4 | – |
+| 08 | Ball Escape: 1 Ball vs 8 Spinning Rings (Satis | escape rings | 1,434 | 35 | 41.0 | – | 3 | 18 | +0 |
+| 49 | Can 1 ball become 300? 🤯 | escape swarm (balls multiply) | 1,429 | 6 | 238.2 | – | 1 | 1 | – |
+| 05 | Guess the Song: Bouncing Ball Music Game 🎹 | guess the song | 1,419 | 31 | 45.8 | – | 5 | 8 | +10 |
+| 25 | Speeding Ball Physics: Faster Every Bounce in  | speeding ball | 1,412 | 24 | 58.8 | – | 0 | 8 | +1 |
+| 31 | Ball Physics: 3 Giant Layers, How Many Attempt | break the core | 1,398 | 20 | 69.9 | – | 0 | 3 | +2 |
+| 01 | Satisfying Ball Escape: Can 1 Ball Beat 5 Ring | escape rings | 1,391 | 35 | 39.7 | – | 1 | 2 | +0 |
+| 37 | Ball Escape Multiplier: Every Escape Spawns 2  | escape swarm (balls multiply) | 1,389 | 22 | 63.1 | – | 0 | 3 | +2 |
+| 24 | Growing Ball Physics: It Gets Bigger Every Bou | growing ball | 1,388 | 24 | 57.8 | – | 1 | 3 | +1 |
+| 09 | Ball Escape x3: Every Escape Spawns 3 Balls 🤯 | escape swarm (balls multiply) | 1,360 | 33 | 41.2 | – | 5 | 3 | +0 |
+| 12 | Guess the Christmas Song: Bouncing Ball Music  | guess the song | 1,358 | 28 | 48.5 | – | 0 | 11 | +8 |
+| 57 | One red ball infects the rest 🔴 | teams / infection | 1,354 | 4 | 338.5 | – | 1 | 10 | – |
+| 32 | Ball Escape: Can 1 Ball Beat 3 Super Fast Ring | escape rings | 1,332 | 23 | 57.9 | – | 0 | 42 | +1 |
+| 07 | Easy Guess the Song: Bouncing Ball Music 🎂 | guess the song | 1,332 | 32 | 41.6 | – | 6 | 6 | +1 |
+| 20 | Halloween Ball Physics: Can It Break 13 Haunte | break the core | 1,330 | 26 | 51.2 | – | 0 | 3 | +0 |
+| 21 | Guess the Spooky Song: Bouncing Ball Halloween | guess the song | 1,301 | 26 | 50.0 | – | 0 | 2 | +6 |
+| 22 | Diwali Ball Physics: Can It Break 11 Layers of | break the core | 1,285 | 18 | 71.4 | – | 0 | 5 | +5 |
+| 59 | It splits in half on every hit 🤯 | split to dust | 1,281 | 3 | 427.0 | – | 0 | 1 | – |
+| 44 | When two balls touch, they split 🤯 | escape swarm (balls multiply) | 1,281 | 19 | 67.4 | – | 0 | 1 | +2 |
+| 27 | Guess the Nursery Rhyme: Bouncing Ball Music G | guess the song | 1,273 | 22 | 57.9 | – | 0 | 4 | +5 |
+| 17 | Can the Ball Reach the Core? Faster Every Atte | break the core | 1,265 | 27 | 46.9 | – | 1 | 9 | +0 |
+| 19 | Ball Speed Test: Starts at 2, Gets 30% Faster  | break the core | 1,263 | 25 | 50.5 | – | 0 | 3 | +2 |
+| 23 | Ball Multiplier Plinko: 5 Balls Become 300 Thr | multiplier plinko | 1,246 | 25 | 49.8 | – | 0 | 2 | +4 |
+| 15 | Guess the Song in 15 Seconds: Bouncing Ball Ga | guess the song | 1,238 | 29 | 42.7 | – | 0 | 1 | +1 |
+| 06 | Guess the Classical Song: Bouncing Ball Melody | guess the song | 1,233 | 32 | 38.5 | – | 3 | 1 | +0 |
+| 43 | It grows every time it hits the wall 🔺 | growing ball | 1,221 | 17 | 71.8 | – | 0 | 4 | +5 |
+| 04 | Plinko Bell Curve: 300 Balls on a Galton Board | plinko bell curve | 1,215 | 31 | 39.2 | – | 3 | 5 | +4 |
+| 34 | Growing Ball Physics: It Gets Bigger Every Bou | growing ball | 1,206 | 21 | 57.4 | – | 0 | 4 | +4 |
+| 28 | Ball Physics: Can It Break 14 Thin Layers? 🔵 | break the core | 1,193 | 23 | 51.9 | – | 1 | 4 | +0 |
+| 45 | Which ball escapes first? 🏁 | escape swarm (balls multiply) | 1,175 | 19 | 61.8 | – | 0 | 5 | +2 |
+| 50 | Gravity flips on every bounce 🙃 | gravity flip | 1,156 | 9 | 128.4 | – | 2 | 3 | +16 |
+| 40 | Ball Escape: 1 Ball vs 10 Spinning Rings 😳 | escape rings | 1,155 | 21 | 55.0 | – | 0 | 48 | +1 |
+| 41 | Can it break all 12 glass layers? 🧊 | break the core | 1,106 | 17 | 65.1 | – | 0 | 4 | +1 |
+| 14 | Guess the Nursery Rhyme: Bouncing Ball Music G | guess the song | 1,106 | 30 | 36.9 | – | 1 | 8 | +4 |
+| 48 | Which of 5 balls escapes first? 🏁 | escape swarm (balls multiply) | 1,074 | 7 | 153.4 | – | 0 | 1 | – |
+| 46 | Can it fit this gap? 🕳️ | escape rings | 536 | 8 | 67.0 | – | 0 | 9 | +184 |
+| 51 | Every wall hit adds a ball ➕ | spawn on hit | 435 | 8 | 54.4 | – | 0 | 6 | +44 |
+| 52 | What is it? Guess before the end Paint #01 🎨 | paint the picture | 399 | 6 | 66.5 | – | 0 | 12 | – |
+| 58 | Red vs Blue: who takes over? 🔴🔵 | teams / infection | 171 | 5 | 34.2 | – | 0 | 4 | – |
 
-_Too new to rank (under 3 days): 46 (352 views, 1 d), 50 (1,140 views, 2 d), 51 (391 views, 1 d)_
+_Too new to rank (under 3 days): 53 (1,206 views, 1 d), 54 (1,493 views, 2 d)_
 
 ## Formats compared
 
 | Format | Ranked videos | Median views | Best | Median avg viewed % | Verdict |
 |---|---|---|---|---|---|
-| speeding ball | 2 | 1,504 | 10 (1,598) | – | **NOT ENOUGH DATA (need 3)** |
-| escape rings | 5 | 1,391 | 13 (1,686) | – | **CONTINUE** |
-| escape swarm (balls multiply) | 6 | 1,373 | 02 (2,000) | – | **CONTINUE** |
-| growing ball | 4 | 1,301 | 03 (1,676) | – | **WATCH** |
-| guess the song | 9 | 1,295 | 11 (1,613) | – | **WATCH** |
-| break the core | 8 | 1,272 | 18 (2,081) | – | **WATCH** |
-| multiplier plinko | 1 | 1,242 | 23 (1,242) | – | **NOT ENOUGH DATA (need 3)** |
-| plinko bell curve | 1 | 1,211 | 04 (1,211) | – | **NOT ENOUGH DATA (need 3)** |
+| speeding ball | 2 | 1,509 | 10 (1,606) | – | **NOT ENOUGH DATA (need 3)** |
+| escape swarm (balls multiply) | 8 | 1,374 | 02 (2,003) | – | **CONTINUE** |
+| escape rings | 6 | 1,361 | 13 (1,688) | – | **CONTINUE** |
+| growing ball | 4 | 1,304 | 03 (1,676) | – | **CONTINUE** |
+| guess the song | 9 | 1,301 | 11 (1,615) | – | **CONTINUE** |
+| break the core | 9 | 1,285 | 18 (2,097) | – | **WATCH** |
+| split to dust | 1 | 1,281 | 59 (1,281) | – | **NOT ENOUGH DATA (need 3)** |
+| multiplier plinko | 1 | 1,246 | 23 (1,246) | – | **NOT ENOUGH DATA (need 3)** |
+| plinko bell curve | 1 | 1,215 | 04 (1,215) | – | **NOT ENOUGH DATA (need 3)** |
+| gravity flip | 1 | 1,156 | 50 (1,156) | – | **NOT ENOUGH DATA (need 3)** |
+| teams / infection | 2 | 762 | 57 (1,354) | – | **NOT ENOUGH DATA (need 3)** |
+| spawn on hit | 1 | 435 | 51 (435) | – | **NOT ENOUGH DATA (need 3)** |
+| paint the picture | 1 | 399 | 52 (399) | – | **NOT ENOUGH DATA (need 3)** |
 
 ## Instagram
 
-- **Followers:** 11 (+1 since 2026-11-17) · posts: ? · Reels matched to our videos: 39
+- **Followers:** 12 (+1 since 2026-11-19) · posts: 57 · Reels matched to our videos: 49
 - Views, reach, saves and shares are **not available**: the access token lacks `instagram_manage_insights` (see `docs/INSTAGRAM_SETUP.md`). Likes and comments only; read plays in the Instagram app -> Professional dashboard.
 
 | # | Video | Format | Likes | Comments | Score | YouTube views |
 |---|---|---|---|---|---|---|
-| 13 | Ball Escape: Can 1 Ball Beat 6 Spinning  | escape rings | 83 | 0 | 83 | 1686 |
-| 32 | Ball Escape: Can 1 Ball Beat 3 Super Fas | escape rings | 42 | 0 | 42 | 1331 |
-| 40 | Ball Escape: 1 Ball vs 10 Spinning Rings | escape rings | 41 | 0 | 41 | 1154 |
+| 13 | Ball Escape: Can 1 Ball Beat 6 Spinning  | escape rings | 84 | 0 | 84 | 1688 |
+| 40 | Ball Escape: 1 Ball vs 10 Spinning Rings | escape rings | 48 | 0 | 48 | 1155 |
+| 32 | Ball Escape: Can 1 Ball Beat 3 Super Fas | escape rings | 42 | 0 | 42 | 1332 |
 | 08 | Ball Escape: 1 Ball vs 8 Spinning Rings  | escape rings | 18 | 0 | 18 | 1434 |
-| 46 | Can it fit this gap? 🕳️ | escape rings | 12 | 0 | 12 | 352 |
-| 12 | Guess the Christmas Song: Bouncing Ball  | guess the song | 11 | 0 | 11 | 1350 |
-| 22 | Diwali Ball Physics: Can It Break 11 Lay | break the core | 10 | 0 | 10 | 1280 |
-| 42 | Can 1 ball turn into 200? 🤯 | escape swarm (balls multiply) | 9 | 0 | 9 | 1488 |
+| 52 | What is it? Guess before the end Paint # | paint the picture | 12 | 0 | 12 | 399 |
+| 12 | Guess the Christmas Song: Bouncing Ball  | guess the song | 11 | 0 | 11 | 1358 |
+| 57 | One red ball infects the rest 🔴 | teams / infection | 10 | 0 | 10 | 1354 |
+| 46 | Can it fit this gap? 🕳️ | escape rings | 9 | 0 | 9 | 536 |
 | 17 | Can the Ball Reach the Core? Faster Ever | break the core | 9 | 0 | 9 | 1265 |
-| 25 | Speeding Ball Physics: Faster Every Boun | speeding ball | 8 | 0 | 8 | 1411 |
-| 18 | Ball Physics: Can It Break 9 Spinning La | break the core | 8 | 0 | 8 | 2081 |
-| 14 | Guess the Nursery Rhyme: Bouncing Ball M | guess the song | 8 | 0 | 8 | 1102 |
-| 05 | Guess the Song: Bouncing Ball Music Game | guess the song | 8 | 0 | 8 | 1409 |
-| 47 | Can it break 20 layers? 💥 | break the core | 8 | 0 | 8 | – |
-| 07 | Easy Guess the Song: Bouncing Ball Music | guess the song | 6 | 0 | 6 | 1331 |
-| 03 | Growing Ball Physics: Gets Bigger Every  | growing ball | 6 | 0 | 6 | 1676 |
-| 04 | Plinko Bell Curve: 300 Balls on a Galton | plinko bell curve | 5 | 0 | 5 | 1211 |
-| 10 | Speeding Ball Physics: Faster Every Boun | speeding ball | 5 | 0 | 5 | 1598 |
-| 34 | Growing Ball Physics: It Gets Bigger Eve | growing ball | 4 | 0 | 4 | 1202 |
-| 27 | Guess the Nursery Rhyme: Bouncing Ball M | guess the song | 4 | 0 | 4 | 1268 |
+| 51 | Every wall hit adds a ball ➕ | spawn on hit | 6 | 1 | 8 | 435 |
+| 25 | Speeding Ball Physics: Faster Every Boun | speeding ball | 8 | 0 | 8 | 1412 |
+| 18 | Ball Physics: Can It Break 9 Spinning La | break the core | 8 | 0 | 8 | 2097 |
+| 14 | Guess the Nursery Rhyme: Bouncing Ball M | guess the song | 8 | 0 | 8 | 1106 |
+| 05 | Guess the Song: Bouncing Ball Music Game | guess the song | 8 | 0 | 8 | 1419 |
+| 03 | Growing Ball Physics: Gets Bigger Every  | growing ball | 7 | 0 | 7 | 1676 |
+| 53 | What is it? Guess before the end Paint # | paint the picture | 6 | 0 | 6 | 1206 |
+| 07 | Easy Guess the Song: Bouncing Ball Music | guess the song | 6 | 0 | 6 | 1332 |
+| 45 | Which ball escapes first? 🏁 | escape swarm (balls multiply) | 5 | 0 | 5 | 1175 |
+| 22 | Diwali Ball Physics: Can It Break 11 Lay | break the core | 5 | 0 | 5 | 1285 |
+| 04 | Plinko Bell Curve: 300 Balls on a Galton | plinko bell curve | 5 | 0 | 5 | 1215 |
+| 10 | Speeding Ball Physics: Faster Every Boun | speeding ball | 5 | 0 | 5 | 1606 |
+| 54 | Which flag is it? Paint #03 🎨 | paint the picture | 4 | 0 | 4 | 1493 |
+| 58 | Red vs Blue: who takes over? 🔴🔵 | teams / infection | 4 | 0 | 4 | 171 |
+| 47 | Can it break 20 layers? 💥 | break the core | 4 | 0 | 4 | 1480 |
+| 43 | It grows every time it hits the wall 🔺 | growing ball | 4 | 0 | 4 | 1221 |
+| 41 | Can it break all 12 glass layers? 🧊 | break the core | 4 | 0 | 4 | 1106 |
+| 34 | Growing Ball Physics: It Gets Bigger Eve | growing ball | 4 | 0 | 4 | 1206 |
+| 27 | Guess the Nursery Rhyme: Bouncing Ball M | guess the song | 4 | 0 | 4 | 1273 |
 | 28 | Ball Physics: Can It Break 14 Thin Layer | break the core | 4 | 0 | 4 | 1193 |
 | 16 | Ball Multiplier Plinko: 10 Balls Become  | multiplier plinko | 4 | 0 | 4 | – |
-| 45 | Which ball escapes first? 🏁 | escape swarm (balls multiply) | 3 | 0 | 3 | 1173 |
-| 44 | When two balls touch, they split 🤯 | escape swarm (balls multiply) | 3 | 0 | 3 | 1279 |
-| 31 | Ball Physics: 3 Giant Layers, How Many A | break the core | 3 | 0 | 3 | 1396 |
-| 37 | Ball Escape Multiplier: Every Escape Spa | escape swarm (balls multiply) | 3 | 0 | 3 | 1387 |
-| 24 | Growing Ball Physics: It Gets Bigger Eve | growing ball | 3 | 0 | 3 | 1387 |
-| 19 | Ball Speed Test: Starts at 2, Gets 30% F | break the core | 3 | 0 | 3 | 1261 |
+| 50 | Gravity flips on every bounce 🙃 | gravity flip | 3 | 0 | 3 | 1156 |
+| 31 | Ball Physics: 3 Giant Layers, How Many A | break the core | 3 | 0 | 3 | 1398 |
+| 37 | Ball Escape Multiplier: Every Escape Spa | escape swarm (balls multiply) | 3 | 0 | 3 | 1389 |
+| 24 | Growing Ball Physics: It Gets Bigger Eve | growing ball | 3 | 0 | 3 | 1388 |
+| 19 | Ball Speed Test: Starts at 2, Gets 30% F | break the core | 3 | 0 | 3 | 1263 |
 | 20 | Halloween Ball Physics: Can It Break 13  | break the core | 3 | 0 | 3 | 1330 |
-| 11 | Guess the Song in 10 Seconds: Bouncing B | guess the song | 3 | 0 | 3 | 1613 |
+| 11 | Guess the Song in 10 Seconds: Bouncing B | guess the song | 3 | 0 | 3 | 1615 |
 | 09 | Ball Escape x3: Every Escape Spawns 3 Ba | escape swarm (balls multiply) | 3 | 0 | 3 | 1360 |
-| 02 | Ball Escape Multiplier: Every Escape Spa | escape swarm (balls multiply) | 3 | 0 | 3 | 2000 |
-| 43 | It grows every time it hits the wall 🔺 | growing ball | 2 | 0 | 2 | 1216 |
-| 41 | Can it break all 12 glass layers? 🧊 | break the core | 2 | 0 | 2 | 1105 |
-| 23 | Ball Multiplier Plinko: 5 Balls Become 3 | multiplier plinko | 2 | 0 | 2 | 1242 |
-| 21 | Guess the Spooky Song: Bouncing Ball Hal | guess the song | 2 | 0 | 2 | 1295 |
+| 02 | Ball Escape Multiplier: Every Escape Spa | escape swarm (balls multiply) | 3 | 0 | 3 | 2003 |
+| 42 | Can 1 ball turn into 200? 🤯 | escape swarm (balls multiply) | 2 | 0 | 2 | 1491 |
+| 23 | Ball Multiplier Plinko: 5 Balls Become 3 | multiplier plinko | 2 | 0 | 2 | 1246 |
+| 21 | Guess the Spooky Song: Bouncing Ball Hal | guess the song | 2 | 0 | 2 | 1301 |
 | 01 | Satisfying Ball Escape: Can 1 Ball Beat  | escape rings | 2 | 0 | 2 | 1391 |
-| 15 | Guess the Song in 15 Seconds: Bouncing B | guess the song | 1 | 0 | 1 | 1237 |
+| 59 | It splits in half on every hit 🤯 | split to dust | 1 | 0 | 1 | 1281 |
+| 49 | Can 1 ball become 300? 🤯 | escape swarm (balls multiply) | 1 | 0 | 1 | 1429 |
+| 48 | Which of 5 balls escapes first? 🏁 | escape swarm (balls multiply) | 1 | 0 | 1 | 1074 |
+| 44 | When two balls touch, they split 🤯 | escape swarm (balls multiply) | 1 | 0 | 1 | 1281 |
+| 15 | Guess the Song in 15 Seconds: Bouncing B | guess the song | 1 | 0 | 1 | 1238 |
 | 06 | Guess the Classical Song: Bouncing Ball  | guess the song | 1 | 0 | 1 | 1233 |
 
 _Score = likes + 2 x comments. Small numbers: with only a handful of followers one like moves the ranking, so read Instagram as a rough signal until reach data exists._
 
 | Format on Instagram | Reels | Median score | Best |
 |---|---|---|---|
-| escape rings | 6 | 29.5 | 83 |
+| escape rings | 6 | 30.0 | 84 |
+| spawn on hit | 1 | 8 | 8 |
+| teams / infection | 2 | 7.0 | 10 |
 | speeding ball | 2 | 6.5 | 8 |
+| paint the picture | 3 | 6 | 12 |
 | plinko bell curve | 1 | 5 | 5 |
-| break the core | 9 | 4 | 10 |
+| break the core | 9 | 4 | 9 |
+| growing ball | 4 | 4.0 | 7 |
 | guess the song | 9 | 4 | 11 |
-| growing ball | 4 | 3.5 | 6 |
-| escape swarm (balls multiply) | 6 | 3.0 | 9 |
+| gravity flip | 1 | 3 | 3 |
 | multiplier plinko | 2 | 3.0 | 4 |
+| escape swarm (balls multiply) | 8 | 2.5 | 5 |
+| split to dust | 1 | 1 | 1 |
 
 ## What this means for the content plan
 
-- **Best video:** 18 "Ball Physics: Can It Break 9 Spinning Layers? 🌀" (2,081 views, break the core). **Weakest:** 14 (1,102, guess the song).
-- **Formats with enough videos:** best median = escape rings (1,391), lowest = break the core (1,272).
+- **Best video:** 18 "Ball Physics: Can It Break 9 Spinning Layers? 🌀" (2,097 views, break the core). **Weakest:** 58 (171, teams / infection).
+- **Formats with enough videos:** best median = escape swarm (balls multiply) (1,374), lowest = break the core (1,285).
 - speeding ball: only 2 ranked video(s): make 1 more with different dials before judging it.
-- escape rings: **continue**, queue more variants (different shape, layers, speed, song, palette).
 - escape swarm (balls multiply): **continue**, queue more variants (different shape, layers, speed, song, palette).
-- growing ball: **watch**, change the hook or packaging before making more.
-- guess the song: **watch**, change the hook or packaging before making more.
+- escape rings: **continue**, queue more variants (different shape, layers, speed, song, palette).
+- growing ball: **continue**, queue more variants (different shape, layers, speed, song, palette).
+- guess the song: **continue**, queue more variants (different shape, layers, speed, song, palette).
 - break the core: **watch**, change the hook or packaging before making more.
+- split to dust: only 1 ranked video(s): make 2 more with different dials before judging it.
 - multiplier plinko: only 1 ranked video(s): make 2 more with different dials before judging it.
 - plinko bell curve: only 1 ranked video(s): make 2 more with different dials before judging it.
+- gravity flip: only 1 ranked video(s): make 2 more with different dials before judging it.
+- teams / infection: only 2 ranked video(s): make 1 more with different dials before judging it.
+- spawn on hit: only 1 ranked video(s): make 2 more with different dials before judging it.
+- paint the picture: only 1 ranked video(s): make 2 more with different dials before judging it.
 
 <!-- NOTES START -->
 **2026-10-30 — first snapshot (decisions)**
@@ -164,4 +199,6 @@ _Score = likes + 2 x comments. Small numbers: with only a handful of followers o
 - 2026-11-06 (Instagram): 9 followers (+0 since 11-04), 30 Reels. Queue is moving again: 32, 28, 37, 27, 34, 31 posted (ig_posted_at 11-04 to 11-06). Video 40 failed once with ProcessingFailedError on 11-05, then posted on a manual re-run (Instagram-side one-off; file was fine). Video 32 (escape, 3 fast rings) already has 37 likes at 3 d, 2nd best after 13 (82): escape rings keep leading on Instagram, so 45 (race) and the next escape video should go early. 37 (swarm) has 3 likes and 28/27/34 have 4 each, level with the older songs. Likes only: insights still missing (instagram_manage_insights), plays unknown.
 - 2026-11-17: 28-day views 49,600 (11-06: 37,940), watch hours 125.8, subscribers +30 in 28 d (the snapshot tool did not read the subscriber total or the 48 h views this time; 11-06 was 43), IG followers 10. The new videos 41-44 reached 1,105 / 1,488 / 1,216 / 1,279 views at 8-10 days: same 1,100-1,500 band, no breakout. Best of the new ones: 42 swarm (1,488, 165/day). 45 (race) has no views in the list yet (id not saved). Escape rings still lead Instagram (13: 83, 32: 42, 40: 41 likes). Instagram posting stalled again: 22, 41-45 are past their slots with no ig_media_id; check the workflow and the release files. 46-49 rendered, not uploaded. Videos 29, 30, 33, 35, 36, 38, 39, 26 still held.
 - 2026-11-19: old videos are frozen (+0 to +4 views in 2 days; median 1,330). New: 50 gravity flip 1,140 views in 2 days (best start so far; older videos made ~100/day at best), 46 tiny gap 352, 51 every hit adds a ball 391 (under 1 day). Built paint format (52-56) for the next test.
+- 2026-11-26: first new-format results (age in brackets). Paint: 52 heart 399 (5 d), 54 flag 1,493 (1-2 d), 53 cat 1,206 (about 1 d). Teams: 57 one-infects-all 1,354 (4 d), 58 red vs blue 171 (5 d). Split: 59 1,281 (3 d). Median of ranked videos 1,293. So 54 and 57 are above it early, 52 and 58 far below: single videos, no verdict until 3 per format are 7 days old; comments are still 0-1 per video, so the "guess / pick" prompt has not produced replies yet. Ring-era videos: 47 = 1,480, 49 = 1,429; 46 = 536, 51 = 435. Old videos nearly frozen (+92 views in a week over 30 videos). 28-day views 51,000 -> 44,800, subscribers +24 in 28 d (about 0.54 per 1,000 views, was 0.7). Instagram: the overdue queue has cleared (nothing past due unposted), 12 followers, 40 now 48 likes; 52 (11) and 57 (10) lead the newest Reels. DECISION: keep testing paint (flags first) and infection; do not make more red-vs-blue 60/60 yet; schedule 60, 61 because the queue ends Nov 27.
+- 2026-11-26 (Instagram only): 12 followers (+1 since 11-19). Escape rings still lead by far (13: 84, 40: 48, 32: 42 likes). New formats on likes: 52 heart 12 (YouTube 399: disagrees), 57 infection 10, 53 cat 6, 54 flag 4 (YouTube 1,493: disagrees), 58 4, 59 1; too few and too young for a verdict. Reels post hours late: recent ig_posted_at are 6-11 h after the 17:00 slot, often at night India time (54 02:26, 53 04:17), although the workflow runs in India time, so scheduled runs are probably starting far less often than every 15 min (not verified: no run history read). Insights permission still missing. Fixed two tool bugs: ig_snapshot read only 50 of 57 posts; the report labelled paint/teams/split videos as guess the song (the format tables above written earlier today were affected). Put escape rings first on Instagram when ordering.
 <!-- NOTES END -->
