@@ -177,7 +177,7 @@ def set_schedule(driver, date_str, time_str):
     print(f"Schedule set and verified: {want_date} {got_time}")
 
 
-def upload_video(driver, video_path, title, description, schedule_dt=None, visibility="PUBLIC"):   # visibility: PUBLIC / UNLISTED / PRIVATE (long videos use tools/upload_long.py)
+def upload_video(driver, video_path, title, description, schedule_dt=None, visibility="PUBLIC", thumbnail=None, made_for_kids=False):   # visibility: PUBLIC / UNLISTED / PRIVATE (long videos use tools/upload_long.py)
     """Automation logic for YouTube Studio upload (Direct or Scheduled)."""
     print(f"\n--- Processing: {os.path.basename(video_path)} ---")
     
@@ -257,22 +257,31 @@ def upload_video(driver, video_path, title, description, schedule_dt=None, visib
         print("Description set.")
     else:
         print("Warning: Could not find Description box.")
-    
-    # Select "No, it's not made for kids" (Mandatory)
-    print("Setting audience (No, it's not made for kids)...")
+
+    if thumbnail:                                              # long videos only; needs a phone-verified channel
+        try:
+            driver.find_element(By.CSS_SELECTOR, "ytcp-uploads-dialog input#file-loader, ytcp-uploads-dialog input[type='file'][accept*='image']").send_keys(os.path.abspath(thumbnail))
+            time.sleep(5)
+            print("Thumbnail file sent (check it in Studio).")
+        except Exception as e:
+            print(f"Warning: thumbnail NOT set, add it by hand in Studio ({type(e).__name__}).")
+
+    # Audience (mandatory): "not made for kids" unless the caller says otherwise
+    audience = "Made for kids" if made_for_kids else "Not for kids"
+    print(f"Setting audience ({audience})...")
+    selected = False
     try:
         # YouTube uses a scrollable container inside the dialog
         driver.execute_script("document.querySelector('#scrollable-content').scrollTo(0, 1000);")
         time.sleep(3)
         
-        not_for_kids_xpaths = [
+        audience_xpaths = ["//tp-yt-paper-radio-button[@name='VIDEO_MADE_FOR_KIDS_MFK']"] if made_for_kids else [
             "//tp-yt-paper-radio-button[@name='VIDEO_MADE_FOR_KIDS_NOT_MFK']",
             "//tp-yt-paper-radio-button[@name='VIDEO_MADE_FOR_KIDS_NOT_MADE_FOR_KIDS']",
             "//tp-yt-paper-radio-button[contains(., \"No, it's not 'Made for Kids'\")]"
         ]
         
-        selected = False
-        for xpath in not_for_kids_xpaths:
+        for xpath in audience_xpaths:
             try:
                 # Target the radio button
                 radio_btn = WebDriverWait(driver, 10).until(
@@ -296,7 +305,7 @@ def upload_video(driver, video_path, title, description, schedule_dt=None, visib
                 # Check if it's actually selected (using aria-checked or checked property)
                 is_checked = radio_btn.get_attribute("aria-checked") == "true" or radio_btn.get_attribute("checked")
                 if is_checked:
-                    print("Audience successfully set to 'Not for kids'.")
+                    print(f"Audience successfully set to '{audience}'.")
                     selected = True
                     break
                 else:
@@ -305,10 +314,12 @@ def upload_video(driver, video_path, title, description, schedule_dt=None, visib
                 continue
                 
         if not selected:
-            print("Warning: Could not verify 'Not for kids' selection. Proceeding anyway...")
+            print(f"Warning: Could not verify '{audience}' selection.")
             
     except Exception as e:
         print(f"Warning: Could not handle audience selection: {str(e)}")
+    
+    if made_for_kids and not selected: raise Exception("could not select 'Made for kids'; NOT continuing")
     
     # Progress through 'Next' buttons
     # Flow: Details -> Video elements -> Checks -> Visibility
@@ -431,8 +442,8 @@ def upload_video(driver, video_path, title, description, schedule_dt=None, visib
                 print("\nNo status detected for 30s - Assuming ready.")
                 break
             else:
-                if status_text:
-                    print(f"Status: {status_text} - Proceeding.")
+                if not status_text: time.sleep(2); continue            # progress text not on screen yet: leaving now can strand a Draft
+                print(f"Status: {status_text} - Proceeding.")
                 break
                 
         except Exception as e:
