@@ -2,6 +2,24 @@
 
 Every video has two kinds of sound: a **backing track** (chords + drums + optional arpeggio, written in `spec.music`) and, in guess-the-song videos, a **melody** the ball plays note by note (`params.melody`, MIDI note numbers). Both are synthesised by `engine/music.js`; nothing is recorded, so there is no sample or recording to claim.
 
+## Calm sound (default for all new videos, owner decision 2026-12-01)
+The owner found the old sound unpleasant and approved this one. No setting is needed in a new spec. Videos up to 62 were published with the old sound; 63 onwards use the new one. Rendering an old spec again gives the new sound.
+
+- Hits: at most one per two 16ths (about 4 per second), soft chords at most one per beat, notes follow the current chord and rise a little over the video. No noise burst, little echo, drums always `soft` (or `none`), no arpeggio. So `drums: lofi|bounce` and `arp: true` do nothing now.
+- The hit instrument follows what is on screen. `spec.music.voice` overrides it.
+
+| Voice | Sounds like | Used by |
+|---|---|---|
+| `soft` | chime | mirror, rings, ray, pendulum, and any new type |
+| `wood` | marimba knock | dominoes, plinko, breaker |
+| `bounce` | round ball thump | basket |
+| `bubble` | small rising pop | paint, split, swarm, teams |
+
+- Song videos (`"snap": false`) keep every melody note, played louder on the chime.
+- A new physics type: add it to `VOICE` in `engine/music.js` if the chime does not fit what it shows.
+- `"soft": false` gives the old sound.
+- The live preview in the browser and on the website still plays the old hit sounds; the rendered video is what counts.
+
 ## Rules (set 2026-10-31, apply to videos 27 and later)
 1. **Songs (guess the song):** a new melody every video. Do not reuse a melody within 15 videos. Used so far: Fur Elise, Canon in D, Happy Birthday, Twinkle Twinkle, Jingle Bells, Mary Had a Little Lamb, Row Row Row Your Boat, Toccata in D minor, Silent Night, London Bridge, Oh Susanna, Greensleeves, Amazing Grace.
 2. **Backing track of every other format:** a different track on each video. No track (same key + mode + chord progression) on two videos within any 3 in a row. An item in a batch file that has no `music` of its own copies the track of its `base` video, which is how the same sound used to repeat inside one format, so **give every batch item its own `music`**.

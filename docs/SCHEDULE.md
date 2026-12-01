@@ -1,28 +1,19 @@
 # Posting schedule — what is posted and what is coming
 
-_Generated Thu 26 Nov 2026, 17:55 IST from `config/status.v1.json` (local working copy). All times are India time (IST)._
+_Generated Tue 01 Dec 2026, 16:15 IST from `config/status.v1.json` (local working copy). All times are India time (IST)._
 _It reads the status file, not the platforms themselves. Refresh it with `python tools/make_schedule.py --origin` after `git fetch`._
 
 ## At a glance
 
 | | Posted / live | Scheduled / queued | Waiting (no time set) |
 |---|---|---|---|
-| **YouTube** (71 videos) | 50 live | 13 scheduled | 8 not uploaded |
-| **Instagram** (71 videos) | 49 posted | 13 queued, 1 late | 8 without a time |
+| **YouTube** (73 videos) | 54 live | 11 scheduled | 8 not uploaded |
+| **Instagram** (73 videos) | 54 posted | 11 queued | 8 without a time |
 
 ## Coming up next (both platforms, in time order)
 
 | When | Platform | # | Video |
 |---|---|---|---|
-| Thu 26 Nov 17:00 | Instagram | 55 | What is it? Guess before the end Paint #04 |
-| Fri 27 Nov 17:00 | Instagram | 56 | What is it? Guess before the end Paint #05 |
-| Fri 27 Nov 17:00 | YouTube | 56 | What is it? Guess before the end Paint #05 |
-| Sat 28 Nov 17:00 | Instagram | 60 | 1 domino to 100, each one bigger |
-| Sat 28 Nov 17:00 | YouTube | 60 | 1 domino to 100, each one bigger |
-| Sun 29 Nov 17:00 | Instagram | 61 | 21 pendulums fall out of sync, then line up again |
-| Sun 29 Nov 17:00 | YouTube | 61 | 21 pendulums fall out of sync, then line up again |
-| Mon 30 Nov 17:00 | Instagram | 62 | Which flag is it? Flag #02 |
-| Mon 30 Nov 17:00 | YouTube | 62 | Which flag is it? Flag #02 |
 | Tue 01 Dec 17:00 | Instagram | 63 | 1 vs 199: can one ball take over? |
 | Tue 01 Dec 17:00 | YouTube | 63 | 1 vs 199: can one ball take over? |
 | Wed 02 Dec 17:00 | Instagram | 64 | 200 dominoes, one tiny push |
@@ -34,6 +25,15 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | Sat 05 Dec 17:00 | Instagram | 67 | Red, blue or gold: pick one |
 | Sat 05 Dec 17:00 | YouTube | 67 | Red, blue or gold: pick one |
 | Sun 06 Dec 17:00 | Instagram | 68 | Which flag is it? Flag #04 |
+| Sun 06 Dec 17:00 | YouTube | 68 | Which flag is it? Flag #04 |
+| Mon 07 Dec 17:00 | Instagram | 69 | Tiny domino knocks down a giant |
+| Mon 07 Dec 17:00 | YouTube | 69 | Tiny domino knocks down a giant |
+| Tue 08 Dec 17:00 | Instagram | 70 | 4 teams, 1 winner. Pick yours |
+| Tue 08 Dec 17:00 | YouTube | 70 | 4 teams, 1 winner. Pick yours |
+| Wed 09 Dec 17:00 | Instagram | 71 | 31 pendulums fall into chaos and back |
+| Wed 09 Dec 17:00 | YouTube | 71 | 31 pendulums fall into chaos and back |
+| Thu 10 Dec 17:00 | Instagram | 72 | Can 1 of 147 shots miss? |
+| Thu 10 Dec 17:00 | YouTube | 72 | Can 1 of 147 shots miss? |
 
 ## YouTube
 
@@ -94,22 +94,24 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 53 | What is it? Guess before the end Paint #02 | Wed 25 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/V0_-tZvwSUM) |
 | 54 | Which flag is it? Paint #03 | Tue 24 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/xdaohqhAVuo) |
 | 55 | What is it? Guess before the end Paint #04 | Thu 26 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/i90y_7Lx5aA) |
-| 56 | What is it? Guess before the end Paint #05 | Fri 27 Nov 17:00 | Scheduled | [open](https://www.youtube.com/shorts/Murx4OPCbs8) |
+| 56 | What is it? Guess before the end Paint #05 | Fri 27 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/Murx4OPCbs8) |
 | 57 | One red ball infects the rest | Sun 22 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/X8WaArKvDhw) |
 | 58 | Red vs Blue: who takes over? | Sat 21 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/uwROi_bTvoM) |
 | 59 | It splits in half on every hit | Mon 23 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/Ax2sOI2M93M) |
-| 60 | 1 domino to 100, each one bigger | Sat 28 Nov 17:00 | Scheduled | [open](https://www.youtube.com/shorts/-3s7RftjzsI) |
-| 61 | 21 pendulums fall out of sync, then line up again | Sun 29 Nov 17:00 | Scheduled | [open](https://www.youtube.com/shorts/SfG5v8DNO-4) |
-| 62 | Which flag is it? Flag #02 | Mon 30 Nov 17:00 | Scheduled | [open](https://www.youtube.com/shorts/ZFUpBTM2L8Q) |
-| 63 | 1 vs 199: can one ball take over? | Tue 01 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/lKND3Ues7P0) |
-| 64 | 200 dominoes, one tiny push | Wed 02 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/BaIaSYKX6Ms) |
-| 65 | Which flag is it? Flag #03 | Thu 03 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/xDE5mEpUqvE) |
-| 66 | 15 pendulums make waves, then reset | Fri 04 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/smV2BYGhhf8) |
-| 67 | Red, blue or gold: pick one | Sat 05 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/oaeQbeeB8dc) |
-| 68 | Which flag is it? Flag #04 | Sun 06 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/MOQR7lmEq9k) |
-| 69 | Tiny domino knocks down a giant | Mon 07 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/htYOIyhFdOg) |
-| 70 | 4 teams, 1 winner. Pick yours | Tue 08 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/dyuouMP5r3E) |
-| 71 | 31 pendulums fall into chaos and back | Wed 09 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/KdlhVa1ODyM) |
+| 60 | 1 domino to 100, each one bigger | Sat 28 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/-3s7RftjzsI) |
+| 61 | 21 pendulums fall out of sync, then line up again | Sun 29 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/SfG5v8DNO-4) |
+| 62 | Which flag is it? Flag #02 | Mon 30 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/ZFUpBTM2L8Q) |
+| 63 | 1 vs 199: can one ball take over? | Tue 01 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/MaIpKCQEG7I) |
+| 64 | 200 dominoes, one tiny push | Wed 02 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/7vF9VKCIVpI) |
+| 65 | Which flag is it? Flag #03 | Thu 03 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/CkNetjy7WvA) |
+| 66 | 15 pendulums make waves, then reset | Fri 04 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/WfKAFwmGCpE) |
+| 67 | Red, blue or gold: pick one | Sat 05 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/NhOn3MSm6SU) |
+| 68 | Which flag is it? Flag #04 | Sun 06 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/o_ZPt7QdOrg) |
+| 69 | Tiny domino knocks down a giant | Mon 07 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/t_bKwNyadcg) |
+| 70 | 4 teams, 1 winner. Pick yours | Tue 08 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/r3YrFX8Rw0o) |
+| 71 | 31 pendulums fall into chaos and back | Wed 09 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/Te8wLizjHXg) |
+| 72 | Can 1 of 147 shots miss? | Thu 10 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/QeYMYNPRZu8) |
+| 73 | Will 127 balls hit one spot? | Fri 11 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/tEg6873Ie0Q) |
 
 ## Instagram (posted automatically by GitHub Actions at each time below)
 
@@ -169,14 +171,14 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 52 | What is it? Guess before the end Paint #01 | Fri 20 Nov 17:00 | **Posted** Sun 22 Nov 07:56 |
 | 53 | What is it? Guess before the end Paint #02 | Wed 25 Nov 17:00 | **Posted** Thu 26 Nov 04:17 |
 | 54 | Which flag is it? Paint #03 | Tue 24 Nov 17:00 | **Posted** Wed 25 Nov 02:26 |
-| 55 | What is it? Guess before the end Paint #04 | Thu 26 Nov 17:00 | **Due now / late** (check the GitHub Actions run) |
-| 56 | What is it? Guess before the end Paint #05 | Fri 27 Nov 17:00 | Queued |
+| 55 | What is it? Guess before the end Paint #04 | Thu 26 Nov 17:00 | **Posted** Thu 26 Nov 19:57 |
+| 56 | What is it? Guess before the end Paint #05 | Fri 27 Nov 17:00 | **Posted** Fri 27 Nov 20:14 |
 | 57 | One red ball infects the rest | Sun 22 Nov 17:00 | **Posted** Sun 22 Nov 23:10 |
 | 58 | Red vs Blue: who takes over? | Sat 21 Nov 17:00 | **Posted** Sun 22 Nov 15:30 |
 | 59 | It splits in half on every hit | Mon 23 Nov 17:00 | **Posted** Mon 23 Nov 18:52 |
-| 60 | 1 domino to 100, each one bigger | Sat 28 Nov 17:00 | Queued |
-| 61 | 21 pendulums fall out of sync, then line up again | Sun 29 Nov 17:00 | Queued |
-| 62 | Which flag is it? Flag #02 | Mon 30 Nov 17:00 | Queued |
+| 60 | 1 domino to 100, each one bigger | Sat 28 Nov 17:00 | **Posted** Sat 28 Nov 19:06 |
+| 61 | 21 pendulums fall out of sync, then line up again | Sun 29 Nov 17:00 | **Posted** Mon 30 Nov 00:23 |
+| 62 | Which flag is it? Flag #02 | Mon 30 Nov 17:00 | **Posted** Tue 01 Dec 04:17 |
 | 63 | 1 vs 199: can one ball take over? | Tue 01 Dec 17:00 | Queued |
 | 64 | 200 dominoes, one tiny push | Wed 02 Dec 17:00 | Queued |
 | 65 | Which flag is it? Flag #03 | Thu 03 Dec 17:00 | Queued |
@@ -186,6 +188,8 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 69 | Tiny domino knocks down a giant | Mon 07 Dec 17:00 | Queued |
 | 70 | 4 teams, 1 winner. Pick yours | Tue 08 Dec 17:00 | Queued |
 | 71 | 31 pendulums fall into chaos and back | Wed 09 Dec 17:00 | Queued |
+| 72 | Can 1 of 147 shots miss? | Thu 10 Dec 17:00 | Queued |
+| 73 | Will 127 balls hit one spot? | Fri 11 Dec 17:00 | Queued |
 
 ## How to read this
 

@@ -33,6 +33,7 @@ vids = {}; channel = {}
 try:
     # 1) Shorts list: duration | title | description | - | visibility | date | state | views | comments
     d.get(f"https://studio.youtube.com/channel/{CH}/videos/short"); time.sleep(9)
+    if "Verify it" in d.execute_script("return document.body.innerText"): raise SystemExit("Google asks 'Verify it's you': sign in with this Chrome profile first; nothing recorded")
     for _ in range(6):
         lines = [l.strip() for l in d.execute_script("return document.body.innerText").split("\n")]
         for i, l in enumerate(lines):
@@ -45,8 +46,7 @@ try:
         if not nxt: break
         d.execute_script("arguments[0].click()", nxt[0]); time.sleep(3)
     # 2) analytics overview: channel totals + average % viewed of the top content (28 days)
-    d.get("https://studio.youtube.com"); time.sleep(6)
-    d.execute_script("arguments[0].click()", d.find_elements(By.CSS_SELECTOR, 'a[href*="/analytics"]')[0]); time.sleep(10)
+    d.get(f"https://studio.youtube.com/channel/{CH}/analytics/tab-overview/period-default"); time.sleep(14)   # direct URL: the menu link is now called 'Insights'
     t = d.execute_script("return document.body.innerText")
     (ROOT / "logs").mkdir(exist_ok=True); (ROOT / "logs" / "snapshot_overview.txt").write_text(t, encoding="utf-8")      # raw page text, to diagnose a parse that comes back empty
     g = lambda pat: (re.search(pat, t, re.S).group(1) if re.search(pat, t, re.S) else None)

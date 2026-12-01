@@ -1776,8 +1776,9 @@
         "ig_slot": "2026-12-01 17:00",
         "scheduled": true,
         "scheduled_at": "2026-12-01 17:00",
-        "yt_title": "1 vs 199: can one ball take over? 🔴",
-        "yt_id": "lKND3Ues7P0"
+        "old_yt_id": "lKND3Ues7P0",
+        "yt_id": "MaIpKCQEG7I",
+        "yt_title": "1 vs 199: can one ball take over? 🔴"
     },
     "64": {
         "uploaded": true,
@@ -1803,8 +1804,9 @@
         "ig_slot": "2026-12-02 17:00",
         "scheduled": true,
         "scheduled_at": "2026-12-02 17:00",
-        "yt_title": "200 dominoes, one tiny push 🧩",
-        "yt_id": "BaIaSYKX6Ms"
+        "old_yt_id": "BaIaSYKX6Ms",
+        "yt_id": "7vF9VKCIVpI",
+        "yt_title": "200 dominoes, one tiny push 🧩"
     },
     "65": {
         "uploaded": true,
@@ -1829,8 +1831,9 @@
         "ig_slot": "2026-12-03 17:00",
         "scheduled": true,
         "scheduled_at": "2026-12-03 17:00",
-        "yt_title": "Which flag is it? Flag #03 🎌",
-        "yt_id": "xDE5mEpUqvE"
+        "old_yt_id": "xDE5mEpUqvE",
+        "yt_id": "CkNetjy7WvA",
+        "yt_title": "Which flag is it? Flag #03 🎌"
     },
     "66": {
         "uploaded": true,
@@ -1855,8 +1858,9 @@
         "ig_slot": "2026-12-04 17:00",
         "scheduled": true,
         "scheduled_at": "2026-12-04 17:00",
-        "yt_title": "15 pendulums make waves, then reset 🌊",
-        "yt_id": "smV2BYGhhf8"
+        "old_yt_id": "smV2BYGhhf8",
+        "yt_id": "WfKAFwmGCpE",
+        "yt_title": "15 pendulums make waves, then reset 🌊"
     },
     "67": {
         "uploaded": true,
@@ -1881,8 +1885,9 @@
         "ig_slot": "2026-12-05 17:00",
         "scheduled": true,
         "scheduled_at": "2026-12-05 17:00",
-        "yt_title": "Red, blue or gold: pick one 🔴🔵🟡",
-        "yt_id": "oaeQbeeB8dc"
+        "old_yt_id": "oaeQbeeB8dc",
+        "yt_id": "NhOn3MSm6SU",
+        "yt_title": "Red, blue or gold: pick one 🔴🔵🟡"
     },
     "68": {
         "uploaded": true,
@@ -1907,8 +1912,9 @@
         "ig_slot": "2026-12-06 17:00",
         "scheduled": true,
         "scheduled_at": "2026-12-06 17:00",
-        "yt_title": "Which flag is it? Flag #04 🎌",
-        "yt_id": "MOQR7lmEq9k"
+        "old_yt_id": "MOQR7lmEq9k",
+        "yt_id": "o_ZPt7QdOrg",
+        "yt_title": "Which flag is it? Flag #04 🎌"
     },
     "69": {
         "uploaded": true,
@@ -1934,8 +1940,9 @@
         "ig_slot": "2026-12-07 17:00",
         "scheduled": true,
         "scheduled_at": "2026-12-07 17:00",
-        "yt_title": "Tiny domino knocks down a giant 🧩",
-        "yt_id": "htYOIyhFdOg"
+        "old_yt_id": "htYOIyhFdOg",
+        "yt_id": "t_bKwNyadcg",
+        "yt_title": "Tiny domino knocks down a giant 🧩"
     },
     "70": {
         "uploaded": true,
@@ -1960,8 +1967,9 @@
         "ig_slot": "2026-12-08 17:00",
         "scheduled": true,
         "scheduled_at": "2026-12-08 17:00",
-        "yt_title": "4 teams, 1 winner. Pick yours 🏆",
-        "yt_id": "dyuouMP5r3E"
+        "old_yt_id": "dyuouMP5r3E",
+        "yt_id": "r3YrFX8Rw0o",
+        "yt_title": "4 teams, 1 winner. Pick yours 🏆"
     },
     "71": {
         "uploaded": true,
@@ -1986,7 +1994,62 @@
         "ig_slot": "2026-12-09 17:00",
         "scheduled": true,
         "scheduled_at": "2026-12-09 17:00",
-        "yt_title": "31 pendulums fall into chaos and back 🌊",
-        "yt_id": "KdlhVa1ODyM"
+        "old_yt_id": "KdlhVa1ODyM",
+        "yt_id": "Te8wLizjHXg",
+        "yt_title": "31 pendulums fall into chaos and back 🌊"
+    },
+    "72": {
+        "uploaded": true,
+        "uploaded_at": "",
+        "title": "Can 1 of 147 shots miss? 🏀",
+        "description": "147 basketballs, 20 launch pads, one hoop. Watch closely for a miss.\n\nNew satisfying physics loops on CodeAndGravity.\n\n#satisfying #basketball #shorts",
+        "tags": [
+            "basketball",
+            "ball physics",
+            "satisfying",
+            "physics simulation",
+            "asmr",
+            "shorts",
+            "physics",
+            "simulation",
+            "codeandgravity"
+        ],
+        "file": "v1_72_basket_147.mp4",
+        "export_path": "exports/v1_72_basket_147.mp4",
+        "recorded": true,
+        "spec": "v1/72_basket_147",
+        "plan_slot": "2026-12-10 17:00",
+        "ig_slot": "2026-12-10 17:00",
+        "scheduled": true,
+        "scheduled_at": "2026-12-10 17:00",
+        "yt_id": "QeYMYNPRZu8",
+        "yt_title": "Can 1 of 147 shots miss? 🏀"
+    },
+    "73": {
+        "uploaded": true,
+        "uploaded_at": "",
+        "title": "Will 127 balls hit one spot? ✨",
+        "description": "127 balls fall onto one curved mirror. Watch where they all meet.\n\nNew satisfying physics loops on CodeAndGravity.\n\n#satisfying #math #shorts",
+        "tags": [
+            "parabola",
+            "math",
+            "satisfying",
+            "physics simulation",
+            "hypnotic",
+            "shorts",
+            "physics",
+            "simulation",
+            "codeandgravity"
+        ],
+        "file": "v1_73_focus_127.mp4",
+        "export_path": "exports/v1_73_focus_127.mp4",
+        "recorded": true,
+        "spec": "v1/73_focus_127",
+        "plan_slot": "2026-12-11 17:00",
+        "ig_slot": "2026-12-11 17:00",
+        "scheduled": true,
+        "scheduled_at": "2026-12-11 17:00",
+        "yt_id": "tEg6873Ie0Q",
+        "yt_title": "Will 127 balls hit one spot? ✨"
     }
 }

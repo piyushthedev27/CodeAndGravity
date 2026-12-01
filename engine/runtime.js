@@ -64,6 +64,19 @@
       [88, 84, 79].forEach((m, i) => E.synth.note(ac, dest, t + i * 0.05, m));
     },
     win(ac, dest, t) { [60, 64, 67, 72, 76].forEach((m, i) => E.synth.note(ac, dest, t + i * 0.09, m)); },
+    // calm mix voices (engine/music.js picks one per video): rounded sine tones, no clanging partials, no noise
+    blip(ac, dest, t, midi, vol, len, from = 1, attack = 0.02) {          // from: start pitch as a multiple of the note, glides to it
+      const o = ac.createOscillator(), g = ac.createGain(), f = 440 * Math.pow(2, (midi - 69) / 12);
+      o.type = 'sine'; o.frequency.setValueAtTime(f * from, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.06); o.connect(g); g.connect(dest);
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + attack); g.gain.exponentialRampToValueAtTime(0.0006, t + len); o.start(t); o.stop(t + len + 0.05);
+    },
+    soft(ac, dest, t, midi, vol = 1, len = 0.6) { E.synth.blip(ac, dest, t, midi, 0.1 * vol, len); E.synth.blip(ac, dest, t, midi + 12, 0.015 * vol, len / 2); },   // chime
+    lead(ac, dest, t, midi) { E.synth.soft(ac, dest, t, midi, 2.2); },    // song melody: same chime, louder
+    wood(ac, dest, t, midi) { E.synth.blip(ac, dest, t, midi, 0.13, 0.28, 1, 0.008); E.synth.blip(ac, dest, t, midi + 24, 0.012, 0.05, 1, 0.008); },   // marimba knock
+    bounce(ac, dest, t, midi) { E.synth.blip(ac, dest, t, midi, 0.13, 0.3, 1.6, 0.01); },     // round ball thump
+    bubble(ac, dest, t, midi) { E.synth.blip(ac, dest, t, midi, 0.11, 0.22, 0.7); },          // small rising pop
+    bloom(ac, dest, t, midi) { E.synth.soft(ac, dest, t, midi, 1.1, 1.2); E.synth.soft(ac, dest, t, midi - 12, 1.1, 1.2); },
+    softwin(ac, dest, t, midis) { midis.forEach((m, i) => E.synth.soft(ac, dest, t + i * 0.14, m, 1, 1.1)); },
     drone(ac, dest, t, freqs) {
       freqs.forEach((freq, i) => {
         const o = ac.createOscillator(), g = ac.createGain();
@@ -90,7 +103,7 @@
     comp.threshold.value = -20; comp.knee.value = 12; comp.ratio.value = 3; comp.attack.value = 0.005; comp.release.value = 0.15;
     master.gain.value = 0.9; conv.buffer = makeIR(ac); wet.gain.value = 0.22;
     bus.connect(comp); bus.connect(conv); conv.connect(wet); wet.connect(comp); comp.connect(master); outs.forEach(o => master.connect(o));
-    return { bus, master };
+    return { bus, master, wet };
   }
   // backing track + (for offline) all logged sfx. mix: undefined | 'music' | 'events' (used to balance levels)
   function scheduleAudio(ac, bus, dur, mix) {
@@ -166,6 +179,7 @@
   E.renderAudio = async function (mix) {
     const sr = 44100, dur = E.spec.duration, ac = new OfflineAudioContext(2, Math.ceil(sr * dur), sr);
     const chain = makeBus(ac, [ac.destination]);
+    if (E.spec.music && E.spec.music.soft !== false) chain.wet.gain.value = 0.1;      // less echo in the calm mix
     scheduleAudio(ac, chain.bus, dur, mix);
     if (mix !== 'music') {
       const evs = E.spec.music ? E.music.mapEvents(E.events, E.spec) : E.events.map(e => ({ t: e.f / 60, name: e.name, arg: e.arg }));

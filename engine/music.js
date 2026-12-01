@@ -1,7 +1,8 @@
 // engine/music.js — a small deterministic music generator so every video has a real backing track, and every bounce sound is
 // IN KEY and ON THE BEAT. Works on any AudioContext (live or OfflineAudioContext).
 //   spec.music = { bpm, key:"A", mode:"minor", prog:["Am","F","C","G"], drums:"lofi|bounce|soft|none", arp:true, swing:0.1,
-//                  build:true (arp/hats swell over the video), snap:true (snap sfx notes to the key; false = exact melody) }
+//                  build:true (arp/hats swell over the video), snap:true (snap sfx notes to the key; false = exact melody),
+//                  soft:true (calm mix, the default; false = old sound), voice:"soft|wood|bounce|bubble" (hit instrument) }
 //   E.music.build(ac, bus, dur, spec, rng)   schedules drums, bass, pad, arp for dur seconds
 //   E.music.mapEvents(events, spec)          Engine.events (frame times) -> [{t,name,arg}] quantised to 16ths, notes snapped to key
 (function () {
@@ -59,7 +60,7 @@
   // ── backing track ──────────────────────────────────────────────
   function build(ac, bus, dur, spec, rng) {
     const M = spec.music, beat = 60 / M.bpm, step = beat / 4, bar = beat * 4, prog = M.prog.map(parse), sw = M.swing || 0;
-    const style = M.drums || 'lofi';
+    const calm = M.soft !== false, style = M.drums === 'none' ? 'none' : calm ? 'soft' : M.drums || 'lofi';   // calm: no claps, no arp
     const K = { lofi: [0, 10], bounce: [0, 6, 8, 12], soft: [0], none: [] }[style], C = { lofi: [4, 12], bounce: [4, 12], soft: [], none: [] }[style];
     for (let b = 0; b * bar < dur; b++) {
       const ch = prog[b % prog.length], t0 = b * bar, tones = ch.tones.map(x => ch.root + x);
@@ -73,7 +74,7 @@
         if (style === 'bounce' && s === 15) hat(ac, bus, t, 0.03 * lift);
         if (s === 0) bass(ac, bus, t, bassMidi(ch.root), beat * 1.7, 0.3);
         if (s === 10) bass(ac, bus, t, bassMidi(ch.root) + (rng() < 0.5 ? 12 : 7), beat * 0.9, 0.2);
-        if (M.arp && [0, 3, 6, 8, 11, 14].includes(s)) {
+        if (M.arp && !calm && [0, 3, 6, 8, 11, 14].includes(s)) {
           const idx = [0, 3, 6, 8, 11, 14].indexOf(s), m = 60 + ch.root % 12 + ch.tones[idx % ch.tones.length] + (idx % 2 ? 12 : 0);
           pluck(ac, bus, t, m, beat * 0.9, 0.05 * lift);
         }
@@ -88,7 +89,34 @@
     for (let c = m - 7; c <= m + 7; c++) { const deg = ((c - key) % 12 + 12) % 12; if (scale.includes(deg) && Math.abs(c - m) < bd) { bd = Math.abs(c - m); best = c; } }
     return best;
   };
+  // The calm mix is the default (spec.music.soft: false gives the old sound). Hits closer than two 16ths are dropped (not
+  // delayed), and each one plays the next tone of the current bar's chord, walking up and down and rising a little over the
+  // video, so the hits form a tune. The instrument follows what is on screen (spec.music.voice overrides). Song videos
+  // (snap: false) keep every melody note. No noise burst.
+  const VOICE = { basket: 'bounce', dominoes: 'wood', plinko: 'wood', breaker: 'wood', paint: 'bubble', split: 'bubble', swarm: 'bubble', teams: 'bubble' };   // others: 'soft' (chime)
+  function softEvents(events, spec) {
+    const M = spec.music, grid = 60 / M.bpm / 4, prog = M.prog.map(parse), voice = M.voice || VOICE[spec.physics] || 'soft', out = [];
+    const home = 55 + (ROOT[M.key] + 5) % 12, third = M.mode === 'minor' ? 3 : 4;     // key note between G3 and F#4
+    let last = -9, lastBig = -9, i = 0;
+    events.slice().sort((a, b) => a.f - b.f).forEach(e => {
+      const t = e.f / 60; let slot = Math.round(t / grid);
+      if (e.name === 'win') return out.push({ t, name: 'softwin', arg: [home, home + third, home + 7, home + 12] });
+      const big = e.name === 'shatter';
+      if (!big && M.snap === false) {                                                 // melody: one per 16th, wait up to 4 slots
+        const free = Math.max(slot, last + 1); if (free - slot > 4) return;
+        last = free; return out.push({ t: free * grid, name: 'lead', arg: e.arg });
+      }
+      if (big) { if (slot - lastBig < 4) return; lastBig = slot; }                    // soft chords: at most one per beat
+      else { if (slot - last < 2) return; last = slot; }
+      const ch = prog[Math.floor(slot / 16) % prog.length], pool = [], low = 55 + Math.round(7 * Math.min(t / spec.duration, 1));
+      for (let m = low; m <= low + 14; m++) if (ch.tones.some(x => (m - ch.root - x) % 12 === 0)) pool.push(m);
+      const k = i++ % (2 * pool.length - 2);
+      out.push({ t: slot * grid, name: big ? 'bloom' : voice, arg: pool[Math.min(k, 2 * pool.length - 2 - k)] });
+    });
+    return out;
+  }
   function mapEvents(events, spec) {
+    if (spec.music.soft !== false) return softEvents(events, spec);
     const M = spec.music, grid = 60 / M.bpm / 4, used = new Set(), out = [];
     events.slice().sort((a, b) => a.f - b.f).forEach(e => {
       const t = e.f / 60;

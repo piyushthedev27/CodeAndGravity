@@ -1,0 +1,36 @@
+{
+  "title": "Can 1 of 147 shots miss?",
+  "theme": "loop",
+  "physics": "basket",
+  "seed": 1,
+  "duration": 21,
+  "end": "loop",
+  "params": {},
+  "qa": {
+    "winSec": [
+      15,
+      19
+    ]
+  },
+  "music": {
+    "bpm": 112,
+    "key": "C",
+    "mode": "major",
+    "prog": [
+      "C",
+      "G",
+      "Am",
+      "F"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "swing": 0.12,
+    "soft": true
+  },
+  "bg": {
+    "top": "#3d1d09",
+    "bottom": "#120702",
+    "style": "stripes",
+    "tint": "rgba(255,180,90,0.05)"
+  }
+}

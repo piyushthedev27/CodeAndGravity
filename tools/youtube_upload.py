@@ -23,6 +23,7 @@ PROFILE_NAME = "AutomatedUpload"
 VIDEO_FOLDER = os.path.join(SCRIPT_DIR, "exports", VERSION)
 STATUS_FILE = os.path.join(SCRIPT_DIR, "config", f"status.{VERSION}.json")
 SCHEDULE_FILE = os.path.join(SCRIPT_DIR, "config", "schedule.json")
+CHANNEL_ID = "UCBdYaXe_y7O38bzZJSzQxTA"      # @codeandgravity
 # ---------------------
 def load_status():
     """Loads the status.json file."""
@@ -207,8 +208,10 @@ def upload_video(driver, video_path, title, description, schedule_dt=None, visib
     file_input = WebDriverWait(driver, 10).until(
         EC.presence_of_element_located((By.XPATH, "//input[@type='file']"))
     )
+    if CHANNEL_ID not in driver.current_url:      # one Google login holds both channels: never upload to the wrong one
+        raise Exception(f"Upload page is not on the Code And Gravity channel ({driver.current_url}); NOT uploading")
     file_input.send_keys(os.path.abspath(video_path))
-    
+
     print("File selected. Waiting for upload dialog...")
     
     # Set Title
