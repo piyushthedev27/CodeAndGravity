@@ -10,7 +10,7 @@ export function Hero({ spec, stats }: { spec: string; stats: string[][] }) {
   const { scrollY } = useScroll();
   const rot = useTransform(scrollY, [0, 800], [0, 120]);   // ring turns as you scroll
   return (
-    <section className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-5 pb-20 pt-6 md:grid-cols-[1.25fr_1fr]">
+    <section className="relative mx-auto grid overflow-x-clip md:overflow-x-visible w-full max-w-6xl items-center gap-10 px-5 pb-20 pt-6 md:grid-cols-[1.25fr_1fr]">
       <motion.svg aria-hidden style={{ rotate: rot }} viewBox="0 0 200 200" className="pointer-events-none absolute -left-40 top-10 -z-10 h-[620px] w-[620px] text-mint/15">
         <path d="M100 8a92 92 0 1 0 92 92" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
       </motion.svg>
@@ -23,11 +23,12 @@ export function Hero({ spec, stats }: { spec: string; stats: string[][] }) {
           ))}
         </h1>
         <p className="mt-6 max-w-md text-lg text-muted-foreground">
-          A new ball-physics loop every day: balls escaping spinning rings, plinko bell curves, and songs played by bounces. Made with code, so you can play every one here.
+          A new ball-physics video every day: hidden flags to guess, colour battles, dominoes, pendulum waves and songs played by bounces. Made with code, so you can watch and play them here.
         </p>
         <div className="mt-6 flex flex-wrap gap-3 font-mono text-xs uppercase tracking-widest">
           <a href={SITE.subscribe} className="bg-mint px-4 py-3 text-ink hover:opacity-90">Subscribe on YouTube</a>
-          <Link href="/play" className="border border-mint px-4 py-3 text-mint hover:bg-mint hover:text-ink">Play it yourself</Link>
+          <Link href="/videos" className="border border-mint px-4 py-3 text-mint hover:bg-mint hover:text-ink">Watch the videos</Link>
+          <Link href="/play" className="border border-border px-4 py-3 hover:border-mint hover:text-mint">Play it yourself</Link>
           <a href={SITE.instagram} className="border border-pink px-4 py-3 text-pink hover:bg-pink hover:text-ink">Instagram</a>
         </div>
         <dl className="mt-10 flex gap-8 font-mono">

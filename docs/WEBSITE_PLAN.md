@@ -28,6 +28,15 @@ Run locally: `cd web && npm run dev`. Search Console token: `NEXT_PUBLIC_GSC_TOK
 - Icons: the only icon the pages link to is `web/app/icon.svg` (bold rings + ball, sharp at any size). `web/public/favicon.ico` stays only for old crawlers that request `/favicon.ico`; `web/app/apple-icon.png` is the iPhone icon (iOS needs a PNG).
 - To do by the owner: Search Console (add the sitemap, verification token in `NEXT_PUBLIC_GSC_TOKEN`), UTM tags on the YouTube/Instagram links to the site. Later: Vercel Analytics, hand-written video copy, a "beat the ball" prompt on `/play`.
 
+### Update 2026-12-01: page types and search (built and checked locally)
+- **Bug fixed:** newer formats (paint, teams, split, dominoes) were treated as guess-the-song, so the live quiz showed "undefined". Every physics type now has its own page text (`web/lib/content.ts`) and topic (`TOPICS` in `web/lib/videos.ts`, now 10).
+- **Adding a new physics type:** add it to `KIND` and a topic in `web/lib/videos.ts` and a `case` in `content.ts`. A live video with an unknown type stops the build on purpose.
+- **Clicks:** video lists are poster grids (vertical YouTube thumbnail); the YouTube video sits at the top of each video page, the live simulation lower down; "Watch next" on every video page; topic list on the home page. Flag/picture posters are blurred.
+- **Search:** unique titles and descriptions, per-video share image, `VideoObject` with full date, video entries and `lastmod` in the sitemap, large-preview robots settings.
+- **No spoilers:** picture pages are `/videos/mystery-flag-<n>` / `mystery-picture-<n>` (old addresses redirect, `web/next.config.ts`); answers appear only under "Show the answer".
+- **Daily rebuild:** `.github/workflows/instagram-due.yml` calls a Vercel deploy hook after the daily post. It does nothing until the owner adds the repo secret `VERCEL_DEPLOY_HOOK`.
+- Next.js updated 16.4.2 -> 16.4.6 (security fixes). **Open:** `play-client.tsx` has one older lint warning (`set-state-in-effect`). Search Console still to be set up.
+
 ## 1. Why this is worth doing (and what it will not do)
 - It will **not** bring views fast. New sites need weeks to months to rank. YouTube/Instagram stay the main growth engine.
 - It **is** an asset you own: search traffic, email/subscribe list later, and a place no algorithm can hide.

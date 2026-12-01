@@ -1,12 +1,19 @@
 import type { Video } from './videos';
 
 // Real, per-kind explanations (answer first, then detail). Numbers come from each video's own spec params.
-export type Copy = { answer: string; how: string; faq: { q: string; a: string }[] };
+// `secret` is the answer of a guessing video: pages show it only when the reader asks, and it never goes into titles, descriptions or structured data.
+export type Copy = { answer: string; how: string; faq: { q: string; a: string }[]; secret?: string };
 const num = (v: unknown, d: number) => (typeof v === 'number' ? v : d);
+export const pretty = (s: string) => s.toLowerCase().replace(/\b\w/g, c => c.toUpperCase()).replace(/ (In|Of|The)\b/g, m => m.toLowerCase());
+const SAME = { q: 'Will it look the same every time?', a: 'Yes. Each video uses a fixed random seed, so the same run plays identically every time, on this site and in the video.' };
 const COMMON = [
   { q: 'Is this real physics or an animation?', a: 'It is a physics simulation. Collisions are computed 60 times per second from gravity, velocity and bounce rules, then drawn. Nothing is hand-animated.' },
-  { q: 'Will it look the same every time?', a: 'Yes. Each video uses a fixed random seed, so the same run plays identically every time, on this site and in the video.' },
+  SAME,
 ];
+const FORMULA = [
+  { q: 'Is this calculated or animated by hand?', a: 'Calculated. Every position comes from the formula for the motion, worked out 60 times per second, so it plays the same every time. Nothing is hand-animated.' },
+];
+const list = (a: string[]) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
 
 export function copyFor(v: Video): Copy {
   const p = v.params;
@@ -57,7 +64,7 @@ export function copyFor(v: Video): Copy {
       const g = num(p.growth, 1.07);
       return {
         answer: `The ball grows ${Math.round((g - 1) * 100)}% bigger with every bounce until it fills the whole shape.`,
-        how: `The ball starts small and bounces inside a circle. Each bounce multiplies its radius by ${g}, so growth is exponential: slow at first, then very fast. When the ball is too big to move, the video ends and loops.`,
+        how: `The ball starts small and bounces inside a ${p.shape ?? 'circle'}. Each bounce multiplies its radius by ${g}, so growth is exponential: slow at first, then very fast. When the ball is too big to move, the video ends and loops.`,
         faq: [{ q: 'Why does it seem to speed up at the end?', a: 'Growth compounds. A 7% increase on a bigger ball is a bigger jump, so the last few bounces change the size far more than the first ones.' }, ...COMMON],
       };
     }
@@ -65,16 +72,91 @@ export function copyFor(v: Video): Copy {
       const a = num(p.accel, 1.05), m = num(p.maxSpeed, 32);
       return {
         answer: `The ball gets ${Math.round((a - 1) * 100)}% faster with every bounce, up to a top speed of ${m}.`,
-        how: `The ball starts slow inside a circle. Every bounce multiplies its speed by ${a}, so the bounces come faster and faster, and so do the notes. It stops speeding up at the maximum speed and the video loops.`,
+        how: `The ball starts slow inside a ${p.shape ?? 'circle'}. Every bounce multiplies its speed by ${a}, so the bounces come faster and faster, and so do the notes. It stops speeding up at the maximum speed and the video loops.`,
         faq: [{ q: 'Is there a speed limit?', a: `Yes. The simulation caps speed at ${m} so collisions stay accurate and the ball never skips through a wall.` }, ...COMMON],
       };
     }
     case 'song': {
-      const song = String(p.banner ?? 'a famous melody'), pretty = song.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
       return {
-        answer: `Every bounce of the ball plays one note, in order, of a famous melody. The answer is ${pretty}.`,
+        secret: pretty(String(p.banner ?? 'a famous melody')),
+        answer: `Every bounce of the ball plays one note, in order, of a famous melody over ${num(p.maxHits, 0)} bounces. Can you name it?`,
         how: `The ball bounces inside a ${p.shape ?? 'shape'} and the notes come from the melody, not from the wall it hits. The backing track plays underneath, so the bounces sound like a person playing the tune. The melody has ${num(p.maxHits, 0)} notes. Try to name it before the ball finishes.`,
         faq: [{ q: 'Why is it hard to recognise?', a: "The rhythm follows when the ball hits a wall, not the song's real rhythm, so you recognise only the order of the notes." }, ...COMMON],
+      };
+    }
+    case 'picture': {
+      const flag = /flag/i.test(v.seoTitle), what = flag ? 'flag' : 'picture', balls = num(p.balls, 40);
+      return {
+        secret: pretty(String(p.done ?? '')),
+        answer: `${balls} bouncing balls light up a hidden ${what}, one square at a time. How early can you guess puzzle number ${Number(v.id)}?`,
+        how: `A grid of dark squares hides the ${what} inside a box. Every square that a ball passes over lights up in its true colour. Late in the run the balls are gently pulled towards the squares that are still dark, so the last pieces do not take forever. When every square is lit, the answer appears and the video loops.`,
+        faq: [{ q: `When can you recognise the ${what}?`, a: `Usually before it is finished. The shape and the colours show first, while many squares are still dark. Guess early, then watch to the end to check.` }, ...COMMON],
+      };
+    }
+    case 'battle': {
+      const start = (p.start as unknown as number[]) ?? [60, 60], names = (p.names as unknown as string[]) ?? ['RED', 'BLUE'], sure = Boolean(p.sure);
+      const sides = list(start.map((n, i) => `${n} ${(names[i] ?? 'other').toLowerCase()}`)), total = start.reduce((a, b) => a + b, 0);
+      return {
+        answer: sure ? `${start[0]} ${names[0].toLowerCase()} against ${total - start[0]} ${(names[1] ?? 'blue').toLowerCase()}: every touch turns the other ball ${names[0].toLowerCase()}. How fast can it spread to all ${total}?`
+          : `${sides} balls bounce in a box. When two colours touch, one converts the other, until a single colour owns all ${total} balls. Which one?`,
+        how: sure ? `All balls bounce inside a box. In this run the ${names[0].toLowerCase()} team wins every touch, so each converted ball starts converting others. The spread is slow at first and then very fast, like a chain of infections. It ends when every ball has the same colour.`
+          : `All balls bounce inside a box. When two balls of different colours touch, one of them changes sides. The bigger team is more likely to win each touch, but a small team can still come back. It ends when every ball has the same colour.`,
+        faq: [sure ? { q: 'Why does it speed up?', a: 'Every converted ball can convert more balls, so the number of ways to spread grows as the team grows.' }
+          : { q: 'Is the winner decided in advance?', a: 'No team is chosen by hand. Each touch is a weighted coin flip, and the fixed seed makes this run repeat exactly. A different seed can give a different winner.' }, ...COMMON],
+      };
+    }
+    case 'split': {
+      const cap = num(p.cap, 512);
+      return {
+        answer: `One giant ball splits into two every time it hits the wall, and so do its pieces, until there are ${cap} balls.`,
+        how: `The first ball bounces inside a circle. Each wall hit replaces a ball with two smaller ones, each with half its area. The count doubles in stages: 2, 4, 8, 16 and on to ${cap}, so the end arrives much faster than the start.`,
+        faq: [{ q: 'Why do the balls get smaller?', a: 'Each piece gets half the area of the ball it came from, so the total amount of ball stays about the same while the count grows.' }, ...COMMON],
+      };
+    }
+    case 'dominoes': {
+      const n = num(p.n, 100);
+      return {
+        answer: `${n} dominoes stand in a spiral, each a little bigger than the one before. One small push on the first starts the whole chain.`,
+        how: `You see the spiral from above. A falling domino starts the next one when its top reaches it. Bigger dominoes take longer to fall, so the chain slows down as it grows and ends with the biggest one. This is a simplified simulation of the fall.`,
+        faq: [{ q: 'Can a small domino knock over a bigger one?', a: 'Yes. A real domino can topple one about one and a half times its size. Here each step is smaller than that.' }, ...FORMULA],
+      };
+    }
+    case 'pendulum': {
+      const n = num(p.n, 21), c = num(p.cyc, 36), n0 = num(p.n0, 10);
+      return {
+        answer: `${n} pendulums swing at slightly different speeds, drift into waves and apparent chaos, and line up again after ${c} seconds.`,
+        how: `You see the pendulums from above. In ${c} seconds the first makes ${n0} swings, the next ${n0 + 1}, and so on up to ${n0 + n - 1}. The small differences build into wave patterns. After exactly ${c} seconds every pendulum has finished a whole number of swings, so they all meet in a line again.`,
+        faq: [{ q: 'Why do they line up again?', a: `Each one completes a whole number of swings in ${c} seconds, so all of them are back at their starting point at the same moment.` },
+          { q: 'Why do waves appear?', a: 'Neighbouring pendulums differ by one swing per cycle. The gap between them grows steadily, and your eye joins the dots into a wave.' }, ...FORMULA],
+      };
+    }
+    case 'basket':
+      return {
+        answer: '147 basketballs fly from 20 launch pads through one hoop, and every single shot goes in.',
+        how: 'Each pad throws its ball along a curve with the same gravity and the same highest point, so every shot takes the same time to reach the hoop. The video starts with one ball and adds bigger and bigger waves. The balls pass through each other in this simulation.',
+        faq: [{ q: 'Can one of the 147 shots miss?', a: 'No. The launch of every ball is calculated so that its curve ends at the hoop.' }, ...FORMULA],
+      };
+    case 'mirror':
+      return {
+        answer: '127 balls fall onto one curved mirror. Every one of them passes through the same point at the same moment, then returns to the top.',
+        how: 'The curve is a parabola. A ball falling straight down onto a parabola bounces through its focus, and every path from the starting line to the focus has the same length. Balls released together therefore arrive together. The balls move at a steady speed here to show the geometry.',
+        faq: [{ q: 'Why do all the balls meet at one point?', a: 'That point is the focus of the parabola. The shape reflects every straight, parallel path through it.' },
+          { q: 'Where is this used in real life?', a: 'Satellite dishes and telescope mirrors collect parallel signals at the focus, and car headlights use the same shape in reverse.' }, ...FORMULA],
+      };
+    case 'multi': {
+      const m = num(p.maxBalls, 80), shape = p.shape ?? 'shape';
+      return {
+        answer: `Every time a ball hits the wall of the ${shape}, one more ball appears, until there are ${m} balls inside.`,
+        how: `One ball starts bouncing inside a ${shape}. Each wall hit adds a new ball. More balls mean more hits, so the crowd grows faster and faster until it reaches ${m}, and then the video loops.`,
+        faq: [{ q: 'Why does it fill up so quickly at the end?', a: 'The number of wall hits per second rises with the number of balls, so the growth feeds itself.' }, ...COMMON],
+      };
+    }
+    case 'flip': {
+      const shape = p.shape ?? 'shape', h = num(p.maxHits, 45);
+      return {
+        answer: `Gravity flips between down and up every time the ball hits the wall of the ${shape}. Watch it through ${h} flips.`,
+        how: `The ball bounces inside a ${shape}. Each wall hit reverses the direction of gravity, so a ball that was falling starts to be pulled upwards. The path keeps changing in ways that are hard to predict, and the video loops after ${h} bounces.`,
+        faq: [{ q: 'Is flipping gravity possible?', a: 'Not in real life. It is a rule added to the simulation to show how one small change affects the whole path.' }, SAME],
       };
     }
   }

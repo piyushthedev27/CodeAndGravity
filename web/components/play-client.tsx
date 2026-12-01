@@ -15,12 +15,13 @@ const CTL: Record<string, Ctl[]> = {
   breaker: [{ key: 'speed0', label: 'First attempt speed', min: 2, max: 12, step: 1, def: 4 }, { key: 'speedGrow', label: 'Speed growth per attempt', min: 1.05, max: 1.4, step: 0.01, def: 1.2 }],
   ray: [{ key: 'ballSpeed', label: 'Ball speed', min: 4, max: 24, step: 1, def: 9 }],
 };
-const group = (k: string) => (k === 'escape' || k === 'swarm' || k === 'plinko' || k === 'multiplier' || k === 'breaker' ? k : 'ray');
+// the bouncing-ball kinds share one slider; kinds without an entry (flags, battles, splitting) only have the seed
+const group = (k: string) => (['growth', 'speed', 'song', 'multi', 'flip'].includes(k) ? 'ray' : k);
 
 export function PlayClient({ videos }: { videos: PlayVideo[] }) {
   const [idx, setIdx] = useState(0), [seed, setSeed] = useState(videos[0].seed), [vals, setVals] = useState<Record<string, number>>({});
   const [live, setLive] = useState<Record<string, number>>({}), [copied, setCopied] = useState(false), [ready, setReady] = useState(false);
-  const v = videos[idx], ctls = CTL[group(v.kind)];
+  const v = videos[idx], ctls = CTL[group(v.kind)] ?? [];
   const defOf = (c: Ctl) => (typeof v.params[c.key] === 'number' ? (v.params[c.key] as number) : c.def);
 
   useEffect(() => {                                   // read a shared link once on load
@@ -68,7 +69,7 @@ export function PlayClient({ videos }: { videos: PlayVideo[] }) {
             <input type="number" min={1} value={seed} onChange={e => setSeed(Math.max(1, +e.target.value || 1))} className="w-28 border border-border bg-card px-3 py-2 font-mono" aria-label="Seed" />
             <button onClick={() => setSeed(1 + Math.floor(Math.random() * 999))} className="border border-border px-4 font-mono text-xs uppercase tracking-widest hover:border-mint hover:text-mint">Shuffle</button>
           </div>
-          <p className="mt-2 text-sm text-muted-foreground">The seed decides where the gaps start and how the ball launches. Same seed, same run, every time.</p>
+          <p className="mt-2 text-sm text-muted-foreground">The seed decides where things start and how the balls launch. Same seed, same run, every time.</p>
         </div>
 
         <button onClick={copy} className="border border-mint px-4 py-3 font-mono text-xs uppercase tracking-widest text-mint hover:bg-mint hover:text-ink">

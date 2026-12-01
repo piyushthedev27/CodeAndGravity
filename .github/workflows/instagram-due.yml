@@ -66,6 +66,16 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
         run: python tools/instagram_publish.py due
 
+      # the website lists a video only after its YouTube time, at build time: rebuild it right after the daily post
+      - name: Rebuild the website
+        if: always() && steps.next.outputs.file != ''
+        continue-on-error: true
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "secret VERCEL_DEPLOY_HOOK not set: no rebuild"; exit 0; fi
+          curl -fsS -X POST "$HOOK" > /dev/null && echo "rebuild requested"
+
       # always() so a post that succeeded is never forgotten (a forgotten post would be posted twice)
       - name: Save status
         if: always() && steps.next.outputs.file != ''

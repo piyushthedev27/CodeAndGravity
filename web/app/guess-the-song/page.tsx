@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { JsonLd } from '@/components/json-ld';
 import { QuizClient } from '@/components/quiz-client';
+import { VideoList } from '@/components/video-row';
+import { pretty } from '@/lib/content';
 import { SITE } from '@/lib/site';
-import { getVideos } from '@/lib/videos';
+import { getVideos, newest } from '@/lib/videos';
 
 export const metadata: Metadata = {
   title: 'Guess the song: bouncing ball music quiz',
@@ -18,7 +19,8 @@ const FAQ = [
 ];
 
 export default function GuessTheSong() {
-  const songs = getVideos().filter(v => v.kind === 'song').map(v => ({ spec: v.spec, name: String(v.params.banner).toLowerCase().replace(/\b\w/g, c => c.toUpperCase()).replace(/ (In|Of|The)\b/g, m => m.toLowerCase()), slug: v.slug }));
+  const videos = newest(getVideos()).filter(v => v.kind === 'song');
+  const songs = videos.map(v => ({ spec: v.spec, name: pretty(String(v.params.banner)) }));
   return (
     <div className="mx-auto w-full max-w-6xl px-5 pb-24 pt-8">
       <JsonLd data={{ '@context': 'https://schema.org', '@graph': [
@@ -27,15 +29,13 @@ export default function GuessTheSong() {
       ] }} />
       <h1 className="font-display text-6xl uppercase">Guess the song</h1>
       <p className="mb-10 mt-3 max-w-xl text-lg text-muted-foreground">A ball bounces. Every bounce plays one note. Can you name the song?</p>
-      <QuizClient songs={songs.map(({ spec, name }) => ({ spec, name }))} />
+      <QuizClient songs={songs} />
       <h2 className="mt-20 font-display text-2xl uppercase">How it works</h2>
       <dl className="mt-3 max-w-2xl divide-y divide-border border-y border-border">
         {FAQ.map(f => <div key={f.q} className="py-4"><dt className="font-medium">{f.q}</dt><dd className="mt-1 text-muted-foreground">{f.a}</dd></div>)}
       </dl>
       <h2 className="mt-12 font-display text-2xl uppercase">Watch them as videos</h2>
-      <ul className="mt-3 flex flex-wrap gap-3 font-mono text-xs uppercase tracking-widest">
-        {getVideos().filter(v => v.kind === 'song').map(v => <li key={v.slug}><Link href={`/videos/${v.slug}`} className="border border-border px-3 py-2 hover:border-pink hover:text-pink">{v.title}</Link></li>)}
-      </ul>
+      <div className="mt-4"><VideoList videos={videos} /></div>
     </div>
   );
 }

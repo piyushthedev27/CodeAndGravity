@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { JsonLd } from '@/components/json-ld';
 import { PlayClient } from '@/components/play-client';
 import { SITE } from '@/lib/site';
-import { getVideos } from '@/lib/videos';
+import { getVideos, playable } from '@/lib/videos';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default function Play() {
-  const videos = getVideos().map(v => ({ spec: v.spec, title: v.title, kind: v.kind, params: v.params,
+  const videos = getVideos().filter(playable).map(v => ({ spec: v.spec, title: v.title, kind: v.kind, params: v.params,
     seed: JSON.parse(readFileSync(join(process.cwd(), '..', 'specs', `${v.spec}.json`), 'utf-8')).seed ?? 1 }));
   return (
     <div className="mx-auto w-full max-w-6xl px-5 pb-24 pt-8">

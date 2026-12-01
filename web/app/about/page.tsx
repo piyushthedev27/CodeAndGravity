@@ -12,7 +12,7 @@ export default function About() {
   return (
     <div className="mx-auto w-full max-w-3xl px-5 pb-24 pt-8">
       <h1 className="font-display text-6xl uppercase">About</h1>
-      <p className="mt-5 text-xl leading-snug">Code and Gravity makes satisfying ball physics videos with code: ball escapes, plinko, growing balls and guess-the-song games.</p>
+      <p className="mt-5 text-xl leading-snug">Code and Gravity makes satisfying ball physics videos with code: guess the flag, colour battles, dominoes, pendulum waves, ball escapes, plinko and guess-the-song games.</p>
       <h2 className="mt-10 font-display text-2xl uppercase">How a video is made</h2>
       <p className="mt-3 text-muted-foreground">Each video starts as a short JSON file that says which simulation to run, the colours, the melody and the seed. A physics engine written in JavaScript runs the simulation 60 times a second. The music and sound effects are synthesised in the browser, and the finished video is rendered frame by frame into an mp4.</p>
       <p className="mt-3 text-muted-foreground">Because the same file always gives the same result, everything you watch on YouTube and Instagram can also be played here, with the same ball path.</p>
