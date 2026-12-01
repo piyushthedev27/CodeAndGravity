@@ -23,7 +23,7 @@ PROFILE_NAME = "AutomatedUpload"
 VIDEO_FOLDER = os.path.join(SCRIPT_DIR, "exports", VERSION)
 STATUS_FILE = os.path.join(SCRIPT_DIR, "config", f"status.{VERSION}.json")
 SCHEDULE_FILE = os.path.join(SCRIPT_DIR, "config", "schedule.json")
-CHANNEL_ID = "UCBdYaXe_y7O38bzZJSzQxTA"      # @codeandgravity
+CHANNEL_ID = "UCBdYaXe_y7O38bzZJSzQxTA"      # @codeandgravity; another channel's script must set its own id here (KathaFold schedule_new.py does)
 # ---------------------
 def load_status():
     """Loads the status.json file."""
@@ -209,7 +209,7 @@ def upload_video(driver, video_path, title, description, schedule_dt=None, visib
         EC.presence_of_element_located((By.XPATH, "//input[@type='file']"))
     )
     if CHANNEL_ID not in driver.current_url:      # one Google login holds both channels: never upload to the wrong one
-        raise Exception(f"Upload page is not on the Code And Gravity channel ({driver.current_url}); NOT uploading")
+        raise Exception(f"Upload page is not on channel {CHANNEL_ID} ({driver.current_url}); NOT uploading")
     file_input.send_keys(os.path.abspath(video_path))
 
     print("File selected. Waiting for upload dialog...")
@@ -434,6 +434,10 @@ def upload_video(driver, video_path, title, description, schedule_dt=None, visib
             
             should_wait = any(kw.lower() in status_text.lower() for kw in waiting_keywords)
             
+            low = status_text.lower()                              # HD is the last background step: the file is up and playable, and this text can sit there for 20+ minutes
+            if "processing up to hd" in low and "uploading" not in low and "check" not in low.replace("checks complete", ""):
+                print(f"\nStatus: {status_text} - upload done, only HD processing left. Proceeding.")
+                break
             if should_wait:
                 print(f"Status: {status_text}                      ", end="\r")
                 time.sleep(10)

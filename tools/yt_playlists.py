@@ -24,17 +24,22 @@ GROUPS = {
     "plinko": ("Plinko, Galton Board & Multiplier Balls", "Plinko and Galton board simulations that build a bell curve, and gates that multiply the balls."),
     "popular": ("Most Watched Loop Physics", "The most watched ball physics loops on the channel: ball escapes, balls that multiply, breaking the core and guess-the-song games."),
     "early": ("Early Experiments", "The first physics and geometry experiments from the channel, before the Loop Physics series."),
+    "picture": ("Guess the Flag & Picture: Bouncing Balls", "Guess the flag or picture while bouncing balls reveal it one square at a time."),
+    "battle": ("Colour Battle Simulations: Which Team Wins?", "Colour battle simulations: balls convert each other until one team owns every ball."),
+    "chain": ("Dominoes & Chain Reaction Simulations", "Domino spirals and splitting balls: one small push starts a satisfying chain reaction."),
+    "waves": ("Pendulum Waves & Satisfying Maths", "Pendulum waves, a curved mirror and basketball shots: satisfying physics calculated in code."),
 }
 
+BY_PHYSICS = {"rings": "escape", "swarm": "escape", "breaker": "breaker", "plinko": "plinko", "paint": "picture", "teams": "battle", "split": "chain",
+              "dominoes": "chain", "pendulum": "waves", "focus": "waves", "basket": "waves"}
 def group_of(spec):
     ph, p = spec["physics"], spec.get("params", {})
-    if ph in ("rings", "swarm"): return "escape"
-    if ph == "breaker": return "breaker"
-    if ph == "plinko": return "plinko"
+    if ph != "ray": return BY_PHYSICS[ph]                       # unknown type: stop (KeyError) rather than file it in the wrong playlist
     return "growth" if ("growth" in p or "accel" in p) else "song"
 
 ours, targets = set(), {k: [] for k in GROUPS}
 for num, v in sorted(status.items()):
+    ours.add(v.get("old_yt_id"))                                # replaced uploads (Private) must not land in any playlist
     if not v.get("yt_id"): continue
     ours.add(v["yt_id"]); spec = json.loads((ROOT / "specs" / f"{v['spec']}.json").read_text(encoding="utf-8"))
     targets[group_of(spec)].append((num, v["yt_id"]))
@@ -81,9 +86,12 @@ def dialog():
     return next(iter(visible("ytcp-playlist-dialog")), None)
 
 def open_dialog():
-    btn = [e for e in d.find_elements(By.XPATH, "//ytcp-bulk-add-playlists//*[contains(normalize-space(.), 'Add to playlist')]") if e.is_displayed()]
-    click(btn[-1])
-    if not wait(dialog, 10): shot("nodialog"); raise RuntimeError("playlist dialog did not open")
+    for attempt in range(3):                               # right after a Save the first click can be swallowed
+        btn = [e for e in d.find_elements(By.XPATH, "//ytcp-bulk-add-playlists//*[contains(normalize-space(.), 'Add to playlist')]") if e.is_displayed()]
+        click(btn[-1]) if attempt == 0 else js_click(btn[-1])
+        if wait(dialog, 10): break
+        shot("nodialog"); time.sleep(5)
+    else: raise RuntimeError("playlist dialog did not open")
     time.sleep(1)
 
 def entries():
@@ -98,10 +106,10 @@ def is_checked(cb):
 
 def create_playlist(title, desc):
     dlg = dialog()
-    btn = [e for e in dlg.find_elements(By.XPATH, ".//*[normalize-space(text())='New playlist']") if e.is_displayed()]
+    btn = [e for e in dlg.find_elements(By.XPATH, ".//*[normalize-space(text())='New playlist' or normalize-space(text())='Create playlist']") if e.is_displayed()]
     click(btn[0]); time.sleep(1.5)
-    item = next(e for e in d.find_elements(By.XPATH, "//tp-yt-paper-item | //ytcp-text-menu//yt-formatted-string") if e.is_displayed() and e.text.strip() == "New playlist")
-    click(item); time.sleep(2)
+    item = [e for e in d.find_elements(By.XPATH, "//tp-yt-paper-item | //ytcp-text-menu//yt-formatted-string") if e.is_displayed() and e.text.strip() == "New playlist"]
+    if item: click(item[0]); time.sleep(2)
     form = [e for e in d.find_elements(By.CSS_SELECTOR, "[contenteditable='true'], textarea") if e.is_displayed()]
     U.set_text_js(d, form[0], title); U.set_text_js(d, form[1], desc); time.sleep(1)
     vis = d.execute_script("return [...document.querySelectorAll('ytcp-dropdown-trigger')].filter(e=>e.offsetParent).map(e=>e.innerText.replace(/\\n/g,' ')).join(' / ')")

@@ -5,32 +5,33 @@ keyword first; repeat it in the **first sentence of the description** (that's th
 retention matter more than any tag. No public keyword-volume data exists for these terms, so the list below is built from what the
 ball-physics Shorts niche actually uses (satisfying, ball physics, ball escape, plinko, guess the song, asmr).
 
-## Channel description (paste in Studio → Customization → Basic info → Description; max 1000 characters)
+## Channel description (source: `assets/youtube_channel_description.txt`; max 1000 characters)
 ```
-Satisfying ball physics simulations: ball escape challenges, plinko and Galton board bell curves, multiplier drops, growing and speeding balls, and guess-the-song bouncing ball games.
+Satisfying ball physics simulations: guess the flag, colour battles, domino chain reactions, pendulum waves, ball escape challenges, plinko and guess-the-song bouncing ball games.
 
-Every video is a real physics simulation written in code. The ball is not animated by hand: gravity, bounces and collisions are calculated 60 times a second, and every bounce plays a note. Can the ball escape? Can you name the song? Watch to the end.
+Every video is a real simulation written in code. Nothing is animated by hand: gravity, bounces and collisions are calculated 60 times a second. Which colour wins? Can you guess the flag? Watch to the end.
 
-▶ Play them yourself, free: https://www.codeandgravity.me
+▶ Watch and play them free: https://www.codeandgravity.me
 📸 Instagram: https://www.instagram.com/codeandgravity
 
-New Shorts every week. Subscribe so you don't miss the next one.
+New Shorts every day. Subscribe so you don't miss the next one.
+
+#satisfying #simulation #ballphysics
 ```
-Why it is written this way: the first sentence is the search snippet (main keywords first); it only claims what the channel really has (no dominoes or
-particle videos yet — add those words when such videos exist); "every week" is a promise we can keep (change it only if the posting rate really changes);
-the website link is first because it is the one link people can *play* on. Updated 2026-10-24.
+Published and read back on 2026-12-01 (old text in `logs/channel_description_before_2026-12-01.txt`). The first sentence is the search snippet; it only names formats the channel really has. Links set in Studio: Instagram, Facebook, website.
 
 ## Channel banner
 `assets/youtube_banner.png` — 2048 x 1152 px, 0.4 MB (YouTube wants at least 2048 x 1152 and at most 6 MB). Upload: Studio → Customization → Branding → Banner image.
 Made by `python tools/make_banner.py` (same look as the videos); it also writes `assets/youtube_banner_safe_area.png`, a check image: the red box is the area every
 device shows (1235 x 338, all text is inside it), the yellow band is what desktop shows (423 px tall). Profile picture: `assets/profile_instagram.png`.
 
-## Channel keywords (Studio → Settings → Channel → Basic info → Keywords)
+## Channel keywords (Studio → Settings → Channel → Basic info → Keywords; saved 2026-12-01, the field was empty before)
 ```
-satisfying, oddly satisfying, ball physics, ball escape, bouncing ball, plinko, galton board, physics simulation, asmr, guess the song, music game, relaxing videos, satisfying videos, marble run
+codeandgravity, satisfying, oddly satisfying, ball physics, physics simulation, bouncing ball, guess the flag, guess the song, color battle, dominoes, chain reaction, pendulum wave, ball escape, plinko, galton board, satisfying videos, math visualization
 ```
 
 ## Playlists (group by search topic; Shorts in a playlist also get found through playlist search)
+_2026-12-01: added "Guess the Flag & Picture", "Colour Battle Simulations", "Dominoes & Chain Reaction Simulations" and "Pendulum Waves & Satisfying Maths" (grouping by physics in `tools/yt_playlists.py`). Run it after each upload batch with `--only` and the format groups._
 _Created 2026-11-06 with `tools/yt_playlists.py` (six playlists, titles in the script; plinko and multiplier merged into one, "Break the Core" and "Early Experiments" added). The table below is the original plan._
 | Playlist title | Description (first line = keyword) | Videos |
 |---|---|---|
@@ -55,6 +56,9 @@ phrases into titles of the next videos; replace the ones that never show up.
 Also read **Viewed vs. Swiped away** and **Engaged views** (Advanced mode): they decide whether a Short keeps getting shown. Note: since 2025-03-31 a loop replay
 counts as a view, so the old "engaged views" number is the one that matches the old definition.
 
-## Hashtags (set 2026-10-31, applies to videos 27+; videos 01-26 were not changed)
+## Hashtags
+**From 2026-12-01 (new videos): 3 on YouTube** (`#satisfying` + one format tag + `#shorts` in the spec's `meta.hashtags`), Instagram stays at 5 (built by `tools/instagram_publish.py`). The older rule below applies to videos already made.
+
+### Older rule (set 2026-10-31, videos 27+)
 - Research: viral "will the ball escape" Shorts mostly carry #shorts #satisfying #simulation #viral (plus #asmr #oddlysatisfying #melody); hashtags are only a minor ranking signal, the first 3 show above the title, more than 15 makes YouTube ignore all of them.
 - Rule: 5 per video in the spec's `meta.hashtags` -> `#satisfying #simulation #shorts` + one format tag (#ballescape for escape/swarm, #asmr for break-the-core, #oddlysatisfying for growing/speeding, #guessthesong for songs, #plinko for plinko/multiplier) + `#viral`. Test: compare first-day views of 27-40 with 17-18 in `PERFORMANCE.md`.

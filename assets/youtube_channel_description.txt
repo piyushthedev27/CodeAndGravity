@@ -1,8 +1,10 @@
-Satisfying ball physics simulations: ball escape challenges, plinko and Galton board bell curves, multiplier drops, growing and speeding balls, and guess-the-song bouncing ball games.
+Satisfying ball physics simulations: guess the flag, colour battles, domino chain reactions, pendulum waves, ball escape challenges, plinko and guess-the-song bouncing ball games.
 
-Every video is a real physics simulation written in code. The ball is not animated by hand: gravity, bounces and collisions are calculated 60 times a second, and every bounce plays a note. Can the ball escape? Can you name the song? Watch to the end.
+Every video is a real simulation written in code. Nothing is animated by hand: gravity, bounces and collisions are calculated 60 times a second. Which colour wins? Can you guess the flag? Watch to the end.
 
-▶ Play them yourself, free: https://www.codeandgravity.me
+▶ Watch and play them free: https://www.codeandgravity.me
 📸 Instagram: https://www.instagram.com/codeandgravity
 
 New Shorts every day. Subscribe so you don't miss the next one.
+
+#satisfying #simulation #ballphysics
