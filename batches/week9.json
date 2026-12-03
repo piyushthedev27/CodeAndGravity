@@ -1,0 +1,291 @@
+{
+  "items": [
+    {
+      "base": "04_plinko_bell_curve",
+      "name": "flag_mexico",
+      "num": 74,
+      "episode": 74,
+      "physics": "paint",
+      "title": "Which flag is it? Guess early",
+      "params": {
+        "image": [
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWNNWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWNNNNWNWWRRRRRRRRR",
+          "GGGGGGGGGWNNNNNNNWWRRRRRRRRR",
+          "GGGGGGGGGWWNNNNNWWWRRRRRRRRR",
+          "GGGGGGGGGWWWNNNWWWWRRRRRRRRR",
+          "GGGGGGGGGWLWCCCCWLWRRRRRRRRR",
+          "GGGGGGGGGWLLWCCWLLWRRRRRRRRR",
+          "GGGGGGGGGWWLLLLLLWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR"
+        ],
+        "legend": {
+          "G": "#006847",
+          "W": "#f2f2f2",
+          "R": "#CE1126",
+          "N": "#8a5a2b",
+          "C": "#c9a227",
+          "L": "#2f9e57"
+        },
+        "cell": 32,
+        "balls": 14,
+        "home": 0.1,
+        "homeAfter": 0.7,
+        "gravity": 0.2,
+        "done": "MEXICO",
+        "sub": "Did you guess it?"
+      },
+      "bg": {
+        "top": "#2c1038",
+        "bottom": "#0a0310",
+        "style": "grid",
+        "tint": "rgba(230,160,255,0.05)"
+      },
+      "music": {
+        "bpm": 108,
+        "key": "Eb",
+        "mode": "major",
+        "prog": [
+          "Eb",
+          "Cm",
+          "Ab",
+          "Bb"
+        ],
+        "drums": "soft",
+        "arp": false
+      },
+      "target": 14,
+      "qa": {
+        "winSec": [
+          10,
+          55
+        ]
+      },
+      "meta": {
+        "title": "Which flag is it? Flag #05 🎌",
+        "description": "Bouncing balls paint a hidden flag. Which country is it? Comment your guess before the end!\n\nNew satisfying physics loops on CodeAndGravity.",
+        "tags": [
+          "guess the flag",
+          "flag quiz",
+          "satisfying",
+          "ball physics",
+          "asmr"
+        ],
+        "hashtags": [
+          "#satisfying",
+          "#simulation",
+          "#shorts"
+        ]
+      }
+    },
+    {
+      "base": "04_plinko_bell_curve",
+      "name": "pendulum_24",
+      "num": 75,
+      "episode": 75,
+      "physics": "pendulum",
+      "title": "24 pendulums, one pattern",
+      "params": {
+        "n": 24,
+        "n0": 10,
+        "cyc": 32,
+        "dotR": 15
+      },
+      "duration": 32,
+      "qa": {
+        "winSec": [
+          26,
+          32
+        ]
+      },
+      "bg": {
+        "top": "#3a1208",
+        "bottom": "#0e0402",
+        "style": "stars",
+        "tint": "rgba(255,210,180,0.5)"
+      },
+      "music": {
+        "bpm": 96,
+        "key": "E",
+        "mode": "major",
+        "prog": [
+          "E",
+          "C#m",
+          "A",
+          "B"
+        ],
+        "drums": "soft",
+        "arp": false
+      },
+      "meta": {
+        "title": "24 pendulums: watch them line up again 🌊",
+        "description": "24 pendulums seen from above drift into waves, then all meet in one line.\n\nNew satisfying physics loops on CodeAndGravity.",
+        "tags": [
+          "pendulum wave",
+          "satisfying",
+          "physics",
+          "hypnotic",
+          "asmr"
+        ],
+        "hashtags": [
+          "#satisfying",
+          "#simulation",
+          "#shorts"
+        ]
+      }
+    },
+    {
+      "base": "04_plinko_bell_curve",
+      "name": "flag_philippines",
+      "num": 76,
+      "episode": 76,
+      "physics": "paint",
+      "title": "Which flag is it? Guess early",
+      "params": {
+        "image": [
+          "WBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "WWBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "WYYWBBBBBBBBBBBBBBBBBBBBBBBB",
+          "WYWWWWBBBBBBBBBBBBBBBBBBBBBB",
+          "WWWWWWWWBBBBBBBBBBBBBBBBBBBB",
+          "WWWWYWWWWBBBBBBBBBBBBBBBBBBB",
+          "WWYWWWYWWWWBBBBBBBBBBBBBBBBB",
+          "WWWWYYWWWWWWBBBBBBBBBBBBBBBB",
+          "WYWYYYYWWWWYYWBBBBBBBBBBBBBB",
+          "WWWYYYYWYWWYYWRRRRRRRRRRRRRR",
+          "WWWWYYWWWWWWRRRRRRRRRRRRRRRR",
+          "WWYWWWYWWWWRRRRRRRRRRRRRRRRR",
+          "WWWWYWWWWRRRRRRRRRRRRRRRRRRR",
+          "WWWWWWWWRRRRRRRRRRRRRRRRRRRR",
+          "WYWWWWRRRRRRRRRRRRRRRRRRRRRR",
+          "WYYWRRRRRRRRRRRRRRRRRRRRRRRR",
+          "WWRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "WRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+        ],
+        "legend": {
+          "B": "#0038A8",
+          "R": "#CE1126",
+          "W": "#f2f2f2",
+          "Y": "#FCD116"
+        },
+        "cell": 32,
+        "balls": 14,
+        "home": 0.1,
+        "homeAfter": 0.7,
+        "gravity": 0.2,
+        "done": "PHILIPPINES",
+        "sub": "Did you guess it?"
+      },
+      "bg": {
+        "top": "#10302a",
+        "bottom": "#03100d",
+        "style": "rays",
+        "tint": "rgba(160,255,220,0.04)"
+      },
+      "music": {
+        "bpm": 112,
+        "key": "A",
+        "mode": "major",
+        "prog": [
+          "A",
+          "F#m",
+          "D",
+          "E"
+        ],
+        "drums": "soft",
+        "arp": false
+      },
+      "target": 14,
+      "qa": {
+        "winSec": [
+          10,
+          55
+        ]
+      },
+      "meta": {
+        "title": "Which flag is it? Flag #06 🎌",
+        "description": "Bouncing balls paint a hidden flag. Which country is it? Comment your guess before the end!\n\nNew satisfying physics loops on CodeAndGravity.",
+        "tags": [
+          "guess the flag",
+          "flag quiz",
+          "satisfying",
+          "ball physics",
+          "asmr"
+        ],
+        "hashtags": [
+          "#satisfying",
+          "#simulation",
+          "#shorts"
+        ]
+      }
+    },
+    {
+      "base": "04_plinko_bell_curve",
+      "name": "dominoes_square",
+      "num": 77,
+      "episode": 77,
+      "physics": "dominoes",
+      "title": "A square domino spiral",
+      "params": {
+        "shape": "square",
+        "n": 150,
+        "b": 16,
+        "lmin": 8,
+        "lmax": 56,
+        "fall0": 7,
+        "fallK": 0.08
+      },
+      "target": 20,
+      "qa": {
+        "winSec": [
+          10,
+          80
+        ]
+      },
+      "bg": {
+        "top": "#241a3d",
+        "bottom": "#0a0714",
+        "style": "stripes",
+        "tint": "rgba(190,170,255,0.04)"
+      },
+      "music": {
+        "bpm": 104,
+        "key": "B",
+        "mode": "minor",
+        "prog": [
+          "Bm",
+          "G",
+          "D",
+          "A"
+        ],
+        "drums": "soft",
+        "arp": false
+      },
+      "meta": {
+        "title": "Dominoes in a square spiral 🧩",
+        "description": "150 dominoes around a square spiral, each a bit bigger than the last. One push starts them all.\n\nNew satisfying physics loops on CodeAndGravity.",
+        "tags": [
+          "dominoes",
+          "domino chain",
+          "satisfying",
+          "chain reaction",
+          "asmr"
+        ],
+        "hashtags": [
+          "#satisfying",
+          "#simulation",
+          "#shorts"
+        ]
+      }
+    }
+  ]
+}

@@ -1,23 +1,20 @@
 # Posting schedule — what is posted and what is coming
 
-_Generated Tue 01 Dec 2026, 16:15 IST from `config/status.v1.json` (local working copy). All times are India time (IST)._
+_Generated Thu 03 Dec 2026, 12:40 IST from `config/status.v1.json` (local working copy). All times are India time (IST)._
 _It reads the status file, not the platforms themselves. Refresh it with `python tools/make_schedule.py --origin` after `git fetch`._
 
 ## At a glance
 
 | | Posted / live | Scheduled / queued | Waiting (no time set) |
 |---|---|---|---|
-| **YouTube** (73 videos) | 54 live | 11 scheduled | 8 not uploaded |
-| **Instagram** (73 videos) | 54 posted | 11 queued | 8 without a time |
+| **YouTube** (77 videos) | 56 live | 13 scheduled | 8 not uploaded |
+| **Instagram** (77 videos) | 55 posted | 13 queued, 1 late | 8 without a time |
 
 ## Coming up next (both platforms, in time order)
 
 | When | Platform | # | Video |
 |---|---|---|---|
-| Tue 01 Dec 17:00 | Instagram | 63 | 1 vs 199: can one ball take over? |
-| Tue 01 Dec 17:00 | YouTube | 63 | 1 vs 199: can one ball take over? |
 | Wed 02 Dec 17:00 | Instagram | 64 | 200 dominoes, one tiny push |
-| Wed 02 Dec 17:00 | YouTube | 64 | 200 dominoes, one tiny push |
 | Thu 03 Dec 17:00 | Instagram | 65 | Which flag is it? Flag #03 |
 | Thu 03 Dec 17:00 | YouTube | 65 | Which flag is it? Flag #03 |
 | Fri 04 Dec 17:00 | Instagram | 66 | 15 pendulums make waves, then reset |
@@ -34,6 +31,9 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | Wed 09 Dec 17:00 | YouTube | 71 | 31 pendulums fall into chaos and back |
 | Thu 10 Dec 17:00 | Instagram | 72 | Can 1 of 147 shots miss? |
 | Thu 10 Dec 17:00 | YouTube | 72 | Can 1 of 147 shots miss? |
+| Fri 11 Dec 17:00 | Instagram | 73 | Will 127 balls hit one spot? |
+| Fri 11 Dec 17:00 | YouTube | 73 | Will 127 balls hit one spot? |
+| Sat 12 Dec 17:00 | Instagram | 74 | Which flag is it? Flag #05 |
 
 ## YouTube
 
@@ -101,8 +101,8 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 60 | 1 domino to 100, each one bigger | Sat 28 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/-3s7RftjzsI) |
 | 61 | 21 pendulums fall out of sync, then line up again | Sun 29 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/SfG5v8DNO-4) |
 | 62 | Which flag is it? Flag #02 | Mon 30 Nov 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/ZFUpBTM2L8Q) |
-| 63 | 1 vs 199: can one ball take over? | Tue 01 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/MaIpKCQEG7I) |
-| 64 | 200 dominoes, one tiny push | Wed 02 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/7vF9VKCIVpI) |
+| 63 | 1 vs 199: can one ball take over? | Tue 01 Dec 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/MaIpKCQEG7I) |
+| 64 | 200 dominoes, one tiny push | Wed 02 Dec 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/7vF9VKCIVpI) |
 | 65 | Which flag is it? Flag #03 | Thu 03 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/CkNetjy7WvA) |
 | 66 | 15 pendulums make waves, then reset | Fri 04 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/WfKAFwmGCpE) |
 | 67 | Red, blue or gold: pick one | Sat 05 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/NhOn3MSm6SU) |
@@ -112,6 +112,10 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 71 | 31 pendulums fall into chaos and back | Wed 09 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/Te8wLizjHXg) |
 | 72 | Can 1 of 147 shots miss? | Thu 10 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/QeYMYNPRZu8) |
 | 73 | Will 127 balls hit one spot? | Fri 11 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/tEg6873Ie0Q) |
+| 74 | Which flag is it? Flag #05 | Sat 12 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/UynxJWjZkrs) |
+| 75 | 24 pendulums: watch them line up again | Sun 13 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/UA8_9JRPcU0) |
+| 76 | Which flag is it? Flag #06 | Mon 14 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/M6uZSrDXgTE) |
+| 77 | Dominoes in a square spiral | Tue 15 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/6fSfN_IdsZE) |
 
 ## Instagram (posted automatically by GitHub Actions at each time below)
 
@@ -179,8 +183,8 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 60 | 1 domino to 100, each one bigger | Sat 28 Nov 17:00 | **Posted** Sat 28 Nov 19:06 |
 | 61 | 21 pendulums fall out of sync, then line up again | Sun 29 Nov 17:00 | **Posted** Mon 30 Nov 00:23 |
 | 62 | Which flag is it? Flag #02 | Mon 30 Nov 17:00 | **Posted** Tue 01 Dec 04:17 |
-| 63 | 1 vs 199: can one ball take over? | Tue 01 Dec 17:00 | Queued |
-| 64 | 200 dominoes, one tiny push | Wed 02 Dec 17:00 | Queued |
+| 63 | 1 vs 199: can one ball take over? | Tue 01 Dec 17:00 | **Posted** Tue 01 Dec 18:03 |
+| 64 | 200 dominoes, one tiny push | Wed 02 Dec 17:00 | **Due now / late** (check the GitHub Actions run) |
 | 65 | Which flag is it? Flag #03 | Thu 03 Dec 17:00 | Queued |
 | 66 | 15 pendulums make waves, then reset | Fri 04 Dec 17:00 | Queued |
 | 67 | Red, blue or gold: pick one | Sat 05 Dec 17:00 | Queued |
@@ -190,6 +194,10 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 71 | 31 pendulums fall into chaos and back | Wed 09 Dec 17:00 | Queued |
 | 72 | Can 1 of 147 shots miss? | Thu 10 Dec 17:00 | Queued |
 | 73 | Will 127 balls hit one spot? | Fri 11 Dec 17:00 | Queued |
+| 74 | Which flag is it? Flag #05 | Sat 12 Dec 17:00 | Queued |
+| 75 | 24 pendulums: watch them line up again | Sun 13 Dec 17:00 | Queued |
+| 76 | Which flag is it? Flag #06 | Mon 14 Dec 17:00 | Queued |
+| 77 | Dominoes in a square spiral | Tue 15 Dec 17:00 | Queued |
 
 ## How to read this
 

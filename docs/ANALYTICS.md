@@ -105,3 +105,4 @@ Sources are marketing blogs, so treat the numbers as directional: [PostEverywher
 | 2026-11-17 | ? (+30 in 28 d) | 49,600 | ? | ? | 10 | 18 break the core (2,079) | no breakout: 41-44 at 1,105-1,488 views after 8-10 d; IG posting stalled (22, 41-45 not posted) |
 | 2026-11-26 | ? (+24 in 28 d) | 44,800 | ? | ? | 12 | 18 break the core (2,097) | new formats: flag 54 = 1,493 and infection 57 = 1,354 early, heart 52 = 399, red vs blue 58 = 171; old videos nearly frozen; IG queue cleared; queue ends Nov 27 |
 | 2026-11-30 | not read | not read | not read | not read | 12 | – | YouTube blocked by Google's 'Verify it's you'; IG likes 397 -> 420, followers flat |
+| 2026-12-03 | 59 (+20 in 28 d) | 34,600 | not read | not read | 12 | 18 break the core (2,100) | 84.1 watch hours; fewer videos in the window (28 vs 35); new videos 1,050-1,450; IG Reels 94-791 public views; 64 late on IG |

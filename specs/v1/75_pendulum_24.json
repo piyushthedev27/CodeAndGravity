@@ -1,0 +1,67 @@
+{
+  "title": "24 pendulums, one pattern",
+  "theme": "loop",
+  "physics": "pendulum",
+  "seed": 1,
+  "duration": 32,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "n": 24,
+    "n0": 10,
+    "cyc": 32,
+    "dotR": 15
+  },
+  "qa": {
+    "winSec": [
+      26,
+      32
+    ]
+  },
+  "music": {
+    "bpm": 96,
+    "key": "E",
+    "mode": "major",
+    "prog": [
+      "E",
+      "C#m",
+      "A",
+      "B"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "24 pendulums: watch them line up again 🌊",
+    "description": "24 pendulums seen from above drift into waves, then all meet in one line.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "pendulum wave",
+      "satisfying",
+      "physics",
+      "hypnotic",
+      "asmr"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 75,
+  "bg": {
+    "top": "#3a1208",
+    "bottom": "#0e0402",
+    "style": "stars",
+    "tint": "rgba(255,210,180,0.5)"
+  }
+}

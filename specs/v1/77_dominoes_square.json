@@ -1,0 +1,70 @@
+{
+  "title": "A square domino spiral",
+  "theme": "loop",
+  "physics": "dominoes",
+  "seed": 1,
+  "duration": 28.37,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "shape": "square",
+    "n": 150,
+    "b": 16,
+    "lmin": 8,
+    "lmax": 56,
+    "fall0": 7,
+    "fallK": 0.08
+  },
+  "qa": {
+    "winSec": [
+      10,
+      80
+    ]
+  },
+  "music": {
+    "bpm": 104,
+    "key": "B",
+    "mode": "minor",
+    "prog": [
+      "Bm",
+      "G",
+      "D",
+      "A"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "Dominoes in a square spiral \ud83e\udde9",
+    "description": "150 dominoes around a square spiral, each a bit bigger than the last. One push starts them all.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "dominoes",
+      "domino chain",
+      "satisfying",
+      "chain reaction",
+      "asmr"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 77,
+  "bg": {
+    "top": "#241a3d",
+    "bottom": "#0a0714",
+    "style": "stripes",
+    "tint": "rgba(190,170,255,0.04)"
+  }
+}

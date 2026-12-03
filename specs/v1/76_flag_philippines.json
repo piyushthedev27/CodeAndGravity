@@ -1,0 +1,96 @@
+{
+  "title": "Which flag is it? Guess early",
+  "theme": "loop",
+  "physics": "paint",
+  "seed": 29,
+  "duration": 18.07,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "image": [
+      "WBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "WWBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "WYYWBBBBBBBBBBBBBBBBBBBBBBBB",
+      "WYWWWWBBBBBBBBBBBBBBBBBBBBBB",
+      "WWWWWWWWBBBBBBBBBBBBBBBBBBBB",
+      "WWWWYWWWWBBBBBBBBBBBBBBBBBBB",
+      "WWYWWWYWWWWBBBBBBBBBBBBBBBBB",
+      "WWWWYYWWWWWWBBBBBBBBBBBBBBBB",
+      "WYWYYYYWWWWYYWBBBBBBBBBBBBBB",
+      "WWWYYYYWYWWYYWRRRRRRRRRRRRRR",
+      "WWWWYYWWWWWWRRRRRRRRRRRRRRRR",
+      "WWYWWWYWWWWRRRRRRRRRRRRRRRRR",
+      "WWWWYWWWWRRRRRRRRRRRRRRRRRRR",
+      "WWWWWWWWRRRRRRRRRRRRRRRRRRRR",
+      "WYWWWWRRRRRRRRRRRRRRRRRRRRRR",
+      "WYYWRRRRRRRRRRRRRRRRRRRRRRRR",
+      "WWRRRRRRRRRRRRRRRRRRRRRRRRRR",
+      "WRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+    ],
+    "legend": {
+      "B": "#0038A8",
+      "R": "#CE1126",
+      "W": "#f2f2f2",
+      "Y": "#FCD116"
+    },
+    "cell": 32,
+    "balls": 14,
+    "home": 0.1,
+    "homeAfter": 0.7,
+    "gravity": 0.2,
+    "done": "PHILIPPINES",
+    "sub": "Did you guess it?"
+  },
+  "qa": {
+    "winSec": [
+      10,
+      55
+    ]
+  },
+  "music": {
+    "bpm": 112,
+    "key": "A",
+    "mode": "major",
+    "prog": [
+      "A",
+      "F#m",
+      "D",
+      "E"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "Which flag is it? Flag #06 \ud83c\udf8c",
+    "description": "Bouncing balls paint a hidden flag. Which country is it? Comment your guess before the end!\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "guess the flag",
+      "flag quiz",
+      "satisfying",
+      "ball physics",
+      "asmr"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 76,
+  "bg": {
+    "top": "#10302a",
+    "bottom": "#03100d",
+    "style": "rays",
+    "tint": "rgba(160,255,220,0.04)"
+  }
+}

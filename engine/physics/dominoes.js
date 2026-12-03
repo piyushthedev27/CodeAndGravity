@@ -7,14 +7,18 @@
     create(spec, E) {
       const P = Object.assign({ n: 100, b: 17, lmin: 9, lmax: 64, tip: 40, maxR: 450, cy: H / 2 - 40, winHold: 200, resetFrames: 60, fall0: 12, fallK: 0.26 }, spec.params);
       const theme = E.themes[spec.theme], cx = W / 2, cy = P.cy, N = P.n;
-      const doms = []; let th = 2.2, px = 0, py = 0;
+      const doms = []; let th = 2.2;
+      const sq = P.shape === 'square';                                      // shape: 'square' bends the spiral into a rounded square
+      const at = t => { const r = P.b * t * Math.pow(Math.cos(t) ** 8 + Math.sin(t) ** 8, -1 / 8); return [r * Math.cos(t), r * Math.sin(t)]; };
       for (let i = 0; i < N; i++) {                                         // place along r = b*theta, spaced so a falling domino just reaches the next
         const L = P.lmin + (P.lmax - P.lmin) * (i / (N - 1)), Hh = L * 1.15, thick = Math.max(4, L * 0.3), r = P.b * th;
-        const x = r * Math.cos(th), y = r * Math.sin(th), tx = P.b * Math.cos(th) - r * Math.sin(th), ty = P.b * Math.sin(th) + r * Math.cos(th);
+        let x = r * Math.cos(th), y = r * Math.sin(th), tx = P.b * Math.cos(th) - r * Math.sin(th), ty = P.b * Math.sin(th) + r * Math.cos(th);
+        if (sq) { [x, y] = at(th); const a = at(th - 0.001), z = at(th + 0.001); tx = z[0] - a[0]; ty = z[1] - a[1]; }
         doms.push({ x, y, ang: Math.atan2(ty, tx), L, Hh, thick, gap: 0.8 * Hh, Tf: P.fall0 + P.fallK * i, hue: (i / N) * 300, t: -1 });
-        let s = 0.8 * Hh; while (s > 0) { const rr = P.b * th, ds = Math.hypot(P.b, rr) * 0.002; s -= ds; th += 0.002; }
+        let s = 0.8 * Hh;
+        while (s > 0) { const a = sq && at(th), z = sq && at(th + 0.002), ds = sq ? Math.hypot(z[0] - a[0], z[1] - a[1]) : Math.hypot(P.b, P.b * th) * 0.002; s -= ds; th += 0.002; }
       }
-      const rmax = Math.max(...doms.map(d => Math.hypot(d.x, d.y) + d.L / 2)), sc = Math.min(1, P.maxR / rmax);
+      const rmax = Math.max(...doms.map(d => (sq ? Math.max(Math.abs(d.x), Math.abs(d.y)) : Math.hypot(d.x, d.y)) + d.L / 2)), sc = Math.min(1, P.maxR / rmax);
       doms.forEach(d => { d.x *= sc; d.y *= sc; d.L *= sc; d.Hh *= sc; d.thick *= sc; d.gap *= sc; });
       let f, state, stateF, fallen, winFrame = null, lastTick = -9;
       function reset() { doms.forEach(d => { d.t = -1; }); f = 0; state = 'play'; stateF = 0; fallen = 0; }

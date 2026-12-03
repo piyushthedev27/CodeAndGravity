@@ -1,0 +1,98 @@
+{
+  "title": "Which flag is it? Guess early",
+  "theme": "loop",
+  "physics": "paint",
+  "seed": 29,
+  "duration": 18.07,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "image": [
+      "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+      "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+      "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+      "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+      "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+      "GGGGGGGGGWWWNNWWWWWRRRRRRRRR",
+      "GGGGGGGGGWWNNNNWNWWRRRRRRRRR",
+      "GGGGGGGGGWNNNNNNNWWRRRRRRRRR",
+      "GGGGGGGGGWWNNNNNWWWRRRRRRRRR",
+      "GGGGGGGGGWWWNNNWWWWRRRRRRRRR",
+      "GGGGGGGGGWLWCCCCWLWRRRRRRRRR",
+      "GGGGGGGGGWLLWCCWLLWRRRRRRRRR",
+      "GGGGGGGGGWWLLLLLLWWRRRRRRRRR",
+      "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+      "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+      "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+      "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+      "GGGGGGGGGWWWWWWWWWWRRRRRRRRR"
+    ],
+    "legend": {
+      "G": "#006847",
+      "W": "#f2f2f2",
+      "R": "#CE1126",
+      "N": "#8a5a2b",
+      "C": "#c9a227",
+      "L": "#2f9e57"
+    },
+    "cell": 32,
+    "balls": 14,
+    "home": 0.1,
+    "homeAfter": 0.7,
+    "gravity": 0.2,
+    "done": "MEXICO",
+    "sub": "Did you guess it?"
+  },
+  "qa": {
+    "winSec": [
+      10,
+      55
+    ]
+  },
+  "music": {
+    "bpm": 108,
+    "key": "Eb",
+    "mode": "major",
+    "prog": [
+      "Eb",
+      "Cm",
+      "Ab",
+      "Bb"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "Which flag is it? Flag #05 \ud83c\udf8c",
+    "description": "Bouncing balls paint a hidden flag. Which country is it? Comment your guess before the end!\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "guess the flag",
+      "flag quiz",
+      "satisfying",
+      "ball physics",
+      "asmr"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 74,
+  "bg": {
+    "top": "#2c1038",
+    "bottom": "#0a0310",
+    "style": "grid",
+    "tint": "rgba(230,160,255,0.05)"
+  }
+}
