@@ -8,8 +8,8 @@
       const P = Object.assign({ n: 100, b: 17, lmin: 9, lmax: 64, tip: 40, maxR: 450, cy: H / 2 - 40, winHold: 200, resetFrames: 60, fall0: 12, fallK: 0.26 }, spec.params);
       const theme = E.themes[spec.theme], cx = W / 2, cy = P.cy, N = P.n;
       const doms = []; let th = 2.2;
-      const sq = P.shape === 'square';                                      // shape: 'square' bends the spiral into a rounded square
-      const at = t => { const r = P.b * t * Math.pow(Math.cos(t) ** 8 + Math.sin(t) ** 8, -1 / 8); return [r * Math.cos(t), r * Math.sin(t)]; };
+      const sides = P.shape === 'square' ? 4 : P.shape === 'triangle' ? 3 : 0, sq = sides > 0, pw = sides === 3 ? 6 : 8;   // shape: bends the spiral into a rounded square / triangle
+      const at = t => { let s = 0; for (let k = 0; k < sides; k++) s += Math.max(0, Math.cos(t - Math.PI / 2 - k * 2 * Math.PI / sides)) ** pw; const r = P.b * t * Math.pow(s, -1 / pw); return [r * Math.cos(t), r * Math.sin(t)]; };
       for (let i = 0; i < N; i++) {                                         // place along r = b*theta, spaced so a falling domino just reaches the next
         const L = P.lmin + (P.lmax - P.lmin) * (i / (N - 1)), Hh = L * 1.15, thick = Math.max(4, L * 0.3), r = P.b * th;
         let x = r * Math.cos(th), y = r * Math.sin(th), tx = P.b * Math.cos(th) - r * Math.sin(th), ty = P.b * Math.sin(th) + r * Math.cos(th);

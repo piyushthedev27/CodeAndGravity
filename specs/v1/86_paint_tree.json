@@ -1,0 +1,98 @@
+{
+  "title": "What is it? Guess early",
+  "theme": "loop",
+  "physics": "paint",
+  "seed": 31,
+  "duration": 18.33,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "image": [
+      "NNNNNNNNNNNNNYYNNNNNNNNNNNNN",
+      "NNNNNNNNNNNNYYYYNNNNNNNNNNNN",
+      "NNNNNNNNNNNNNGGNNNNNNNNNNNNN",
+      "NNNNNNNNNNNNGRGGNNNNNNNNNNNN",
+      "NNNNNNNNNNNGGGGGGNNNNNNNNNNN",
+      "NNNNNNNNNNGGGGGBGGNNNNNNNNNN",
+      "NNNNNNNNNNNYGGGGGNNNNNNNNNNN",
+      "NNNNNNNNNNGGGGGGGGNNNNNNNNNN",
+      "NNNNNNNNNGGGGGRGGGGNNNNNNNNN",
+      "NNNNNNNNGGBGGGGGGYGGNNNNNNNN",
+      "NNNNNNNNNGGGGGGGGGGNNNNNNNNN",
+      "NNNNNNNNGGGGYGGGGGGGNNNNNNNN",
+      "NNNNNNNGGGGGGGGGRGGGGNNNNNNN",
+      "NNNNNNGGRGGGGBGGGGGGGGNNNNNN",
+      "NNNNNGGGGGGGGGGGGGGYGGGNNNNN",
+      "NNNNNNNNNNNNTTTTNNNNNNNNNNNN",
+      "NNNNNNNNNNNNTTTTNNNNNNNNNNNN",
+      "NNNNNNNNNNNNTTTTNNNNNNNNNNNN"
+    ],
+    "legend": {
+      "N": "#14264a",
+      "G": "#1fae4b",
+      "Y": "#FFD84D",
+      "R": "#ff3b4e",
+      "B": "#4da3ff",
+      "T": "#8a5a2b"
+    },
+    "cell": 32,
+    "balls": 14,
+    "home": 0.1,
+    "homeAfter": 0.7,
+    "gravity": 0.2,
+    "done": "MERRY CHRISTMAS",
+    "sub": "Did you guess it?"
+  },
+  "qa": {
+    "winSec": [
+      10,
+      55
+    ]
+  },
+  "music": {
+    "bpm": 96,
+    "key": "C",
+    "mode": "major",
+    "prog": [
+      "C",
+      "Am",
+      "F",
+      "G"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "What is it? Guess before the end \ud83c\udf81",
+    "description": "Bouncing balls paint a hidden picture. Comment your guess before the end!\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "guess the picture",
+      "satisfying",
+      "ball physics",
+      "christmas",
+      "asmr"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 86,
+  "bg": {
+    "top": "#2a0710",
+    "bottom": "#0b0104",
+    "style": "stars",
+    "tint": "rgba(255,255,255,0.55)"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "title": "Which sorts first?",
+  "theme": "loop",
+  "physics": "sort",
+  "seed": 1,
+  "duration": 28,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "n": 56,
+    "winSec": 22
+  },
+  "qa": {
+    "winSec": [
+      15,
+      26
+    ]
+  },
+  "music": {
+    "bpm": 100,
+    "key": "G",
+    "mode": "major",
+    "prog": [
+      "G",
+      "Em",
+      "C",
+      "D"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "Which sorting method wins? 📊",
+    "description": "Merge sort, quick sort and heap sort get the same jumbled bars at the same speed. Pick one before the end!\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "sorting algorithms",
+      "sort visualization",
+      "satisfying",
+      "coding",
+      "asmr"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 79,
+  "bg": {
+    "top": "#101028",
+    "bottom": "#030309",
+    "style": "grid",
+    "tint": "rgba(130,150,255,0.05)"
+  }
+}

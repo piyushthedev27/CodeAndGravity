@@ -68,3 +68,25 @@ original language if needed, and reads each row back (the saved Hindi title was 
 - Video 04 (plinko bell curve), @Firexdragon19: "Whats a bell curve" -> a short explainer / on-screen caption "the bell curve: most balls land in the middle" in the next plinko video.
 - Several commenters on the guess-the-song videos count the notes ("Note 1", "2 note"): the note counter works; keep it, and consider a pinned comment asking for the guess *before* the reveal.
 - Cross-checked trend: "Will the ball escape?" style videos with multiplying balls and big numbers (1 ball becomes 100 / 1,000) are the direction to test next (`FORMATS.md`, keep/drop rule).
+
+## 5. Batch of 15 videos, 16-30 Dec 2026 (approved and built 2026-12-03: `batches/week10.json`, videos 78-92)
+One a day at 17:00. Each has its own background and calm sound. Work: **spec** = new settings only, **small** = engine change, **new** = new physics file.
+New engines: `sort.js`, `doors.js`, `marble.js`, `orbit.js`. Built as settings only: 25 (snow). Small changes: pendulum colours, triangle dominoes. Not uploaded or scheduled until the owner approves.
+
+| Date | Video | Sound | Work |
+|---|---|---|---|
+| 16 | Which flag is it? #07 (Indonesia) | bubble pops | spec |
+| 17 | Sort race: which sorts first? | marimba, pitch follows bar height | new |
+| 18 | Christmas pendulums, red and green | soft chime | spec |
+| 19 | Five teams, one winner | bubble pops | spec |
+| 20 | Which door: A, B or C? | wood knocks, one bell at the door | small |
+| 21 | Triangle domino spiral | wood knocks | small |
+| 22 | Which flag is it? #08 (Germany) | bubble pops | spec |
+| 23 | Marble race, four colours | light glass clinks (new sound) | new |
+| 24 | What is it? (Christmas tree) | bubble pops, chime finish | spec |
+| 25 | Snow builds a bell curve | very soft chime | small |
+| 26 | 1 ball splits into 1,024 | bubble pops | spec |
+| 27 | Which flag is it? #09 (Canada) | bubble pops | spec |
+| 28 | Planets line up | low soft bells | new |
+| 29 | Basketball, second round | round ball thumps | spec |
+| 30 | Hidden year: 2027 | bubble pops, chime finish | spec |

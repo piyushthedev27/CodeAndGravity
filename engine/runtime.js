@@ -75,6 +75,8 @@
     wood(ac, dest, t, midi) { E.synth.blip(ac, dest, t, midi, 0.13, 0.28, 1, 0.008); E.synth.blip(ac, dest, t, midi + 24, 0.012, 0.05, 1, 0.008); },   // marimba knock
     bounce(ac, dest, t, midi) { E.synth.blip(ac, dest, t, midi, 0.13, 0.3, 1.6, 0.01); },     // round ball thump
     bubble(ac, dest, t, midi) { E.synth.blip(ac, dest, t, midi, 0.11, 0.22, 0.7); },          // small rising pop
+    glass(ac, dest, t, midi) { E.synth.blip(ac, dest, t, midi + 12, 0.07, 0.18, 1, 0.006); E.synth.blip(ac, dest, t, midi + 19, 0.018, 0.09, 1, 0.006); },   // light glass clink
+    bell(ac, dest, t, midi) { E.synth.blip(ac, dest, t, midi - 12, 0.11, 1.1, 1, 0.03); E.synth.blip(ac, dest, t, midi, 0.03, 0.8, 1, 0.03); },     // low soft bell
     bloom(ac, dest, t, midi) { E.synth.soft(ac, dest, t, midi, 1.1, 1.2); E.synth.soft(ac, dest, t, midi - 12, 1.1, 1.2); },
     softwin(ac, dest, t, midis) { midis.forEach((m, i) => E.synth.soft(ac, dest, t + i * 0.14, m, 1, 1.1)); },
     drone(ac, dest, t, freqs) {

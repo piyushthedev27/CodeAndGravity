@@ -1,0 +1,94 @@
+{
+  "title": "What is it? Guess early",
+  "theme": "loop",
+  "physics": "paint",
+  "seed": 31,
+  "duration": 18.33,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "image": [
+      "NNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+      "NNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+      "NNYYYYYNYYYYYNYYYYYNYYYYYNNN",
+      "NNYYYYYNYYYYYNYYYYYNYYYYYNNN",
+      "NNNNNNYNYNNNYNNNNNYNNNNNYNNN",
+      "NNNNNNYNYNNNYNNNNNYNNNNNYNNN",
+      "NNNNNNYNYNNNYNNNNNYNNNNYNNNN",
+      "NNNNNNYNYNNNYNNNNNYNNNNYNNNN",
+      "NNYYYYYNYNNNYNYYYYYNNNYNNNNN",
+      "NNYYYYYNYNNNYNYYYYYNNNYNNNNN",
+      "NNYNNNNNYNNNYNYNNNNNNNYNNNNN",
+      "NNYNNNNNYNNNYNYNNNNNNNYNNNNN",
+      "NNYNNNNNYNNNYNYNNNNNNNYNNNNN",
+      "NNYNNNNNYNNNYNYNNNNNNNYNNNNN",
+      "NNYYYYYNYYYYYNYYYYYNNNYNNNNN",
+      "NNYYYYYNYYYYYNYYYYYNNNYNNNNN",
+      "NNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+      "NNNNNNNNNNNNNNNNNNNNNNNNNNNN"
+    ],
+    "legend": {
+      "N": "#1c1440",
+      "Y": "#FFD84D"
+    },
+    "cell": 32,
+    "balls": 14,
+    "home": 0.1,
+    "homeAfter": 0.7,
+    "gravity": 0.2,
+    "done": "HAPPY 2027",
+    "sub": "NEW YEAR"
+  },
+  "qa": {
+    "winSec": [
+      10,
+      55
+    ]
+  },
+  "music": {
+    "bpm": 120,
+    "key": "Eb",
+    "mode": "major",
+    "prog": [
+      "Eb",
+      "Cm",
+      "Ab",
+      "Bb"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "What year is hiding here? \u2728",
+    "description": "Bouncing balls paint a hidden number. Guess it before the end. Happy New Year!\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "guess the picture",
+      "satisfying",
+      "ball physics",
+      "new year",
+      "asmr"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 92,
+  "bg": {
+    "top": "#050a1e",
+    "bottom": "#000105",
+    "style": "rays",
+    "tint": "rgba(255,215,90,0.05)"
+  }
+}

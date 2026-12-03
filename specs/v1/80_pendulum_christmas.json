@@ -1,0 +1,72 @@
+{
+  "title": "Christmas pendulum wave",
+  "theme": "loop",
+  "physics": "pendulum",
+  "seed": 1,
+  "duration": 28,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "n": 18,
+    "n0": 9,
+    "cyc": 28,
+    "dotR": 18,
+    "colors": [
+      "#ff3b4e",
+      "#2ee06b",
+      "#f4f4f4"
+    ]
+  },
+  "qa": {
+    "winSec": [
+      22,
+      28
+    ]
+  },
+  "music": {
+    "bpm": 96,
+    "key": "D",
+    "mode": "major",
+    "prog": [
+      "D",
+      "Bm",
+      "G",
+      "A"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "A Christmas pendulum wave 🎄",
+    "description": "Eighteen red, green and white pendulums drift into waves and line up again.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "pendulum wave",
+      "christmas",
+      "satisfying",
+      "hypnotic",
+      "asmr"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 80,
+  "bg": {
+    "top": "#0b2a1a",
+    "bottom": "#020d07",
+    "style": "stars",
+    "tint": "rgba(255,255,255,0.55)"
+  }
+}

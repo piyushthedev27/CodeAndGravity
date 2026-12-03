@@ -1,0 +1,107 @@
+{
+  "title": "Basketball: round two",
+  "theme": "loop",
+  "physics": "basket",
+  "seed": 1,
+  "duration": 22,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "pads": 12,
+    "air": 108,
+    "waves": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        3,
+        70,
+        14
+      ],
+      [
+        6,
+        160,
+        10
+      ],
+      [
+        12,
+        260,
+        8
+      ],
+      [
+        24,
+        390,
+        5
+      ],
+      [
+        48,
+        540,
+        3
+      ],
+      [
+        48,
+        720,
+        3
+      ],
+      [
+        72,
+        900,
+        2
+      ]
+    ]
+  },
+  "qa": {
+    "winSec": [
+      15,
+      22
+    ]
+  },
+  "music": {
+    "bpm": 118,
+    "key": "B",
+    "mode": "minor",
+    "prog": [
+      "Bm",
+      "G",
+      "D",
+      "A"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "214 shots. How many miss? 🏀",
+    "description": "Basketballs launch from 24 pads in bigger and bigger waves. Count the misses.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "basketball",
+      "satisfying",
+      "physics",
+      "oddly satisfying",
+      "asmr"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 91,
+  "bg": {
+    "top": "#3b1530",
+    "bottom": "#0f0410",
+    "style": "dots",
+    "tint": "rgba(255,170,230,0.06)"
+  }
+}

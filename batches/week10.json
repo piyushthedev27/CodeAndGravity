@@ -1,0 +1,1054 @@
+{
+  "items": [
+    {
+      "base": "04_plinko_bell_curve",
+      "name": "flag_indonesia",
+      "num": 78,
+      "episode": 78,
+      "physics": "paint",
+      "title": "Which flag is it? Guess early",
+      "params": {
+        "image": [
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+        ],
+        "legend": {
+          "R": "#E0182D",
+          "W": "#f2f2f2"
+        },
+        "cell": 32,
+        "balls": 14,
+        "home": 0.1,
+        "homeAfter": 0.7,
+        "gravity": 0.2,
+        "done": "INDONESIA",
+        "sub": "Did you guess it?"
+      },
+      "bg": {
+        "top": "#06262b",
+        "bottom": "#01090b",
+        "style": "dots",
+        "tint": "rgba(120,240,255,0.06)"
+      },
+      "music": {
+        "bpm": 110,
+        "key": "F#",
+        "mode": "minor",
+        "prog": [
+          "F#m",
+          "D",
+          "A",
+          "E"
+        ],
+        "drums": "soft",
+        "arp": false
+      },
+      "meta": {
+        "title": "Which flag is it? Flag #07 🎌",
+        "description": "Bouncing balls paint a hidden flag. Which country is it? Comment your guess before the end!\n\nNew satisfying physics loops on CodeAndGravity.",
+        "tags": [
+          "guess the flag",
+          "flag quiz",
+          "satisfying",
+          "ball physics",
+          "asmr"
+        ],
+        "hashtags": [
+          "#satisfying",
+          "#simulation",
+          "#shorts"
+        ]
+      },
+      "target": 22,
+      "qa": {
+        "winSec": [
+          10,
+          55
+        ]
+      }
+    },
+    {
+      "base": "04_plinko_bell_curve",
+      "name": "sort_race",
+      "num": 79,
+      "episode": 79,
+      "physics": "sort",
+      "title": "Which sorts first?",
+      "params": {
+        "n": 56,
+        "winSec": 22
+      },
+      "bg": {
+        "top": "#101028",
+        "bottom": "#030309",
+        "style": "grid",
+        "tint": "rgba(130,150,255,0.05)"
+      },
+      "music": {
+        "bpm": 100,
+        "key": "G",
+        "mode": "major",
+        "prog": [
+          "G",
+          "Em",
+          "C",
+          "D"
+        ],
+        "drums": "soft",
+        "arp": false
+      },
+      "meta": {
+        "title": "Which sorting method wins? 📊",
+        "description": "Merge sort, quick sort and heap sort get the same jumbled bars at the same speed. Pick one before the end!\n\nNew satisfying physics loops on CodeAndGravity.",
+        "tags": [
+          "sorting algorithms",
+          "sort visualization",
+          "satisfying",
+          "coding",
+          "asmr"
+        ],
+        "hashtags": [
+          "#satisfying",
+          "#simulation",
+          "#shorts"
+        ]
+      },
+      "duration": 28,
+      "qa": {
+        "winSec": [
+          15,
+          26
+        ]
+      }
+    },
+    {
+      "base": "04_plinko_bell_curve",
+      "name": "pendulum_christmas",
+      "num": 80,
+      "episode": 80,
+      "physics": "pendulum",
+      "title": "Christmas pendulum wave",
+      "params": {
+        "n": 18,
+        "n0": 9,
+        "cyc": 28,
+        "dotR": 18,
+        "colors": [
+          "#ff3b4e",
+          "#2ee06b",
+          "#f4f4f4"
+        ]
+      },
+      "bg": {
+        "top": "#0b2a1a",
+        "bottom": "#020d07",
+        "style": "stars",
+        "tint": "rgba(255,255,255,0.55)"
+      },
+      "music": {
+        "bpm": 96,
+        "key": "D",
+        "mode": "major",
+        "prog": [
+          "D",
+          "Bm",
+          "G",
+          "A"
+        ],
+        "drums": "soft",
+        "arp": false
+      },
+      "meta": {
+        "title": "A Christmas pendulum wave 🎄",
+        "description": "Eighteen red, green and white pendulums drift into waves and line up again.\n\nNew satisfying physics loops on CodeAndGravity.",
+        "tags": [
+          "pendulum wave",
+          "christmas",
+          "satisfying",
+          "hypnotic",
+          "asmr"
+        ],
+        "hashtags": [
+          "#satisfying",
+          "#simulation",
+          "#shorts"
+        ]
+      },
+      "duration": 28,
+      "qa": {
+        "winSec": [
+          22,
+          28
+        ]
+      }
+    },
+    {
+      "base": "04_plinko_bell_curve",
+      "name": "five_teams",
+      "num": 81,
+      "episode": 81,
+      "physics": "teams",
+      "title": "5 teams. Pick one",
+      "params": {
+        "start": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "names": [
+          "RED",
+          "BLUE",
+          "GOLD",
+          "GREEN",
+          "PINK"
+        ],
+        "boxH": 1090,
+        "ballR": 9,
+        "speed": 3
+      },
+      "bg": {
+        "top": "#221018",
+        "bottom": "#080305",
+        "style": "rays",
+        "tint": "rgba(255,170,200,0.035)"
+      },
+      "music": {
+        "bpm": 116,
+        "key": "E",
+        "mode": "minor",
+        "prog": [
+          "Em",
+          "C",
+          "G",
+          "D"
+        ],
+        "drums": "soft",
+        "arp": false
+      },
+      "meta": {
+        "title": "5 teams, only 1 survives. Pick yours 🏆",
+        "description": "Five teams of 30. Every touch turns a ball to the other side. Comment your team before the end.\n\nNew satisfying physics loops on CodeAndGravity.",
+        "tags": [
+          "satisfying",
+          "ball physics",
+          "simulation",
+          "who wins",
+          "oddly satisfying"
+        ],
+        "hashtags": [
+          "#satisfying",
+          "#simulation",
+          "#shorts"
+        ]
+      },
+      "target": 34,
+      "qa": {
+        "winSec": [
+          8,
+          75
+        ]
+      },
+      "colors": {
+        "bg": "#221018",
+        "rings": [
+          "#FF3B4E",
+          "#3B8BFF",
+          "#FFC531",
+          "#2EE06B",
+          "#C264FF"
+        ]
+      }
+    },
+    {
+      "base": "04_plinko_bell_curve",
+      "name": "which_door",
+      "num": 82,
+      "episode": 82,
+      "physics": "doors",
+      "title": "Which door wins: A, B or C?",
+      "params": {
+        "goal": 12,
+        "dropEvery": 42
+      },
+      "bg": {
+        "top": "#2b1c08",
+        "bottom": "#0b0701",
+        "style": "stripes",
+        "tint": "rgba(255,200,110,0.035)"
+      },
+      "music": {
+        "bpm": 104,
+        "key": "F",
+        "mode": "major",
+        "prog": [
+          "F",
+          "Dm",
+          "Bb",
+          "C"
+        ],
+        "drums": "soft",
+        "arp": false
+      },
+      "meta": {
+        "title": "Which door wins: A, B or C? 🚪",
+        "description": "Balls fall through the pegs into three doors. The first door to catch 12 wins. Pick yours!\n\nNew satisfying physics loops on CodeAndGravity.",
+        "tags": [
+          "plinko",
+          "which door",
+          "satisfying",
+          "who wins",
+          "asmr"
+        ],
+        "hashtags": [
+          "#satisfying",
+          "#simulation",
+          "#shorts"
+        ]
+      },
+      "target": 24,
+      "qa": {
+        "winSec": [
+          10,
+          55
+        ]
+      }
+    },
+    {
+      "base": "04_plinko_bell_curve",
+      "name": "dominoes_triangle",
+      "num": 83,
+      "episode": 83,
+      "physics": "dominoes",
+      "title": "A triangle domino spiral",
+      "params": {
+        "shape": "triangle",
+        "n": 130,
+        "b": 17,
+        "lmin": 8,
+        "lmax": 54,
+        "fall0": 7,
+        "fallK": 0.09
+      },
+      "bg": {
+        "top": "#062a33",
+        "bottom": "#010c10",
+        "style": "grid",
+        "tint": "rgba(120,230,255,0.045)"
+      },
+      "music": {
+        "bpm": 104,
+        "key": "C#",
+        "mode": "minor",
+        "prog": [
+          "C#m",
+          "A",
+          "E",
+          "B"
+        ],
+        "drums": "soft",
+        "arp": false
+      },
+      "meta": {
+        "title": "Dominoes in a triangle spiral 🔺",
+        "description": "130 dominoes around a triangle spiral, each a bit bigger than the last. One push starts them all.\n\nNew satisfying physics loops on CodeAndGravity.",
+        "tags": [
+          "dominoes",
+          "domino chain",
+          "satisfying",
+          "chain reaction",
+          "asmr"
+        ],
+        "hashtags": [
+          "#satisfying",
+          "#simulation",
+          "#shorts"
+        ]
+      },
+      "target": 20,
+      "qa": {
+        "winSec": [
+          10,
+          80
+        ]
+      }
+    },
+    {
+      "base": "04_plinko_bell_curve",
+      "name": "flag_germany",
+      "num": 84,
+      "episode": 84,
+      "physics": "paint",
+      "title": "Which flag is it? Guess early",
+      "params": {
+        "image": [
+          "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+          "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+          "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+          "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+          "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+          "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "YYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+          "YYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+          "YYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+          "YYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+          "YYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+          "YYYYYYYYYYYYYYYYYYYYYYYYYYYY"
+        ],
+        "legend": {
+          "K": "#3a3a3a",
+          "R": "#DD0000",
+          "Y": "#FFCE00"
+        },
+        "cell": 32,
+        "balls": 14,
+        "home": 0.1,
+        "homeAfter": 0.7,
+        "gravity": 0.2,
+        "done": "GERMANY",
+        "sub": "Did you guess it?"
+      },
+      "bg": {
+        "top": "#101f3d",
+        "bottom": "#030710",
+        "style": "stripes",
+        "tint": "rgba(150,190,255,0.035)"
+      },
+      "music": {
+        "bpm": 108,
+        "key": "Bb",
+        "mode": "major",
+        "prog": [
+          "Bb",
+          "Gm",
+          "Eb",
+          "F"
+        ],
+        "drums": "soft",
+        "arp": false
+      },
+      "meta": {
+        "title": "Which flag is it? Flag #08 🎌",
+        "description": "Bouncing balls paint a hidden flag. Which country is it? Comment your guess before the end!\n\nNew satisfying physics loops on CodeAndGravity.",
+        "tags": [
+          "guess the flag",
+          "flag quiz",
+          "satisfying",
+          "ball physics",
+          "asmr"
+        ],
+        "hashtags": [
+          "#satisfying",
+          "#simulation",
+          "#shorts"
+        ]
+      },
+      "target": 22,
+      "qa": {
+        "winSec": [
+          10,
+          55
+        ]
+      }
+    },
+    {
+      "base": "04_plinko_bell_curve",
+      "name": "marble_race",
+      "num": 85,
+      "episode": 85,
+      "physics": "marble",
+      "title": "Marble race: pick a colour",
+      "params": {
+        "ramps": 12
+      },
+      "bg": {
+        "top": "#1b2430",
+        "bottom": "#06080c",
+        "style": "dots",
+        "tint": "rgba(210,230,255,0.07)"
+      },
+      "music": {
+        "bpm": 112,
+        "key": "A",
+        "mode": "minor",
+        "prog": [
+          "Am",
+          "F",
+          "C",
+          "G"
+        ],
+        "drums": "soft",
+        "arp": false
+      },
+      "meta": {
+        "title": "Marble race: which colour wins? 🔵",
+        "description": "Four colours race down a zigzag track. Pick your colour before the first marble reaches the line.\n\nNew satisfying physics loops on CodeAndGravity.",
+        "tags": [
+          "marble race",
+          "marble run",
+          "satisfying",
+          "who wins",
+          "asmr"
+        ],
+        "hashtags": [
+          "#satisfying",
+          "#simulation",
+          "#shorts"
+        ]
+      },
+      "target": 32,
+      "qa": {
+        "winSec": [
+          15,
+          70
+        ]
+      }
+    },
+    {
+      "base": "04_plinko_bell_curve",
+      "name": "paint_tree",
+      "num": 86,
+      "episode": 86,
+      "physics": "paint",
+      "title": "What is it? Guess early",
+      "params": {
+        "image": [
+          "NNNNNNNNNNNNNYYNNNNNNNNNNNNN",
+          "NNNNNNNNNNNNYYYYNNNNNNNNNNNN",
+          "NNNNNNNNNNNNNGGNNNNNNNNNNNNN",
+          "NNNNNNNNNNNNGRGGNNNNNNNNNNNN",
+          "NNNNNNNNNNNGGGGGGNNNNNNNNNNN",
+          "NNNNNNNNNNGGGGGBGGNNNNNNNNNN",
+          "NNNNNNNNNNNYGGGGGNNNNNNNNNNN",
+          "NNNNNNNNNNGGGGGGGGNNNNNNNNNN",
+          "NNNNNNNNNGGGGGRGGGGNNNNNNNNN",
+          "NNNNNNNNGGBGGGGGGYGGNNNNNNNN",
+          "NNNNNNNNNGGGGGGGGGGNNNNNNNNN",
+          "NNNNNNNNGGGGYGGGGGGGNNNNNNNN",
+          "NNNNNNNGGGGGGGGGRGGGGNNNNNNN",
+          "NNNNNNGGRGGGGBGGGGGGGGNNNNNN",
+          "NNNNNGGGGGGGGGGGGGGYGGGNNNNN",
+          "NNNNNNNNNNNNTTTTNNNNNNNNNNNN",
+          "NNNNNNNNNNNNTTTTNNNNNNNNNNNN",
+          "NNNNNNNNNNNNTTTTNNNNNNNNNNNN"
+        ],
+        "legend": {
+          "N": "#14264a",
+          "G": "#1fae4b",
+          "Y": "#FFD84D",
+          "R": "#ff3b4e",
+          "B": "#4da3ff",
+          "T": "#8a5a2b"
+        },
+        "cell": 32,
+        "balls": 14,
+        "home": 0.1,
+        "homeAfter": 0.7,
+        "gravity": 0.2,
+        "done": "MERRY CHRISTMAS",
+        "sub": "Did you guess it?"
+      },
+      "bg": {
+        "top": "#2a0710",
+        "bottom": "#0b0104",
+        "style": "stars",
+        "tint": "rgba(255,255,255,0.55)"
+      },
+      "music": {
+        "bpm": 96,
+        "key": "C",
+        "mode": "major",
+        "prog": [
+          "C",
+          "Am",
+          "F",
+          "G"
+        ],
+        "drums": "soft",
+        "arp": false
+      },
+      "meta": {
+        "title": "What is it? Guess before the end 🎁",
+        "description": "Bouncing balls paint a hidden picture. Comment your guess before the end!\n\nNew satisfying physics loops on CodeAndGravity.",
+        "tags": [
+          "guess the picture",
+          "satisfying",
+          "ball physics",
+          "christmas",
+          "asmr"
+        ],
+        "hashtags": [
+          "#satisfying",
+          "#simulation",
+          "#shorts"
+        ]
+      },
+      "target": 22,
+      "qa": {
+        "winSec": [
+          10,
+          55
+        ]
+      }
+    },
+    {
+      "base": "04_plinko_bell_curve",
+      "name": "snow_hill",
+      "num": 87,
+      "episode": 87,
+      "physics": "plinko",
+      "title": "Snow builds a perfect hill",
+      "params": {
+        "total": 260,
+        "dropEvery": 5,
+        "gravity": 0.2,
+        "banner": "PERFECT HILL"
+      },
+      "bg": {
+        "top": "#23405e",
+        "bottom": "#081120",
+        "style": "stars",
+        "tint": "rgba(255,255,255,0.45)"
+      },
+      "music": {
+        "bpm": 88,
+        "key": "Ab",
+        "mode": "major",
+        "prog": [
+          "Ab",
+          "Fm",
+          "Db",
+          "Eb"
+        ],
+        "drums": "soft",
+        "arp": false
+      },
+      "meta": {
+        "title": "Snow always makes this shape ❄️",
+        "description": "260 snowballs fall through pegs. Random bounces, same hill: the bell curve.\n\nNew satisfying physics loops on CodeAndGravity.",
+        "tags": [
+          "snow",
+          "bell curve",
+          "satisfying",
+          "physics",
+          "asmr"
+        ],
+        "hashtags": [
+          "#satisfying",
+          "#simulation",
+          "#shorts"
+        ]
+      },
+      "target": 30,
+      "qa": {
+        "winSec": [
+          12,
+          55
+        ]
+      },
+      "colors": {
+        "bg": "#23405e",
+        "rings": [
+          "#ffffff",
+          "#e8f4ff",
+          "#cfe8ff"
+        ]
+      }
+    },
+    {
+      "base": "04_plinko_bell_curve",
+      "name": "split_1024",
+      "num": 88,
+      "episode": 88,
+      "physics": "split",
+      "title": "1 ball becomes 1,024",
+      "params": {
+        "cap": 1024,
+        "minR": 4,
+        "ballR": 160
+      },
+      "bg": {
+        "top": "#190b33",
+        "bottom": "#06020f",
+        "style": "rays",
+        "tint": "rgba(190,150,255,0.04)"
+      },
+      "music": {
+        "bpm": 114,
+        "key": "G",
+        "mode": "minor",
+        "prog": [
+          "Gm",
+          "Eb",
+          "Bb",
+          "F"
+        ],
+        "drums": "soft",
+        "arp": false
+      },
+      "meta": {
+        "title": "1 ball splits into 1,024 💥",
+        "description": "Every wall hit splits a ball in half. How long until there are 1,024?\n\nNew satisfying physics loops on CodeAndGravity.",
+        "tags": [
+          "satisfying",
+          "ball physics",
+          "simulation",
+          "splitting balls",
+          "oddly satisfying"
+        ],
+        "hashtags": [
+          "#satisfying",
+          "#simulation",
+          "#shorts"
+        ]
+      },
+      "target": 28,
+      "qa": {
+        "winSec": [
+          8,
+          70
+        ]
+      }
+    },
+    {
+      "base": "04_plinko_bell_curve",
+      "name": "flag_canada",
+      "num": 89,
+      "episode": 89,
+      "physics": "paint",
+      "title": "Which flag is it? Guess early",
+      "params": {
+        "image": [
+          "RRRRRRRWWWWWWWWWWWWWWRRRRRRR",
+          "RRRRRRRWWWWWWWWWWWWWWRRRRRRR",
+          "RRRRRRRWWWWWWWWWWWWWWRRRRRRR",
+          "RRRRRRRWWWWWWRRWWWWWWRRRRRRR",
+          "RRRRRRRWWWWWRRRRWWWWWRRRRRRR",
+          "RRRRRRRWWRWWRRRRWWRWWRRRRRRR",
+          "RRRRRRRWWRRRRRRRRRRWWRRRRRRR",
+          "RRRRRRRWRWRRRRRRRRWRWRRRRRRR",
+          "RRRRRRRWRRRRRRRRRRRRWRRRRRRR",
+          "RRRRRRRWWRRRRRRRRRRWWRRRRRRR",
+          "RRRRRRRWWWRRRRRRRRWWWRRRRRRR",
+          "RRRRRRRWWWWRRRRRRWWWWRRRRRRR",
+          "RRRRRRRWWWRRRRRRRRWWWRRRRRRR",
+          "RRRRRRRWWWWWWRRWWWWWWRRRRRRR",
+          "RRRRRRRWWWWWWRRWWWWWWRRRRRRR",
+          "RRRRRRRWWWWWWWWWWWWWWRRRRRRR",
+          "RRRRRRRWWWWWWWWWWWWWWRRRRRRR",
+          "RRRRRRRWWWWWWWWWWWWWWRRRRRRR"
+        ],
+        "legend": {
+          "R": "#D80621",
+          "W": "#f2f2f2"
+        },
+        "cell": 32,
+        "balls": 14,
+        "home": 0.1,
+        "homeAfter": 0.7,
+        "gravity": 0.2,
+        "done": "CANADA",
+        "sub": "Did you guess it?"
+      },
+      "bg": {
+        "top": "#0e2b24",
+        "bottom": "#030e0b",
+        "style": "grid",
+        "tint": "rgba(150,255,220,0.045)"
+      },
+      "music": {
+        "bpm": 110,
+        "key": "D",
+        "mode": "minor",
+        "prog": [
+          "Dm",
+          "Bb",
+          "F",
+          "C"
+        ],
+        "drums": "soft",
+        "arp": false
+      },
+      "meta": {
+        "title": "Which flag is it? Flag #09 🎌",
+        "description": "Bouncing balls paint a hidden flag. Which country is it? Comment your guess before the end!\n\nNew satisfying physics loops on CodeAndGravity.",
+        "tags": [
+          "guess the flag",
+          "flag quiz",
+          "satisfying",
+          "ball physics",
+          "asmr"
+        ],
+        "hashtags": [
+          "#satisfying",
+          "#simulation",
+          "#shorts"
+        ]
+      },
+      "target": 22,
+      "qa": {
+        "winSec": [
+          10,
+          55
+        ]
+      }
+    },
+    {
+      "base": "04_plinko_bell_curve",
+      "name": "planets",
+      "num": 90,
+      "episode": 90,
+      "physics": "orbit",
+      "title": "Wait till they line up",
+      "params": {
+        "n": 9,
+        "n0": 3,
+        "cyc": 30
+      },
+      "bg": {
+        "top": "#0a0f2a",
+        "bottom": "#010207",
+        "style": "stars",
+        "tint": "rgba(200,220,255,0.6)"
+      },
+      "music": {
+        "bpm": 84,
+        "key": "E",
+        "mode": "major",
+        "prog": [
+          "E",
+          "C#m",
+          "A",
+          "B"
+        ],
+        "drums": "soft",
+        "arp": false
+      },
+      "meta": {
+        "title": "9 planets: wait for the line up 🪐",
+        "description": "Nine planets spin at different speeds, scatter, and all line up again. Not real orbits, just satisfying maths.\n\nNew satisfying physics loops on CodeAndGravity.",
+        "tags": [
+          "planets",
+          "orbit",
+          "satisfying",
+          "space",
+          "asmr"
+        ],
+        "hashtags": [
+          "#satisfying",
+          "#simulation",
+          "#shorts"
+        ]
+      },
+      "duration": 30,
+      "qa": {
+        "winSec": [
+          24,
+          30
+        ]
+      }
+    },
+    {
+      "base": "04_plinko_bell_curve",
+      "name": "basket_round2",
+      "num": 91,
+      "episode": 91,
+      "physics": "basket",
+      "title": "Basketball: round two",
+      "params": {
+        "pads": 12,
+        "air": 108,
+        "waves": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            3,
+            70,
+            14
+          ],
+          [
+            6,
+            160,
+            10
+          ],
+          [
+            12,
+            260,
+            8
+          ],
+          [
+            24,
+            390,
+            5
+          ],
+          [
+            48,
+            540,
+            3
+          ],
+          [
+            48,
+            720,
+            3
+          ],
+          [
+            72,
+            900,
+            2
+          ]
+        ]
+      },
+      "bg": {
+        "top": "#3b1530",
+        "bottom": "#0f0410",
+        "style": "dots",
+        "tint": "rgba(255,170,230,0.06)"
+      },
+      "music": {
+        "bpm": 118,
+        "key": "B",
+        "mode": "minor",
+        "prog": [
+          "Bm",
+          "G",
+          "D",
+          "A"
+        ],
+        "drums": "soft",
+        "arp": false
+      },
+      "meta": {
+        "title": "214 shots. How many miss? 🏀",
+        "description": "Basketballs launch from 24 pads in bigger and bigger waves. Count the misses.\n\nNew satisfying physics loops on CodeAndGravity.",
+        "tags": [
+          "basketball",
+          "satisfying",
+          "physics",
+          "oddly satisfying",
+          "asmr"
+        ],
+        "hashtags": [
+          "#satisfying",
+          "#simulation",
+          "#shorts"
+        ]
+      },
+      "duration": 22,
+      "qa": {
+        "winSec": [
+          15,
+          22
+        ]
+      }
+    },
+    {
+      "base": "04_plinko_bell_curve",
+      "name": "paint_2027",
+      "num": 92,
+      "episode": 92,
+      "physics": "paint",
+      "title": "What is it? Guess early",
+      "params": {
+        "image": [
+          "NNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+          "NNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+          "NNYYYYYNYYYYYNYYYYYNYYYYYNNN",
+          "NNYYYYYNYYYYYNYYYYYNYYYYYNNN",
+          "NNNNNNYNYNNNYNNNNNYNNNNNYNNN",
+          "NNNNNNYNYNNNYNNNNNYNNNNNYNNN",
+          "NNNNNNYNYNNNYNNNNNYNNNNYNNNN",
+          "NNNNNNYNYNNNYNNNNNYNNNNYNNNN",
+          "NNYYYYYNYNNNYNYYYYYNNNYNNNNN",
+          "NNYYYYYNYNNNYNYYYYYNNNYNNNNN",
+          "NNYNNNNNYNNNYNYNNNNNNNYNNNNN",
+          "NNYNNNNNYNNNYNYNNNNNNNYNNNNN",
+          "NNYNNNNNYNNNYNYNNNNNNNYNNNNN",
+          "NNYNNNNNYNNNYNYNNNNNNNYNNNNN",
+          "NNYYYYYNYYYYYNYYYYYNNNYNNNNN",
+          "NNYYYYYNYYYYYNYYYYYNNNYNNNNN",
+          "NNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+          "NNNNNNNNNNNNNNNNNNNNNNNNNNNN"
+        ],
+        "legend": {
+          "N": "#1c1440",
+          "Y": "#FFD84D"
+        },
+        "cell": 32,
+        "balls": 14,
+        "home": 0.1,
+        "homeAfter": 0.7,
+        "gravity": 0.2,
+        "done": "HAPPY 2027",
+        "sub": "NEW YEAR"
+      },
+      "bg": {
+        "top": "#050a1e",
+        "bottom": "#000105",
+        "style": "rays",
+        "tint": "rgba(255,215,90,0.05)"
+      },
+      "music": {
+        "bpm": 120,
+        "key": "Eb",
+        "mode": "major",
+        "prog": [
+          "Eb",
+          "Cm",
+          "Ab",
+          "Bb"
+        ],
+        "drums": "soft",
+        "arp": false
+      },
+      "meta": {
+        "title": "What year is hiding here? ✨",
+        "description": "Bouncing balls paint a hidden number. Guess it before the end. Happy New Year!\n\nNew satisfying physics loops on CodeAndGravity.",
+        "tags": [
+          "guess the picture",
+          "satisfying",
+          "ball physics",
+          "new year",
+          "asmr"
+        ],
+        "hashtags": [
+          "#satisfying",
+          "#simulation",
+          "#shorts"
+        ]
+      },
+      "target": 22,
+      "qa": {
+        "winSec": [
+          10,
+          55
+        ]
+      }
+    }
+  ]
+}

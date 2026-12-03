@@ -1,0 +1,64 @@
+{
+  "title": "Marble race: pick a colour",
+  "theme": "loop",
+  "physics": "marble",
+  "seed": 41,
+  "duration": 35.88,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "ramps": 12
+  },
+  "qa": {
+    "winSec": [
+      15,
+      70
+    ]
+  },
+  "music": {
+    "bpm": 112,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+      "Am",
+      "F",
+      "C",
+      "G"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "Marble race: which colour wins? \ud83d\udd35",
+    "description": "Four colours race down a zigzag track. Pick your colour before the first marble reaches the line.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "marble race",
+      "marble run",
+      "satisfying",
+      "who wins",
+      "asmr"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 85,
+  "bg": {
+    "top": "#1b2430",
+    "bottom": "#06080c",
+    "style": "dots",
+    "tint": "rgba(210,230,255,0.07)"
+  }
+}

@@ -93,7 +93,7 @@
   // delayed), and each one plays the next tone of the current bar's chord, walking up and down and rising a little over the
   // video, so the hits form a tune. The instrument follows what is on screen (spec.music.voice overrides). Song videos
   // (snap: false) keep every melody note. No noise burst.
-  const VOICE = { basket: 'bounce', dominoes: 'wood', plinko: 'wood', breaker: 'wood', paint: 'bubble', split: 'bubble', swarm: 'bubble', teams: 'bubble' };   // others: 'soft' (chime)
+  const VOICE = { basket: 'bounce', dominoes: 'wood', plinko: 'wood', breaker: 'wood', paint: 'bubble', split: 'bubble', swarm: 'bubble', teams: 'bubble', sort: 'wood', doors: 'wood', marble: 'glass', orbit: 'bell' };   // others: 'soft' (chime)
   function softEvents(events, spec) {
     const M = spec.music, grid = 60 / M.bpm / 4, prog = M.prog.map(parse), voice = M.voice || VOICE[spec.physics] || 'soft', out = [];
     const home = 55 + (ROOT[M.key] + 5) % 12, third = M.mode === 'minor' ? 3 : 4;     // key note between G3 and F#4
@@ -111,7 +111,7 @@
       const ch = prog[Math.floor(slot / 16) % prog.length], pool = [], low = 55 + Math.round(7 * Math.min(t / spec.duration, 1));
       for (let m = low; m <= low + 14; m++) if (ch.tones.some(x => (m - ch.root - x) % 12 === 0)) pool.push(m);
       const k = i++ % (2 * pool.length - 2);
-      out.push({ t: slot * grid, name: big ? 'bloom' : voice, arg: pool[Math.min(k, 2 * pool.length - 2 - k)] });
+      out.push({ t: slot * grid, name: big ? 'bloom' : voice, arg: !big && spec.physics === 'sort' ? snap(e.arg, M) : pool[Math.min(k, 2 * pool.length - 2 - k)] });   // sort: pitch = bar height
     });
     return out;
   }

@@ -1,0 +1,80 @@
+{
+  "title": "5 teams. Pick one",
+  "theme": "loop",
+  "physics": "teams",
+  "seed": 24,
+  "duration": 37.4,
+  "end": "loop",
+  "colors": {
+    "bg": "#221018",
+    "rings": [
+      "#FF3B4E",
+      "#3B8BFF",
+      "#FFC531",
+      "#2EE06B",
+      "#C264FF"
+    ]
+  },
+  "params": {
+    "start": [
+      30,
+      30,
+      30,
+      30,
+      30
+    ],
+    "names": [
+      "RED",
+      "BLUE",
+      "GOLD",
+      "GREEN",
+      "PINK"
+    ],
+    "boxH": 1090,
+    "ballR": 9,
+    "speed": 3
+  },
+  "qa": {
+    "winSec": [
+      8,
+      75
+    ]
+  },
+  "music": {
+    "bpm": 116,
+    "key": "E",
+    "mode": "minor",
+    "prog": [
+      "Em",
+      "C",
+      "G",
+      "D"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "5 teams, only 1 survives. Pick yours \ud83c\udfc6",
+    "description": "Five teams of 30. Every touch turns a ball to the other side. Comment your team before the end.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "satisfying",
+      "ball physics",
+      "simulation",
+      "who wins",
+      "oddly satisfying"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 81,
+  "bg": {
+    "top": "#221018",
+    "bottom": "#080305",
+    "style": "rays",
+    "tint": "rgba(255,170,200,0.035)"
+  }
+}

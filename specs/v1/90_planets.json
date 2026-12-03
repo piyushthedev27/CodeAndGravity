@@ -1,0 +1,66 @@
+{
+  "title": "Wait till they line up",
+  "theme": "loop",
+  "physics": "orbit",
+  "seed": 1,
+  "duration": 30,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "n": 9,
+    "n0": 3,
+    "cyc": 30
+  },
+  "qa": {
+    "winSec": [
+      24,
+      30
+    ]
+  },
+  "music": {
+    "bpm": 84,
+    "key": "E",
+    "mode": "major",
+    "prog": [
+      "E",
+      "C#m",
+      "A",
+      "B"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "9 planets: wait for the line up 🪐",
+    "description": "Nine planets spin at different speeds, scatter, and all line up again. Not real orbits, just satisfying maths.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "planets",
+      "orbit",
+      "satisfying",
+      "space",
+      "asmr"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 90,
+  "bg": {
+    "top": "#0a0f2a",
+    "bottom": "#010207",
+    "style": "stars",
+    "tint": "rgba(200,220,255,0.6)"
+  }
+}

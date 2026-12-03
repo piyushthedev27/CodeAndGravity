@@ -1,0 +1,65 @@
+{
+  "title": "Which door wins: A, B or C?",
+  "theme": "loop",
+  "physics": "doors",
+  "seed": 24,
+  "duration": 28.02,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "goal": 12,
+    "dropEvery": 42
+  },
+  "qa": {
+    "winSec": [
+      10,
+      55
+    ]
+  },
+  "music": {
+    "bpm": 104,
+    "key": "F",
+    "mode": "major",
+    "prog": [
+      "F",
+      "Dm",
+      "Bb",
+      "C"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "Which door wins: A, B or C? \ud83d\udeaa",
+    "description": "Balls fall through the pegs into three doors. The first door to catch 12 wins. Pick yours!\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "plinko",
+      "which door",
+      "satisfying",
+      "who wins",
+      "asmr"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 82,
+  "bg": {
+    "top": "#2b1c08",
+    "bottom": "#0b0701",
+    "style": "stripes",
+    "tint": "rgba(255,200,110,0.035)"
+  }
+}

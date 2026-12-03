@@ -1,0 +1,95 @@
+{
+  "title": "Which flag is it? Guess early",
+  "theme": "loop",
+  "physics": "paint",
+  "seed": 31,
+  "duration": 18.33,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "image": [
+      "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+      "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+      "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+      "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+      "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+      "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+      "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+      "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+      "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+      "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+      "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+      "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+      "YYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+      "YYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+      "YYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+      "YYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+      "YYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+      "YYYYYYYYYYYYYYYYYYYYYYYYYYYY"
+    ],
+    "legend": {
+      "K": "#3a3a3a",
+      "R": "#DD0000",
+      "Y": "#FFCE00"
+    },
+    "cell": 32,
+    "balls": 14,
+    "home": 0.1,
+    "homeAfter": 0.7,
+    "gravity": 0.2,
+    "done": "GERMANY",
+    "sub": "Did you guess it?"
+  },
+  "qa": {
+    "winSec": [
+      10,
+      55
+    ]
+  },
+  "music": {
+    "bpm": 108,
+    "key": "Bb",
+    "mode": "major",
+    "prog": [
+      "Bb",
+      "Gm",
+      "Eb",
+      "F"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "Which flag is it? Flag #08 \ud83c\udf8c",
+    "description": "Bouncing balls paint a hidden flag. Which country is it? Comment your guess before the end!\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "guess the flag",
+      "flag quiz",
+      "satisfying",
+      "ball physics",
+      "asmr"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 84,
+  "bg": {
+    "top": "#101f3d",
+    "bottom": "#030710",
+    "style": "stripes",
+    "tint": "rgba(150,190,255,0.035)"
+  }
+}

@@ -2160,5 +2160,316 @@
         "scheduled_at": "2026-12-15 17:00",
         "yt_id": "6fSfN_IdsZE",
         "yt_title": "Dominoes in a square spiral 🧩"
+    },
+    "78": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Which flag is it? Flag #07 🎌",
+        "description": "Bouncing balls paint a hidden flag. Which country is it? Comment your guess before the end!\n\nNew satisfying physics loops on CodeAndGravity.\n\n#satisfying #simulation #shorts",
+        "tags": [
+            "guess the flag",
+            "flag quiz",
+            "satisfying",
+            "ball physics",
+            "asmr",
+            "shorts",
+            "physics",
+            "simulation",
+            "codeandgravity"
+        ],
+        "file": "v1_78_flag_indonesia.mp4",
+        "export_path": "exports/v1_78_flag_indonesia.mp4",
+        "recorded": false,
+        "spec": "v1/78_flag_indonesia"
+    },
+    "79": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Which sorting method wins? 📊",
+        "description": "Merge sort, quick sort and heap sort get the same jumbled bars at the same speed. Pick one before the end!\n\nNew satisfying physics loops on CodeAndGravity.\n\n#satisfying #simulation #shorts",
+        "tags": [
+            "sorting algorithms",
+            "sort visualization",
+            "satisfying",
+            "coding",
+            "asmr",
+            "shorts",
+            "physics",
+            "simulation",
+            "codeandgravity"
+        ],
+        "file": "v1_79_sort_race.mp4",
+        "export_path": "exports/v1_79_sort_race.mp4",
+        "recorded": false,
+        "spec": "v1/79_sort_race"
+    },
+    "80": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "A Christmas pendulum wave 🎄",
+        "description": "Eighteen red, green and white pendulums drift into waves and line up again.\n\nNew satisfying physics loops on CodeAndGravity.\n\n#satisfying #simulation #shorts",
+        "tags": [
+            "pendulum wave",
+            "christmas",
+            "satisfying",
+            "hypnotic",
+            "asmr",
+            "shorts",
+            "physics",
+            "simulation",
+            "codeandgravity"
+        ],
+        "file": "v1_80_pendulum_christmas.mp4",
+        "export_path": "exports/v1_80_pendulum_christmas.mp4",
+        "recorded": false,
+        "spec": "v1/80_pendulum_christmas"
+    },
+    "81": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "5 teams, only 1 survives. Pick yours 🏆",
+        "description": "Five teams of 30. Every touch turns a ball to the other side. Comment your team before the end.\n\nNew satisfying physics loops on CodeAndGravity.\n\n#satisfying #simulation #shorts",
+        "tags": [
+            "satisfying",
+            "ball physics",
+            "simulation",
+            "who wins",
+            "oddly satisfying",
+            "shorts",
+            "physics",
+            "codeandgravity"
+        ],
+        "file": "v1_81_five_teams.mp4",
+        "export_path": "exports/v1_81_five_teams.mp4",
+        "recorded": false,
+        "spec": "v1/81_five_teams"
+    },
+    "82": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Which door wins: A, B or C? 🚪",
+        "description": "Balls fall through the pegs into three doors. The first door to catch 12 wins. Pick yours!\n\nNew satisfying physics loops on CodeAndGravity.\n\n#satisfying #simulation #shorts",
+        "tags": [
+            "plinko",
+            "which door",
+            "satisfying",
+            "who wins",
+            "asmr",
+            "shorts",
+            "physics",
+            "simulation",
+            "codeandgravity"
+        ],
+        "file": "v1_82_which_door.mp4",
+        "export_path": "exports/v1_82_which_door.mp4",
+        "recorded": false,
+        "spec": "v1/82_which_door"
+    },
+    "83": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Dominoes in a triangle spiral 🔺",
+        "description": "130 dominoes around a triangle spiral, each a bit bigger than the last. One push starts them all.\n\nNew satisfying physics loops on CodeAndGravity.\n\n#satisfying #simulation #shorts",
+        "tags": [
+            "dominoes",
+            "domino chain",
+            "satisfying",
+            "chain reaction",
+            "asmr",
+            "shorts",
+            "physics",
+            "simulation",
+            "codeandgravity"
+        ],
+        "file": "v1_83_dominoes_triangle.mp4",
+        "export_path": "exports/v1_83_dominoes_triangle.mp4",
+        "recorded": false,
+        "spec": "v1/83_dominoes_triangle"
+    },
+    "84": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Which flag is it? Flag #08 🎌",
+        "description": "Bouncing balls paint a hidden flag. Which country is it? Comment your guess before the end!\n\nNew satisfying physics loops on CodeAndGravity.\n\n#satisfying #simulation #shorts",
+        "tags": [
+            "guess the flag",
+            "flag quiz",
+            "satisfying",
+            "ball physics",
+            "asmr",
+            "shorts",
+            "physics",
+            "simulation",
+            "codeandgravity"
+        ],
+        "file": "v1_84_flag_germany.mp4",
+        "export_path": "exports/v1_84_flag_germany.mp4",
+        "recorded": false,
+        "spec": "v1/84_flag_germany"
+    },
+    "85": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Marble race: which colour wins? 🔵",
+        "description": "Four colours race down a zigzag track. Pick your colour before the first marble reaches the line.\n\nNew satisfying physics loops on CodeAndGravity.\n\n#satisfying #simulation #shorts",
+        "tags": [
+            "marble race",
+            "marble run",
+            "satisfying",
+            "who wins",
+            "asmr",
+            "shorts",
+            "physics",
+            "simulation",
+            "codeandgravity"
+        ],
+        "file": "v1_85_marble_race.mp4",
+        "export_path": "exports/v1_85_marble_race.mp4",
+        "recorded": false,
+        "spec": "v1/85_marble_race"
+    },
+    "86": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "What is it? Guess before the end 🎁",
+        "description": "Bouncing balls paint a hidden picture. Comment your guess before the end!\n\nNew satisfying physics loops on CodeAndGravity.\n\n#satisfying #simulation #shorts",
+        "tags": [
+            "guess the picture",
+            "satisfying",
+            "ball physics",
+            "christmas",
+            "asmr",
+            "shorts",
+            "physics",
+            "simulation",
+            "codeandgravity"
+        ],
+        "file": "v1_86_paint_tree.mp4",
+        "export_path": "exports/v1_86_paint_tree.mp4",
+        "recorded": false,
+        "spec": "v1/86_paint_tree"
+    },
+    "87": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Snow always makes this shape ❄️",
+        "description": "260 snowballs fall through pegs. Random bounces, same hill: the bell curve.\n\nNew satisfying physics loops on CodeAndGravity.\n\n#satisfying #simulation #shorts",
+        "tags": [
+            "snow",
+            "bell curve",
+            "satisfying",
+            "physics",
+            "asmr",
+            "shorts",
+            "simulation",
+            "codeandgravity"
+        ],
+        "file": "v1_87_snow_hill.mp4",
+        "export_path": "exports/v1_87_snow_hill.mp4",
+        "recorded": false,
+        "spec": "v1/87_snow_hill"
+    },
+    "88": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "1 ball splits into 1,024 💥",
+        "description": "Every wall hit splits a ball in half. How long until there are 1,024?\n\nNew satisfying physics loops on CodeAndGravity.\n\n#satisfying #simulation #shorts",
+        "tags": [
+            "satisfying",
+            "ball physics",
+            "simulation",
+            "splitting balls",
+            "oddly satisfying",
+            "shorts",
+            "physics",
+            "codeandgravity"
+        ],
+        "file": "v1_88_split_1024.mp4",
+        "export_path": "exports/v1_88_split_1024.mp4",
+        "recorded": false,
+        "spec": "v1/88_split_1024"
+    },
+    "89": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Which flag is it? Flag #09 🎌",
+        "description": "Bouncing balls paint a hidden flag. Which country is it? Comment your guess before the end!\n\nNew satisfying physics loops on CodeAndGravity.\n\n#satisfying #simulation #shorts",
+        "tags": [
+            "guess the flag",
+            "flag quiz",
+            "satisfying",
+            "ball physics",
+            "asmr",
+            "shorts",
+            "physics",
+            "simulation",
+            "codeandgravity"
+        ],
+        "file": "v1_89_flag_canada.mp4",
+        "export_path": "exports/v1_89_flag_canada.mp4",
+        "recorded": false,
+        "spec": "v1/89_flag_canada"
+    },
+    "90": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "9 planets: wait for the line up 🪐",
+        "description": "Nine planets spin at different speeds, scatter, and all line up again. Not real orbits, just satisfying maths.\n\nNew satisfying physics loops on CodeAndGravity.\n\n#satisfying #simulation #shorts",
+        "tags": [
+            "planets",
+            "orbit",
+            "satisfying",
+            "space",
+            "asmr",
+            "shorts",
+            "physics",
+            "simulation",
+            "codeandgravity"
+        ],
+        "file": "v1_90_planets.mp4",
+        "export_path": "exports/v1_90_planets.mp4",
+        "recorded": false,
+        "spec": "v1/90_planets"
+    },
+    "91": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "214 shots. How many miss? 🏀",
+        "description": "Basketballs launch from 24 pads in bigger and bigger waves. Count the misses.\n\nNew satisfying physics loops on CodeAndGravity.\n\n#satisfying #simulation #shorts",
+        "tags": [
+            "basketball",
+            "satisfying",
+            "physics",
+            "oddly satisfying",
+            "asmr",
+            "shorts",
+            "simulation",
+            "codeandgravity"
+        ],
+        "file": "v1_91_basket_round2.mp4",
+        "export_path": "exports/v1_91_basket_round2.mp4",
+        "recorded": false,
+        "spec": "v1/91_basket_round2"
+    },
+    "92": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "What year is hiding here? ✨",
+        "description": "Bouncing balls paint a hidden number. Guess it before the end. Happy New Year!\n\nNew satisfying physics loops on CodeAndGravity.\n\n#satisfying #simulation #shorts",
+        "tags": [
+            "guess the picture",
+            "satisfying",
+            "ball physics",
+            "new year",
+            "asmr",
+            "shorts",
+            "physics",
+            "simulation",
+            "codeandgravity"
+        ],
+        "file": "v1_92_paint_2027.mp4",
+        "export_path": "exports/v1_92_paint_2027.mp4",
+        "recorded": false,
+        "spec": "v1/92_paint_2027"
     }
 }

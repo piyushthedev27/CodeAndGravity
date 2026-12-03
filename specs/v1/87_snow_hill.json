@@ -1,0 +1,65 @@
+{
+  "title": "Snow builds a perfect hill",
+  "theme": "loop",
+  "physics": "plinko",
+  "seed": 7,
+  "duration": 32.88,
+  "end": "loop",
+  "colors": {
+    "bg": "#23405e",
+    "rings": [
+      "#ffffff",
+      "#e8f4ff",
+      "#cfe8ff"
+    ]
+  },
+  "params": {
+    "total": 260,
+    "dropEvery": 5,
+    "gravity": 0.2,
+    "banner": "PERFECT HILL"
+  },
+  "qa": {
+    "winSec": [
+      12,
+      55
+    ]
+  },
+  "music": {
+    "bpm": 88,
+    "key": "Ab",
+    "mode": "major",
+    "prog": [
+      "Ab",
+      "Fm",
+      "Db",
+      "Eb"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "Snow always makes this shape \u2744\ufe0f",
+    "description": "260 snowballs fall through pegs. Random bounces, same hill: the bell curve.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "snow",
+      "bell curve",
+      "satisfying",
+      "physics",
+      "asmr"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 87,
+  "bg": {
+    "top": "#23405e",
+    "bottom": "#081120",
+    "style": "stars",
+    "tint": "rgba(255,255,255,0.45)"
+  }
+}

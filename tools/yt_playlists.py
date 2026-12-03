@@ -27,11 +27,12 @@ GROUPS = {
     "picture": ("Guess the Flag & Picture: Bouncing Balls", "Guess the flag or picture while bouncing balls reveal it one square at a time."),
     "battle": ("Colour Battle Simulations: Which Team Wins?", "Colour battle simulations: balls convert each other until one team owns every ball."),
     "chain": ("Dominoes & Chain Reaction Simulations", "Domino spirals and splitting balls: one small push starts a satisfying chain reaction."),
+    "race": ("Pick a Winner: Marble & Sorting Races", "Pick a marble colour, a door or a sorting method, then watch which one wins."),
     "waves": ("Pendulum Waves & Satisfying Maths", "Pendulum waves, a curved mirror and basketball shots: satisfying physics calculated in code."),
 }
 
 BY_PHYSICS = {"rings": "escape", "swarm": "escape", "breaker": "breaker", "plinko": "plinko", "paint": "picture", "teams": "battle", "split": "chain",
-              "dominoes": "chain", "pendulum": "waves", "focus": "waves", "basket": "waves"}
+              "dominoes": "chain", "pendulum": "waves", "focus": "waves", "basket": "waves", "orbit": "waves", "sort": "race", "doors": "race", "marble": "race"}
 def group_of(spec):
     ph, p = spec["physics"], spec.get("params", {})
     if ph != "ray": return BY_PHYSICS[ph]                       # unknown type: stop (KeyError) rather than file it in the wrong playlist

@@ -130,12 +130,42 @@ export function copyFor(v: Video): Copy {
           { q: 'Why do waves appear?', a: 'Neighbouring pendulums differ by one swing per cycle. The gap between them grows steadily, and your eye joins the dots into a wave.' }, ...FORMULA],
       };
     }
-    case 'basket':
+    case 'basket': {
+      const waves = (p.waves as unknown as number[][]) ?? [], total = waves.reduce((a, w) => a + w[0], 0) || 147, pads = 2 * num(p.pads, 10);
       return {
-        answer: '147 basketballs fly from 20 launch pads through one hoop, and every single shot goes in.',
+        answer: `${total} basketballs fly from ${pads} launch pads through one hoop, and every single shot goes in.`,
         how: 'Each pad throws its ball along a curve with the same gravity and the same highest point, so every shot takes the same time to reach the hoop. The video starts with one ball and adds bigger and bigger waves. The balls pass through each other in this simulation.',
-        faq: [{ q: 'Can one of the 147 shots miss?', a: 'No. The launch of every ball is calculated so that its curve ends at the hoop.' }, ...FORMULA],
+        faq: [{ q: `Can one of the ${total} shots miss?`, a: 'No. The launch of every ball is calculated so that its curve ends at the hoop.' }, ...FORMULA],
       };
+    }
+    case 'sort': {
+      const n = num(p.n, 56);
+      return {
+        answer: `Merge sort, quick sort and heap sort put the same ${n} jumbled bars in order at the same speed. Which one finishes first?`,
+        how: 'All three start with an identical shuffled set of bars. Each takes one step at a time, either comparing two bars or writing one, so the winner is the method that needs the fewest steps for this shuffle. The note follows the height of the bar being written.',
+        faq: [{ q: 'Does the same method always win?', a: 'Not necessarily. The number of steps depends on how the bars were shuffled, and this run uses one fixed shuffle.' }, ...COMMON.slice(1)],
+      };
+    }
+    case 'doors':
+      return {
+        answer: `Balls fall through pegs into three doors, A, B and C. The first door to catch ${num(p.goal, 12)} balls wins.`,
+        how: 'Each ball starts at a random place at the top and bounces off the pegs on the way down. Which door it reaches depends on all of those bounces, so the lead can change until the end.',
+        faq: [{ q: 'Is the winning door decided by hand?', a: 'No. The balls bounce by the physics rules, and the fixed seed makes this run repeat exactly.' }, ...COMMON],
+      };
+    case 'marble':
+      return {
+        answer: 'Eight marbles in four colours race down a zigzag track. The first marble across the line wins for its colour.',
+        how: 'The marbles roll down alternating ramps and drop through pegs at the end of each one. Bumps against pegs and each other shuffle the order, and the view follows whoever is in front.',
+        faq: [{ q: 'Is the winner chosen in advance?', a: 'Not by hand. The fixed seed sets the starting order, and the physics decides the rest.' }, ...COMMON],
+      };
+    case 'orbit': {
+      const n = num(p.n, 9), c = num(p.cyc, 30);
+      return {
+        answer: `${n} planets circle at different speeds, scatter, and all line up again after ${c} seconds.`,
+        how: `Each planet makes a whole number of turns in ${c} seconds, with the inner ones turning more often. That is why they all return to the starting line together. These are not the real orbits of our solar system.`,
+        faq: [{ q: 'Do real planets line up like this?', a: 'No. Real orbital periods are not neat whole numbers, so an exact line of this kind does not repeat on a short cycle.' }, ...FORMULA],
+      };
+    }
     case 'mirror':
       return {
         answer: '127 balls fall onto one curved mirror. Every one of them passes through the same point at the same moment, then returns to the top.',

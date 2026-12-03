@@ -11,7 +11,9 @@ The owner found the old sound unpleasant and approved this one. No setting is ne
 | Voice | Sounds like | Used by |
 |---|---|---|
 | `soft` | chime | mirror, rings, ray, pendulum, and any new type |
-| `wood` | marimba knock | dominoes, plinko, breaker |
+| `glass` | light glass clink | marble |
+| `bell` | low soft bell | orbit |
+| `wood` | marimba knock | dominoes, plinko, breaker, doors, sort (pitch follows the height of the bar) |
 | `bounce` | round ball thump | basket |
 | `bubble` | small rising pop | paint, split, swarm, teams |
 

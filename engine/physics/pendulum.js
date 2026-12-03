@@ -25,7 +25,7 @@
           for (let i = 0; i < n; i++) { ctx.beginPath(); ctx.moveTo(xs(i), -P.amp - 20); ctx.lineTo(xs(i), P.amp + 20); ctx.stroke(); }
           ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.beginPath(); ctx.moveTo(P.margin - 30, 0); ctx.lineTo(W - P.margin + 30, 0); ctx.stroke();
           for (let i = 0; i < n; i++) {
-            const c = `hsl(${(i / n) * 300},90%,62%)`, h = hist[i];
+            const c = P.colors ? P.colors[i % P.colors.length] : `hsl(${(i / n) * 300},90%,62%)`, h = hist[i];
             h.forEach((y, k) => { ctx.globalAlpha = (k / h.length) * 0.35; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(xs(i), y, P.dotR * (0.4 + 0.6 * k / h.length), 0, TAU); ctx.fill(); });
             ctx.globalAlpha = 1; ctx.shadowBlur = 20; ctx.shadowColor = c; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(xs(i), h.length ? h[h.length - 1] : P.amp, P.dotR, 0, TAU); ctx.fill(); ctx.shadowBlur = 0;
           }

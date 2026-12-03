@@ -1,0 +1,66 @@
+{
+  "title": "1 ball becomes 1,024",
+  "theme": "loop",
+  "physics": "split",
+  "seed": 1,
+  "duration": 24.18,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "cap": 1024,
+    "minR": 4,
+    "ballR": 160
+  },
+  "qa": {
+    "winSec": [
+      8,
+      70
+    ]
+  },
+  "music": {
+    "bpm": 114,
+    "key": "G",
+    "mode": "minor",
+    "prog": [
+      "Gm",
+      "Eb",
+      "Bb",
+      "F"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "1 ball splits into 1,024 \ud83d\udca5",
+    "description": "Every wall hit splits a ball in half. How long until there are 1,024?\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "satisfying",
+      "ball physics",
+      "simulation",
+      "splitting balls",
+      "oddly satisfying"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 88,
+  "bg": {
+    "top": "#190b33",
+    "bottom": "#06020f",
+    "style": "rays",
+    "tint": "rgba(190,150,255,0.04)"
+  }
+}
