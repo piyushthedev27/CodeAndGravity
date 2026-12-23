@@ -1,0 +1,65 @@
+{
+  "title": "Which door wins? A, B or C",
+  "theme": "loop",
+  "physics": "doors",
+  "seed": 53,
+  "duration": 14.55,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "goal": 5,
+    "dropEvery": 30
+  },
+  "qa": {
+    "winSec": [
+      6,
+      18
+    ]
+  },
+  "music": {
+    "bpm": 100,
+    "key": "G",
+    "mode": "minor",
+    "prog": [
+      "Gm",
+      "Eb",
+      "Bb",
+      "F"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "Which door wins? \ud83d\udeaa",
+    "description": "Balls fall through the pegs into doors A, B and C. First door to catch 5 wins. Comment A, B or C!\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "plinko",
+      "galton board",
+      "which door",
+      "ball physics",
+      "satisfying"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 96,
+  "bg": {
+    "top": "#0d1f3a",
+    "bottom": "#02060e",
+    "style": "dots",
+    "tint": "rgba(140,190,255,0.06)"
+  }
+}

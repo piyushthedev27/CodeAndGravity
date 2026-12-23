@@ -1,6 +1,6 @@
 // physics paint: balls bounce in a box; every cell of a hidden picture they pass over lights up. Win = picture complete -> name banner, hold, fade, loop.
 // spec.params: image (array of equal-length strings; ' ' = empty cell), legend {char: colour} (default: ball colour), cell, balls, ballR, gravity, maxSpeed,
-// home (pull of balls toward unpainted cells once `homeAfter` of the picture is done), done (banner text), sub, cy
+// peek (frames: show the FINISHED picture first, then wipe and rebuild; the video ends on the finished picture = clean loop), home (pull of balls toward unpainted cells once `homeAfter` of the picture is done), done (banner text), sub, cy
 (function () {
   const E = window.Engine, W = E.W, H = E.H, TAU = Math.PI * 2;
   const PENTA = [0, 2, 4, 7, 9];
@@ -37,9 +37,11 @@
       }
 
       reset();
+      if (P.peek) { cells.forEach(c => { c.on = 1; c.fc = c.c || pal[0]; }); lit = cells.length; state = 'peek'; }
       return {
         update() {
-          if (state === 'play') {
+          if (state === 'peek') { if (++stateF > P.peek) { reset(); E.sfx('note', 76); } }
+          else if (state === 'play') {
             f++; for (let s = 0; s < 2; s++) step();
             if (lit >= cells.length) { state = 'win'; stateF = 0; if (winFrame === null) winFrame = E.frame; E.sfx('win', 0); }
           } else if (state === 'win') { if (++stateF > P.winHold) { reset(); state = 'reform'; } }
@@ -52,7 +54,7 @@
           const s = P.cell - 3;
           cells.forEach(c => { if (!c.on) return; ctx.fillStyle = c.fc; ctx.shadowBlur = 10; ctx.shadowColor = c.fc; ctx.fillRect(c.x - s / 2, c.y - s / 2, s, s); });
           ctx.shadowBlur = 0;
-          balls.forEach(b => { ctx.fillStyle = '#fff'; ctx.shadowBlur = 14; ctx.shadowColor = b.c; ctx.beginPath(); ctx.arc(b.x, b.y, P.ballR, 0, TAU); ctx.fill(); });
+          if (state !== 'peek' && !(P.peek && state === 'win' && stateF > 30)) balls.forEach(b => { ctx.fillStyle = '#fff'; ctx.shadowBlur = 14; ctx.shadowColor = b.c; ctx.beginPath(); ctx.arc(b.x, b.y, P.ballR, 0, TAU); ctx.fill(); });
           ctx.restore();
           if (state === 'win') theme.drawBanner(ctx, E, P.done, P.sub, Math.min(stateF / 10, 1));
         },

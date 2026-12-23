@@ -1,195 +1,239 @@
 # Performance — which videos and formats work
 
-_Generated from `config/analytics_log.json` (snapshot 2026-12-03, 10 snapshot(s)). Rebuild: `python tools/yt_snapshot.py` then `python tools/analytics_report.py`. Ranked = at least 3 days old._
+_Generated from `config/analytics_log.json` (snapshot 2026-12-23, 12 snapshot(s)). Rebuild: `python tools/yt_snapshot.py` then `python tools/analytics_report.py`. Ranked = at least 3 days old._
 
 ## Channel now
 
 | Subscribers | Views (28 d) | Views (last 48 h) | Watch hours (28 d) | IG followers | Median views of ranked videos |
 |---|---|---|---|---|---|
-| None (+20 in 28 d) | 34600 | None | 84.1 | 12 | 1285 |
+| None (+10 in 28 d) | 33100 | None | 68.4 | 12 | 1273 |
 
 ## Videos ranked by views
 
 | # | Video | Format | Views | Age (d) | Views/day | Avg viewed % | Comments | IG likes | Gain since last snapshot |
 |---|---|---|---|---|---|---|---|---|---|
-| 18 | Ball Physics: Can It Break 9 Spinning Layers?  | break the core | 2,100 | 34 | 61.8 | – | 0 | 8 | – |
-| 02 | Ball Escape Multiplier: Every Escape Spawns 2  | escape swarm (balls multiply) | 2,003 | 41 | 48.9 | – | 3 | 3 | – |
-| 54 | Which flag is it? Paint #03 🎨 | paint the picture | 1,844 | 9 | 204.9 | – | 1 | 5 | – |
-| 13 | Ball Escape: Can 1 Ball Beat 6 Spinning Rings? | escape rings | 1,688 | 35 | 48.2 | – | 0 | 84 | – |
-| 03 | Growing Ball Physics: Gets Bigger Every Bounce | growing ball | 1,676 | 41 | 40.9 | – | 2 | 7 | – |
-| 11 | Guess the Song in 10 Seconds: Bouncing Ball Ga | guess the song | 1,615 | 36 | 44.9 | – | 4 | 3 | – |
-| 10 | Speeding Ball Physics: Faster Every Bounce ⚡ | speeding ball | 1,606 | 40 | 40.1 | – | 5 | 5 | – |
-| 42 | Can 1 ball turn into 200? 🤯 | escape swarm (balls multiply) | 1,491 | 25 | 59.6 | – | 0 | 2 | – |
-| 47 | Can it break 20 layers? 💥 | break the core | 1,480 | 14 | 105.7 | – | 0 | 5 | – |
-| 61 | 21 pendulums fall out of sync, then line up ag | pendulum wave | 1,439 | 4 | 359.8 | – | 0 | 4 | – |
-| 08 | Ball Escape: 1 Ball vs 8 Spinning Rings (Satis | escape rings | 1,434 | 42 | 34.1 | – | 3 | 18 | – |
-| 49 | Can 1 ball become 300? 🤯 | escape swarm (balls multiply) | 1,431 | 13 | 110.1 | – | 1 | 1 | – |
-| 62 | Which flag is it? Flag #02 🎌 | paint the picture | 1,424 | 3 | 474.7 | – | 0 | 6 | – |
-| 05 | Guess the Song: Bouncing Ball Music Game 🎹 | guess the song | 1,420 | 38 | 37.4 | – | 5 | 8 | – |
-| 25 | Speeding Ball Physics: Faster Every Bounce in  | speeding ball | 1,412 | 31 | 45.5 | – | 0 | 8 | – |
-| 31 | Ball Physics: 3 Giant Layers, How Many Attempt | break the core | 1,398 | 27 | 51.8 | – | 0 | 3 | – |
-| 01 | Satisfying Ball Escape: Can 1 Ball Beat 5 Ring | escape rings | 1,391 | 42 | 33.1 | – | 1 | 2 | – |
-| 37 | Ball Escape Multiplier: Every Escape Spawns 2  | escape swarm (balls multiply) | 1,389 | 29 | 47.9 | – | 0 | 3 | – |
-| 24 | Growing Ball Physics: It Gets Bigger Every Bou | growing ball | 1,389 | 31 | 44.8 | – | 1 | 3 | – |
-| 12 | Guess the Christmas Song: Bouncing Ball Music  | guess the song | 1,375 | 35 | 39.3 | – | 0 | 12 | – |
-| 09 | Ball Escape x3: Every Escape Spawns 3 Balls 🤯 | escape swarm (balls multiply) | 1,360 | 40 | 34.0 | – | 5 | 3 | – |
-| 57 | One red ball infects the rest 🔴 | teams / infection | 1,356 | 11 | 123.3 | – | 1 | 10 | – |
-| 32 | Ball Escape: Can 1 Ball Beat 3 Super Fast Ring | escape rings | 1,332 | 30 | 44.4 | – | 0 | 42 | – |
-| 07 | Easy Guess the Song: Bouncing Ball Music 🎂 | guess the song | 1,332 | 39 | 34.2 | – | 6 | 6 | – |
-| 20 | Halloween Ball Physics: Can It Break 13 Haunte | break the core | 1,330 | 33 | 40.3 | – | 0 | 3 | – |
-| 21 | Guess the Spooky Song: Bouncing Ball Halloween | guess the song | 1,303 | 33 | 39.5 | – | 0 | 2 | – |
-| 22 | Diwali Ball Physics: Can It Break 11 Layers of | break the core | 1,285 | 25 | 51.4 | – | 0 | 5 | – |
-| 59 | It splits in half on every hit 🤯 | split to dust | 1,283 | 10 | 128.3 | – | 0 | 1 | – |
-| 44 | When two balls touch, they split 🤯 | escape swarm (balls multiply) | 1,281 | 26 | 49.3 | – | 0 | 2 | – |
-| 27 | Guess the Nursery Rhyme: Bouncing Ball Music G | guess the song | 1,273 | 29 | 43.9 | – | 0 | 4 | – |
-| 17 | Can the Ball Reach the Core? Faster Every Atte | break the core | 1,265 | 34 | 37.2 | – | 1 | 9 | – |
-| 19 | Ball Speed Test: Starts at 2, Gets 30% Faster  | break the core | 1,264 | 32 | 39.5 | – | 0 | 3 | – |
-| 23 | Ball Multiplier Plinko: 5 Balls Become 300 Thr | multiplier plinko | 1,246 | 32 | 38.9 | – | 0 | 2 | – |
-| 15 | Guess the Song in 15 Seconds: Bouncing Ball Ga | guess the song | 1,239 | 36 | 34.4 | – | 0 | 1 | – |
-| 06 | Guess the Classical Song: Bouncing Ball Melody | guess the song | 1,236 | 39 | 31.7 | – | 3 | 1 | – |
-| 53 | What is it? Guess before the end Paint #02 🎨 | paint the picture | 1,232 | 8 | 154.0 | – | 1 | 6 | – |
-| 04 | Plinko Bell Curve: 300 Balls on a Galton Board | plinko bell curve | 1,226 | 38 | 32.3 | – | 3 | 5 | – |
-| 55 | What is it? Guess before the end Paint #04 🎨 | paint the picture | 1,222 | 7 | 174.6 | – | 0 | 8 | – |
-| 43 | It grows every time it hits the wall 🔺 | growing ball | 1,221 | 24 | 50.9 | – | 0 | 5 | – |
-| 60 | 1 domino to 100, each one bigger 🧩 | dominoes | 1,210 | 5 | 242.0 | – | 0 | 2 | – |
-| 56 | What is it? Guess before the end Paint #05 🎨 | paint the picture | 1,208 | 6 | 201.3 | – | 0 | 9 | – |
-| 34 | Growing Ball Physics: It Gets Bigger Every Bou | growing ball | 1,206 | 28 | 43.1 | – | 0 | 4 | – |
-| 28 | Ball Physics: Can It Break 14 Thin Layers? 🔵 | break the core | 1,193 | 30 | 39.8 | – | 1 | 4 | – |
-| 45 | Which ball escapes first? 🏁 | escape swarm (balls multiply) | 1,175 | 26 | 45.2 | – | 0 | 5 | – |
-| 40 | Ball Escape: 1 Ball vs 10 Spinning Rings 😳 | escape rings | 1,158 | 28 | 41.4 | – | 0 | 46 | – |
-| 50 | Gravity flips on every bounce 🙃 | gravity flip | 1,156 | 16 | 72.2 | – | 2 | 3 | – |
-| 41 | Can it break all 12 glass layers? 🧊 | break the core | 1,110 | 24 | 46.2 | – | 0 | 4 | – |
-| 14 | Guess the Nursery Rhyme: Bouncing Ball Music G | guess the song | 1,107 | 37 | 29.9 | – | 1 | 8 | – |
-| 48 | Which of 5 balls escapes first? 🏁 | escape swarm (balls multiply) | 1,074 | 14 | 76.7 | – | 0 | 1 | – |
-| 46 | Can it fit this gap? 🕳️ | escape rings | 537 | 15 | 35.8 | – | 0 | 9 | – |
-| 51 | Every wall hit adds a ball ➕ | spawn on hit | 435 | 15 | 29.0 | – | 0 | 6 | – |
-| 52 | What is it? Guess before the end Paint #01 🎨 | paint the picture | 401 | 13 | 30.8 | – | 0 | 12 | – |
-| 58 | Red vs Blue: who takes over? 🔴🔵 | teams / infection | 172 | 12 | 14.3 | – | 0 | 4 | – |
+| 18 | Ball Physics: Can It Break 9 Spinning Layers?  | break the core | 2,103 | 54 | 38.9 | – | 0 | 8 | +1 |
+| 02 | Ball Escape Multiplier: Every Escape Spawns 2  | escape swarm (balls multiply) | 2,005 | 61 | 32.9 | – | 3 | 3 | +0 |
+| 74 | Which flag is it? Flag #05 🎌 | paint the picture | 1,872 | 11 | 170.2 | – | 1 | 13 | – |
+| 54 | Which flag is it? Paint #03 🎨 | paint the picture | 1,850 | 29 | 63.8 | – | 1 | 5 | +4 |
+| 13 | Ball Escape: Can 1 Ball Beat 6 Spinning Rings? | escape rings | 1,689 | 55 | 30.7 | – | 0 | 84 | +1 |
+| 03 | Growing Ball Physics: Gets Bigger Every Bounce | growing ball | 1,676 | 61 | 27.5 | – | 2 | 6 | +0 |
+| 11 | Guess the Song in 10 Seconds: Bouncing Ball Ga | guess the song | 1,615 | 56 | 28.8 | – | 4 | 3 | +0 |
+| 10 | Speeding Ball Physics: Faster Every Bounce ⚡ | speeding ball | 1,611 | 60 | 26.9 | – | 5 | 5 | +1 |
+| 42 | Can 1 ball turn into 200? 🤯 | escape swarm (balls multiply) | 1,497 | 45 | 33.3 | – | 0 | 2 | +2 |
+| 78 | Which flag is it? Flag #07 🎌 | paint the picture | 1,490 | 7 | 212.9 | – | 2 | – | – |
+| 68 | Which flag is it? Flag #04 🎌 | paint the picture | 1,483 | 17 | 87.2 | – | 1 | 8 | +9 |
+| 47 | Can it break 20 layers? 💥 | break the core | 1,483 | 34 | 43.6 | – | 0 | 5 | +3 |
+| 62 | Which flag is it? Flag #02 🎌 | paint the picture | 1,454 | 23 | 63.2 | – | 0 | 6 | +5 |
+| 61 | 21 pendulums fall out of sync, then line up ag | pendulum wave | 1,450 | 24 | 60.4 | – | 0 | 4 | +3 |
+| 49 | Can 1 ball become 300? 🤯 | escape swarm (balls multiply) | 1,436 | 33 | 43.5 | – | 1 | 1 | +3 |
+| 08 | Ball Escape: 1 Ball vs 8 Spinning Rings (Satis | escape rings | 1,436 | 62 | 23.2 | – | 3 | 18 | +0 |
+| 05 | Guess the Song: Bouncing Ball Music Game 🎹 | guess the song | 1,429 | 58 | 24.6 | – | 5 | 7 | +9 |
+| 63 | 1 vs 199: can one ball take over? 🔴 | teams / infection | 1,417 | 22 | 64.4 | – | 0 | 5 | +3 |
+| 25 | Speeding Ball Physics: Faster Every Bounce in  | speeding ball | 1,414 | 51 | 27.7 | – | 0 | 8 | +1 |
+| 31 | Ball Physics: 3 Giant Layers, How Many Attempt | break the core | 1,399 | 47 | 29.8 | – | 0 | 2 | +1 |
+| 37 | Ball Escape Multiplier: Every Escape Spawns 2  | escape swarm (balls multiply) | 1,392 | 49 | 28.4 | – | 0 | 3 | +0 |
+| 01 | Satisfying Ball Escape: Can 1 Ball Beat 5 Ring | escape rings | 1,391 | 62 | 22.4 | – | 1 | 2 | +0 |
+| 24 | Growing Ball Physics: It Gets Bigger Every Bou | growing ball | 1,390 | 51 | 27.3 | – | 1 | 3 | +1 |
+| 12 | Guess the Christmas Song: Bouncing Ball Music  | guess the song | 1,388 | 55 | 25.2 | – | 0 | 14 | +8 |
+| 76 | Which flag is it? Flag #06 🎌 | paint the picture | 1,376 | 9 | 152.9 | – | 0 | 0 | – |
+| 65 | Which flag is it? Flag #03 🎌 | paint the picture | 1,374 | 20 | 68.7 | – | 1 | 8 | +5 |
+| 77 | Dominoes in a square spiral 🧩 | dominoes | 1,372 | 8 | 171.5 | – | 0 | 1 | – |
+| 57 | One red ball infects the rest 🔴 | teams / infection | 1,366 | 31 | 44.1 | – | 1 | 10 | +7 |
+| 09 | Ball Escape x3: Every Escape Spawns 3 Balls 🤯 | escape swarm (balls multiply) | 1,361 | 60 | 22.7 | – | 5 | 3 | +0 |
+| 20 | Halloween Ball Physics: Can It Break 13 Haunte | break the core | 1,335 | 53 | 25.2 | – | 0 | 3 | +5 |
+| 32 | Ball Escape: Can 1 Ball Beat 3 Super Fast Ring | escape rings | 1,332 | 50 | 26.6 | – | 0 | 42 | +0 |
+| 07 | Easy Guess the Song: Bouncing Ball Music 🎂 | guess the song | 1,332 | 59 | 22.6 | – | 6 | 6 | +0 |
+| 21 | Guess the Spooky Song: Bouncing Ball Halloween | guess the song | 1,304 | 53 | 24.6 | – | 0 | 2 | +1 |
+| 59 | It splits in half on every hit 🤯 | split to dust | 1,289 | 30 | 43.0 | – | 0 | 1 | +4 |
+| 22 | Diwali Ball Physics: Can It Break 11 Layers of | break the core | 1,288 | 45 | 28.6 | – | 0 | 5 | +2 |
+| 44 | When two balls touch, they split 🤯 | escape swarm (balls multiply) | 1,282 | 46 | 27.9 | – | 0 | 2 | +1 |
+| 27 | Guess the Nursery Rhyme: Bouncing Ball Music G | guess the song | 1,273 | 49 | 26.0 | – | 0 | 4 | +0 |
+| 17 | Can the Ball Reach the Core? Faster Every Atte | break the core | 1,265 | 54 | 23.4 | – | 1 | 9 | +0 |
+| 19 | Ball Speed Test: Starts at 2, Gets 30% Faster  | break the core | 1,264 | 52 | 24.3 | – | 0 | 3 | +0 |
+| 75 | 24 pendulums: watch them line up again 🌊 | pendulum wave | 1,256 | 10 | 125.6 | – | 0 | 6 | – |
+| 23 | Ball Multiplier Plinko: 5 Balls Become 300 Thr | multiplier plinko | 1,247 | 52 | 24.0 | – | 0 | 2 | +1 |
+| 15 | Guess the Song in 15 Seconds: Bouncing Ball Ga | guess the song | 1,240 | 56 | 22.1 | – | 0 | 1 | +1 |
+| 53 | What is it? Guess before the end Paint #02 🎨 | paint the picture | 1,239 | 28 | 44.2 | – | 1 | 6 | +5 |
+| 64 | 200 dominoes, one tiny push 🧩 | dominoes | 1,237 | 21 | 58.9 | – | 0 | 8 | +2 |
+| 04 | Plinko Bell Curve: 300 Balls on a Galton Board | plinko bell curve | 1,237 | 58 | 21.3 | – | 3 | 5 | +4 |
+| 06 | Guess the Classical Song: Bouncing Ball Melody | guess the song | 1,237 | 59 | 21.0 | – | 3 | 1 | +1 |
+| 66 | 15 pendulums make waves, then reset 🌊 | pendulum wave | 1,236 | 19 | 65.1 | – | 0 | 0 | +3 |
+| 60 | 1 domino to 100, each one bigger 🧩 | dominoes | 1,232 | 25 | 49.3 | – | 0 | 2 | +5 |
+| 55 | What is it? Guess before the end Paint #04 🎨 | paint the picture | 1,228 | 27 | 45.5 | – | 0 | 8 | +3 |
+| 43 | It grows every time it hits the wall 🔺 | growing ball | 1,224 | 44 | 27.8 | – | 0 | 5 | +2 |
+| 56 | What is it? Guess before the end Paint #05 🎨 | paint the picture | 1,216 | 26 | 46.8 | – | 0 | 9 | +4 |
+| 71 | 31 pendulums fall into chaos and back 🌊 | pendulum wave | 1,212 | 14 | 86.6 | – | 0 | 5 | +136 |
+| 34 | Growing Ball Physics: It Gets Bigger Every Bou | growing ball | 1,208 | 48 | 25.2 | – | 0 | 4 | +2 |
+| 70 | 4 teams, 1 winner. Pick yours 🏆 | teams / infection | 1,206 | 15 | 80.4 | – | 0 | 5 | +97 |
+| 69 | Tiny domino knocks down a giant 🧩 | dominoes | 1,203 | 16 | 75.2 | – | 0 | 0 | +6 |
+| 28 | Ball Physics: Can It Break 14 Thin Layers? 🔵 | break the core | 1,195 | 50 | 23.9 | – | 1 | 4 | +1 |
+| 72 | Can 1 of 147 shots miss? 🏀 | basket | 1,179 | 13 | 90.7 | – | 0 | 7 | – |
+| 45 | Which ball escapes first? 🏁 | escape swarm (balls multiply) | 1,179 | 46 | 25.6 | – | 0 | 5 | +2 |
+| 50 | Gravity flips on every bounce 🙃 | gravity flip | 1,160 | 36 | 32.2 | – | 2 | 3 | +2 |
+| 40 | Ball Escape: 1 Ball vs 10 Spinning Rings 😳 | escape rings | 1,158 | 48 | 24.1 | – | 0 | 46 | +0 |
+| 82 | Which door wins: A, B or C? 🚪 | doors | 1,128 | 3 | 376.0 | – | 0 | – | – |
+| 73 | Will 127 balls hit one spot? ✨ | focus | 1,120 | 12 | 93.3 | – | 0 | 5 | – |
+| 41 | Can it break all 12 glass layers? 🧊 | break the core | 1,112 | 44 | 25.3 | – | 0 | 4 | +1 |
+| 14 | Guess the Nursery Rhyme: Bouncing Ball Music G | guess the song | 1,108 | 57 | 19.4 | – | 1 | 8 | +0 |
+| 48 | Which of 5 balls escapes first? 🏁 | escape swarm (balls multiply) | 1,077 | 34 | 31.7 | – | 0 | 1 | +2 |
+| 67 | Red, blue or gold: pick one 🔴🔵🟡 | teams / infection | 784 | 18 | 43.6 | – | 0 | 10 | +3 |
+| 46 | Can it fit this gap? 🕳️ | escape rings | 540 | 35 | 15.4 | – | 0 | 9 | +2 |
+| 51 | Every wall hit adds a ball ➕ | spawn on hit | 441 | 35 | 12.6 | – | 0 | 6 | +4 |
+| 52 | What is it? Guess before the end Paint #01 🎨 | paint the picture | 403 | 33 | 12.2 | – | 0 | 12 | +2 |
+| 81 | 5 teams, only 1 survives. Pick yours 🏆 | teams / infection | 370 | 4 | 92.5 | – | 0 | – | – |
+| 58 | Red vs Blue: who takes over? 🔴🔵 | teams / infection | 176 | 32 | 5.5 | – | 0 | 4 | +2 |
+| 79 | Which sorting method wins? 📊 | sort | 90 | 6 | 15.0 | – | 0 | – | – |
+| 80 | A Christmas pendulum wave 🎄 | pendulum wave | 9 | 5 | 1.8 | – | 0 | – | – |
 
-_Too new to rank (under 3 days): 63 (1,136 views, 2 d), 64 (1,054 views, 1 d)_
+_Too new to rank (under 3 days): 83 (580 views, 2 d), 84 (1,230 views, 1 d)_
 
 ## Formats compared
 
 | Format | Ranked videos | Median views | Best | Median avg viewed % | Verdict |
 |---|---|---|---|---|---|
-| speeding ball | 2 | 1,509 | 10 (1,606) | – | **NOT ENOUGH DATA (need 3)** |
-| pendulum wave | 1 | 1,439 | 61 (1,439) | – | **NOT ENOUGH DATA (need 3)** |
-| escape swarm (balls multiply) | 8 | 1,374 | 02 (2,003) | – | **CONTINUE** |
-| escape rings | 6 | 1,361 | 13 (1,688) | – | **CONTINUE** |
-| growing ball | 4 | 1,305 | 03 (1,676) | – | **CONTINUE** |
-| guess the song | 9 | 1,303 | 11 (1,615) | – | **CONTINUE** |
-| break the core | 9 | 1,285 | 18 (2,100) | – | **CONTINUE** |
-| split to dust | 1 | 1,283 | 59 (1,283) | – | **NOT ENOUGH DATA (need 3)** |
-| multiplier plinko | 1 | 1,246 | 23 (1,246) | – | **NOT ENOUGH DATA (need 3)** |
-| paint the picture | 6 | 1,227 | 54 (1,844) | – | **WATCH** |
-| plinko bell curve | 1 | 1,226 | 04 (1,226) | – | **NOT ENOUGH DATA (need 3)** |
-| dominoes | 1 | 1,210 | 60 (1,210) | – | **NOT ENOUGH DATA (need 3)** |
-| gravity flip | 1 | 1,156 | 50 (1,156) | – | **NOT ENOUGH DATA (need 3)** |
-| teams / infection | 2 | 764 | 57 (1,356) | – | **NOT ENOUGH DATA (need 3)** |
-| spawn on hit | 1 | 435 | 51 (435) | – | **NOT ENOUGH DATA (need 3)** |
+| speeding ball | 2 | 1,512 | 10 (1,611) | – | **NOT ENOUGH DATA (need 3)** |
+| escape swarm (balls multiply) | 8 | 1,376 | 02 (2,005) | – | **CONTINUE** |
+| paint the picture | 11 | 1,376 | 74 (1,872) | – | **CONTINUE** |
+| escape rings | 6 | 1,361 | 13 (1,689) | – | **CONTINUE** |
+| growing ball | 4 | 1,307 | 03 (1,676) | – | **CONTINUE** |
+| guess the song | 9 | 1,304 | 11 (1,615) | – | **CONTINUE** |
+| split to dust | 1 | 1,289 | 59 (1,289) | – | **NOT ENOUGH DATA (need 3)** |
+| break the core | 9 | 1,288 | 18 (2,103) | – | **CONTINUE** |
+| multiplier plinko | 1 | 1,247 | 23 (1,247) | – | **NOT ENOUGH DATA (need 3)** |
+| plinko bell curve | 1 | 1,237 | 04 (1,237) | – | **NOT ENOUGH DATA (need 3)** |
+| pendulum wave | 5 | 1,236 | 61 (1,450) | – | **WATCH** |
+| dominoes | 4 | 1,234 | 77 (1,372) | – | **WATCH** |
+| basket | 1 | 1,179 | 72 (1,179) | – | **NOT ENOUGH DATA (need 3)** |
+| gravity flip | 1 | 1,160 | 50 (1,160) | – | **NOT ENOUGH DATA (need 3)** |
+| doors | 1 | 1,128 | 82 (1,128) | – | **NOT ENOUGH DATA (need 3)** |
+| focus | 1 | 1,120 | 73 (1,120) | – | **NOT ENOUGH DATA (need 3)** |
+| teams / infection | 6 | 995 | 63 (1,417) | – | **WATCH** |
+| spawn on hit | 1 | 441 | 51 (441) | – | **NOT ENOUGH DATA (need 3)** |
+| sort | 1 | 90 | 79 (90) | – | **NOT ENOUGH DATA (need 3)** |
 
 ## Instagram
 
-- **Followers:** 12 (+0 since 2026-11-30) · posts: 63 · Reels matched to our videos: 55
+- **Followers:** 12 (+1 since 2026-12-10) · posts: 77 · Reels matched to our videos: 69
 - Views, reach, saves and shares are **not available**: the access token lacks `instagram_manage_insights` (see `docs/INSTAGRAM_SETUP.md`). Likes and comments only; read plays in the Instagram app -> Professional dashboard.
 
 | # | Video | Format | Likes | Comments | Score | YouTube views |
 |---|---|---|---|---|---|---|
-| 13 | Ball Escape: Can 1 Ball Beat 6 Spinning  | escape rings | 84 | 0 | 84 | 1688 |
+| 13 | Ball Escape: Can 1 Ball Beat 6 Spinning  | escape rings | 84 | 0 | 84 | 1689 |
 | 40 | Ball Escape: 1 Ball vs 10 Spinning Rings | escape rings | 46 | 0 | 46 | 1158 |
 | 32 | Ball Escape: Can 1 Ball Beat 3 Super Fas | escape rings | 42 | 0 | 42 | 1332 |
-| 08 | Ball Escape: 1 Ball vs 8 Spinning Rings  | escape rings | 18 | 0 | 18 | 1434 |
-| 52 | What is it? Guess before the end Paint # | paint the picture | 12 | 0 | 12 | 401 |
-| 12 | Guess the Christmas Song: Bouncing Ball  | guess the song | 12 | 0 | 12 | 1375 |
-| 57 | One red ball infects the rest 🔴 | teams / infection | 10 | 0 | 10 | 1356 |
-| 56 | What is it? Guess before the end Paint # | paint the picture | 9 | 0 | 9 | 1208 |
-| 46 | Can it fit this gap? 🕳️ | escape rings | 9 | 0 | 9 | 537 |
+| 08 | Ball Escape: 1 Ball vs 8 Spinning Rings  | escape rings | 18 | 0 | 18 | 1436 |
+| 12 | Guess the Christmas Song: Bouncing Ball  | guess the song | 14 | 0 | 14 | 1388 |
+| 74 | Which flag is it? Flag #05 🎌 | paint the picture | 13 | 0 | 13 | 1872 |
+| 52 | What is it? Guess before the end Paint # | paint the picture | 12 | 0 | 12 | 403 |
+| 67 | Red, blue or gold: pick one 🔴🔵🟡 | teams / infection | 10 | 0 | 10 | 784 |
+| 57 | One red ball infects the rest 🔴 | teams / infection | 10 | 0 | 10 | 1366 |
+| 56 | What is it? Guess before the end Paint # | paint the picture | 9 | 0 | 9 | 1216 |
+| 46 | Can it fit this gap? 🕳️ | escape rings | 9 | 0 | 9 | 540 |
 | 17 | Can the Ball Reach the Core? Faster Ever | break the core | 9 | 0 | 9 | 1265 |
-| 55 | What is it? Guess before the end Paint # | paint the picture | 8 | 0 | 8 | 1222 |
-| 51 | Every wall hit adds a ball ➕ | spawn on hit | 6 | 1 | 8 | 435 |
-| 25 | Speeding Ball Physics: Faster Every Boun | speeding ball | 8 | 0 | 8 | 1412 |
-| 18 | Ball Physics: Can It Break 9 Spinning La | break the core | 8 | 0 | 8 | 2100 |
-| 14 | Guess the Nursery Rhyme: Bouncing Ball M | guess the song | 8 | 0 | 8 | 1107 |
-| 05 | Guess the Song: Bouncing Ball Music Game | guess the song | 8 | 0 | 8 | 1420 |
-| 03 | Growing Ball Physics: Gets Bigger Every  | growing ball | 7 | 0 | 7 | 1676 |
-| 62 | Which flag is it? Flag #02 🎌 | paint the picture | 6 | 0 | 6 | 1424 |
-| 53 | What is it? Guess before the end Paint # | paint the picture | 6 | 0 | 6 | 1232 |
+| 68 | Which flag is it? Flag #04 🎌 | paint the picture | 8 | 0 | 8 | 1483 |
+| 65 | Which flag is it? Flag #03 🎌 | paint the picture | 8 | 0 | 8 | 1374 |
+| 64 | 200 dominoes, one tiny push 🧩 | dominoes | 8 | 0 | 8 | 1237 |
+| 55 | What is it? Guess before the end Paint # | paint the picture | 8 | 0 | 8 | 1228 |
+| 51 | Every wall hit adds a ball ➕ | spawn on hit | 6 | 1 | 8 | 441 |
+| 25 | Speeding Ball Physics: Faster Every Boun | speeding ball | 8 | 0 | 8 | 1414 |
+| 18 | Ball Physics: Can It Break 9 Spinning La | break the core | 8 | 0 | 8 | 2103 |
+| 14 | Guess the Nursery Rhyme: Bouncing Ball M | guess the song | 8 | 0 | 8 | 1108 |
+| 72 | Can 1 of 147 shots miss? 🏀 | basket | 7 | 0 | 7 | 1179 |
+| 05 | Guess the Song: Bouncing Ball Music Game | guess the song | 7 | 0 | 7 | 1429 |
+| 75 | 24 pendulums: watch them line up again 🌊 | pendulum wave | 6 | 0 | 6 | 1256 |
+| 62 | Which flag is it? Flag #02 🎌 | paint the picture | 6 | 0 | 6 | 1454 |
+| 53 | What is it? Guess before the end Paint # | paint the picture | 6 | 0 | 6 | 1239 |
 | 07 | Easy Guess the Song: Bouncing Ball Music | guess the song | 6 | 0 | 6 | 1332 |
-| 63 | 1 vs 199: can one ball take over? 🔴 | teams / infection | 5 | 0 | 5 | 1136 |
-| 54 | Which flag is it? Paint #03 🎨 | paint the picture | 5 | 0 | 5 | 1844 |
-| 47 | Can it break 20 layers? 💥 | break the core | 5 | 0 | 5 | 1480 |
-| 45 | Which ball escapes first? 🏁 | escape swarm (balls multiply) | 5 | 0 | 5 | 1175 |
-| 43 | It grows every time it hits the wall 🔺 | growing ball | 5 | 0 | 5 | 1221 |
-| 22 | Diwali Ball Physics: Can It Break 11 Lay | break the core | 5 | 0 | 5 | 1285 |
-| 04 | Plinko Bell Curve: 300 Balls on a Galton | plinko bell curve | 5 | 0 | 5 | 1226 |
-| 10 | Speeding Ball Physics: Faster Every Boun | speeding ball | 5 | 0 | 5 | 1606 |
-| 61 | 21 pendulums fall out of sync, then line | pendulum wave | 4 | 0 | 4 | 1439 |
-| 58 | Red vs Blue: who takes over? 🔴🔵 | teams / infection | 4 | 0 | 4 | 172 |
-| 41 | Can it break all 12 glass layers? 🧊 | break the core | 4 | 0 | 4 | 1110 |
-| 34 | Growing Ball Physics: It Gets Bigger Eve | growing ball | 4 | 0 | 4 | 1206 |
+| 03 | Growing Ball Physics: Gets Bigger Every  | growing ball | 6 | 0 | 6 | 1676 |
+| 73 | Will 127 balls hit one spot? ✨ | focus | 5 | 0 | 5 | 1120 |
+| 71 | 31 pendulums fall into chaos and back 🌊 | pendulum wave | 5 | 0 | 5 | 1212 |
+| 70 | 4 teams, 1 winner. Pick yours 🏆 | teams / infection | 5 | 0 | 5 | 1206 |
+| 63 | 1 vs 199: can one ball take over? 🔴 | teams / infection | 5 | 0 | 5 | 1417 |
+| 54 | Which flag is it? Paint #03 🎨 | paint the picture | 5 | 0 | 5 | 1850 |
+| 47 | Can it break 20 layers? 💥 | break the core | 5 | 0 | 5 | 1483 |
+| 45 | Which ball escapes first? 🏁 | escape swarm (balls multiply) | 5 | 0 | 5 | 1179 |
+| 43 | It grows every time it hits the wall 🔺 | growing ball | 5 | 0 | 5 | 1224 |
+| 22 | Diwali Ball Physics: Can It Break 11 Lay | break the core | 5 | 0 | 5 | 1288 |
+| 04 | Plinko Bell Curve: 300 Balls on a Galton | plinko bell curve | 5 | 0 | 5 | 1237 |
+| 10 | Speeding Ball Physics: Faster Every Boun | speeding ball | 5 | 0 | 5 | 1611 |
+| 61 | 21 pendulums fall out of sync, then line | pendulum wave | 4 | 0 | 4 | 1450 |
+| 58 | Red vs Blue: who takes over? 🔴🔵 | teams / infection | 4 | 0 | 4 | 176 |
+| 41 | Can it break all 12 glass layers? 🧊 | break the core | 4 | 0 | 4 | 1112 |
+| 34 | Growing Ball Physics: It Gets Bigger Eve | growing ball | 4 | 0 | 4 | 1208 |
 | 27 | Guess the Nursery Rhyme: Bouncing Ball M | guess the song | 4 | 0 | 4 | 1273 |
-| 28 | Ball Physics: Can It Break 14 Thin Layer | break the core | 4 | 0 | 4 | 1193 |
+| 28 | Ball Physics: Can It Break 14 Thin Layer | break the core | 4 | 0 | 4 | 1195 |
 | 16 | Ball Multiplier Plinko: 10 Balls Become  | multiplier plinko | 4 | 0 | 4 | – |
-| 50 | Gravity flips on every bounce 🙃 | gravity flip | 3 | 0 | 3 | 1156 |
-| 31 | Ball Physics: 3 Giant Layers, How Many A | break the core | 3 | 0 | 3 | 1398 |
-| 37 | Ball Escape Multiplier: Every Escape Spa | escape swarm (balls multiply) | 3 | 0 | 3 | 1389 |
-| 24 | Growing Ball Physics: It Gets Bigger Eve | growing ball | 3 | 0 | 3 | 1389 |
+| 50 | Gravity flips on every bounce 🙃 | gravity flip | 3 | 0 | 3 | 1160 |
+| 37 | Ball Escape Multiplier: Every Escape Spa | escape swarm (balls multiply) | 3 | 0 | 3 | 1392 |
+| 24 | Growing Ball Physics: It Gets Bigger Eve | growing ball | 3 | 0 | 3 | 1390 |
 | 19 | Ball Speed Test: Starts at 2, Gets 30% F | break the core | 3 | 0 | 3 | 1264 |
-| 20 | Halloween Ball Physics: Can It Break 13  | break the core | 3 | 0 | 3 | 1330 |
+| 20 | Halloween Ball Physics: Can It Break 13  | break the core | 3 | 0 | 3 | 1335 |
 | 11 | Guess the Song in 10 Seconds: Bouncing B | guess the song | 3 | 0 | 3 | 1615 |
-| 09 | Ball Escape x3: Every Escape Spawns 3 Ba | escape swarm (balls multiply) | 3 | 0 | 3 | 1360 |
-| 02 | Ball Escape Multiplier: Every Escape Spa | escape swarm (balls multiply) | 3 | 0 | 3 | 2003 |
-| 60 | 1 domino to 100, each one bigger 🧩 | dominoes | 2 | 0 | 2 | 1210 |
-| 42 | Can 1 ball turn into 200? 🤯 | escape swarm (balls multiply) | 2 | 0 | 2 | 1491 |
-| 44 | When two balls touch, they split 🤯 | escape swarm (balls multiply) | 2 | 0 | 2 | 1281 |
-| 23 | Ball Multiplier Plinko: 5 Balls Become 3 | multiplier plinko | 2 | 0 | 2 | 1246 |
-| 21 | Guess the Spooky Song: Bouncing Ball Hal | guess the song | 2 | 0 | 2 | 1303 |
+| 09 | Ball Escape x3: Every Escape Spawns 3 Ba | escape swarm (balls multiply) | 3 | 0 | 3 | 1361 |
+| 02 | Ball Escape Multiplier: Every Escape Spa | escape swarm (balls multiply) | 3 | 0 | 3 | 2005 |
+| 60 | 1 domino to 100, each one bigger 🧩 | dominoes | 2 | 0 | 2 | 1232 |
+| 42 | Can 1 ball turn into 200? 🤯 | escape swarm (balls multiply) | 2 | 0 | 2 | 1497 |
+| 44 | When two balls touch, they split 🤯 | escape swarm (balls multiply) | 2 | 0 | 2 | 1282 |
+| 31 | Ball Physics: 3 Giant Layers, How Many A | break the core | 2 | 0 | 2 | 1399 |
+| 23 | Ball Multiplier Plinko: 5 Balls Become 3 | multiplier plinko | 2 | 0 | 2 | 1247 |
+| 21 | Guess the Spooky Song: Bouncing Ball Hal | guess the song | 2 | 0 | 2 | 1304 |
 | 01 | Satisfying Ball Escape: Can 1 Ball Beat  | escape rings | 2 | 0 | 2 | 1391 |
-| 59 | It splits in half on every hit 🤯 | split to dust | 1 | 0 | 1 | 1283 |
-| 49 | Can 1 ball become 300? 🤯 | escape swarm (balls multiply) | 1 | 0 | 1 | 1431 |
-| 48 | Which of 5 balls escapes first? 🏁 | escape swarm (balls multiply) | 1 | 0 | 1 | 1074 |
-| 15 | Guess the Song in 15 Seconds: Bouncing B | guess the song | 1 | 0 | 1 | 1239 |
-| 06 | Guess the Classical Song: Bouncing Ball  | guess the song | 1 | 0 | 1 | 1236 |
+| 77 | Dominoes in a square spiral 🧩 | dominoes | 1 | 0 | 1 | 1372 |
+| 59 | It splits in half on every hit 🤯 | split to dust | 1 | 0 | 1 | 1289 |
+| 49 | Can 1 ball become 300? 🤯 | escape swarm (balls multiply) | 1 | 0 | 1 | 1436 |
+| 48 | Which of 5 balls escapes first? 🏁 | escape swarm (balls multiply) | 1 | 0 | 1 | 1077 |
+| 15 | Guess the Song in 15 Seconds: Bouncing B | guess the song | 1 | 0 | 1 | 1240 |
+| 06 | Guess the Classical Song: Bouncing Ball  | guess the song | 1 | 0 | 1 | 1237 |
+| 76 | Which flag is it? Flag #06 🎌 | paint the picture | 0 | 0 | 0 | 1376 |
+| 69 | Tiny domino knocks down a giant 🧩 | dominoes | 0 | 0 | 0 | 1203 |
+| 66 | 15 pendulums make waves, then reset 🌊 | pendulum wave | 0 | 0 | 0 | 1236 |
 
 _Score = likes + 2 x comments. Small numbers: with only a handful of followers one like moves the ranking, so read Instagram as a rough signal until reach data exists._
 
 | Format on Instagram | Reels | Median score | Best |
 |---|---|---|---|
 | escape rings | 6 | 30.0 | 84 |
+| paint the picture | 10 | 8.0 | 13 |
 | spawn on hit | 1 | 8 | 8 |
-| paint the picture | 6 | 7.0 | 12 |
+| basket | 1 | 7 | 7 |
 | speeding ball | 2 | 6.5 | 8 |
-| teams / infection | 3 | 5 | 10 |
+| focus | 1 | 5 | 5 |
+| teams / infection | 5 | 5 | 10 |
 | plinko bell curve | 1 | 5 | 5 |
-| growing ball | 4 | 4.5 | 7 |
-| pendulum wave | 1 | 4 | 4 |
+| pendulum wave | 4 | 4.5 | 6 |
+| growing ball | 4 | 4.5 | 6 |
 | break the core | 9 | 4 | 9 |
-| guess the song | 9 | 4 | 12 |
+| guess the song | 9 | 4 | 14 |
 | gravity flip | 1 | 3 | 3 |
 | multiplier plinko | 2 | 3.0 | 4 |
 | escape swarm (balls multiply) | 8 | 2.5 | 5 |
-| dominoes | 1 | 2 | 2 |
+| dominoes | 4 | 1.5 | 8 |
 | split to dust | 1 | 1 | 1 |
 
 ## What this means for the content plan
 
-- **Best video:** 18 "Ball Physics: Can It Break 9 Spinning Layers? 🌀" (2,100 views, break the core). **Weakest:** 58 (172, teams / infection).
-- **Formats with enough videos:** best median = escape swarm (balls multiply) (1,374), lowest = paint the picture (1,227).
+- **Best video:** 18 "Ball Physics: Can It Break 9 Spinning Layers? 🌀" (2,103 views, break the core). **Weakest:** 80 (9, pendulum wave).
+- **Formats with enough videos:** best median = escape swarm (balls multiply) (1,376), lowest = teams / infection (995).
 - speeding ball: only 2 ranked video(s): make 1 more with different dials before judging it.
-- pendulum wave: only 1 ranked video(s): make 2 more with different dials before judging it.
 - escape swarm (balls multiply): **continue**, queue more variants (different shape, layers, speed, song, palette).
+- paint the picture: **continue**, queue more variants (different shape, layers, speed, song, palette).
 - escape rings: **continue**, queue more variants (different shape, layers, speed, song, palette).
 - growing ball: **continue**, queue more variants (different shape, layers, speed, song, palette).
 - guess the song: **continue**, queue more variants (different shape, layers, speed, song, palette).
-- break the core: **continue**, queue more variants (different shape, layers, speed, song, palette).
 - split to dust: only 1 ranked video(s): make 2 more with different dials before judging it.
+- break the core: **continue**, queue more variants (different shape, layers, speed, song, palette).
 - multiplier plinko: only 1 ranked video(s): make 2 more with different dials before judging it.
-- paint the picture: **watch**, change the hook or packaging before making more.
 - plinko bell curve: only 1 ranked video(s): make 2 more with different dials before judging it.
-- dominoes: only 1 ranked video(s): make 2 more with different dials before judging it.
+- pendulum wave: **watch**, change the hook or packaging before making more.
+- dominoes: **watch**, change the hook or packaging before making more.
+- basket: only 1 ranked video(s): make 2 more with different dials before judging it.
 - gravity flip: only 1 ranked video(s): make 2 more with different dials before judging it.
-- teams / infection: only 2 ranked video(s): make 1 more with different dials before judging it.
+- doors: only 1 ranked video(s): make 2 more with different dials before judging it.
+- focus: only 1 ranked video(s): make 2 more with different dials before judging it.
+- teams / infection: **watch**, change the hook or packaging before making more.
 - spawn on hit: only 1 ranked video(s): make 2 more with different dials before judging it.
+- sort: only 1 ranked video(s): make 2 more with different dials before judging it.
 
 <!-- NOTES START -->
 **2026-10-30 — first snapshot (decisions)**
@@ -222,4 +266,7 @@ _Score = likes + 2 x comments. Small numbers: with only a handful of followers o
 - 2026-11-26 (Instagram only): 12 followers (+1 since 11-19). Escape rings still lead by far (13: 84, 40: 48, 32: 42 likes). New formats on likes: 52 heart 12 (YouTube 399: disagrees), 57 infection 10, 53 cat 6, 54 flag 4 (YouTube 1,493: disagrees), 58 4, 59 1; too few and too young for a verdict. Reels post hours late: recent ig_posted_at are 6-11 h after the 17:00 slot, often at night India time (54 02:26, 53 04:17), although the workflow runs in India time, so scheduled runs are probably starting far less often than every 15 min (not verified: no run history read). Insights permission still missing. Fixed two tool bugs: ig_snapshot read only 50 of 57 posts; the report labelled paint/teams/split videos as guess the song (the format tables above written earlier today were affected). Put escape rings first on Instagram when ordering.
 - 2026-11-30: **YouTube not read** (Studio asked 'Verify it's you'; sign-in not completed), so the tables in this file are still from 11-26. Instagram: 12 followers (+0 since 11-26), likes on matched Reels 397 -> 420 (+21 from the new 55, 56, 60, 61; +2 net on older ones), 1 comment. Newest: 55 = 8, 56 = 8, 61 = 3, 60 = 2 (60 and 61 under 3 days old). Escape rings still lead (13: 84, 40: 47, 32: 42). Posting delay: 55 and 56 about 3 h, 60 about 2 h, 61 about 7.4 h. No verdict on dominoes or pendulum yet.
 - 2026-12-03: YouTube read again (last 11-26). 48 older videos gained only +435 views in a week (frozen). 28-day views 44,800 -> 34,600 and watch hours 110.5 -> 84.1, while videos published in the 28-day window fell 35 -> 28, so the drop is mostly fewer videos; new ones still land at 1,100-1,450 (60 1,210, 61 1,439, 62 1,424, 63 1,136 at 2 d, 64 1,054 under 1 d). Subscribers 59 (public page; 57 on 11-30), +20 in 28 d (0.58 per 1,000 views). Paint 52-56: 401 / 1,232 / 1,844 / 1,222 / 1,208 = WATCH overall; flags (54, 62) are the best of it. Teams 57/58/63: 1,356 / 172 / 1,136 = WATCH. Dominoes and pendulum: 1 ranked video each, not enough data. Calm sound (63 on): too early, average % viewed not read. Instagram: 12 followers (flat since 11-26), likes 420 -> 434. Public view counts of the newest 12 Reels (read from the embed pages, first time): 94-791, median about 580 (63 791, 54 564, 62 658, 61 522, 60 148, 59 94). Video 64 (due 12-02 17:00) was still not posted at 12:00 on 12-03: check the GitHub run.
+- 2026-12-10: total views 70,623 -> 79,435 in a week, almost all from the new videos (55 older ones +573). 28-day views 34,600 -> 30,200, watch hours 84.1 -> 64.7 (28 -> 26 videos published in the window). Subscribers 59 (public page), unchanged since 12-03; +10 in 28 d (was +20). Flags are the best recent format: 54 1,846, 62 1,449, 65 1,369, 68 1,474 (median about 1,460 vs channel 1,285): CONTINUE. Teams 57/58/63/67/70: 1,359 / 174 / 1,414 / 781 / 1,109 = WATCH. Dominoes 60/64/69: 1,227 / 1,235 / 1,197 = WATCH. Pendulum 61/66: 2 ranked, not enough data. Calm sound (63 on): views in the same band as before; average % viewed not read, so no verdict. Instagram: 11 followers (-1); public views of the newest 12 Reels 52-871, median about 540 (flags and teams highest, 15 pendulums 99 and giant domino 52 lowest). Posting still late: videos 64-70 posted 5-24 h after the slot, 71 (due 12-09 17:00) not posted when read. Queue ends 12-15; 78-92 built, not uploaded.
+- 2026-12-23: total views 79,435 -> 92,880 in 13 days (the 62 older videos only +373: frozen; the rest is new videos). 28-day views 30,200 -> 33,100, watch hours 64.7 -> 68.4, 28 videos published in the window (26 before). Subscribers: public page not read, Studio +10 in 28 d (same as 12-10). Instagram 12 followers (+1). NEW BATCH, first week (YouTube views, age in days): 78 flag Indonesia 1,490 (7), 82 which door 1,128 (3), 84 flag Germany 1,230 (1), 83 triangle dominoes 580 (2), 81 five teams 370 (4), 79 sort race 90 (6), 80 Christmas pendulums 9 (5). All are public and playable (checked on the public pages), so the low ones are real: YouTube stopped showing them, most likely after a weak start (viewed-vs-swiped not read, so the cause is NOT confirmed). Verdicts: flags / paint CONTINUE (11 ranked, median 1,376; 74 Mexico 1,872 is the best new one); teams WATCH (median 995, 81 = 370); dominoes WATCH (median 1,234); pendulum WATCH (5 ranked, median 1,236; Christmas = 9 is an outlier, but its title had no question); sort and doors 1 video each, not enough data (do not make more sort races until viewed-vs-swiped of 79 is read). Calm sound (63 on): views in the same band as before, no verdict. Instagram: public views of the newest 12 Reels 53-974, median about 470; 74 flag Mexico is the best (13 likes, 718 views). INSTAGRAM HAS NOT POSTED SINCE 12-15 18:54: videos 78-85 have no ig_posted_at because the dates for 78-92 were never pushed to GitHub (local status.v1.json only). Posting delay before that: 71 37 h, 72 28 h, 73 20 h, 74 12 h, 75 15 h, 76 6 h, 77 2 h.
+- 2026-12-23 STAYED TO WATCH (Studio video -> Analytics -> Engagement; read for 75 videos, data in the Studio, not yet in analytics_log.json): median 57%. By format: dominoes 74%, pendulum 60%, escape 59%, paint 59%, flags 57%, breaker 56%, swarm 54%, growing 51%, basket 50%, name-the-song 49%, focus 48%, gravity flip 44%; 80 Christmas pendulum 33% (9 views). Correlation with views is -0.35: the videos people watch longest (79 sort 88%, 81 five teams 82%, 83 triangle dominoes 81%, dominoes 74%) are NOT the ones with most views. Reading: watching is not the limit; the size of the audience YouTube tests each Short with is (about 1,200-1,450 for everything, 97% from the Shorts feed). Levers left: shares/comments/likes (nearly zero today), a concept strong enough to be shared, and traffic from outside the feed (search titles, website, Instagram). Do not conclude that dominoes/teams are bad: high stay, young, few views.
 <!-- NOTES END -->

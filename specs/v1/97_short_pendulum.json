@@ -1,0 +1,66 @@
+{
+  "title": "Will 9 pendulums line up again?",
+  "theme": "loop",
+  "physics": "pendulum",
+  "seed": 1,
+  "duration": 14,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "n": 9,
+    "n0": 6,
+    "cyc": 14
+  },
+  "qa": {
+    "winSec": [
+      10,
+      14
+    ]
+  },
+  "music": {
+    "bpm": 84,
+    "key": "C",
+    "mode": "major",
+    "prog": [
+      "C",
+      "Am",
+      "F",
+      "G"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "9 pendulums, will they line up? 🌊",
+    "description": "Nine pendulums swing out of sync. Watch them line up again at the end.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "pendulum wave",
+      "pendulum",
+      "satisfying",
+      "simulation",
+      "asmr"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 97,
+  "bg": {
+    "top": "#1f1a0d",
+    "bottom": "#0a0803",
+    "style": "grid",
+    "tint": "rgba(255,230,140,0.045)"
+  }
+}

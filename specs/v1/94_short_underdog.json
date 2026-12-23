@@ -1,0 +1,70 @@
+{
+  "title": "2 red vs 98 blue: who wins?",
+  "theme": "loop",
+  "physics": "teams",
+  "seed": 14,
+  "duration": 17.08,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#FF3B4E",
+      "#3B8BFF"
+    ]
+  },
+  "params": {
+    "start": [
+      2,
+      98
+    ],
+    "names": [
+      "RED",
+      "BLUE"
+    ],
+    "sure": true,
+    "sub": "INFECTED EVERYONE"
+  },
+  "qa": {
+    "winSec": [
+      6,
+      18
+    ]
+  },
+  "music": {
+    "bpm": 96,
+    "key": "D",
+    "mode": "minor",
+    "prog": [
+      "Dm",
+      "Bb",
+      "F",
+      "C"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "2 red vs 98 blue \ud83d\udd34\ud83d\udd35",
+    "description": "2 red balls against 98 blue. Red turns every ball it touches. Can red win? Comment RED or BLUE!\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "infection simulation",
+      "red vs blue",
+      "ball physics",
+      "satisfying",
+      "simulation"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 94,
+  "bg": {
+    "top": "#2b0f12",
+    "bottom": "#0c0405",
+    "style": "grid",
+    "tint": "rgba(255,150,150,0.045)"
+  }
+}

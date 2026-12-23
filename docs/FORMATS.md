@@ -90,10 +90,10 @@ YouTube's current policy), so every variant must feel different, not just recolo
 | 5 Growing ball | yes | 03, 24, 34, 43 (triangle test) | 03 live | 03: 1,672 views, avg viewed 54.7%; 24 = 695 in its first hours (2026-11-02; 1 ranked video: not enough data) |
 | 6 Speeding ball | yes | 10, 25, 39 | 10 live | 10: 1,592 views, avg viewed 56.2% (1 ranked video: not enough data) |
 | 1 / 2 Escape (extreme scale, clock) | small change | rings: 01, 08, 13, 32, 40; swarm: 02, 09, 37, 42 (1 ball to 200 test), 44 (split on touch), 45 (race: first ball out wins) | 01-13 live/scheduled | rings: median 1,406 views, **Instagram's best format** (median score 18; video 13 = 71 likes); swarm: 02 is the channel's best (1,992) |
-| New: Paint the picture (`paint`) | yes | 52-56 | Nov 20-27 | 2026-12-03: 52 = 401, 53 = 1,232, 54 = 1,844 (flag), 55 = 1,222, 56 = 1,208, 62 = 1,424 (flag): median about 1,230 vs channel 1,285: **WATCH**; flags are the best part |
-| New: Teams / infection (`teams`) | yes | 57, 58 | Nov 21-22 | 2026-12-03: 57 = 1,356, 58 = 172, 63 = 1,136 (2 d): **WATCH**, below the channel median |
+| New: Paint the picture (`paint`) | yes | 52-56 | Nov 20-27 | 2026-12-03: 52 = 401, 53 = 1,232, 54 = 1,844 (flag), 55 = 1,222, 56 = 1,208, 62 = 1,424 (flag): median about 1,230 vs channel 1,285: **WATCH**; flags are the best part. 2026-12-10: flags 54/62/65/68 = 1,846 / 1,449 / 1,369 / 1,474: **CONTINUE**. 2026-12-23: 74 = 1,872, 76 = 1,376, 78 = 1,490, 84 = 1,230 (1 d); 11 ranked, median 1,376: **CONTINUE** |
+| New: Teams / infection (`teams`) | yes | 57, 58 | Nov 21-22 | 2026-12-03: 57 = 1,356, 58 = 172, 63 = 1,136 (2 d): **WATCH**, below the channel median. 2026-12-10: 67 = 781, 70 = 1,109: **WATCH**. 2026-12-23: 81 (five teams) = 370; median of 6 = 995: **WATCH** |
 | New: Split to dust (`split`) | yes | 59 | Nov 23 | 2026-11-26: 1,281 at 3 d (1 video) |
-| New: Dominoes, Pendulum wave | yes | 60, 61, 64, 66, 69, 71 | Nov 28 - Dec 9 | 2026-12-03: 60 = 1,210, 61 = 1,439 (1 ranked video each: not enough data) |
+| New: Dominoes, Pendulum wave | yes | 60, 61, 64, 66, 69, 71 | Nov 28 - Dec 9 | 2026-12-03: 60 = 1,210, 61 = 1,439 (1 ranked video each: not enough data). 2026-12-10: dominoes 60/64/69 = 1,227 / 1,235 / 1,197: **WATCH**; pendulum 61/66 = 1,447 / 1,233: not enough data. 2026-12-23: dominoes 77 = 1,372, 83 = 580; pendulum 71 = 1,212, 75 = 1,256, 80 = 9: both **WATCH** |
 | everything else in the catalog | no | – | – | – |
 
 ### Keep / drop rule and batch mix (set 2026-10-31)

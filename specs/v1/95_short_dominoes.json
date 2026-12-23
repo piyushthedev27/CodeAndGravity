@@ -1,0 +1,66 @@
+{
+  "title": "1 domino knocks 60",
+  "theme": "loop",
+  "physics": "dominoes",
+  "seed": 1,
+  "duration": 15.75,
+  "end": "loop",
+  "colors": {
+    "bg": "#0e1530",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0",
+      "#B388FF",
+      "#FF6BCB",
+      "#FFD166"
+    ]
+  },
+  "params": {
+    "n": 60,
+    "fall0": 10,
+    "fallK": 0.17
+  },
+  "qa": {
+    "winSec": [
+      6,
+      16
+    ]
+  },
+  "music": {
+    "bpm": 92,
+    "key": "F",
+    "mode": "major",
+    "prog": [
+      "F",
+      "Dm",
+      "Bb",
+      "C"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "swing": 0.12
+  },
+  "meta": {
+    "title": "1 domino knocks 60 \ud83e\udde9",
+    "description": "One tiny push, 60 dominoes, each one bigger. Does the last one fall?\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+      "domino chain reaction",
+      "dominoes",
+      "satisfying",
+      "simulation",
+      "asmr"
+    ],
+    "hashtags": [
+      "#satisfying",
+      "#simulation",
+      "#shorts"
+    ]
+  },
+  "episode": 95,
+  "bg": {
+    "top": "#0d2a1f",
+    "bottom": "#030c08",
+    "style": "stripes",
+    "tint": "rgba(140,255,200,0.04)"
+  }
+}

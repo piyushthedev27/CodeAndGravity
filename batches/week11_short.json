@@ -1,0 +1,308 @@
+{
+ "items": [
+  {
+   "base": "91_basket_round2",
+   "name": "short_basket",
+   "num": 93,
+   "episode": 93,
+   "physics": "basket",
+   "title": "Will all 100 shots score?",
+   "params": {
+    "pads": 12,
+    "air": 108,
+    "waves": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      3,
+      60,
+      12
+     ],
+     [
+      8,
+      150,
+      8
+     ],
+     [
+      16,
+      250,
+      5
+     ],
+     [
+      32,
+      350,
+      3
+     ],
+     [
+      40,
+      470,
+      2
+     ]
+    ]
+   },
+   "bg": {
+    "top": "#2a0d1f",
+    "bottom": "#0b0309",
+    "style": "rays",
+    "tint": "rgba(255,140,200,0.05)"
+   },
+   "music": {
+    "bpm": 112,
+    "key": "E",
+    "mode": "minor",
+    "prog": [
+     "Em",
+     "C",
+     "G",
+     "D"
+    ],
+    "drums": "soft",
+    "arp": false
+   },
+   "meta": {
+    "title": "Will all 100 shots score? 🏀",
+    "description": "One shot, then more and more. Does every shot go in? Comment YES or NO!\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+     "basketball",
+     "every shot scores",
+     "ball physics",
+     "satisfying",
+     "simulation"
+    ],
+    "hashtags": [
+     "#satisfying",
+     "#simulation",
+     "#shorts"
+    ]
+   },
+   "qa": {
+    "winSec": [
+     9,
+     15
+    ]
+   },
+   "duration": 13
+  },
+  {
+   "base": "57_infect_one_red",
+   "name": "short_underdog",
+   "num": 94,
+   "episode": 94,
+   "physics": "teams",
+   "title": "2 red vs 98 blue: who wins?",
+   "params": {
+    "start": [
+     2,
+     98
+    ]
+   },
+   "bg": {
+    "top": "#2b0f12",
+    "bottom": "#0c0405",
+    "style": "grid",
+    "tint": "rgba(255,150,150,0.045)"
+   },
+   "music": {
+    "bpm": 96,
+    "key": "D",
+    "mode": "minor",
+    "prog": [
+     "Dm",
+     "Bb",
+     "F",
+     "C"
+    ],
+    "drums": "soft",
+    "arp": false
+   },
+   "meta": {
+    "title": "2 red vs 98 blue 🔴🔵",
+    "description": "2 red balls against 98 blue. Red turns every ball it touches. Can red win? Comment RED or BLUE!\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+     "infection simulation",
+     "red vs blue",
+     "ball physics",
+     "satisfying",
+     "simulation"
+    ],
+    "hashtags": [
+     "#satisfying",
+     "#simulation",
+     "#shorts"
+    ]
+   },
+   "qa": {
+    "winSec": [
+     6,
+     18
+    ]
+   },
+   "target": 13
+  },
+  {
+   "base": "60_dominoes_one_to_hundred",
+   "name": "short_dominoes",
+   "num": 95,
+   "episode": 95,
+   "physics": "dominoes",
+   "title": "1 domino knocks 60",
+   "params": {
+    "n": 60
+   },
+   "bg": {
+    "top": "#0d2a1f",
+    "bottom": "#030c08",
+    "style": "stripes",
+    "tint": "rgba(140,255,200,0.04)"
+   },
+   "music": {
+    "bpm": 92,
+    "key": "F",
+    "mode": "major",
+    "prog": [
+     "F",
+     "Dm",
+     "Bb",
+     "C"
+    ],
+    "drums": "soft",
+    "arp": false
+   },
+   "meta": {
+    "title": "1 domino knocks 60 🧩",
+    "description": "One tiny push, 60 dominoes, each one bigger. Does the last one fall?\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+     "domino chain reaction",
+     "dominoes",
+     "satisfying",
+     "simulation",
+     "asmr"
+    ],
+    "hashtags": [
+     "#satisfying",
+     "#simulation",
+     "#shorts"
+    ]
+   },
+   "qa": {
+    "winSec": [
+     6,
+     16
+    ]
+   },
+   "target": 12
+  },
+  {
+   "base": "82_which_door",
+   "name": "short_doors",
+   "num": 96,
+   "episode": 96,
+   "physics": "doors",
+   "title": "Which door wins? A, B or C",
+   "params": {
+    "goal": 5,
+    "dropEvery": 30
+   },
+   "bg": {
+    "top": "#0d1f3a",
+    "bottom": "#02060e",
+    "style": "dots",
+    "tint": "rgba(140,190,255,0.06)"
+   },
+   "music": {
+    "bpm": 100,
+    "key": "G",
+    "mode": "minor",
+    "prog": [
+     "Gm",
+     "Eb",
+     "Bb",
+     "F"
+    ],
+    "drums": "soft",
+    "arp": false
+   },
+   "meta": {
+    "title": "Which door wins? 🚪",
+    "description": "Balls fall through the pegs into doors A, B and C. First door to catch 5 wins. Comment A, B or C!\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+     "plinko",
+     "galton board",
+     "which door",
+     "ball physics",
+     "satisfying"
+    ],
+    "hashtags": [
+     "#satisfying",
+     "#simulation",
+     "#shorts"
+    ]
+   },
+   "qa": {
+    "winSec": [
+     6,
+     18
+    ]
+   },
+   "target": 13
+  },
+  {
+   "base": "66_pendulum_15",
+   "name": "short_pendulum",
+   "num": 97,
+   "episode": 97,
+   "physics": "pendulum",
+   "title": "Will 9 pendulums line up again?",
+   "params": {
+    "n": 9,
+    "n0": 6,
+    "cyc": 14
+   },
+   "bg": {
+    "top": "#1f1a0d",
+    "bottom": "#0a0803",
+    "style": "grid",
+    "tint": "rgba(255,230,140,0.045)"
+   },
+   "music": {
+    "bpm": 84,
+    "key": "C",
+    "mode": "major",
+    "prog": [
+     "C",
+     "Am",
+     "F",
+     "G"
+    ],
+    "drums": "soft",
+    "arp": false
+   },
+   "meta": {
+    "title": "9 pendulums, will they line up? 🌊",
+    "description": "Nine pendulums swing out of sync. Watch them line up again at the end.\n\nNew satisfying physics loops on CodeAndGravity.",
+    "tags": [
+     "pendulum wave",
+     "pendulum",
+     "satisfying",
+     "simulation",
+     "asmr"
+    ],
+    "hashtags": [
+     "#satisfying",
+     "#simulation",
+     "#shorts"
+    ]
+   },
+   "qa": {
+    "winSec": [
+     10,
+     14
+    ]
+   },
+   "duration": 14
+  }
+ ]
+}
