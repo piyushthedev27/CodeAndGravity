@@ -18,6 +18,6 @@ for p in sorted((ROOT / "specs" / ver).glob("*.json")):
     desc = meta.get("description", spec["title"]) + "\n\n" + " ".join("#" + h.lstrip("#") for h in hashtags)
     e = status.setdefault(num, {"uploaded": False, "uploaded_at": ""})
     e.update(title=meta.get("title", spec["title"]), description=desc, tags=tags, file=video.name,
-             export_path=f"exports/{video.name}", recorded=video.exists(), spec=f"{ver}/{p.stem}")
+             export_path=f"exports/{video.name}", recorded=video.exists() or video.with_name("ig_" + video.name).exists(), spec=f"{ver}/{p.stem}")
     print(num, "ok " if video.exists() else "NO VIDEO", e["title"].encode("ascii", "replace").decode())
 status_path.write_text(json.dumps(status, indent=4, ensure_ascii=False), encoding="utf-8")

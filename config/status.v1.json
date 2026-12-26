@@ -2632,12 +2632,13 @@
         "file": "v1_94_short_underdog.mp4",
         "export_path": "exports/v1_94_short_underdog.mp4",
         "recorded": true,
-        "spec": "v1/94_short_underdog"
+        "spec": "v1/94_short_underdog",
+        "plan_slot": "2027-01-11 17:00"
     },
     "95": {
         "uploaded": false,
         "uploaded_at": "",
-        "title": "1 domino knocks 60 🧩",
+        "title": "Will the last domino fall? 🧩",
         "description": "One tiny push, 60 dominoes, each one bigger. Does the last one fall?\n\nNew satisfying physics loops on CodeAndGravity.\n\n#satisfying #simulation #shorts",
         "tags": [
             "domino chain reaction",
@@ -2652,7 +2653,8 @@
         "file": "v1_95_short_dominoes.mp4",
         "export_path": "exports/v1_95_short_dominoes.mp4",
         "recorded": true,
-        "spec": "v1/95_short_dominoes"
+        "spec": "v1/95_short_dominoes",
+        "plan_slot": "2027-01-03 17:00"
     },
     "96": {
         "uploaded": false,
@@ -2693,7 +2695,8 @@
         "file": "v1_97_short_pendulum.mp4",
         "export_path": "exports/v1_97_short_pendulum.mp4",
         "recorded": true,
-        "spec": "v1/97_short_pendulum"
+        "spec": "v1/97_short_pendulum",
+        "plan_slot": "2027-01-07 17:00"
     },
     "100": {
         "uploaded": false,
@@ -2714,7 +2717,8 @@
         "file": "v1_100_flagrace_germany_canada.mp4",
         "export_path": "exports/v1_100_flagrace_germany_canada.mp4",
         "recorded": true,
-        "spec": "v1/100_flagrace_germany_canada"
+        "spec": "v1/100_flagrace_germany_canada",
+        "plan_slot": "2027-01-09 17:00"
     },
     "98": {
         "uploaded": false,
@@ -2735,7 +2739,8 @@
         "file": "v1_98_flagrace_brazil_mexico.mp4",
         "export_path": "exports/v1_98_flagrace_brazil_mexico.mp4",
         "recorded": true,
-        "spec": "v1/98_flagrace_brazil_mexico"
+        "spec": "v1/98_flagrace_brazil_mexico",
+        "plan_slot": "2027-01-01 17:00"
     },
     "99": {
         "uploaded": false,
@@ -2756,6 +2761,7 @@
         "file": "v1_99_flagrace_philippines_indonesia.mp4",
         "export_path": "exports/v1_99_flagrace_philippines_indonesia.mp4",
         "recorded": true,
-        "spec": "v1/99_flagrace_philippines_indonesia"
+        "spec": "v1/99_flagrace_philippines_indonesia",
+        "plan_slot": "2027-01-05 17:00"
     }
 }

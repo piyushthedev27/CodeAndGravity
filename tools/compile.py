@@ -9,7 +9,7 @@ import imageio_ffmpeg
 
 ROOT = Path(__file__).resolve().parent.parent; FF = imageio_ffmpeg.get_ffmpeg_exe()
 out, *nums = [a for a in sys.argv[1:] if not a.startswith("--")]; wide = "--wide" in sys.argv
-files = [next((ROOT / "exports").glob(f"v1_{int(n):02d}_*.mp4")) for n in nums]
+files = [next((ROOT / "exports").glob(f"*v1_{int(n):02d}_*.mp4")) for n in nums]
 inputs = [x for f in files for x in ("-i", str(f))]
 n = len(files)
 v = "".join(f"[{i}:v]scale=1080:1920,setsar=1,fps=30[v{i}];" for i in range(n)) + "".join(f"[v{i}][{i}:a]" for i in range(n)) + f"concat=n={n}:v=1:a=1[v][a]"
