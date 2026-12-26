@@ -19,7 +19,7 @@ Written 2026-10-31 from the channel's own numbers (`PERFORMANCE.md`) and web res
 | Channel page | Description, links, playlists, featured sections, trailer give a visitor a reason to subscribe. | See section 4. |
 | Cadence | Consistent daily posting; originality (YouTube asked for original, not re-uploaded, Shorts: single source). | 2 a day while there is stock; every video is original code output. |
 | Engagement | First-hour comments and replies, pinned question. | `/youtube-comments`, `tools/yt_pin_comment.py`. |
-| Long video | Compilations move Shorts viewers to subscribers and add watch time. | `LONGFORM.md`. |
+| Long video | Compilations move Shorts viewers to subscribers and add watch time. | `docs/archive/LONGFORM.md`. |
 
 ## 3. Instagram: what decides reach (research)
 - Ranking signals named most often: **watch time, likes, sends (shares by message)**; sends count most for reach to non-followers, likes for existing followers. Average watch time, likes per reach and sends per reach are the three numbers to track (Instagram -> Professional dashboard -> Insights; our token cannot read them until it has `instagram_manage_insights`).
@@ -41,7 +41,7 @@ Written 2026-10-31 from the channel's own numbers (`PERFORMANCE.md`) and web res
 | Default upload settings | to do: category, tags, "not made for kids" so uploads need fewer clicks |
 
 ## 5. Website
-`https://www.codeandgravity.me` is live on Vercel and linked from the YouTube description and the channel Links. On 2026-10-31 the live pages named `localhost:3000` as their address and showed 26 videos; fixed in the code (see `WEBSITE_PLAN.md`, update 2026-10-31), takes effect after the next push. Optional check later: the bare `codeandgravity.me` (without www) should redirect to `www`; it did not answer from the PC on 2026-10-31, which may only be a local network hiccup.
+`https://www.codeandgravity.me` is live on Vercel and linked from the YouTube description and the channel Links. On 2026-10-31 the live pages named `localhost:3000` as their address and showed 26 videos; fixed in the code (see `docs/archive/WEBSITE_PLAN.md`, update 2026-10-31), takes effect after the next push. Optional check later: the bare `codeandgravity.me` (without www) should redirect to `www`; it did not answer from the PC on 2026-10-31, which may only be a local network hiccup.
 
 ## 6. Experiments (one change at a time, read after 7 days with `/youtube-analytics` and `/instagram-analytics`)
 | Date | Change | Measure |
@@ -73,7 +73,7 @@ What the outliers (4x or more over the channel median: 26 of 240 Shorts) have in
 - **Short titles.** The median hit title is about 32 characters (so is the median of the rest), ours are about 60-70 with a series suffix. 12 of 26 hits (46%) contain a question mark against 26% of the others: a weak signal. Test: one or two videos per batch with a title under 40 characters in the question form, no keyword prefix.
 - Caveats: these channels are older and bigger than ours, so their feed audience differs; the multiple shows what beat the channel's own normal, not why. "Question" is a label of the wording of the title only.
 - Test list: (1) a break-everything variant with a new object (spiral, glass panes, bricks) as a title question; (2) a spawn-on-event variant (new ball every time one touches a colour); (3) one growing-on-border-hit. Same engine, new rule or object; decide after 7 days against the 1,400 baseline.
-- **Made 2026-11-04 (`batches/week2.json`, rendered, not scheduled or uploaded):** 41 "Can it break all 12 glass layers?" (break the core, 12 thin icy layers), 42 "Can 1 ball turn into 200?" (swarm, 3 balls per escape), 43 "It grows every time it hits the wall" (growing ball in a triangle). All titles show about 33-36 characters before the series suffix. Not possible with the current engine: a spiral, real glass panes, spawning on touching a colour (would need new physics). Read after 7 days against the 1,400-view baseline; if none beats it, the novelty has to come from new engine rules, not new skins.
+- **Made 2026-11-04 (`batches/done/week2.json`, rendered, not scheduled or uploaded):** 41 "Can it break all 12 glass layers?" (break the core, 12 thin icy layers), 42 "Can 1 ball turn into 200?" (swarm, 3 balls per escape), 43 "It grows every time it hits the wall" (growing ball in a triangle). All titles show about 33-36 characters before the series suffix. Not possible with the current engine: a spiral, real glass panes, spawning on touching a colour (would need new physics). Read after 7 days against the 1,400-view baseline; if none beats it, the novelty has to come from new engine rules, not new skins.
 
 ## 8b. New-mechanic research and build (2026-11-17)
 **Why:** the 2026-11-17 analytics show no breakout: 29-35 ranked videos, median about 1,330 views, nothing above 2,100 after 18-23 days, and the four newest (41-44) landed at 1,105-1,488. Same-style videos do not move the number, so the next test is a different rule, not another ring count.

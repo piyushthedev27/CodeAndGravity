@@ -4,8 +4,8 @@ Satisfying physics Shorts, made entirely with code: a short **JSON spec** goes i
 posted to **YouTube Shorts** and **Instagram Reels**, and every simulation is also **playable on the website**.
 
 - YouTube: channel *Code and Gravity* · Instagram: `@codeandgravity` · Website: `codeandgravity.me` (`web/`, hosted on Vercel)
-- Series **v1 "Loop Physics"**: ball-escape challenges, plinko / Galton board, multiplier plinko, growing and speeding balls, and
-  "guess the song" bouncing-ball music games, and "break the core" attempts. **26 videos made** (`specs/v1/`): 01–16 are live or scheduled, 17–26 are rendered and being scheduled (see `docs/SCHEDULE.md` and `docs/PLAN.md`).
+- Series **v1 "Loop Physics"**: **100 videos** in `specs/v1/` (state on 2026-12-26: 79 live on YouTube, 5 scheduled to 30 Dec, 16 not uploaded; Instagram 71 posted, 8 behind schedule; current numbers in `docs/SCHEDULE.md`, plan in `docs/PLAN.md` and `docs/RELAUNCH_2027-01-01.md`).
+- **17 formats** (`engine/physics/`): ball escape (rings, swarm), ball in a shape (ray: growth, speed-up, guess the song), plinko and multiplier gates, break the core, paint the picture (flags), teams / pick a side, split to dust, dominoes, pendulum wave, basketball, doors, sorting race, marble race, orbit, focus (many balls, one spot) and the flag race (two flags, first full wins).
 - Three **Claude skills** (`/youtube-comments`, `/youtube-analytics`, `/instagram-analytics`) read the channel's comments and numbers for you — see *Claude skills* below.
 - The earlier experiments (old v1–v5, 75 hand-written HTML sims) are retired; see *Archive* at the bottom.
 
@@ -15,8 +15,8 @@ posted to **YouTube Shorts** and **Instagram Reels**, and every simulation is al
 specs/v1/NN_name.json        what to show: title, hook, physics, colours, music, SEO title/description   (the only thing you write)
 engine/runtime.js            fixed 60 Hz loop, seeded randomness, sound effects, recorder, ?seed= and ?params= overrides
 engine/music.js              backing track (chords, bass, drums, arp) + bounce notes snapped to key and beat
-engine/themes/loop.js        the look: navy background, hook title, counters, payoff banner; hook text + progress bar when spec.hook is set
-engine/physics/*.js          rings · swarm · plinko (incl. multiplier gates) · ray (bouncing ball in a shape: growth / speed-up / melody) · breaker (escalating attempts at a core) · flagrace (two flags fill, first full wins)
+engine/themes/loop.js        the look: background, title, counters, payoff banner; `look: clean` = one line of text, answer replaces it at the payoff
+engine/physics/*.js          17 formats, one file each: rings · swarm · plinko · ray · breaker · paint · teams · split · dominoes · pendulum · basket · doors · sort · marble · orbit · focus · flagrace
 player.html?spec=v1/NN_name  plays any spec in a browser (with REC button)      embed.html?spec=...  clean version used by the website
 ```
 
@@ -38,7 +38,7 @@ Videos 01–10 were uploaded before this and have no `hook`, so re-rendering the
 | Instagram: check token / see plan / next due | `python tools/instagram_publish.py check` / `plan` / `next` |
 | Run the website locally | `cd web && npm run dev` → http://localhost:3000 (`npm run build` to test a production build) |
 | Make a batch of videos (spec, seed, QA, render, upload entries, Instagram file) | `python tools/bulk_make.py batches/<file>.json [--slots auto]` (see `docs/IDEAS.md`) |
-| Join videos into a compilation (vertical or 16:9) | `python tools/compile.py exports/best_of.mp4 02 03 08 [--wide]` (long-video plan: `docs/LONGFORM.md`) |
+| Join videos into a compilation (vertical or 16:9) | `python tools/compile.py exports/best_of.mp4 02 03 08 [--wide]` (long-video plan: `docs/archive/LONGFORM.md`) |
 | Upload one long video (unlisted by default) | `python tools/upload_long.py exports/best_of_1_wide.mp4 "Title" description.txt [--public]` |
 | Set the YouTube channel description from `assets/youtube_channel_description.txt` (`--dry` to preview) | `python tools/yt_channel_description.py [--dry]` |
 | Check that no backing track repeats within 3 videos (rule in `docs/MUSIC.md`) | `python tools/music_check.py [first_number]` |
@@ -54,7 +54,6 @@ Videos 01–10 were uploaded before this and have no `hook`, so re-rendering the
 | Instagram Reels snapshot (followers, per-Reel likes/comments; plus views/reach/saves/shares/watch time once the insights permission is added) | `python tools/ig_snapshot.py` → `config/analytics_log.json` (used by `/youtube-analytics`) |
 | Rank videos and formats (YouTube and Instagram), give verdicts | `python tools/analytics_report.py` → `docs/PERFORMANCE.md` (used by `/youtube-analytics`) |
 | Quick channel numbers: YouTube Studio / Instagram | `python tools/yt_analytics.py` / `python tools/instagram_publish.py stats` (log them in `docs/ANALYTICS.md`) |
-| Rebuild the old preview dashboard | `python tools/build.py` → `index.html` |
 
 New video: copy a spec in `specs/v1/`, change title / hook / params / music / `meta`, then **qa → seed_search → render → publish_prep → upload**,
 and add it to the Instagram queue (see `docs/INSTAGRAM_SETUP.md`, "Adding a new video"). A new kind of motion = one new file in `engine/physics/`
@@ -63,7 +62,7 @@ The website picks up a new spec automatically (page, sitemap entry, quiz round f
 
 ## Clean look and flag race (added 2026-12-26)
 Optional spec settings, off by default (videos 01-92 are unchanged): `"look": "clean"` (one line of text visible on frame 1; the answer replaces it at the payoff; `"number": true` adds the one moving number), `"view": {"zoom", "x", "y", "toY"}` (enlarges the action), `"bg": {"top": "#07080d", "bottom": "#000000"}`, and in `params` `"winHold": 45` (end 0.8 s after the payoff; `seed_search.py --tail 0.8`). Dominoes: `fill`, `done`; pendulum: `early`. `render.py` now defaults to 60 fps (`--fps 30` still works). Video numbers above 99 work.
-New tool: `python tools/flagrace_make.py <num> <flag video A> <flag video B>` makes a two-flag race ("who fills first?", physics `flagrace`) from two existing flag videos and picks the closest seed; see `docs/NEW_FORMATS.md` section E. Design rules: `docs/2_ENGINE_AND_DESIGN_GUIDE.md`.
+New tool: `python tools/flagrace_make.py <num> <flag video A> <flag video B>` makes a two-flag race ("who fills first?", physics `flagrace`) from two existing flag videos and picks the closest seed; see `docs/NEW_FORMATS.md` section E. Design rules: `docs/ENGINE_AND_DESIGN_GUIDE.md`.
 
 ## Posting (how videos reach the platforms)
 
@@ -119,7 +118,7 @@ cd web && npm install
 - **YouTube upload** opens Chrome once for you to sign in; the login is kept in `automation_profile/`.
 - **Instagram**: credentials in `config/instagram.json` (local) and as GitHub secrets (cloud). Keep tokens and secrets out of git and out of chat.
   `config/instagram*.json`, `automation_profile/`, `exports/` and `logs/` are gitignored.
-- **Branches**: work on `develop`, merge to `main` by pull request. `main` is what the cloud and Vercel use. The Instagram workflow commits
+- **Branches**: work on `main` (short-lived branches such as `clean-look` or `cleanup` are merged into `main` and then deleted). `main` is what the cloud and Vercel use. The Instagram workflow commits
   `config/status.v1.json` to `main` after each post, so **`git pull` before editing that file**.
 
 ## Files you will touch
@@ -128,10 +127,12 @@ cd web && npm install
 |---|---|
 | `specs/v1/*.json` | one file per video |
 | `config/status.v1.json` | per video: rendered?, YouTube slot/id, Instagram slot (`ig_slot`, India time) and media id |
-| `web/` | the website (Next.js); `docs/WEBSITE_PLAN.md` explains it |
+| `web/` | the website (Next.js); `docs/archive/WEBSITE_PLAN.md` explains it (old) |
 | `docs/SCHEDULE.md` | what is posted / scheduled on YouTube and Instagram (`python tools/make_schedule.py --origin` refreshes it) |
 | `docs/IDEAS.md` | growth levers, calendar (Halloween, Diwali, Christmas), ready-to-build ideas, how translations work |
-| `batches/*.json` | batch files for the video factory (`halloween.json`, `november.json`) |
+| `batches/` | new batch files for the video factory; finished batches are in `batches/done/` |
+| `docs/archive/` | old research kept for reference: `COMPETITORS.md`, `WEBSITE_PLAN.md`, `LONGFORM.md` |
+| `docs/RELAUNCH_2027-01-01.md`, `docs/CHANNEL_REPORT.md`, `docs/ENGINE_AND_DESIGN_GUIDE.md` | the January plan and calendar, the channel numbers report, how the engine and the clean look work |
 | `docs/ANALYTICS.md` | latest numbers, what they mean, growth actions, weekly tracking table |
 | `docs/PERFORMANCE.md` | generated ranking of videos and formats with verdicts, plus decision notes (from `config/analytics_log.json`) |
 | `.claude/skills/` | the three Claude skills: `youtube-comments`, `youtube-analytics`, `instagram-analytics` |
@@ -146,7 +147,7 @@ cd web && npm install
 | `.claude/agents/growth-agent.md` | the growth agent: runs the weekly routine (snapshots, report, experiments, next-batch proposal) with clear limits on what it may do without asking |
 | `assets/youtube_channel_description.txt` | the channel description text (applied with `tools/yt_channel_description.py`) |
 | `docs/MUSIC.md` | music rules (new melody per song video, a different backing track within every 3 videos), the track pool, the public-domain-only decision |
-| `docs/LONGFORM.md` | long 16:9 videos: compilation tools, compilation 1, weekly plan |
+| `docs/archive/LONGFORM.md` | long 16:9 videos: compilation tools, compilation 1, weekly plan |
 | `format_samples/` | one finished sample video per format (8 files) to review the design; copies, safe to delete |
 | `tools/chrome_driver.py` | shared Chrome driver for all Selenium tools; falls back to the saved driver when the online driver check fails (this is what a network outage used to break) |
 | `docs/PLAN.md` | what is done and what is next |

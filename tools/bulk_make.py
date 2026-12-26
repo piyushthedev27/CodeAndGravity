@@ -1,10 +1,10 @@
 """Video factory: a batch file describes N variants of existing specs; this script makes them all (spec -> seed search -> QA -> render -> upload entries ->
 Instagram file -> optional schedule slots) and prints one report.
-   python tools/bulk_make.py batches/halloween.json                  # everything
-   python tools/bulk_make.py batches/halloween.json --only 20 21     # some items (by the number you gave, or the next free one)
-   python tools/bulk_make.py batches/halloween.json --no-render      # specs + seeds + QA only (fast check)
-   python tools/bulk_make.py batches/halloween.json --slots auto     # also set ig_slot + plan_slot, two per day (12:30, 17:00) after the last used slot
-   python tools/bulk_make.py batches/halloween.json --slots "2026-10-31 12:30,2026-10-31 17:00"
+   python tools/bulk_make.py batches/done/halloween.json                  # everything
+   python tools/bulk_make.py batches/done/halloween.json --only 20 21     # some items (by the number you gave, or the next free one)
+   python tools/bulk_make.py batches/done/halloween.json --no-render      # specs + seeds + QA only (fast check)
+   python tools/bulk_make.py batches/done/halloween.json --slots auto     # also set ig_slot + plan_slot, two per day (12:30, 17:00) after the last used slot
+   python tools/bulk_make.py batches/done/halloween.json --slots "2026-10-31 12:30,2026-10-31 17:00"
 Batch file (JSON): {"items": [ {"base": "17_breaker_core", "name": "halloween_breaker", "title": "...", "hook": "...", "episode": 20,
    "target": 32, "params": {...}, "music": {...}, "colors": {...}, "meta": {"title": "...", "description": "...", "tags": [...], "hashtags": [...]}, "qa": {"winSec": [18, 60]}} ]}
  - "base" = an existing spec (specs/v1/<base>.json) to copy; everything given in the item overrides it (params/music/colors/meta are merged key by key).

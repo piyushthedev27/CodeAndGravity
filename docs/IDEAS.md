@@ -10,7 +10,7 @@ formats we already have. Always change at least two "dials" between videos of th
 | **Facebook Reels** (same videos, Facebook has a big India audience; TikTok is not available in India so it is not used) | tool built, **needs one permission** | `python tools/facebook_publish.py check`, then `schedule` — Facebook schedules natively, no timer needed. Needs `pages_manage_posts` on the token (see `INSTAGRAM_SETUP.md`) |
 | **Instagram reach numbers** | tool built, needs one permission | `python tools/instagram_publish.py stats` shows plays/reach once the token has `instagram_manage_insights` |
 | **Translated titles** for India (hi), Indonesia (id), Vietnam (vi), Philippines (fil) | built, applied to videos 01-16 | `python tools/yt_translate.py v1 all` (texts in `config/translations.json`; see section 4) |
-| **Calendar videos** | Halloween batch made | `batches/halloween.json`; next: Diwali, Christmas, New Year (section 2) |
+| **Calendar videos** | Halloween batch made | `batches/done/halloween.json`; next: Diwali, Christmas, New Year (section 2) |
 | **Viewer-suggested videos** | process | every pinned comment asks for a guess; read the replies weekly, turn the best requests into a batch item, answer the comment with the video |
 | **Compilations** | tool built | `python tools/compile.py exports/best_of_1.mp4 02 03 08 09 [--wide]` — vertical Short (up to 3 min) or 16:9 long-form for the "Related video" link |
 | **Website pages** | built | every new spec becomes a page automatically; more pages = more search entries |
@@ -19,8 +19,8 @@ formats we already have. Always change at least two "dials" between videos of th
 ## 2. Calendar (dates to hit; copyright: only public-domain melodies)
 | Date | Theme | Video idea | Status |
 |---|---|---|---|
-| Sat 31 Oct 2026 | Halloween | `batches/halloween.json`: 13 haunted layers (#20) + Bach Toccata guess-the-song (#21) | made, scheduled for Oct 31 |
-| Sun 8 Nov 2026 (check the date) | Diwali | `batches/november.json`: "Can it break 11 layers of lights?" (#22), gold/orange palette | batch ready |
+| Sat 31 Oct 2026 | Halloween | `batches/done/halloween.json`: 13 haunted layers (#20) + Bach Toccata guess-the-song (#21) | made, scheduled for Oct 31 |
+| Sun 8 Nov 2026 (check the date) | Diwali | `batches/done/november.json`: "Can it break 11 layers of lights?" (#22), gold/orange palette | batch ready |
 | 14 Nov | Children's Day (India) | nursery-rhyme songs (format 3) | idea |
 | Dec | Christmas | Silent Night guess-the-song (#26 in `november.json`), Joy to the World, Deck the Halls | #26 ready |
 | 31 Dec | New Year | Auld Lang Syne guess-the-song, countdown format | idea |
@@ -47,11 +47,11 @@ formats we already have. Always change at least two "dials" between videos of th
 14. Two balls: one grows, one shrinks.
 **Escape rings** — base `01`
 15. 3 / 10 / 12 rings, faster spin, bigger gaps.
-**Made 2026-11-06 from the analytics (`batches/week3.json`, videos 46-49):** 46 tiny-gap escape ("Can it fit through that gap?"), 47 breaker with 20 thin layers (idea 2 above), 48 five-ball race, 49 swarm with 5 balls per escape (target 300). Titles are short questions (the niche research found ~32-char question titles on the hits). Chosen because escape rings lead on Instagram (13: 82 likes, 32: 37) and breaker 18 / swarm 02 lead on YouTube.
-**Built 2026-11-17 (`batches/week4.json`, videos 50-51):** gravity flips on every bounce (50) and every wall hit adds a ball (51); engine params `flip` and `multi` in `ray.js`. See `docs/GROWTH.md` section 8b.
-**Built 2026-11-19 (`batches/week5.json`, 52-56):** Paint the Picture (new `paint.js`), see `docs/NEW_FORMATS.md`.
-**Built 2026-11-19 (`batches/week6.json`, 57-59):** teams (infect / red vs blue) and split (1 ball -> 256).
-**Built 2026-11-19 (`batches/week7.json`, 60-61):** dominoes spiral and pendulum wave.
+**Made 2026-11-06 from the analytics (`batches/done/week3.json`, videos 46-49):** 46 tiny-gap escape ("Can it fit through that gap?"), 47 breaker with 20 thin layers (idea 2 above), 48 five-ball race, 49 swarm with 5 balls per escape (target 300). Titles are short questions (the niche research found ~32-char question titles on the hits). Chosen because escape rings lead on Instagram (13: 82 likes, 32: 37) and breaker 18 / swarm 02 lead on YouTube.
+**Built 2026-11-17 (`batches/done/week4.json`, videos 50-51):** gravity flips on every bounce (50) and every wall hit adds a ball (51); engine params `flip` and `multi` in `ray.js`. See `docs/GROWTH.md` section 8b.
+**Built 2026-11-19 (`batches/done/week5.json`, 52-56):** Paint the Picture (new `paint.js`), see `docs/NEW_FORMATS.md`.
+**Built 2026-11-19 (`batches/done/week6.json`, 57-59):** teams (infect / red vs blue) and split (1 ball -> 256).
+**Built 2026-11-19 (`batches/done/week7.json`, 60-61):** dominoes spiral and pendulum wave.
 **Next, needs a small engine change (one strange mechanic per video, from the niche research):** spikes that pop a ball; a ball changes colour and spawns when it touches a coloured wall; spiral instead of rings.
 
 **Needs new physics (see `FORMATS.md`)**: escape against a clock, last ball standing, duel with hearts, marble race, domino chain, planets, pendulum wave, hypnotic geometry loop.
@@ -69,7 +69,7 @@ original language if needed, and reads each row back (the saved Hindi title was 
 - Several commenters on the guess-the-song videos count the notes ("Note 1", "2 note"): the note counter works; keep it, and consider a pinned comment asking for the guess *before* the reveal.
 - Cross-checked trend: "Will the ball escape?" style videos with multiplying balls and big numbers (1 ball becomes 100 / 1,000) are the direction to test next (`FORMATS.md`, keep/drop rule).
 
-## 5. Batch of 15 videos, 16-30 Dec 2026 (approved and built 2026-12-03: `batches/week10.json`, videos 78-92)
+## 5. Batch of 15 videos, 16-30 Dec 2026 (approved and built 2026-12-03: `batches/done/week10.json`, videos 78-92)
 One a day at 17:00. Each has its own background and calm sound. Work: **spec** = new settings only, **small** = engine change, **new** = new physics file.
 New engines: `sort.js`, `doors.js`, `marble.js`, `orbit.js`. Built as settings only: 25 (snow). Small changes: pendulum colours, triangle dominoes. Not uploaded or scheduled until the owner approves.
 

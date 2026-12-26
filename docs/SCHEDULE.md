@@ -1,39 +1,37 @@
 # Posting schedule — what is posted and what is coming
 
-_Generated Thu 10 Dec 2026, 16:25 IST from `config/status.v1.json` (local working copy). All times are India time (IST)._
+_Generated Sat 26 Dec 2026, 16:33 IST from `config/status.v1.json` (local working copy). All times are India time (IST)._
 _It reads the status file, not the platforms themselves. Refresh it with `python tools/make_schedule.py --origin` after `git fetch`._
 
 ## At a glance
 
 | | Posted / live | Scheduled / queued | Waiting (no time set) |
 |---|---|---|---|
-| **YouTube** (92 videos) | 63 live | 21 scheduled | 8 not uploaded |
-| **Instagram** (92 videos) | 62 posted | 21 queued, 1 late | 8 without a time |
+| **YouTube** (100 videos) | 79 live | 5 scheduled | 16 not uploaded |
+| **Instagram** (100 videos) | 71 posted | 5 queued, 8 late | 16 without a time |
 
 ## Coming up next (both platforms, in time order)
 
 | When | Platform | # | Video |
 |---|---|---|---|
-| Wed 09 Dec 17:00 | Instagram | 71 | 31 pendulums fall into chaos and back |
-| Thu 10 Dec 17:00 | Instagram | 72 | Can 1 of 147 shots miss? |
-| Thu 10 Dec 17:00 | YouTube | 72 | Can 1 of 147 shots miss? |
-| Fri 11 Dec 17:00 | Instagram | 73 | Will 127 balls hit one spot? |
-| Fri 11 Dec 17:00 | YouTube | 73 | Will 127 balls hit one spot? |
-| Sat 12 Dec 17:00 | Instagram | 74 | Which flag is it? Flag #05 |
-| Sat 12 Dec 17:00 | YouTube | 74 | Which flag is it? Flag #05 |
-| Sun 13 Dec 17:00 | Instagram | 75 | 24 pendulums: watch them line up again |
-| Sun 13 Dec 17:00 | YouTube | 75 | 24 pendulums: watch them line up again |
-| Mon 14 Dec 17:00 | Instagram | 76 | Which flag is it? Flag #06 |
-| Mon 14 Dec 17:00 | YouTube | 76 | Which flag is it? Flag #06 |
-| Tue 15 Dec 17:00 | Instagram | 77 | Dominoes in a square spiral |
-| Tue 15 Dec 17:00 | YouTube | 77 | Dominoes in a square spiral |
-| Wed 16 Dec 17:00 | Instagram | 78 | Which flag is it? Flag #07 |
-| Wed 16 Dec 17:00 | YouTube | 78 | Which flag is it? Flag #07 |
-| Thu 17 Dec 17:00 | Instagram | 79 | Which sorting method wins? |
-| Thu 17 Dec 17:00 | YouTube | 79 | Which sorting method wins? |
 | Fri 18 Dec 17:00 | Instagram | 80 | A Christmas pendulum wave |
-| Fri 18 Dec 17:00 | YouTube | 80 | A Christmas pendulum wave |
 | Sat 19 Dec 17:00 | Instagram | 81 | 5 teams, only 1 survives. Pick yours |
+| Sun 20 Dec 17:00 | Instagram | 82 | Which door wins: A, B or C? |
+| Mon 21 Dec 17:00 | Instagram | 83 | Dominoes in a triangle spiral |
+| Tue 22 Dec 17:00 | Instagram | 84 | Which flag is it? Flag #08 |
+| Wed 23 Dec 17:00 | Instagram | 85 | Marble race: which colour wins? |
+| Thu 24 Dec 17:00 | Instagram | 86 | What is it? Guess before the end |
+| Fri 25 Dec 17:00 | Instagram | 87 | Snow always makes this shape |
+| Sat 26 Dec 17:00 | Instagram | 88 | 1 ball splits into 1,024 |
+| Sat 26 Dec 17:00 | YouTube | 88 | 1 ball splits into 1,024 |
+| Sun 27 Dec 17:00 | Instagram | 89 | Which flag is it? Flag #09 |
+| Sun 27 Dec 17:00 | YouTube | 89 | Which flag is it? Flag #09 |
+| Mon 28 Dec 17:00 | Instagram | 90 | 9 planets: wait for the line up |
+| Mon 28 Dec 17:00 | YouTube | 90 | 9 planets: wait for the line up |
+| Tue 29 Dec 17:00 | Instagram | 91 | 214 shots. How many miss? |
+| Tue 29 Dec 17:00 | YouTube | 91 | 214 shots. How many miss? |
+| Wed 30 Dec 17:00 | Instagram | 92 | What year is hiding here? |
+| Wed 30 Dec 17:00 | YouTube | 92 | What year is hiding here? |
 
 ## YouTube
 
@@ -49,6 +47,7 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 08 | Ball Escape: 1 Ball vs 8 Spinning Rings (Satisfying) | Thu 22 Oct 19:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/L1rIGVCKR5I) |
 | 09 | Ball Escape x3: Every Escape Spawns 3 Balls | Sat 24 Oct 12:30 | Live (time has passed) | [open](https://www.youtube.com/shorts/Mwt1HvKuFas) |
 | 10 | Speeding Ball Physics: Faster Every Bounce | Sat 24 Oct 16:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/QgK1h-A73EY) |
+| 100 | Germany or Canada? Pick one | – | **Not uploaded yet** |  |
 | 11 | Guess the Song in 10 Seconds: Bouncing Ball Game | Wed 28 Oct 12:30 | Live (time has passed) | [open](https://www.youtube.com/shorts/V0Sq4Fs19Fw) |
 | 12 | Guess the Christmas Song: Bouncing Ball Music Game | Thu 29 Oct 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/karticwF7y0) |
 | 13 | Ball Escape: Can 1 Ball Beat 6 Spinning Rings? | Thu 29 Oct 12:30 | Live (time has passed) | [open](https://www.youtube.com/shorts/DqHir62T16w) |
@@ -110,27 +109,34 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 69 | Tiny domino knocks down a giant | Mon 07 Dec 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/t_bKwNyadcg) |
 | 70 | 4 teams, 1 winner. Pick yours | Tue 08 Dec 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/r3YrFX8Rw0o) |
 | 71 | 31 pendulums fall into chaos and back | Wed 09 Dec 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/Te8wLizjHXg) |
-| 72 | Can 1 of 147 shots miss? | Thu 10 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/QeYMYNPRZu8) |
-| 73 | Will 127 balls hit one spot? | Fri 11 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/tEg6873Ie0Q) |
-| 74 | Which flag is it? Flag #05 | Sat 12 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/UynxJWjZkrs) |
-| 75 | 24 pendulums: watch them line up again | Sun 13 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/UA8_9JRPcU0) |
-| 76 | Which flag is it? Flag #06 | Mon 14 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/M6uZSrDXgTE) |
-| 77 | Dominoes in a square spiral | Tue 15 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/6fSfN_IdsZE) |
-| 78 | Which flag is it? Flag #07 | Wed 16 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/8jBrPoYQDiM) |
-| 79 | Which sorting method wins? | Thu 17 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/czBGZos8Q7c) |
-| 80 | A Christmas pendulum wave | Fri 18 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/zfEwUfrIgk4) |
-| 81 | 5 teams, only 1 survives. Pick yours | Sat 19 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/VXOtPoFR7Bw) |
-| 82 | Which door wins: A, B or C? | Sun 20 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/K_Xb9LG1ou4) |
-| 83 | Dominoes in a triangle spiral | Mon 21 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/aEcsRDMGXYY) |
-| 84 | Which flag is it? Flag #08 | Tue 22 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/C3L8vxA2w8w) |
-| 85 | Marble race: which colour wins? | Wed 23 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/81Gbz0QDJ44) |
-| 86 | What is it? Guess before the end | Thu 24 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/Z6mhVt3zJCU) |
-| 87 | Snow always makes this shape | Fri 25 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/e2mOb_ECSS0) |
+| 72 | Can 1 of 147 shots miss? | Thu 10 Dec 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/QeYMYNPRZu8) |
+| 73 | Will 127 balls hit one spot? | Fri 11 Dec 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/tEg6873Ie0Q) |
+| 74 | Which flag is it? Flag #05 | Sat 12 Dec 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/UynxJWjZkrs) |
+| 75 | 24 pendulums: watch them line up again | Sun 13 Dec 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/UA8_9JRPcU0) |
+| 76 | Which flag is it? Flag #06 | Mon 14 Dec 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/M6uZSrDXgTE) |
+| 77 | Dominoes in a square spiral | Tue 15 Dec 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/6fSfN_IdsZE) |
+| 78 | Which flag is it? Flag #07 | Wed 16 Dec 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/8jBrPoYQDiM) |
+| 79 | Which sorting method wins? | Thu 17 Dec 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/czBGZos8Q7c) |
+| 80 | A Christmas pendulum wave | Fri 18 Dec 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/zfEwUfrIgk4) |
+| 81 | 5 teams, only 1 survives. Pick yours | Sat 19 Dec 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/VXOtPoFR7Bw) |
+| 82 | Which door wins: A, B or C? | Sun 20 Dec 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/K_Xb9LG1ou4) |
+| 83 | Dominoes in a triangle spiral | Mon 21 Dec 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/aEcsRDMGXYY) |
+| 84 | Which flag is it? Flag #08 | Tue 22 Dec 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/C3L8vxA2w8w) |
+| 85 | Marble race: which colour wins? | Wed 23 Dec 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/81Gbz0QDJ44) |
+| 86 | What is it? Guess before the end | Thu 24 Dec 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/Z6mhVt3zJCU) |
+| 87 | Snow always makes this shape | Fri 25 Dec 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/e2mOb_ECSS0) |
 | 88 | 1 ball splits into 1,024 | Sat 26 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/Y7P7BcaIdW8) |
 | 89 | Which flag is it? Flag #09 | Sun 27 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/ywdK3scSRyg) |
 | 90 | 9 planets: wait for the line up | Mon 28 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/zzSR2-EDd-A) |
 | 91 | 214 shots. How many miss? | Tue 29 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/qmuAb9IPUtU) |
 | 92 | What year is hiding here? | Wed 30 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/ZzSxw8fopfo) |
+| 93 | Will all 100 shots score? | – | **Not uploaded yet** |  |
+| 94 | 2 red vs 98 blue | – | **Not uploaded yet** |  |
+| 95 | Will the last domino fall? | – | **Not uploaded yet** |  |
+| 96 | Which door wins? | – | **Not uploaded yet** |  |
+| 97 | 9 pendulums, will they line up? | – | **Not uploaded yet** |  |
+| 98 | Brazil or Mexico? Pick one | – | **Not uploaded yet** |  |
+| 99 | Philippines or Indonesia? Pick one | – | **Not uploaded yet** |  |
 
 ## Instagram (posted automatically by GitHub Actions at each time below)
 
@@ -146,6 +152,7 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 08 | Ball Escape: 1 Ball vs 8 Spinning Rings (Satisfying) | Thu 22 Oct 19:00 | **Posted** Fri 23 Oct 13:47 |
 | 09 | Ball Escape x3: Every Escape Spawns 3 Balls | Sat 24 Oct 12:30 | **Posted** Sat 24 Oct 12:45 |
 | 10 | Speeding Ball Physics: Faster Every Bounce | Sat 24 Oct 16:00 | **Posted** Sat 24 Oct 22:36 |
+| 100 | Germany or Canada? Pick one | – | No time set (will not post) |
 | 11 | Guess the Song in 10 Seconds: Bouncing Ball Game | Wed 28 Oct 12:30 | **Posted** Wed 28 Oct 13:13 |
 | 12 | Guess the Christmas Song: Bouncing Ball Music Game | Thu 29 Oct 17:00 | **Posted** Thu 29 Oct 21:34 |
 | 13 | Ball Escape: Can 1 Ball Beat 6 Spinning Rings? | Thu 29 Oct 12:30 | **Posted** Thu 29 Oct 14:36 |
@@ -206,28 +213,35 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 68 | Which flag is it? Flag #04 | Sun 06 Dec 17:00 | **Posted** Mon 07 Dec 00:28 |
 | 69 | Tiny domino knocks down a giant | Mon 07 Dec 17:00 | **Posted** Tue 08 Dec 04:22 |
 | 70 | 4 teams, 1 winner. Pick yours | Tue 08 Dec 17:00 | **Posted** Wed 09 Dec 01:29 |
-| 71 | 31 pendulums fall into chaos and back | Wed 09 Dec 17:00 | **Due now / late** (check the GitHub Actions run) |
-| 72 | Can 1 of 147 shots miss? | Thu 10 Dec 17:00 | Queued |
-| 73 | Will 127 balls hit one spot? | Fri 11 Dec 17:00 | Queued |
-| 74 | Which flag is it? Flag #05 | Sat 12 Dec 17:00 | Queued |
-| 75 | 24 pendulums: watch them line up again | Sun 13 Dec 17:00 | Queued |
-| 76 | Which flag is it? Flag #06 | Mon 14 Dec 17:00 | Queued |
-| 77 | Dominoes in a square spiral | Tue 15 Dec 17:00 | Queued |
-| 78 | Which flag is it? Flag #07 | Wed 16 Dec 17:00 | Queued |
-| 79 | Which sorting method wins? | Thu 17 Dec 17:00 | Queued |
-| 80 | A Christmas pendulum wave | Fri 18 Dec 17:00 | Queued |
-| 81 | 5 teams, only 1 survives. Pick yours | Sat 19 Dec 17:00 | Queued |
-| 82 | Which door wins: A, B or C? | Sun 20 Dec 17:00 | Queued |
-| 83 | Dominoes in a triangle spiral | Mon 21 Dec 17:00 | Queued |
-| 84 | Which flag is it? Flag #08 | Tue 22 Dec 17:00 | Queued |
-| 85 | Marble race: which colour wins? | Wed 23 Dec 17:00 | Queued |
-| 86 | What is it? Guess before the end | Thu 24 Dec 17:00 | Queued |
-| 87 | Snow always makes this shape | Fri 25 Dec 17:00 | Queued |
+| 71 | 31 pendulums fall into chaos and back | Wed 09 Dec 17:00 | **Posted** Fri 11 Dec 06:21 |
+| 72 | Can 1 of 147 shots miss? | Thu 10 Dec 17:00 | **Posted** Fri 11 Dec 21:26 |
+| 73 | Will 127 balls hit one spot? | Fri 11 Dec 17:00 | **Posted** Sat 12 Dec 13:28 |
+| 74 | Which flag is it? Flag #05 | Sat 12 Dec 17:00 | **Posted** Sun 13 Dec 05:10 |
+| 75 | 24 pendulums: watch them line up again | Sun 13 Dec 17:00 | **Posted** Mon 14 Dec 07:34 |
+| 76 | Which flag is it? Flag #06 | Mon 14 Dec 17:00 | **Posted** Mon 14 Dec 22:48 |
+| 77 | Dominoes in a square spiral | Tue 15 Dec 17:00 | **Posted** Tue 15 Dec 18:54 |
+| 78 | Which flag is it? Flag #07 | Wed 16 Dec 17:00 | **Posted** Thu 24 Dec 19:54 |
+| 79 | Which sorting method wins? | Thu 17 Dec 17:00 | **Posted** Fri 25 Dec 05:39 |
+| 80 | A Christmas pendulum wave | Fri 18 Dec 17:00 | **Due now / late** (check the GitHub Actions run) |
+| 81 | 5 teams, only 1 survives. Pick yours | Sat 19 Dec 17:00 | **Due now / late** (check the GitHub Actions run) |
+| 82 | Which door wins: A, B or C? | Sun 20 Dec 17:00 | **Due now / late** (check the GitHub Actions run) |
+| 83 | Dominoes in a triangle spiral | Mon 21 Dec 17:00 | **Due now / late** (check the GitHub Actions run) |
+| 84 | Which flag is it? Flag #08 | Tue 22 Dec 17:00 | **Due now / late** (check the GitHub Actions run) |
+| 85 | Marble race: which colour wins? | Wed 23 Dec 17:00 | **Due now / late** (check the GitHub Actions run) |
+| 86 | What is it? Guess before the end | Thu 24 Dec 17:00 | **Due now / late** (check the GitHub Actions run) |
+| 87 | Snow always makes this shape | Fri 25 Dec 17:00 | **Due now / late** (check the GitHub Actions run) |
 | 88 | 1 ball splits into 1,024 | Sat 26 Dec 17:00 | Queued |
 | 89 | Which flag is it? Flag #09 | Sun 27 Dec 17:00 | Queued |
 | 90 | 9 planets: wait for the line up | Mon 28 Dec 17:00 | Queued |
 | 91 | 214 shots. How many miss? | Tue 29 Dec 17:00 | Queued |
 | 92 | What year is hiding here? | Wed 30 Dec 17:00 | Queued |
+| 93 | Will all 100 shots score? | – | No time set (will not post) |
+| 94 | 2 red vs 98 blue | – | No time set (will not post) |
+| 95 | Will the last domino fall? | – | No time set (will not post) |
+| 96 | Which door wins? | – | No time set (will not post) |
+| 97 | 9 pendulums, will they line up? | – | No time set (will not post) |
+| 98 | Brazil or Mexico? Pick one | – | No time set (will not post) |
+| 99 | Philippines or Indonesia? Pick one | – | No time set (will not post) |
 
 ## How to read this
 

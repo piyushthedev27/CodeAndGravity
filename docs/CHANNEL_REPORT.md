@@ -43,7 +43,7 @@ Points 2 and 3 are facts about your videos. That they cause the low views is my 
 | @SatisfyingPhysicsSimulation | 14.3K | About 45,000 | Balls filling everyday objects, about 16 s |
 | You | 64 | About 1,270 | 16 different formats |
 
-The first two rows come from your own study of 30 Nov (`COMPETITORS.md`). **Country videos work for a channel with only 1.19K subscribers, and flags are already your best subject.** That is why I built the flag race.
+The first two rows come from your own study of 30 Nov (`docs/archive/COMPETITORS.md`). **Country videos work for a channel with only 1.19K subscribers, and flags are already your best subject.** That is why I built the flag race.
 
 ## January calendar
 

@@ -45,9 +45,9 @@ Measure per video at 48 h: views, viewed-vs-swiped (Studio, Advanced), comments,
 
 ## Build order
 1. A (new file `paint.js`, 1 day), 2. B (specs only), 3. C (specs + slow motion), 4. D (engine change).
-**Built 2026-11-19:** format A as `engine/physics/paint.js` + `batches/week5.json`: videos 52 heart, 53 cat, 54 India flag, 55 smiley, 56 earth (QA ok, rendered, no slots, not uploaded). B, C, D not built. Nothing posted or scheduled.
+**Built 2026-11-19:** format A as `engine/physics/paint.js` + `batches/done/week5.json`: videos 52 heart, 53 cat, 54 India flag, 55 smiley, 56 earth (QA ok, rendered, no slots, not uploaded). B, C, D not built. Nothing posted or scheduled.
 
-**Built 2026-11-19 (second set, `batches/week6.json`, rendered, not uploaded):** `teams.js` = Pick a Side / infection (57 one red ball vs 99 blue, 58 red vs blue 60/60); `split.js` = Shrink to Dust (59, 1 ball -> 256). Still unbuilt: Which Door (C).
+**Built 2026-11-19 (second set, `batches/done/week6.json`, rendered, not uploaded):** `teams.js` = Pick a Side / infection (57 one red ball vs 99 blue, 58 red vs blue 60/60); `split.js` = Shrink to Dust (59, 1 ball -> 256). Still unbuilt: Which Door (C).
 
 ---
 ## More formats and ideas (2026-11-19, batch 2: 24 ideas)
@@ -98,14 +98,14 @@ Rule stays the same: never two of one format back to back, test 3 per format, ke
 ### EXCLUDED by the owner (2026-11-19): the "one glowing ball inside one outlined polygon/circle" look
 Do not build ideas 10, 12, 13, 14 above (colour walls, shrinking arena, heavier ball, mirror twins) and no more videos of growing / speeding / gravity-flip ball in a shape. Build only visually different engines: paint, teams, plinko doors, dominoes, pendulum wave, sort bars, orbit, marble track, hypnotic pattern.
 
-**Built 2026-11-19 (third set, `batches/week7.json`, rendered, not uploaded, no slots):** `dominoes.js` = 60 "100 dominoes, each one bigger" (top-down outward spiral, bigger dominoes fall slower, 27.5 s loop); `pendulum.js` = 61 "21 pendulums, out of sync" (pendulum wave from above, each dot plays a note at the middle, 36 s, ends aligned = seamless loop). Both avoid the banned ball-in-polygon look.
+**Built 2026-11-19 (third set, `batches/done/week7.json`, rendered, not uploaded, no slots):** `dominoes.js` = 60 "100 dominoes, each one bigger" (top-down outward spiral, bigger dominoes fall slower, 27.5 s loop); `pendulum.js` = 61 "21 pendulums, out of sync" (pendulum wave from above, each dot plays a note at the middle, 36 s, ends aligned = seamless loop). Both avoid the banned ball-in-polygon look.
 
 **Backgrounds (2026-11-19):** `spec.bg = {top, bottom, style, tint}` (styles grid, dots, stripes, rays, stars) in `engine/themes/loop.js`; give every new video its own. 60 = warm brown stripes, 61 = teal grid. 52-59 are already in Studio with the old navy.
 
-**Built 2026-11-26 (`batches/week8.json`, rendered, QA ok; scheduled on YouTube Nov 30 - Dec 9 on 2026-11-26):** flags 62 Japan, 65 Brazil, 68 Vietnam; teams 63 1 vs 199, 67 three teams, 70 four teams; dominoes 64 (200), 69 (giant last one); pendulum 66 (15), 71 (31). Each has its own background. One a day at 17:00 in number order. 60 and 61 are scheduled Nov 28 and 29.
+**Built 2026-11-26 (`batches/done/week8.json`, rendered, QA ok; scheduled on YouTube Nov 30 - Dec 9 on 2026-11-26):** flags 62 Japan, 65 Brazil, 68 Vietnam; teams 63 1 vs 199, 67 three teams, 70 four teams; dominoes 64 (200), 69 (giant last one); pendulum 66 (15), 71 (31). Each has its own background. One a day at 17:00 in number order. 60 and 61 are scheduled Nov 28 and 29.
 
 ## E. FLAG RACE (built 2026-12-26, `physics: flagrace`)
-Two flags, one ball each, a ball lights every square it touches, every 45 lit squares add a ball (both flags speed up), the first full flag wins; winner glows, loser dims, then a hard cut back. Why: flags are the best subject on the channel (top 3 videos of the month, all comments are on flag videos), and country-vs-country is what small channels in the genre repeat (`3_CHANNEL_REPORT_AND_PLAN.md`).
+Two flags, one ball each, a ball lights every square it touches, every 45 lit squares add a ball (both flags speed up), the first full flag wins; winner glows, loser dims, then a hard cut back. Why: flags are the best subject on the channel (top 3 videos of the month, all comments are on flag videos), and country-vs-country is what small channels in the genre repeat (`docs/CHANNEL_REPORT.md`).
 - Make one from two existing flag videos: `python tools/flagrace_make.py 101 65 74` (new number, flag video A, flag video B; `--seeds 120` to search more). It tries 100 seeds, keeps the closest finish (never a tie), mixes top/bottom winner per video, picks a different music style per number, and writes `specs/v1/<num>_flagrace_<a>_<b>.json` (look clean, 7-9 s).
 - Then: `python tools/qa.py v1/<num>_ --frames 600`, `python tools/render.py v1/<name>`, `python tools/publish_prep.py v1`.
 - Params: `flags`, `cell` (34), `every` (45), `speed`, `ballR`, `gravity`, `pull`/`pullAfter` (steer to dark cells late so the last squares do not drag), `top`, `gap`, `ghost`, `winHold` (45-50). Built: 98 Brazil/Mexico, 99 Philippines/Indonesia, 100 Germany/Canada.

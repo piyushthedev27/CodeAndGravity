@@ -38,7 +38,7 @@ Also seen: @p1xel.p1xie `Df755BAp9Qm` (one ball breaking about 1,000 rings, coun
 
 Order: every ball scores, V mirror, chain reaction. Own design, own background per video, public-domain sound only.
 
-2026-12-01: two samples built for the owner to watch, not uploaded or scheduled: `specs/lab/basket.json` (`engine/physics/basket.js`, 20 launch pads, 147 shots, 21 s) and `specs/lab/focus.json` (`engine/physics/focus.js`, parabola mirror instead of a V, 127 balls, 19 s). Render: `python tools/render.py lab/basket`. To publish one, copy its spec to `specs/v1/` with a number and `meta`, like other batch items.
+2026-12-01: two samples built for the owner to watch, not uploaded or scheduled: `specs/lab/basket.json (deleted 2026-12-26)` (`engine/physics/basket.js`, 20 launch pads, 147 shots, 21 s) and `specs/lab/focus.json` (`engine/physics/focus.js`, parabola mirror instead of a V, 127 balls, 19 s). Render: `python tools/render.py lab/basket`. To publish one, copy its spec to `specs/v1/` with a number and `meta`, like other batch items.
 
 2026-12-01 sound: the owner found the music unpleasant. Both samples now use `"soft": true` in `spec.music` (hits at most about 4 per second, notes follow the chord, no crash noise, less echo; code in `engine/music.js` and `engine/runtime.js`). Old-sound copies are in `exports/lab_*_oldsound.mp4`. The owner approved it the same day: it is now the default for all new videos, with an instrument matched to each video type (see `docs/MUSIC.md`). Both samples were then scheduled as videos 72 (Dec 10) and 73 (Dec 11), specs in `specs/v1/`.
 
