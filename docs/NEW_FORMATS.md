@@ -103,3 +103,11 @@ Do not build ideas 10, 12, 13, 14 above (colour walls, shrinking arena, heavier 
 **Backgrounds (2026-11-19):** `spec.bg = {top, bottom, style, tint}` (styles grid, dots, stripes, rays, stars) in `engine/themes/loop.js`; give every new video its own. 60 = warm brown stripes, 61 = teal grid. 52-59 are already in Studio with the old navy.
 
 **Built 2026-11-26 (`batches/week8.json`, rendered, QA ok; scheduled on YouTube Nov 30 - Dec 9 on 2026-11-26):** flags 62 Japan, 65 Brazil, 68 Vietnam; teams 63 1 vs 199, 67 three teams, 70 four teams; dominoes 64 (200), 69 (giant last one); pendulum 66 (15), 71 (31). Each has its own background. One a day at 17:00 in number order. 60 and 61 are scheduled Nov 28 and 29.
+
+## E. FLAG RACE (built 2026-12-26, `physics: flagrace`)
+Two flags, one ball each, a ball lights every square it touches, every 45 lit squares add a ball (both flags speed up), the first full flag wins; winner glows, loser dims, then a hard cut back. Why: flags are the best subject on the channel (top 3 videos of the month, all comments are on flag videos), and country-vs-country is what small channels in the genre repeat (`3_CHANNEL_REPORT_AND_PLAN.md`).
+- Make one from two existing flag videos: `python tools/flagrace_make.py 101 65 74` (new number, flag video A, flag video B; `--seeds 120` to search more). It tries 100 seeds, keeps the closest finish (never a tie), mixes top/bottom winner per video, picks a different music style per number, and writes `specs/v1/<num>_flagrace_<a>_<b>.json` (look clean, 7-9 s).
+- Then: `python tools/qa.py v1/<num>_ --frames 600`, `python tools/render.py v1/<name>`, `python tools/publish_prep.py v1`.
+- Params: `flags`, `cell` (34), `every` (45), `speed`, `ballR`, `gravity`, `pull`/`pullAfter` (steer to dark cells late so the last squares do not drag), `top`, `gap`, `ghost`, `winHold` (45-50). Built: 98 Brazil/Mexico, 99 Philippines/Indonesia, 100 Germany/Canada.
+- Video numbers above 99 now work in all tools and the website. Paint flag videos: use `"balls": 7, "home": 0.6, "homeAfter": 0.4, "winHold": 45`.
+

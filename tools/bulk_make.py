@@ -25,7 +25,7 @@ def run(*cmd):
     return r.returncode, r.stdout + r.stderr
 
 def next_number():
-    return max([int(p.stem[:2]) for p in SPECS.glob("*.json")] + [0]) + 1
+    return max([int(p.stem.split("_")[0]) for p in SPECS.glob("*.json")] + [0]) + 1
 
 def merge(base, item):
     s = copy.deepcopy(base)
@@ -37,8 +37,8 @@ def merge(base, item):
 
 results = []
 for item in batch["items"]:
-    same = sorted(SPECS.glob(f"??_{item['name']}.json"))                         # re-running a batch reuses the number of an item it already made
-    num = int(item.get("num") or (same[0].stem[:2] if same else next_number()))
+    same = sorted((p for p in SPECS.glob("*.json") if p.stem.split("_", 1)[1] == item["name"]))                         # re-running a batch reuses the number of an item it already made
+    num = int(item.get("num") or (same[0].stem.split("_")[0] if same else next_number()))
     if a.only and str(num) not in [str(int(x)) for x in a.only] and f"{num:02d}" not in a.only: continue
     stem = f"{num:02d}_{item['name']}"; row = {"num": f"{num:02d}", "stem": stem, "title": item.get("title", "?")}
     path = SPECS / f"{stem}.json"

@@ -2611,7 +2611,7 @@
         ],
         "file": "v1_93_short_basket.mp4",
         "export_path": "exports/v1_93_short_basket.mp4",
-        "recorded": false,
+        "recorded": true,
         "spec": "v1/93_short_basket"
     },
     "94": {
@@ -2694,5 +2694,68 @@
         "export_path": "exports/v1_97_short_pendulum.mp4",
         "recorded": true,
         "spec": "v1/97_short_pendulum"
+    },
+    "100": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Germany or Canada? Pick one",
+        "description": "Germany and Canada start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "tags": [
+            "flag race",
+            "germany",
+            "canada",
+            "guess the winner",
+            "simulation",
+            "shorts",
+            "physics",
+            "satisfying",
+            "codeandgravity"
+        ],
+        "file": "v1_100_flagrace_germany_canada.mp4",
+        "export_path": "exports/v1_100_flagrace_germany_canada.mp4",
+        "recorded": true,
+        "spec": "v1/100_flagrace_germany_canada"
+    },
+    "98": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Brazil or Mexico? Pick one",
+        "description": "Brazil and Mexico start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "tags": [
+            "flag race",
+            "brazil",
+            "mexico",
+            "guess the winner",
+            "simulation",
+            "shorts",
+            "physics",
+            "satisfying",
+            "codeandgravity"
+        ],
+        "file": "v1_98_flagrace_brazil_mexico.mp4",
+        "export_path": "exports/v1_98_flagrace_brazil_mexico.mp4",
+        "recorded": true,
+        "spec": "v1/98_flagrace_brazil_mexico"
+    },
+    "99": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Philippines or Indonesia? Pick one",
+        "description": "Philippines and Indonesia start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "tags": [
+            "flag race",
+            "philippines",
+            "indonesia",
+            "guess the winner",
+            "simulation",
+            "shorts",
+            "physics",
+            "satisfying",
+            "codeandgravity"
+        ],
+        "file": "v1_99_flagrace_philippines_indonesia.mp4",
+        "export_path": "exports/v1_99_flagrace_philippines_indonesia.mp4",
+        "recorded": true,
+        "spec": "v1/99_flagrace_philippines_indonesia"
     }
 }

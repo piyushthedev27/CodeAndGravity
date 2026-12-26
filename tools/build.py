@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parent.parent
 groups = {}
 for p in sorted((ROOT / "specs").rglob("*.json")):
     spec = json.loads(p.read_text(encoding="utf-8"))
-    groups.setdefault(p.parent.name, []).append({"name": f"{p.parent.name}/{p.stem}", "title": spec["title"], "num": p.stem[:2]})
+    groups.setdefault(p.parent.name, []).append({"name": f"{p.parent.name}/{p.stem}", "title": spec["title"], "num": p.stem.split("_")[0]})
 
 sections = "".join(
     f'<h2>{v.upper()}</h2><div class="g">' +

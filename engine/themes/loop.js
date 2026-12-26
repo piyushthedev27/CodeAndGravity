@@ -40,8 +40,22 @@
       ctx.restore();
     },
 
+    // spec.look = "clean": one line of text at the top, readable on frame 1. At the payoff the answer REPLACES it (nothing covers the picture).
+    // spec.number = true also shows the one moving number under it. No progress bar, no series line, no second counter.
+    drawCleanHUD(ctx, E, info) {
+      const W = E.W, a = E._answer && E.frame - E._answer.frame <= 2 && E.frame >= E._answer.frame ? E._answer : null; ctx.save();
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+      let fs = a ? 104 : 84, lines; do { ctx.font = `900 ${fs}px ${FONT}`; lines = wrap(ctx, a ? a.text : info.title, W - 120); fs -= 4; } while (fs > 48 && (lines.length > 2 || lines.some(l => ctx.measureText(l).width > W - 120)));
+      const lh = fs * 1.12, y0 = 215 - (lines.length - 1) * lh / 2, pop = a ? 1 + 0.12 * (1 - a.alpha) : 1;
+      ctx.translate(W / 2, 215); ctx.scale(pop, pop); ctx.translate(-W / 2, -215);
+      lines.forEach((l, i) => { ctx.lineWidth = 18; ctx.strokeStyle = '#000'; ctx.strokeText(l, W / 2, y0 + i * lh); ctx.fillStyle = a ? '#FFD166' : '#fff'; ctx.fillText(l, W / 2, y0 + i * lh); });
+      if (E.spec.number && !a) { ctx.font = `900 60px ${FONT}`; ctx.fillStyle = info.accent; ctx.fillText(info.stat1, W / 2, y0 + lines.length * lh + 10, W - 80); }
+      ctx.restore();
+    },
+
     // info = { title, stat1, stat2, accent }
     drawHUD(ctx, E, info) {
+      if (E.spec.look === 'clean') return this.drawCleanHUD(ctx, E, info);
       const { W, H } = E, intro = Math.min(E.frame / 12, 1), ease = 1 - Math.pow(1 - intro, 3);
       ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
 
@@ -80,6 +94,7 @@
     },
 
     drawBanner(ctx, E, text, sub, alpha) {                    // big centre text for payoffs
+      if (E.spec.look === 'clean') { E._answer = { text, alpha, frame: E.frame }; return; }   // clean look: drawCleanHUD shows it at the top
       ctx.save(); ctx.globalAlpha = alpha; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       let fs = 120; ctx.font = `900 ${fs}px ${FONT}`;
       while (ctx.measureText(text).width > E.W - 120 && fs > 40) { fs -= 4; ctx.font = `900 ${fs}px ${FONT}`; }          // shrink long titles to fit

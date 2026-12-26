@@ -168,7 +168,10 @@
   function render() {
     const ctx = E.ctx, spec = E.spec;
     E.theme.drawBg(ctx, E);
+    const v = spec.view;                                        // spec.view = {zoom, x, y, toY}: enlarge the action; sim point (x, y) lands on the screen centre line at toY
+    if (v) { ctx.save(); ctx.translate(W / 2, v.toY || 960); ctx.scale(v.zoom || 1, v.zoom || 1); ctx.translate(-(v.x || W / 2), -(v.y || H / 2)); }
     E.sim.draw(ctx, E);
+    if (v) ctx.restore();
     E.theme.drawHUD(ctx, E, E.sim.hud());
     if (E.sim.overlay) E.sim.overlay(ctx);
     const el = E.frame * DT, fadeStart = (spec.duration - 2) * 1000;

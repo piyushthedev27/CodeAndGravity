@@ -27,6 +27,17 @@ Q = {"song": "Which song is this? Drop your guess below. The answer is on codean
      "multiplier": "Guess the final number of balls and comment it before the end.",
      "growth": "Does it fill the shape before bounce 30 or after? Comment BEFORE or AFTER.",
      "speed": "Will the ball get faster than it looks right now? Comment YES or NO, then watch the speed number.",
+     "flagrace": "Which flag did you pick? Which two countries should race next?",
+     "picture": "How early did you get it? Tell me which flag or picture to do next.",
+     "teams": "Which colour did you pick, and did it win?",
+     "dominoes": "What shape should the next domino chain have?",
+     "pendulum": "Did you expect them to line up again? Comment YES or NO.",
+     "basket": "How many did you think would miss?",
+     "doors": "Which door did you pick: A, B or C?",
+     "marble": "Which colour did you pick, and did it win?",
+     "focus": "Did you expect all of them to hit one spot? Comment YES or NO.",
+     "sort": "Which sorting method did you pick?",
+     "orbit": "Did you expect them to line up again? Comment YES or NO.",
      "breaker": "Attempt 5 or attempt 10: when does it break through? Comment 5 or 10."}
 
 def kind(spec):
@@ -34,6 +45,10 @@ def kind(spec):
     if ph == "rings": return "escape"
     if ph == "swarm": return "race" if p.get("race") else "split" if p.get("split") else "swarm"
     if ph == "breaker": return ph
+    if ph == "paint": return "picture"
+    if ph != "plinko" and ph != "ray":
+        if ph in Q: return ph
+        raise SystemExit(f"no pinned question for '{ph}': add one to Q in tools/yt_pin_comment.py")   # never fall through to the song question
     if ph == "plinko": return "multiplier" if "gates" in p else "plinko"
     return "growth" if "growth" in p else "speed" if "accel" in p else "song"
 

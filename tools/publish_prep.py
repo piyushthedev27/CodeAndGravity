@@ -11,7 +11,7 @@ status = json.loads(status_path.read_text(encoding="utf-8")) if status_path.exis
 BASE_TAGS = ["shorts", "physics", "satisfying", "simulation", "codeandgravity"]
 
 for p in sorted((ROOT / "specs" / ver).glob("*.json")):
-    spec = json.loads(p.read_text(encoding="utf-8")); num = p.stem[:2]; meta = spec.get("meta", {})
+    spec = json.loads(p.read_text(encoding="utf-8")); num = p.stem.split("_")[0]; meta = spec.get("meta", {})
     video = ROOT / "exports" / f"{ver}_{p.stem}.mp4"
     tags = list(dict.fromkeys(meta.get("tags", []) + BASE_TAGS))
     hashtags = meta.get("hashtags") or [t.replace(" ", "") for t in tags[:5]]   # 3-5 hashtags only: more looks spammy

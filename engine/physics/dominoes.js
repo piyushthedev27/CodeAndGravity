@@ -18,7 +18,7 @@
         let s = 0.8 * Hh;
         while (s > 0) { const a = sq && at(th), z = sq && at(th + 0.002), ds = sq ? Math.hypot(z[0] - a[0], z[1] - a[1]) : Math.hypot(P.b, P.b * th) * 0.002; s -= ds; th += 0.002; }
       }
-      const rmax = Math.max(...doms.map(d => (sq ? Math.max(Math.abs(d.x), Math.abs(d.y)) : Math.hypot(d.x, d.y)) + d.L / 2)), sc = Math.min(1, P.maxR / rmax);
+      const rmax = Math.max(...doms.map(d => (sq ? Math.max(Math.abs(d.x), Math.abs(d.y)) : Math.hypot(d.x, d.y)) + d.L / 2)), sc = P.fill ? P.fill / rmax : Math.min(1, P.maxR / rmax);   // fill: scale a short chain UP too (half width in px)
       doms.forEach(d => { d.x *= sc; d.y *= sc; d.L *= sc; d.Hh *= sc; d.thick *= sc; d.gap *= sc; });
       let f, state, stateF, fallen, winFrame = null, lastTick = -9;
       function reset() { doms.forEach(d => { d.t = -1; }); f = 0; state = 'play'; stateF = 0; fallen = 0; }
@@ -52,7 +52,7 @@
             ctx.fillRect(-d.thick / 2, -d.L / 2, len, d.L); ctx.restore();
           }
           ctx.restore();
-          if (state === 'win') theme.drawBanner(ctx, E, `${N} DOMINOES`, 'EACH ONE BIGGER', Math.min(stateF / 10, 1));
+          if (state === 'win') theme.drawBanner(ctx, E, P.done || `${N} DOMINOES`, 'EACH ONE BIGGER', Math.min(stateF / 10, 1));
         },
         hud: () => ({ title: spec.title.toUpperCase(), accent: `hsl(${(fallen / N) * 300},90%,65%)`, stat1: `${fallen} / ${N}`, stat2: 'DOMINOES FALLEN' }),
         debug: () => ({ fallen, state, winFrame, winSec: winFrame === null ? null : winFrame / 60, outside: 0, nan: doms.some(d => !isFinite(d.x + d.y)) })

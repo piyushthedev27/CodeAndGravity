@@ -13,7 +13,7 @@ import qa
 ROOT = Path(__file__).resolve().parent.parent
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 
-def render(name, fps=30, seconds=None, out=None, crf=18):
+def render(name, fps=60, seconds=None, out=None, crf=18):
     spec = json.loads((ROOT / "specs" / f"{name}.json").read_text(encoding="utf-8"))
     dur = seconds or spec["duration"]; step = 60 // fps; n = int(round(dur * 60 / step))
     out = Path(out or ROOT / "exports" / f"{name.replace('/', '_')}.mp4"); out.parent.mkdir(exist_ok=True)
@@ -41,6 +41,6 @@ def render(name, fps=30, seconds=None, out=None, crf=18):
     return out
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("spec"); ap.add_argument("--fps", type=int, default=30)
+    ap = argparse.ArgumentParser(); ap.add_argument("spec"); ap.add_argument("--fps", type=int, default=60)
     ap.add_argument("--seconds", type=float); ap.add_argument("--out"); a = ap.parse_args()
     render(a.spec, a.fps, a.seconds, a.out)

@@ -1,9 +1,9 @@
 {
-  "title": "1 domino knocks 60",
+  "title": "Will the last one fall?",
   "theme": "loop",
   "physics": "dominoes",
   "seed": 1,
-  "duration": 15.75,
+  "duration": 10.35,
   "end": "loop",
   "colors": {
     "bg": "#0e1530",
@@ -17,8 +17,14 @@
   },
   "params": {
     "n": 60,
-    "fall0": 10,
-    "fallK": 0.17
+    "fall0": 8,
+    "fallK": 0.17,
+    "tip": 1,
+    "fill": 505,
+    "cy": 960,
+    "winHold": 45,
+    "resetFrames": 1,
+    "done": "ALL 60 FELL"
   },
   "qa": {
     "winSec": [
@@ -59,9 +65,9 @@
   },
   "episode": 95,
   "bg": {
-    "top": "#0d2a1f",
-    "bottom": "#030c08",
-    "style": "stripes",
-    "tint": "rgba(140,255,200,0.04)"
-  }
+    "top": "#07080d",
+    "bottom": "#000000"
+  },
+  "look": "clean",
+  "number": true
 }

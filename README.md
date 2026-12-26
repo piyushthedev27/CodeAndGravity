@@ -16,7 +16,7 @@ specs/v1/NN_name.json        what to show: title, hook, physics, colours, music,
 engine/runtime.js            fixed 60 Hz loop, seeded randomness, sound effects, recorder, ?seed= and ?params= overrides
 engine/music.js              backing track (chords, bass, drums, arp) + bounce notes snapped to key and beat
 engine/themes/loop.js        the look: navy background, hook title, counters, payoff banner; hook text + progress bar when spec.hook is set
-engine/physics/*.js          rings · swarm · plinko (incl. multiplier gates) · ray (bouncing ball in a shape: growth / speed-up / melody) · breaker (escalating attempts at a core)
+engine/physics/*.js          rings · swarm · plinko (incl. multiplier gates) · ray (bouncing ball in a shape: growth / speed-up / melody) · breaker (escalating attempts at a core) · flagrace (two flags fill, first full wins)
 player.html?spec=v1/NN_name  plays any spec in a browser (with REC button)      embed.html?spec=...  clean version used by the website
 ```
 
@@ -60,6 +60,10 @@ New video: copy a spec in `specs/v1/`, change title / hook / params / music / `m
 and add it to the Instagram queue (see `docs/INSTAGRAM_SETUP.md`, "Adding a new video"). A new kind of motion = one new file in `engine/physics/`
 (`rings.js` is the smallest example); an option on an existing one is often enough (plinko's multiplier gates are ~15 lines).
 The website picks up a new spec automatically (page, sitemap entry, quiz round for song videos).
+
+## Clean look and flag race (added 2026-12-26)
+Optional spec settings, off by default (videos 01-92 are unchanged): `"look": "clean"` (one line of text visible on frame 1; the answer replaces it at the payoff; `"number": true` adds the one moving number), `"view": {"zoom", "x", "y", "toY"}` (enlarges the action), `"bg": {"top": "#07080d", "bottom": "#000000"}`, and in `params` `"winHold": 45` (end 0.8 s after the payoff; `seed_search.py --tail 0.8`). Dominoes: `fill`, `done`; pendulum: `early`. `render.py` now defaults to 60 fps (`--fps 30` still works). Video numbers above 99 work.
+New tool: `python tools/flagrace_make.py <num> <flag video A> <flag video B>` makes a two-flag race ("who fills first?", physics `flagrace`) from two existing flag videos and picks the closest seed; see `docs/NEW_FORMATS.md` section E. Design rules: `docs/2_ENGINE_AND_DESIGN_GUIDE.md`.
 
 ## Posting (how videos reach the platforms)
 

@@ -3,7 +3,7 @@
   "theme": "loop",
   "physics": "basket",
   "seed": 1,
-  "duration": 13,
+  "duration": 11.7,
   "end": "loop",
   "colors": {
     "bg": "#0e1530",
@@ -49,7 +49,8 @@
         470,
         2
       ]
-    ]
+    ],
+    "winHold": 45
   },
   "qa": {
     "winSec": [
@@ -90,9 +91,9 @@
   },
   "episode": 93,
   "bg": {
-    "top": "#2a0d1f",
-    "bottom": "#0b0309",
-    "style": "rays",
-    "tint": "rgba(255,140,200,0.05)"
-  }
+    "top": "#07080d",
+    "bottom": "#000000"
+  },
+  "look": "clean",
+  "number": true
 }

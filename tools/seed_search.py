@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import qa
 
 ap = argparse.ArgumentParser(); ap.add_argument("spec"); ap.add_argument("--target", type=float, default=28)
-ap.add_argument("--seeds", type=int, default=100); ap.add_argument("--max-sec", type=float, default=60); ap.add_argument("--write", action="store_true")
+ap.add_argument("--seeds", type=int, default=100); ap.add_argument("--max-sec", type=float, default=60); ap.add_argument("--write", action="store_true"); ap.add_argument("--tail", type=float, default=4)
 a = ap.parse_args()
 qa.serve(8798)
 res = []
@@ -29,5 +29,5 @@ print("best seeds (|dt|, seed, win sec, bounces):"); [print("  ", r) for r in re
 if a.write and res:
     _, seed, win, _ = res[0]
     p = Path(__file__).resolve().parent.parent / "specs" / f"{a.spec}.json"
-    spec = json.loads(p.read_text(encoding="utf-8")); spec["seed"] = seed; spec["duration"] = round(win + 4, 2)
+    spec = json.loads(p.read_text(encoding="utf-8")); spec["seed"] = seed; spec["duration"] = round(win + a.tail, 2)
     p.write_text(json.dumps(spec, indent=2), encoding="utf-8"); print(f"wrote seed={seed} duration={spec['duration']}s to {p.name}")

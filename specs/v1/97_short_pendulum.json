@@ -18,12 +18,16 @@
   "params": {
     "n": 9,
     "n0": 6,
-    "cyc": 14
+    "cyc": 14,
+    "early": 30,
+    "dotR": 26,
+    "trail": 34,
+    "cy": 920
   },
   "qa": {
     "winSec": [
       10,
-      14
+      14.5
     ]
   },
   "music": {
@@ -59,9 +63,14 @@
   },
   "episode": 97,
   "bg": {
-    "top": "#1f1a0d",
-    "bottom": "#0a0803",
-    "style": "grid",
-    "tint": "rgba(255,230,140,0.045)"
+    "top": "#07080d",
+    "bottom": "#000000"
+  },
+  "look": "clean",
+  "view": {
+    "zoom": 1.1,
+    "x": 540,
+    "y": 920,
+    "toY": 960
   }
 }

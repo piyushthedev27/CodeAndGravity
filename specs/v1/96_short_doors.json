@@ -1,9 +1,9 @@
 {
-  "title": "Which door wins? A, B or C",
+  "title": "Which door catches 5 first?",
   "theme": "loop",
   "physics": "doors",
   "seed": 53,
-  "duration": 14.55,
+  "duration": 11.4,
   "end": "loop",
   "colors": {
     "bg": "#0e1530",
@@ -17,7 +17,8 @@
   },
   "params": {
     "goal": 5,
-    "dropEvery": 30
+    "dropEvery": 30,
+    "winHold": 45
   },
   "qa": {
     "winSec": [
@@ -58,9 +59,9 @@
   },
   "episode": 96,
   "bg": {
-    "top": "#0d1f3a",
-    "bottom": "#02060e",
-    "style": "dots",
-    "tint": "rgba(140,190,255,0.06)"
-  }
+    "top": "#07080d",
+    "bottom": "#000000"
+  },
+  "look": "clean",
+  "number": true
 }

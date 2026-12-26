@@ -94,6 +94,15 @@ export function copyFor(v: Video): Copy {
       };
     }
     case 'battle': {
+      const flags = p.flags as unknown as { name: string }[] | undefined;
+      if (flags) {
+        const [a, b] = flags.map(f => pretty(f.name));
+        return {
+          answer: `${a} and ${b} each start with one bouncing ball. Which flag is filled with colour first?`,
+          how: `Every square a ball touches lights up. Every 45 lit squares add one more ball to that flag, so both flags fill faster and faster. The first full flag wins.`,
+          faq: [{ q: 'Is the winner decided in advance?', a: 'Both flags follow the same rules. The maker picks a seed that gives a close race, and that seed makes the run repeat exactly.' }, ...COMMON],
+        };
+      }
       const start = (p.start as unknown as number[]) ?? [60, 60], names = (p.names as unknown as string[]) ?? ['RED', 'BLUE'], sure = Boolean(p.sure);
       const sides = list(start.map((n, i) => `${n} ${(names[i] ?? 'other').toLowerCase()}`)), total = start.reduce((a, b) => a + b, 0);
       return {

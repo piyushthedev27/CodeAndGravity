@@ -28,7 +28,7 @@ export const topicOf = (v: Video) => TOPICS.find(t => t.kinds.includes(v.kind))!
 // Simulations where the seed or a slider changes something. The others follow a fixed formula, so /play does not list them.
 export const playable = (v: Video) => !['dominoes', 'pendulum', 'basket', 'mirror', 'orbit'].includes(v.kind);
 
-const KIND: Record<string, Kind> = { rings: 'escape', swarm: 'swarm', breaker: 'breaker', paint: 'picture', teams: 'battle', split: 'split', dominoes: 'dominoes', pendulum: 'pendulum', basket: 'basket', focus: 'mirror', sort: 'sort', doors: 'doors', marble: 'marble', orbit: 'orbit' };
+const KIND: Record<string, Kind> = { rings: 'escape', swarm: 'swarm', breaker: 'breaker', paint: 'picture', teams: 'battle', flagrace: 'battle', split: 'split', dominoes: 'dominoes', pendulum: 'pendulum', basket: 'basket', focus: 'mirror', sort: 'sort', doors: 'doors', marble: 'marble', orbit: 'orbit' };
 function kindOf(physics: string, p: Video['params']): Kind {
   if (physics === 'plinko') return 'gates' in p ? 'multiplier' : 'plinko';
   const k = physics !== 'ray' ? KIND[physics] : 'multi' in p ? 'multi' : 'flip' in p ? 'flip' : 'growth' in p ? 'growth' : 'accel' in p ? 'speed' : Array.isArray(p.melody) ? 'song' : undefined;
@@ -40,11 +40,11 @@ const cleanTitle = (t: string) => t.replace(/\p{Extended_Pictographic}|️/gu, '
 export function getVideos(): Video[] {
   const status = JSON.parse(readFileSync(join(ROOT, 'config/status.v1.json'), 'utf-8')) as Record<string, { yt_id?: string; scheduled_at?: string }>;
   const live = (id: string) => { const at = status[id]?.scheduled_at; return !!status[id]?.yt_id && !!at && new Date(at.replace(' ', 'T') + ':00+05:30') <= new Date(Number(process.env.BUILD_TIME)); };
-  const videos: Video[] = readdirSync(join(ROOT, 'specs/v1')).filter(f => f.endsWith('.json') && live(f.slice(0, 2))).sort().map(f => {
-    const s = JSON.parse(readFileSync(join(ROOT, 'specs/v1', f), 'utf-8')), id = f.slice(0, 2), name = f.replace('.json', ''), kind = kindOf(s.physics, s.params ?? {});
+  const videos: Video[] = readdirSync(join(ROOT, 'specs/v1')).filter(f => f.endsWith('.json') && live(f.split('_')[0])).sort().map(f => {
+    const s = JSON.parse(readFileSync(join(ROOT, 'specs/v1', f), 'utf-8')), id = f.split('_')[0], name = f.replace('.json', ''), kind = kindOf(s.physics, s.params ?? {});
     const at = status[id]?.scheduled_at, ytId = status[id]?.yt_id;
     // picture pages must not give the answer away in the address (the spec file is named after it)
-    const slug = kind === 'picture' ? `mystery-${/flag/i.test(s.meta?.title ?? s.title) ? 'flag' : 'picture'}-${id}` : name.slice(3).replace(/_/g, '-');
+    const slug = kind === 'picture' ? `mystery-${/flag/i.test(s.meta?.title ?? s.title) ? 'flag' : 'picture'}-${id}` : name.slice(id.length + 1).replace(/_/g, '-');
     return { slug, id, title: s.title, kind, duration: s.duration,
       seoTitle: cleanTitle(s.meta?.title ?? s.title), description: s.meta?.description?.split('\n')[0] ?? '', ytId,
       published: at && `${at.replace(' ', 'T')}:00+05:30`, thumb: ytId && `https://i.ytimg.com/vi/${ytId}/oar2.jpg`, params: s.params ?? {}, spec: `v1/${name}` };

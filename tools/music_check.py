@@ -3,8 +3,8 @@
 import glob, json, os, sys
 first = int(sys.argv[1]) if len(sys.argv) > 1 else 27
 rows = []
-for f in sorted(glob.glob("specs/v1/*.json")):
-    n = int(os.path.basename(f)[:2]); s = json.load(open(f, encoding="utf-8")); m = s.get("music", {})
+for f in sorted(glob.glob("specs/v1/*.json"), key=lambda p: int(os.path.basename(p).split("_")[0])):
+    n = int(os.path.basename(f).split("_")[0]); s = json.load(open(f, encoding="utf-8")); m = s.get("music", {})
     if n >= first and not (s["physics"] == "ray" and "growth" not in s.get("params", {}) and "accel" not in s.get("params", {})): rows.append((n, (m.get("key"), m.get("mode"), tuple(m.get("prog", [])), m.get("bpm"), m.get("style"))))
 bad = [(a[0], b[0]) for i, a in enumerate(rows) for b in rows[i + 1:i + 4] if a[1] == b[1]]
 # also: the arrangement (style) must differ from the last 2 videos, so the channel does not sound the same every day

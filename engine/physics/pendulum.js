@@ -5,7 +5,7 @@
   const E = window.Engine, W = E.W, H = E.H, TAU = Math.PI * 2, PENTA = [0, 2, 4, 7, 9];
   E.physics.pendulum = {
     create(spec, E) {
-      const P = Object.assign({ n: 21, n0: 10, cyc: 36, amp: 500, dotR: 17, trail: 26, cy: H / 2 - 40, margin: 80 }, spec.params);
+      const P = Object.assign({ n: 21, n0: 10, cyc: 36, amp: 500, dotR: 17, trail: 26, cy: H / 2 - 40, margin: 80, early: 150 }, spec.params);
       const theme = E.themes[spec.theme], n = P.n, cyc = P.cyc * 60, xs = i => P.margin + (W - 2 * P.margin) * i / (n - 1);
       let f = 0, winFrame = null, prev = new Array(n).fill(P.amp), hist = Array.from({ length: n }, () => []), lastTick = -9, crossings = 0;
       const yOf = (i, fr) => P.amp * Math.cos(TAU * (P.n0 + i) * (fr % cyc) / cyc);
@@ -17,7 +17,7 @@
             if (prev[i] * y < 0) { crossings++; if (f - lastTick >= 1) { lastTick = f; E.sfx('note', Math.min(50 + PENTA[i % 5] + 12 * Math.floor(i / 5), 100)); } }
             prev[i] = y;
           }
-          if (winFrame === null && f >= cyc - 150) { winFrame = E.frame; E.sfx('win', 0); }
+          if (winFrame === null && f >= cyc - P.early) { winFrame = E.frame; E.sfx('win', 0); }
         },
         draw(ctx) {
           ctx.save(); ctx.translate(0, P.cy);
@@ -30,7 +30,7 @@
             ctx.globalAlpha = 1; ctx.shadowBlur = 20; ctx.shadowColor = c; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(xs(i), h.length ? h[h.length - 1] : P.amp, P.dotR, 0, TAU); ctx.fill(); ctx.shadowBlur = 0;
           }
           ctx.restore();
-          if (f > cyc - 150) theme.drawBanner(ctx, E, 'BACK IN SYNC', `${n} PENDULUMS`, Math.min((f - (cyc - 150)) / 20, 1));
+          if (f > cyc - P.early) theme.drawBanner(ctx, E, 'BACK IN SYNC', `${n} PENDULUMS`, Math.min((f - (cyc - P.early)) / 20, 1));
         },
         hud: () => ({ title: spec.title.toUpperCase(), accent: `hsl(${(f / cyc) * 300},90%,65%)`, stat1: `${n} PENDULUMS`, stat2: `${Math.floor((f % cyc) / 60)}s / ${P.cyc}s` }),
         debug: () => ({ f, crossings, winFrame, winSec: winFrame === null ? null : winFrame / 60, outside: 0, nan: false })

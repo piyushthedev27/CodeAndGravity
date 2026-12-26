@@ -1,0 +1,117 @@
+{
+  "title": "Philippines or Indonesia: who fills first?",
+  "theme": "loop",
+  "physics": "flagrace",
+  "seed": 99079,
+  "duration": 7.73,
+  "end": "loop",
+  "look": "clean",
+  "colors": {
+    "bg": "#000000",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0"
+    ]
+  },
+  "bg": {
+    "top": "#07080d",
+    "bottom": "#000000"
+  },
+  "params": {
+    "flags": [
+      {
+        "name": "PHILIPPINES",
+        "image": [
+          "WBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "WWBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "WYYWBBBBBBBBBBBBBBBBBBBBBBBB",
+          "WYWWWWBBBBBBBBBBBBBBBBBBBBBB",
+          "WWWWWWWWBBBBBBBBBBBBBBBBBBBB",
+          "WWWWYWWWWBBBBBBBBBBBBBBBBBBB",
+          "WWYWWWYWWWWBBBBBBBBBBBBBBBBB",
+          "WWWWYYWWWWWWBBBBBBBBBBBBBBBB",
+          "WYWYYYYWWWWYYWBBBBBBBBBBBBBB",
+          "WWWYYYYWYWWYYWRRRRRRRRRRRRRR",
+          "WWWWYYWWWWWWRRRRRRRRRRRRRRRR",
+          "WWYWWWYWWWWRRRRRRRRRRRRRRRRR",
+          "WWWWYWWWWRRRRRRRRRRRRRRRRRRR",
+          "WWWWWWWWRRRRRRRRRRRRRRRRRRRR",
+          "WYWWWWRRRRRRRRRRRRRRRRRRRRRR",
+          "WYYWRRRRRRRRRRRRRRRRRRRRRRRR",
+          "WWRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "WRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+        ],
+        "legend": {
+          "B": "#0038A8",
+          "R": "#CE1126",
+          "W": "#f2f2f2",
+          "Y": "#FCD116"
+        }
+      },
+      {
+        "name": "INDONESIA",
+        "image": [
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+        ],
+        "legend": {
+          "R": "#E0182D",
+          "W": "#f2f2f2"
+        }
+      }
+    ]
+  },
+  "qa": {
+    "winSec": [
+      5,
+      13
+    ]
+  },
+  "music": {
+    "bpm": 100,
+    "key": "G",
+    "mode": "major",
+    "prog": [
+      "G",
+      "Em",
+      "C",
+      "D"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "style": "strings"
+  },
+  "meta": {
+    "title": "Philippines or Indonesia? Pick one",
+    "description": "Philippines and Indonesia start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?",
+    "tags": [
+      "flag race",
+      "philippines",
+      "indonesia",
+      "guess the winner",
+      "simulation"
+    ],
+    "hashtags": [
+      "#flags",
+      "#shorts",
+      "#satisfying"
+    ]
+  },
+  "episode": 99
+}

@@ -31,7 +31,7 @@ GROUPS = {
     "waves": ("Pendulum Waves & Satisfying Maths", "Pendulum waves, a curved mirror and basketball shots: satisfying physics calculated in code."),
 }
 
-BY_PHYSICS = {"rings": "escape", "swarm": "escape", "breaker": "breaker", "plinko": "plinko", "paint": "picture", "teams": "battle", "split": "chain",
+BY_PHYSICS = {"rings": "escape", "swarm": "escape", "breaker": "breaker", "plinko": "plinko", "paint": "picture", "teams": "battle", "flagrace": "battle", "split": "chain",
               "dominoes": "chain", "pendulum": "waves", "focus": "waves", "basket": "waves", "orbit": "waves", "sort": "race", "doors": "race", "marble": "race"}
 def group_of(spec):
     ph, p = spec["physics"], spec.get("params", {})

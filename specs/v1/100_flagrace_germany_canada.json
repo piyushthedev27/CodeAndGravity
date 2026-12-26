@@ -1,0 +1,116 @@
+{
+  "title": "Germany or Canada: who fills first?",
+  "theme": "loop",
+  "physics": "flagrace",
+  "seed": 100002,
+  "duration": 8.65,
+  "end": "loop",
+  "look": "clean",
+  "colors": {
+    "bg": "#000000",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0"
+    ]
+  },
+  "bg": {
+    "top": "#07080d",
+    "bottom": "#000000"
+  },
+  "params": {
+    "flags": [
+      {
+        "name": "GERMANY",
+        "image": [
+          "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+          "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+          "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+          "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+          "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+          "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "YYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+          "YYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+          "YYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+          "YYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+          "YYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+          "YYYYYYYYYYYYYYYYYYYYYYYYYYYY"
+        ],
+        "legend": {
+          "K": "#3a3a3a",
+          "R": "#DD0000",
+          "Y": "#FFCE00"
+        }
+      },
+      {
+        "name": "CANADA",
+        "image": [
+          "RRRRRRRWWWWWWWWWWWWWWRRRRRRR",
+          "RRRRRRRWWWWWWWWWWWWWWRRRRRRR",
+          "RRRRRRRWWWWWWWWWWWWWWRRRRRRR",
+          "RRRRRRRWWWWWWRRWWWWWWRRRRRRR",
+          "RRRRRRRWWWWWRRRRWWWWWRRRRRRR",
+          "RRRRRRRWWRWWRRRRWWRWWRRRRRRR",
+          "RRRRRRRWWRRRRRRRRRRWWRRRRRRR",
+          "RRRRRRRWRWRRRRRRRRWRWRRRRRRR",
+          "RRRRRRRWRRRRRRRRRRRRWRRRRRRR",
+          "RRRRRRRWWRRRRRRRRRRWWRRRRRRR",
+          "RRRRRRRWWWRRRRRRRRWWWRRRRRRR",
+          "RRRRRRRWWWWRRRRRRWWWWRRRRRRR",
+          "RRRRRRRWWWRRRRRRRRWWWRRRRRRR",
+          "RRRRRRRWWWWWWRRWWWWWWRRRRRRR",
+          "RRRRRRRWWWWWWRRWWWWWWRRRRRRR",
+          "RRRRRRRWWWWWWWWWWWWWWRRRRRRR",
+          "RRRRRRRWWWWWWWWWWWWWWRRRRRRR",
+          "RRRRRRRWWWWWWWWWWWWWWRRRRRRR"
+        ],
+        "legend": {
+          "R": "#D80621",
+          "W": "#f2f2f2"
+        }
+      }
+    ]
+  },
+  "qa": {
+    "winSec": [
+      5,
+      13
+    ]
+  },
+  "music": {
+    "bpm": 110,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+      "Am",
+      "F",
+      "C",
+      "G"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "style": "music-box"
+  },
+  "meta": {
+    "title": "Germany or Canada? Pick one",
+    "description": "Germany and Canada start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?",
+    "tags": [
+      "flag race",
+      "germany",
+      "canada",
+      "guess the winner",
+      "simulation"
+    ],
+    "hashtags": [
+      "#flags",
+      "#shorts",
+      "#satisfying"
+    ]
+  },
+  "episode": 100
+}

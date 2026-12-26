@@ -3,7 +3,7 @@
   "theme": "loop",
   "physics": "teams",
   "seed": 14,
-  "duration": 17.08,
+  "duration": 11.6,
   "end": "loop",
   "colors": {
     "bg": "#0e1530",
@@ -22,7 +22,9 @@
       "BLUE"
     ],
     "sure": true,
-    "sub": "INFECTED EVERYONE"
+    "sub": "INFECTED EVERYONE",
+    "winHold": 45,
+    "cy": 990
   },
   "qa": {
     "winSec": [
@@ -63,9 +65,9 @@
   },
   "episode": 94,
   "bg": {
-    "top": "#2b0f12",
-    "bottom": "#0c0405",
-    "style": "grid",
-    "tint": "rgba(255,150,150,0.045)"
-  }
+    "top": "#07080d",
+    "bottom": "#000000"
+  },
+  "look": "clean",
+  "number": true
 }
