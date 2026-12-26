@@ -2268,7 +2268,7 @@
         "recorded": true,
         "spec": "v1/80_pendulum_christmas",
         "plan_slot": "2026-12-18 17:00",
-        "ig_slot": "2026-12-18 17:00",
+        "ig_slot": null,
         "scheduled": true,
         "scheduled_at": "2026-12-18 17:00",
         "yt_id": "zfEwUfrIgk4",
@@ -2429,7 +2429,7 @@
         "recorded": true,
         "spec": "v1/86_paint_tree",
         "plan_slot": "2026-12-24 17:00",
-        "ig_slot": "2026-12-24 17:00",
+        "ig_slot": null,
         "scheduled": true,
         "scheduled_at": "2026-12-24 17:00",
         "yt_id": "Z6mhVt3zJCU",
@@ -2721,7 +2721,7 @@
         "plan_slot": "2027-01-09 17:00"
     },
     "98": {
-        "uploaded": false,
+        "uploaded": true,
         "uploaded_at": "",
         "title": "Brazil or Mexico? Pick one",
         "description": "Brazil and Mexico start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
@@ -2740,7 +2740,12 @@
         "export_path": "exports/v1_98_flagrace_brazil_mexico.mp4",
         "recorded": true,
         "spec": "v1/98_flagrace_brazil_mexico",
-        "plan_slot": "2027-01-01 17:00"
+        "plan_slot": "2027-01-01 17:00",
+        "ig_slot": "2027-01-01 17:00",
+        "scheduled": true,
+        "scheduled_at": "2027-01-01 17:00",
+        "yt_id": "8UmV_-CrcUQ",
+        "yt_title": "Brazil or Mexico? Pick one"
     },
     "99": {
         "uploaded": false,
