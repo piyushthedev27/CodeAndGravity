@@ -62,3 +62,6 @@ counts as a view, so the old "engaged views" number is the one that matches the 
 ### Older rule (set 2026-10-31, videos 27+)
 - Research: viral "will the ball escape" Shorts mostly carry #shorts #satisfying #simulation #viral (plus #asmr #oddlysatisfying #melody); hashtags are only a minor ranking signal, the first 3 show above the title, more than 15 makes YouTube ignore all of them.
 - Rule: 5 per video in the spec's `meta.hashtags` -> `#satisfying #simulation #shorts` + one format tag (#ballescape for escape/swarm, #asmr for break-the-core, #oddlysatisfying for growing/speeding, #guessthesong for songs, #plinko for plinko/multiplier) + `#viral`. Test: compare first-day views of 27-40 with 17-18 in `PERFORMANCE.md`.
+
+## Title and description rules from 1 Jan 2027 (set 2026-12-26)
+Title: question or promise first, keyword once, number instead of adjective, under 40 characters before the emoji, no "Loop Physics #N" in the first 40 characters, never reused. Description: line 1 keyword sentence, line 2 the "why", line 3 "Comment your pick", then 3 hashtags, then website/series; a different text on every video. Details and checklist: `RELAUNCH_2027-01-01.md` section 3.

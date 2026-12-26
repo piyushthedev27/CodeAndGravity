@@ -69,7 +69,8 @@
     ],
     "drums": "soft",
     "arp": false,
-    "swing": 0.12
+    "swing": 0.12,
+    "style": "pulse"
   },
   "meta": {
     "title": "Will all 100 shots score? 🏀",

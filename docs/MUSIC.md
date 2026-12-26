@@ -60,3 +60,19 @@ For the next batches pick the next unused key/progression; keep a track at least
 
 ## Older videos
 Videos 01-26 repeat tracks inside a format (all 5 multiplier videos share G major 112 bpm; all 4 growing videos share D minor 108 bpm). They are uploaded or scheduled and are **not changed**.
+
+## Arrangements (added 2026-12-26: why every video sounded the same)
+Calm mode gave every video the same band (saw pad + soft kick + hats + bass); only key and chords changed, so the channel sounded like one loop. `spec.music.style` now picks a different band. Leave it out for the old pad sound.
+
+| style | Sounds like | Rhythm |
+|---|---|---|
+| (none) | warm pad, soft kick, hats, bass | steady 4-beat |
+| `music-box` | bell/celesta arpeggio, no drums | running 8ths, high |
+| `keys` | soft electric-piano stabs, brush hat | off-beat stabs |
+| `ambient` | long airy sine pad, random bell sparkles, no drums | very slow |
+| `guitar` | strummed plucks (up/down) | beats 1, 2.5, 3, 4.5 |
+| `pulse` | low 8th-note bass pulse, soft pad, light heartbeat kick | steady pulse |
+| `strings` | slow swelling string pad, plucked bass notes, no drums | one swell per bar |
+
+Rules: 1) a style is not repeated within 3 videos in a row (`tools/music_check.py` now checks videos 93+); 2) every batch item sets its own `music.style` and a different key/chords; 3) all styles are measured at the same calm level (about -18 dB mean, peaks under -1.5 dB); 4) preview one spec in all styles: `python tools/music_demo.py v1/95_short_dominoes` (audio only, writes `exports/music_demo_<style>.wav`, delete after listening). Not listened to by me: the owner decides by ear which styles stay.
+Used: 93 pulse (E), 94 strings (D), 95 keys (F), 96 guitar (G), 97 ambient (C). Next batch: start with `music-box`, then rotate the other six.

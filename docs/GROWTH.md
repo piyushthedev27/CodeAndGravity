@@ -95,3 +95,6 @@ What the outliers (4x or more over the channel median: 26 of 240 Shorts) have in
 | Compilation 1 public + "Related video" link on the best Shorts | you say yes | waiting until you have watched it |
 | Reply to every comment in the first hour | you + me | `/youtube-comments` drafts, you approve; 8 drafts are waiting |
 | Read "viewed vs swiped away" 48 h after each video | you | Studio -> the video -> Analytics -> Engagement (Advanced mode); send a screenshot and I record it |
+
+## 9. Relaunch research (2026-12-26)
+Full tip table, checklist and calendar: `RELAUNCH_2027-01-01.md`. New experiments (read 3 and 7 days after each upload): (a) 13-20 s videos with question titles under 35 characters vs the old 25-45 s (93-97, from 1 Jan); (b) a different sound arrangement per video (`MUSIC.md`) vs one band for all, measured by "Stayed to watch" and comments; (c) a pinned question comment on every video, measured by comments per 1,000 views; (d) retitle 79, 81, 83 for search (needs the owner's yes). Unverified: all numbers come from creator-tool blogs, not YouTube.

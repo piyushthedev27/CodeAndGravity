@@ -38,7 +38,8 @@
     ],
     "drums": "soft",
     "arp": false,
-    "swing": 0.12
+    "swing": 0.12,
+    "style": "ambient"
   },
   "meta": {
     "title": "9 pendulums, will they line up? 🌊",

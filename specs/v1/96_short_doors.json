@@ -37,10 +37,11 @@
     ],
     "drums": "soft",
     "arp": false,
-    "swing": 0.12
+    "swing": 0.12,
+    "style": "guitar"
   },
   "meta": {
-    "title": "Which door wins? \ud83d\udeaa",
+    "title": "Which door wins? 🚪",
     "description": "Balls fall through the pegs into doors A, B and C. First door to catch 5 wins. Comment A, B or C!\n\nNew satisfying physics loops on CodeAndGravity.",
     "tags": [
       "plinko",

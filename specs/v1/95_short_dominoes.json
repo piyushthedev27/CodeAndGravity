@@ -38,10 +38,11 @@
     ],
     "drums": "soft",
     "arp": false,
-    "swing": 0.12
+    "swing": 0.12,
+    "style": "keys"
   },
   "meta": {
-    "title": "1 domino knocks 60 \ud83e\udde9",
+    "title": "1 domino knocks 60 🧩",
     "description": "One tiny push, 60 dominoes, each one bigger. Does the last one fall?\n\nNew satisfying physics loops on CodeAndGravity.",
     "tags": [
       "domino chain reaction",

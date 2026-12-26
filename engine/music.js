@@ -2,6 +2,7 @@
 // IN KEY and ON THE BEAT. Works on any AudioContext (live or OfflineAudioContext).
 //   spec.music = { bpm, key:"A", mode:"minor", prog:["Am","F","C","G"], drums:"lofi|bounce|soft|none", arp:true, swing:0.1,
 //                  build:true (arp/hats swell over the video), snap:true (snap sfx notes to the key; false = exact melody),
+//                  style:"music-box|keys|ambient|guitar|pulse|strings" (arrangement; default pad+soft kick),
 //                  soft:true (calm mix, the default; false = old sound), voice:"soft|wood|bounce|bubble" (hit instrument) }
 //   E.music.build(ac, bus, dur, spec, rng)   schedules drums, bass, pad, arp for dur seconds
 //   E.music.mapEvents(events, spec)          Engine.events (frame times) -> [{t,name,arg}] quantised to 16ths, notes snapped to key
@@ -57,10 +58,69 @@
     }));
   }
 
+
+  // ── arrangements: different instruments and rhythm per video (spec.music.style; default = the pad+soft-kick sound above) ──
+  // music-box: celesta-like arpeggio, no drums | keys: soft electric-piano stabs + brush hat | ambient: long airy pad + sparkles
+  // guitar: strummed plucks | pulse: low 8th-note pulse + soft pad | strings: slow swelling strings, pizzicato bass
+  const bell = (ac, d, t, m, len, v) => { tone(ac, d, t, mtof(m), len, v, { type: 'sine', lp: 5000, attack: 0.004 }); tone(ac, d, t, mtof(m) * 2.76, len * 0.3, v * 0.16, { type: 'sine', lp: 6000, attack: 0.004 }); };
+  const key = (ac, d, t, m, len, v) => { tone(ac, d, t, mtof(m), len, v, { type: 'triangle', lp: 1800, attack: 0.006 }); tone(ac, d, t, mtof(m) * 2, len * 0.5, v * 0.3, { type: 'sine', lp: 3000, attack: 0.006 }); };
+  const chordMidi = (ch, lo) => ch.tones.map(x => { let m = lo + (ch.root + x) % 12; return m; });
+  const eachBar = (dur, bar, prog, fn) => { for (let b = 0; b * bar < dur; b++) fn(prog[b % prog.length], b * bar, b); };
+  const STYLES = {
+    'music-box'(ac, bus, dur, M, rng, prog, beat, bar) {
+      eachBar(dur, bar, prog, (ch, t0) => {
+        const up = chordMidi(ch, 72), seq = [0, 1, 2, 1, 2, 1, 0, 1];
+        seq.forEach((k, i) => { const t = t0 + i * beat * 0.5; if (t < dur) bell(ac, bus, t, up[k % up.length] + (i === 4 ? 12 : 0), beat * 1.4, 0.05); });
+        bass(ac, bus, t0, bassMidi(ch.root) + 12, beat * 2, 0.16);
+      });
+    },
+    keys(ac, bus, dur, M, rng, prog, beat, bar) {
+      eachBar(dur, bar, prog, (ch, t0) => {
+        [0, 1.5, 2.5].forEach((o, j) => { const t = t0 + o * beat; if (t < dur) chordMidi(ch, 60).forEach(m => key(ac, bus, t, m, beat * (j ? 0.9 : 1.6), 0.03)); });
+        for (let i = 1; i < 8; i += 2) { const t = t0 + i * beat * 0.5; if (t < dur) hit(ac, bus, t, 0.05, 'highpass', 7000, 0.02); }
+        bass(ac, bus, t0, bassMidi(ch.root), beat * 1.8, 0.26);
+        bass(ac, bus, t0 + 2.5 * beat, bassMidi(ch.root) + 7, beat * 0.9, 0.18);
+      });
+    },
+    ambient(ac, bus, dur, M, rng, prog, beat, bar) {
+      eachBar(dur, bar, prog, (ch, t0) => {
+        chordMidi(ch, 48).forEach(m => { const o = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter();
+          o.type = 'sine'; o.frequency.value = mtof(m); f.type = 'lowpass'; f.frequency.value = 900; g.gain.setValueAtTime(0.0001, t0);
+          g.gain.linearRampToValueAtTime(0.03, t0 + bar * 0.5); g.gain.linearRampToValueAtTime(0.0001, t0 + bar * 1.05); o.connect(f); f.connect(g); g.connect(bus); o.start(t0); o.stop(t0 + bar * 1.1); });
+        const up = chordMidi(ch, 76); for (let i = 0; i < 3; i++) { const t = t0 + (i * 1.3 + rng() * 0.5) * beat; if (t < dur) bell(ac, bus, t, up[Math.floor(rng() * up.length)], beat * 2.5, 0.035); }
+        bass(ac, bus, t0, bassMidi(ch.root) + 12, bar * 0.9, 0.12);
+      });
+    },
+    guitar(ac, bus, dur, M, rng, prog, beat, bar) {
+      eachBar(dur, bar, prog, (ch, t0) => {
+        [0, 1.5, 2, 3.5].forEach((o, j) => { const t = t0 + o * beat; if (t < dur) chordMidi(ch, 52).forEach((m, i, a) => pluck(ac, bus, t + (j % 2 ? a.length - 1 - i : i) * 0.028, m + (i ? 12 : 0), beat * 1.1, 0.045)); });
+        bass(ac, bus, t0, bassMidi(ch.root), beat * 1.6, 0.26);
+        bass(ac, bus, t0 + 2 * beat, bassMidi(ch.root) + 7, beat * 1.4, 0.2);
+      });
+    },
+    pulse(ac, bus, dur, M, rng, prog, beat, bar) {
+      eachBar(dur, bar, prog, (ch, t0) => {
+        for (let i = 0; i < 8; i++) { const t = t0 + i * beat * 0.5; if (t < dur) tone(ac, bus, t, mtof(bassMidi(ch.root) + (i % 4 === 3 ? 12 : 0)), beat * 0.45, 0.2, { type: 'triangle', lp: 420, attack: 0.008 }); }
+        pad(ac, bus, t0, chordMidi(ch, 60), bar * 0.98, 0.01);
+        kick(ac, bus, t0, 0.14); kick(ac, bus, t0 + 2 * beat, 0.1);
+      });
+    },
+    strings(ac, bus, dur, M, rng, prog, beat, bar) {
+      eachBar(dur, bar, prog, (ch, t0) => {
+        chordMidi(ch, 55).concat(chordMidi(ch, 67)).forEach(m => [-6, 6].forEach(det => { const o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+          o.type = 'sawtooth'; o.frequency.value = mtof(m); o.detune.value = det; f.type = 'lowpass'; f.frequency.value = 1100; g.gain.setValueAtTime(0.0001, t0);
+          g.gain.linearRampToValueAtTime(0.0055, t0 + bar * 0.45); g.gain.linearRampToValueAtTime(0.0001, t0 + bar * 1.08); o.connect(f); f.connect(g); g.connect(bus); o.start(t0); o.stop(t0 + bar * 1.1); }));
+        tone(ac, bus, t0, mtof(bassMidi(ch.root)), beat * 0.5, 0.24, { type: 'triangle', lp: 500 });
+        tone(ac, bus, t0 + 2 * beat, mtof(bassMidi(ch.root) + 7), beat * 0.5, 0.18, { type: 'triangle', lp: 500 });
+      });
+    },
+  };
+
   // ── backing track ──────────────────────────────────────────────
   function build(ac, bus, dur, spec, rng) {
     const M = spec.music, beat = 60 / M.bpm, step = beat / 4, bar = beat * 4, prog = M.prog.map(parse), sw = M.swing || 0;
     const calm = M.soft !== false, style = M.drums === 'none' ? 'none' : calm ? 'soft' : M.drums || 'lofi';   // calm: no claps, no arp
+    if (calm && M.style && STYLES[M.style]) return STYLES[M.style](ac, bus, dur, M, rng, prog, beat, bar);   // other arrangements (see below)
     const K = { lofi: [0, 10], bounce: [0, 6, 8, 12], soft: [0], none: [] }[style], C = { lofi: [4, 12], bounce: [4, 12], soft: [], none: [] }[style];
     for (let b = 0; b * bar < dur; b++) {
       const ch = prog[b % prog.length], t0 = b * bar, tones = ch.tones.map(x => ch.root + x);
