@@ -1,0 +1,123 @@
+{
+  "theme": "loop",
+  "seed": 689501019,
+  "end": "loop",
+  "look": "clean",
+  "colors": {
+    "bg": "#000000",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0"
+    ]
+  },
+  "bg": {
+    "top": "#07080d",
+    "bottom": "#000000"
+  },
+  "title": "Argentina or Germany: who fills first?",
+  "physics": "flagrace",
+  "duration": 9.27,
+  "params": {
+    "flags": [
+      {
+        "name": "ARGENTINA",
+        "image": [
+          "BBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "BBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "BBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "BBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "BBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "BBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWYYWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWYYYYWWWWWWWWWWWW",
+          "WWWWWWWWWWWWYYYYWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWYYWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "BBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "BBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "BBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "BBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "BBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "BBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+        ],
+        "legend": {
+          "B": "#74ACDF",
+          "W": "#F4F4F4",
+          "Y": "#F6B40E"
+        }
+      },
+      {
+        "name": "GERMANY",
+        "image": [
+          "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+          "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+          "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+          "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+          "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+          "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "YYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+          "YYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+          "YYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+          "YYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+          "YYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+          "YYYYYYYYYYYYYYYYYYYYYYYYYYYY"
+        ],
+        "legend": {
+          "K": "#3a3a3a",
+          "R": "#DD0000",
+          "Y": "#FFCE00"
+        }
+      }
+    ],
+    "cell": 32,
+    "every": 56,
+    "speed": 9,
+    "ballR": 18,
+    "winHold": 45,
+    "pull": 0.3
+  },
+  "music": {
+    "bpm": 110,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+      "Am",
+      "F",
+      "C",
+      "G"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "style": "ambient"
+  },
+  "qa": {
+    "winSec": [
+      5,
+      25
+    ]
+  },
+  "episode": 102,
+  "meta": {
+    "title": "Argentina or Germany? Pick one",
+    "description": "Argentina and Germany start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?",
+    "tags": [
+      "flag race",
+      "argentina",
+      "germany",
+      "guess the winner",
+      "simulation"
+    ],
+    "hashtags": [
+      "#flags",
+      "#shorts",
+      "#satisfying"
+    ]
+  }
+}

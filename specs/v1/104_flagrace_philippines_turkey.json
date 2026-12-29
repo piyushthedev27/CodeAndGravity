@@ -1,0 +1,123 @@
+{
+  "theme": "loop",
+  "seed": 689503052,
+  "end": "loop",
+  "look": "clean",
+  "colors": {
+    "bg": "#000000",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0"
+    ]
+  },
+  "bg": {
+    "top": "#07080d",
+    "bottom": "#000000"
+  },
+  "title": "Philippines or Turkey: who fills first?",
+  "physics": "flagrace",
+  "duration": 9.32,
+  "params": {
+    "flags": [
+      {
+        "name": "PHILIPPINES",
+        "image": [
+          "WBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "WWBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "WYYWBBBBBBBBBBBBBBBBBBBBBBBB",
+          "WYWWWWBBBBBBBBBBBBBBBBBBBBBB",
+          "WWWWWWWWBBBBBBBBBBBBBBBBBBBB",
+          "WWWWYWWWWBBBBBBBBBBBBBBBBBBB",
+          "WWYWWWYWWWWBBBBBBBBBBBBBBBBB",
+          "WWWWYYWWWWWWBBBBBBBBBBBBBBBB",
+          "WYWYYYYWWWWYYWBBBBBBBBBBBBBB",
+          "WWWYYYYWYWWYYWRRRRRRRRRRRRRR",
+          "WWWWYYWWWWWWRRRRRRRRRRRRRRRR",
+          "WWYWWWYWWWWRRRRRRRRRRRRRRRRR",
+          "WWWWYWWWWRRRRRRRRRRRRRRRRRRR",
+          "WWWWWWWWRRRRRRRRRRRRRRRRRRRR",
+          "WYWWWWRRRRRRRRRRRRRRRRRRRRRR",
+          "WYYWRRRRRRRRRRRRRRRRRRRRRRRR",
+          "WWRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "WRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+        ],
+        "legend": {
+          "B": "#0038A8",
+          "R": "#CE1126",
+          "W": "#f2f2f2",
+          "Y": "#FCD116"
+        }
+      },
+      {
+        "name": "TURKEY",
+        "image": [
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRWRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRWWWRRRRRRRRRRRRRRRRR",
+          "RRRRRRRWWRRRRRRRRRWRRRRRRRRR",
+          "RRRRRRWWWRRRRRRRWWWWWRRRRRRR",
+          "RRRRRRWWRRRRRRRRRWWWRRRRRRRR",
+          "RRRRRRWWRRRRRRRRRWRWRRRRRRRR",
+          "RRRRRRWWWRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRWWRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRWWWRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRWRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+        ],
+        "legend": {
+          "R": "#E30A17",
+          "W": "#F4F4F4"
+        }
+      }
+    ],
+    "cell": 32,
+    "every": 56,
+    "speed": 9,
+    "ballR": 18,
+    "winHold": 45,
+    "pull": 0.3
+  },
+  "music": {
+    "bpm": 110,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+      "Am",
+      "F",
+      "C",
+      "G"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "style": "pulse"
+  },
+  "qa": {
+    "winSec": [
+      5,
+      25
+    ]
+  },
+  "episode": 104,
+  "meta": {
+    "title": "Philippines or Turkey? Pick one",
+    "description": "Philippines and Turkey start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?",
+    "tags": [
+      "flag race",
+      "philippines",
+      "turkey",
+      "guess the winner",
+      "simulation"
+    ],
+    "hashtags": [
+      "#flags",
+      "#shorts",
+      "#satisfying"
+    ]
+  }
+}

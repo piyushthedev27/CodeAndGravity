@@ -89,6 +89,7 @@ if a.shorts:
     for k, (x, y, s) in enumerate(matches):
         n = a.shorts + k; X, Y = nice(F[x]["name"]), nice(F[y]["name"]); q = json.loads(json.dumps(s)); q.pop("size"); w = q.pop("_win") - BAR; par = q["params"]; [par.pop(z) for z in ("wide", "top", "gap", "hold")]; par["winHold"] = 45
         q.update(title=f"{X} or {Y}: who fills first?", duration=round(w + 0.85, 2), qa={"winSec": [5, 25]}, episode=n, meta={"title": f"{X} or {Y}? Pick one", "description": f"{X} and {Y} start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?", "tags": ["flag race", X.lower(), Y.lower(), "guess the winner", "simulation"], "hashtags": ["#flags", "#shorts", "#satisfying"]})
+        q["music"]["style"] = ["keys", "ambient", "guitar", "pulse", "strings", "music-box"][k % 6]   # a different arrangement for each Short (music_check rule)
         (SPECS / "v1" / f"{n}_flagrace_{X}_{Y}.json".lower().replace(" ", "_")).write_text(json.dumps(q, indent=2, ensure_ascii=False), encoding="utf-8")
 if a.plan: br.close(); pw.stop(); raise SystemExit
 # picture + ball sounds, scene by scene; then one music track per round, laid under the whole video

@@ -1,0 +1,127 @@
+{
+  "theme": "loop",
+  "seed": 689523054,
+  "end": "loop",
+  "look": "clean",
+  "colors": {
+    "bg": "#000000",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0"
+    ]
+  },
+  "bg": {
+    "top": "#07080d",
+    "bottom": "#000000"
+  },
+  "title": "Mexico or Jordan: who fills first?",
+  "physics": "flagrace",
+  "duration": 10.42,
+  "params": {
+    "flags": [
+      {
+        "name": "MEXICO",
+        "image": [
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWNNWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWNNNNWNWWRRRRRRRRR",
+          "GGGGGGGGGWNNNNNNNWWRRRRRRRRR",
+          "GGGGGGGGGWWNNNNNWWWRRRRRRRRR",
+          "GGGGGGGGGWWWNNNWWWWRRRRRRRRR",
+          "GGGGGGGGGWLWCCCCWLWRRRRRRRRR",
+          "GGGGGGGGGWLLWCCWLLWRRRRRRRRR",
+          "GGGGGGGGGWWLLLLLLWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR"
+        ],
+        "legend": {
+          "G": "#006847",
+          "W": "#f2f2f2",
+          "R": "#CE1126",
+          "N": "#8a5a2b",
+          "C": "#c9a227",
+          "L": "#2f9e57"
+        }
+      },
+      {
+        "name": "JORDAN",
+        "image": [
+          "RKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+          "RRKKKKKKKKKKKKKKKKKKKKKKKKKK",
+          "RRRRKKKKKKKKKKKKKKKKKKKKKKKK",
+          "RRRRRKKKKKKKKKKKKKKKKKKKKKKK",
+          "RRRRRRRKKKKKKKKKKKKKKKKKKKKK",
+          "RRRRRRRRRKKKKKKKKKKKKKKKKKKK",
+          "RRRRRRRRRRWWWWWWWWWWWWWWWWWW",
+          "RRRRRRRRRRRRWWWWWWWWWWWWWWWW",
+          "RRRRWWRRRRRRRWWWWWWWWWWWWWWW",
+          "RRRRWWRRRRRRRWWWWWWWWWWWWWWW",
+          "RRRRRRRRRRRRWWWWWWWWWWWWWWWW",
+          "RRRRRRRRRRWWWWWWWWWWWWWWWWWW",
+          "RRRRRRRRRGGGGGGGGGGGGGGGGGGG",
+          "RRRRRRRGGGGGGGGGGGGGGGGGGGGG",
+          "RRRRRRGGGGGGGGGGGGGGGGGGGGGG",
+          "RRRRGGGGGGGGGGGGGGGGGGGGGGGG",
+          "RRGGGGGGGGGGGGGGGGGGGGGGGGGG",
+          "RGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+        ],
+        "legend": {
+          "K": "#3A3A3A",
+          "W": "#F4F4F4",
+          "G": "#007A3D",
+          "R": "#CE1126"
+        }
+      }
+    ],
+    "cell": 32,
+    "every": 56,
+    "speed": 9,
+    "ballR": 18,
+    "winHold": 45,
+    "pull": 0.3
+  },
+  "music": {
+    "bpm": 110,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+      "C",
+      "G",
+      "Am",
+      "F"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "style": "music-box"
+  },
+  "qa": {
+    "winSec": [
+      5,
+      25
+    ]
+  },
+  "episode": 112,
+  "meta": {
+    "title": "Mexico or Jordan? Pick one",
+    "description": "Mexico and Jordan start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?",
+    "tags": [
+      "flag race",
+      "mexico",
+      "jordan",
+      "guess the winner",
+      "simulation"
+    ],
+    "hashtags": [
+      "#flags",
+      "#shorts",
+      "#satisfying"
+    ]
+  }
+}

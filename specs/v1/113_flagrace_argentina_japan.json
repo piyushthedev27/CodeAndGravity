@@ -1,0 +1,122 @@
+{
+  "theme": "loop",
+  "seed": 689540020,
+  "end": "loop",
+  "look": "clean",
+  "colors": {
+    "bg": "#000000",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0"
+    ]
+  },
+  "bg": {
+    "top": "#07080d",
+    "bottom": "#000000"
+  },
+  "title": "Argentina or Japan: who fills first?",
+  "physics": "flagrace",
+  "duration": 9.97,
+  "params": {
+    "flags": [
+      {
+        "name": "ARGENTINA",
+        "image": [
+          "BBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "BBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "BBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "BBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "BBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "BBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWYYWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWYYYYWWWWWWWWWWWW",
+          "WWWWWWWWWWWWYYYYWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWYYWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "BBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "BBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "BBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "BBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "BBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "BBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+        ],
+        "legend": {
+          "B": "#74ACDF",
+          "W": "#F4F4F4",
+          "Y": "#F6B40E"
+        }
+      },
+      {
+        "name": "JAPAN",
+        "image": [
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWRRRRRRWWWWWWWWWWW",
+          "WWWWWWWWWWRRRRRRRRWWWWWWWWWW",
+          "WWWWWWWWWRRRRRRRRRRWWWWWWWWW",
+          "WWWWWWWWWRRRRRRRRRRWWWWWWWWW",
+          "WWWWWWWWWRRRRRRRRRRWWWWWWWWW",
+          "WWWWWWWWWRRRRRRRRRRWWWWWWWWW",
+          "WWWWWWWWWRRRRRRRRRRWWWWWWWWW",
+          "WWWWWWWWWRRRRRRRRRRWWWWWWWWW",
+          "WWWWWWWWWWRRRRRRRRWWWWWWWWWW",
+          "WWWWWWWWWWWRRRRRRWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+        ],
+        "legend": {
+          "W": "#f2f2f2",
+          "R": "#BC002D"
+        }
+      }
+    ],
+    "cell": 32,
+    "every": 56,
+    "speed": 9,
+    "ballR": 18,
+    "winHold": 45,
+    "pull": 0.3
+  },
+  "music": {
+    "bpm": 110,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+      "G",
+      "Am",
+      "F",
+      "C"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "style": "keys"
+  },
+  "qa": {
+    "winSec": [
+      5,
+      25
+    ]
+  },
+  "episode": 113,
+  "meta": {
+    "title": "Argentina or Japan? Pick one",
+    "description": "Argentina and Japan start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?",
+    "tags": [
+      "flag race",
+      "argentina",
+      "japan",
+      "guess the winner",
+      "simulation"
+    ],
+    "hashtags": [
+      "#flags",
+      "#shorts",
+      "#satisfying"
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "theme": "loop",
+  "seed": 689505039,
+  "end": "loop",
+  "look": "clean",
+  "colors": {
+    "bg": "#000000",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0"
+    ]
+  },
+  "bg": {
+    "top": "#07080d",
+    "bottom": "#000000"
+  },
+  "title": "Indonesia or USA: who fills first?",
+  "physics": "flagrace",
+  "duration": 9.7,
+  "params": {
+    "flags": [
+      {
+        "name": "INDONESIA",
+        "image": [
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+        ],
+        "legend": {
+          "R": "#E0182D",
+          "W": "#f2f2f2"
+        }
+      },
+      {
+        "name": "USA",
+        "image": [
+          "BBBBBBBBBBBBRRRRRRRRRRRRRRRR",
+          "BWBWBWBWBWBBRRRRRRRRRRRRRRRR",
+          "BBBBBBBBBBBBWWWWWWWWWWWWWWWW",
+          "BBWBWBWBWBWBWWWWWWWWWWWWWWWW",
+          "BBBBBBBBBBBBRRRRRRRRRRRRRRRR",
+          "BWBWBWBWBWBBRRRRRRRRRRRRRRRR",
+          "BBBBBBBBBBBBWWWWWWWWWWWWWWWW",
+          "BBWBWBWBWBWBWWWWWWWWWWWWWWWW",
+          "BBBBBBBBBBBBRRRRRRRRRRRRRRRR",
+          "BBBBBBBBBBBBRRRRRRRRRRRRRRRR",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+        ],
+        "legend": {
+          "R": "#C8223A",
+          "W": "#F4F4F4",
+          "B": "#2A4B9B"
+        }
+      }
+    ],
+    "cell": 32,
+    "every": 56,
+    "speed": 9,
+    "ballR": 18,
+    "winHold": 45,
+    "pull": 0.3
+  },
+  "music": {
+    "bpm": 110,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+      "Am",
+      "F",
+      "C",
+      "G"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "style": "music-box"
+  },
+  "qa": {
+    "winSec": [
+      5,
+      25
+    ]
+  },
+  "episode": 106,
+  "meta": {
+    "title": "Indonesia or USA? Pick one",
+    "description": "Indonesia and USA start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?",
+    "tags": [
+      "flag race",
+      "indonesia",
+      "usa",
+      "guess the winner",
+      "simulation"
+    ],
+    "hashtags": [
+      "#flags",
+      "#shorts",
+      "#satisfying"
+    ]
+  }
+}

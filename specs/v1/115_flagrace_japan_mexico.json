@@ -1,0 +1,125 @@
+{
+  "theme": "loop",
+  "seed": 689560059,
+  "end": "loop",
+  "look": "clean",
+  "colors": {
+    "bg": "#000000",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0"
+    ]
+  },
+  "bg": {
+    "top": "#07080d",
+    "bottom": "#000000"
+  },
+  "title": "Japan or Mexico: who fills first?",
+  "physics": "flagrace",
+  "duration": 11.97,
+  "params": {
+    "flags": [
+      {
+        "name": "JAPAN",
+        "image": [
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWRRRRRRWWWWWWWWWWW",
+          "WWWWWWWWWWRRRRRRRRWWWWWWWWWW",
+          "WWWWWWWWWRRRRRRRRRRWWWWWWWWW",
+          "WWWWWWWWWRRRRRRRRRRWWWWWWWWW",
+          "WWWWWWWWWRRRRRRRRRRWWWWWWWWW",
+          "WWWWWWWWWRRRRRRRRRRWWWWWWWWW",
+          "WWWWWWWWWRRRRRRRRRRWWWWWWWWW",
+          "WWWWWWWWWRRRRRRRRRRWWWWWWWWW",
+          "WWWWWWWWWWRRRRRRRRWWWWWWWWWW",
+          "WWWWWWWWWWWRRRRRRWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+        ],
+        "legend": {
+          "W": "#f2f2f2",
+          "R": "#BC002D"
+        }
+      },
+      {
+        "name": "MEXICO",
+        "image": [
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWNNWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWNNNNWNWWRRRRRRRRR",
+          "GGGGGGGGGWNNNNNNNWWRRRRRRRRR",
+          "GGGGGGGGGWWNNNNNWWWRRRRRRRRR",
+          "GGGGGGGGGWWWNNNWWWWRRRRRRRRR",
+          "GGGGGGGGGWLWCCCCWLWRRRRRRRRR",
+          "GGGGGGGGGWLLWCCWLLWRRRRRRRRR",
+          "GGGGGGGGGWWLLLLLLWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR"
+        ],
+        "legend": {
+          "G": "#006847",
+          "W": "#f2f2f2",
+          "R": "#CE1126",
+          "N": "#8a5a2b",
+          "C": "#c9a227",
+          "L": "#2f9e57"
+        }
+      }
+    ],
+    "cell": 32,
+    "every": 63,
+    "speed": 8,
+    "ballR": 18,
+    "winHold": 45,
+    "pull": 0.3
+  },
+  "music": {
+    "bpm": 110,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+      "F",
+      "C",
+      "G",
+      "Am"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "style": "guitar"
+  },
+  "qa": {
+    "winSec": [
+      5,
+      25
+    ]
+  },
+  "episode": 115,
+  "meta": {
+    "title": "Japan or Mexico? Pick one",
+    "description": "Japan and Mexico start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?",
+    "tags": [
+      "flag race",
+      "japan",
+      "mexico",
+      "guess the winner",
+      "simulation"
+    ],
+    "hashtags": [
+      "#flags",
+      "#shorts",
+      "#satisfying"
+    ]
+  }
+}

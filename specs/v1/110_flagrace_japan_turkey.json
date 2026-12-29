@@ -1,0 +1,121 @@
+{
+  "theme": "loop",
+  "seed": 689521024,
+  "end": "loop",
+  "look": "clean",
+  "colors": {
+    "bg": "#000000",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0"
+    ]
+  },
+  "bg": {
+    "top": "#07080d",
+    "bottom": "#000000"
+  },
+  "title": "Japan or Turkey: who fills first?",
+  "physics": "flagrace",
+  "duration": 9.25,
+  "params": {
+    "flags": [
+      {
+        "name": "JAPAN",
+        "image": [
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWRRRRRRWWWWWWWWWWW",
+          "WWWWWWWWWWRRRRRRRRWWWWWWWWWW",
+          "WWWWWWWWWRRRRRRRRRRWWWWWWWWW",
+          "WWWWWWWWWRRRRRRRRRRWWWWWWWWW",
+          "WWWWWWWWWRRRRRRRRRRWWWWWWWWW",
+          "WWWWWWWWWRRRRRRRRRRWWWWWWWWW",
+          "WWWWWWWWWRRRRRRRRRRWWWWWWWWW",
+          "WWWWWWWWWRRRRRRRRRRWWWWWWWWW",
+          "WWWWWWWWWWRRRRRRRRWWWWWWWWWW",
+          "WWWWWWWWWWWRRRRRRWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+        ],
+        "legend": {
+          "W": "#f2f2f2",
+          "R": "#BC002D"
+        }
+      },
+      {
+        "name": "TURKEY",
+        "image": [
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRWRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRWWWRRRRRRRRRRRRRRRRR",
+          "RRRRRRRWWRRRRRRRRRWRRRRRRRRR",
+          "RRRRRRWWWRRRRRRRWWWWWRRRRRRR",
+          "RRRRRRWWRRRRRRRRRWWWRRRRRRRR",
+          "RRRRRRWWRRRRRRRRRWRWRRRRRRRR",
+          "RRRRRRWWWRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRWWRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRWWWRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRWRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+        ],
+        "legend": {
+          "R": "#E30A17",
+          "W": "#F4F4F4"
+        }
+      }
+    ],
+    "cell": 32,
+    "every": 56,
+    "speed": 9,
+    "ballR": 18,
+    "winHold": 45,
+    "pull": 0.3
+  },
+  "music": {
+    "bpm": 110,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+      "C",
+      "G",
+      "Am",
+      "F"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "style": "pulse"
+  },
+  "qa": {
+    "winSec": [
+      5,
+      25
+    ]
+  },
+  "episode": 110,
+  "meta": {
+    "title": "Japan or Turkey? Pick one",
+    "description": "Japan and Turkey start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?",
+    "tags": [
+      "flag race",
+      "japan",
+      "turkey",
+      "guess the winner",
+      "simulation"
+    ],
+    "hashtags": [
+      "#flags",
+      "#shorts",
+      "#satisfying"
+    ]
+  }
+}

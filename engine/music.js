@@ -153,7 +153,7 @@
   // delayed), and each one plays the next tone of the current bar's chord, walking up and down and rising a little over the
   // video, so the hits form a tune. The instrument follows what is on screen (spec.music.voice overrides). Song videos
   // (snap: false) keep every melody note. No noise burst.
-  const VOICE = { basket: 'bounce', dominoes: 'wood', plinko: 'wood', breaker: 'wood', paint: 'bubble', flagrace: 'bubble', split: 'bubble', swarm: 'bubble', teams: 'bubble', sort: 'wood', doors: 'wood', marble: 'glass', orbit: 'bell' };   // others: 'soft' (chime)
+  const VOICE = { basket: 'bounce', dominoes: 'wood', plinko: 'wood', breaker: 'wood', paint: 'bubble', flagrace: 'bubble', planetrace: 'bubble', split: 'bubble', swarm: 'bubble', teams: 'bubble', sort: 'wood', doors: 'wood', marble: 'glass', orbit: 'bell' };   // others: 'soft' (chime)
   function softEvents(events, spec) {
     const M = spec.music, grid = 60 / M.bpm / 4, prog = M.prog.map(parse), voice = M.voice || VOICE[spec.physics] || 'soft', out = [];
     const home = 55 + (ROOT[M.key] + 5) % 12, third = M.mode === 'minor' ? 3 : 4;     // key note between G3 and F#4

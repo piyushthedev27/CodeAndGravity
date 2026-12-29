@@ -1,0 +1,123 @@
+{
+  "theme": "loop",
+  "seed": 689522001,
+  "end": "loop",
+  "look": "clean",
+  "colors": {
+    "bg": "#000000",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0"
+    ]
+  },
+  "bg": {
+    "top": "#07080d",
+    "bottom": "#000000"
+  },
+  "title": "Brazil or USA: who fills first?",
+  "physics": "flagrace",
+  "duration": 9.27,
+  "params": {
+    "flags": [
+      {
+        "name": "BRAZIL",
+        "image": [
+          "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+          "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+          "GGGGGGGGGGGGYYYYGGGGGGGGGGGG",
+          "GGGGGGGGGGGYYYYYYGGGGGGGGGGG",
+          "GGGGGGGGGYYYYYYYYYYGGGGGGGGG",
+          "GGGGGGGGYYYYBBBBYYYYGGGGGGGG",
+          "GGGGGGYYYYYBBBBBBYYYYYGGGGGG",
+          "GGGGYYYYYYBBBBBBBBYYYYYYGGGG",
+          "GGGYYYYYYYBBBBBBBBYYYYYYYGGG",
+          "GGGYYYYYYYBBBBBBBBYYYYYYYGGG",
+          "GGGGYYYYYYBBBBBBBBYYYYYYGGGG",
+          "GGGGGGYYYYYBBBBBBYYYYYGGGGGG",
+          "GGGGGGGGYYYYBBBBYYYYGGGGGGGG",
+          "GGGGGGGGGYYYYYYYYYYGGGGGGGGG",
+          "GGGGGGGGGGGYYYYYYGGGGGGGGGGG",
+          "GGGGGGGGGGGGYYYYGGGGGGGGGGGG",
+          "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+          "GGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+        ],
+        "legend": {
+          "G": "#009C3B",
+          "Y": "#FFDF00",
+          "B": "#1b4fc0"
+        }
+      },
+      {
+        "name": "USA",
+        "image": [
+          "BBBBBBBBBBBBRRRRRRRRRRRRRRRR",
+          "BWBWBWBWBWBBRRRRRRRRRRRRRRRR",
+          "BBBBBBBBBBBBWWWWWWWWWWWWWWWW",
+          "BBWBWBWBWBWBWWWWWWWWWWWWWWWW",
+          "BBBBBBBBBBBBRRRRRRRRRRRRRRRR",
+          "BWBWBWBWBWBBRRRRRRRRRRRRRRRR",
+          "BBBBBBBBBBBBWWWWWWWWWWWWWWWW",
+          "BBWBWBWBWBWBWWWWWWWWWWWWWWWW",
+          "BBBBBBBBBBBBRRRRRRRRRRRRRRRR",
+          "BBBBBBBBBBBBRRRRRRRRRRRRRRRR",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+        ],
+        "legend": {
+          "R": "#C8223A",
+          "W": "#F4F4F4",
+          "B": "#2A4B9B"
+        }
+      }
+    ],
+    "cell": 32,
+    "every": 56,
+    "speed": 9,
+    "ballR": 18,
+    "winHold": 45,
+    "pull": 0.3
+  },
+  "music": {
+    "bpm": 110,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+      "Am",
+      "F",
+      "C",
+      "G"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "style": "strings"
+  },
+  "qa": {
+    "winSec": [
+      5,
+      25
+    ]
+  },
+  "episode": 111,
+  "meta": {
+    "title": "Brazil or USA? Pick one",
+    "description": "Brazil and USA start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?",
+    "tags": [
+      "flag race",
+      "brazil",
+      "usa",
+      "guess the winner",
+      "simulation"
+    ],
+    "hashtags": [
+      "#flags",
+      "#shorts",
+      "#satisfying"
+    ]
+  }
+}

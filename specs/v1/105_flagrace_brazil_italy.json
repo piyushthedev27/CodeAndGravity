@@ -1,0 +1,123 @@
+{
+  "theme": "loop",
+  "seed": 689504019,
+  "end": "loop",
+  "look": "clean",
+  "colors": {
+    "bg": "#000000",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0"
+    ]
+  },
+  "bg": {
+    "top": "#07080d",
+    "bottom": "#000000"
+  },
+  "title": "Brazil or Italy: who fills first?",
+  "physics": "flagrace",
+  "duration": 10.08,
+  "params": {
+    "flags": [
+      {
+        "name": "BRAZIL",
+        "image": [
+          "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+          "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+          "GGGGGGGGGGGGYYYYGGGGGGGGGGGG",
+          "GGGGGGGGGGGYYYYYYGGGGGGGGGGG",
+          "GGGGGGGGGYYYYYYYYYYGGGGGGGGG",
+          "GGGGGGGGYYYYBBBBYYYYGGGGGGGG",
+          "GGGGGGYYYYYBBBBBBYYYYYGGGGGG",
+          "GGGGYYYYYYBBBBBBBBYYYYYYGGGG",
+          "GGGYYYYYYYBBBBBBBBYYYYYYYGGG",
+          "GGGYYYYYYYBBBBBBBBYYYYYYYGGG",
+          "GGGGYYYYYYBBBBBBBBYYYYYYGGGG",
+          "GGGGGGYYYYYBBBBBBYYYYYGGGGGG",
+          "GGGGGGGGYYYYBBBBYYYYGGGGGGGG",
+          "GGGGGGGGGYYYYYYYYYYGGGGGGGGG",
+          "GGGGGGGGGGGYYYYYYGGGGGGGGGGG",
+          "GGGGGGGGGGGGYYYYGGGGGGGGGGGG",
+          "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+          "GGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+        ],
+        "legend": {
+          "G": "#009C3B",
+          "Y": "#FFDF00",
+          "B": "#1b4fc0"
+        }
+      },
+      {
+        "name": "ITALY",
+        "image": [
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR"
+        ],
+        "legend": {
+          "G": "#009246",
+          "W": "#F4F4F4",
+          "R": "#CE2B37"
+        }
+      }
+    ],
+    "cell": 32,
+    "every": 56,
+    "speed": 9,
+    "ballR": 18,
+    "winHold": 45,
+    "pull": 0.3
+  },
+  "music": {
+    "bpm": 110,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+      "C",
+      "G",
+      "Am",
+      "F"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "style": "strings"
+  },
+  "qa": {
+    "winSec": [
+      5,
+      25
+    ]
+  },
+  "episode": 105,
+  "meta": {
+    "title": "Brazil or Italy? Pick one",
+    "description": "Brazil and Italy start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?",
+    "tags": [
+      "flag race",
+      "brazil",
+      "italy",
+      "guess the winner",
+      "simulation"
+    ],
+    "hashtags": [
+      "#flags",
+      "#shorts",
+      "#satisfying"
+    ]
+  }
+}

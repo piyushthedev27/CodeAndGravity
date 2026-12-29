@@ -1,0 +1,123 @@
+{
+  "theme": "loop",
+  "seed": 689507057,
+  "end": "loop",
+  "look": "clean",
+  "colors": {
+    "bg": "#000000",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0"
+    ]
+  },
+  "bg": {
+    "top": "#07080d",
+    "bottom": "#000000"
+  },
+  "title": "Canada or Jordan: who fills first?",
+  "physics": "flagrace",
+  "duration": 9.35,
+  "params": {
+    "flags": [
+      {
+        "name": "CANADA",
+        "image": [
+          "RRRRRRRWWWWWWWWWWWWWWRRRRRRR",
+          "RRRRRRRWWWWWWWWWWWWWWRRRRRRR",
+          "RRRRRRRWWWWWWWWWWWWWWRRRRRRR",
+          "RRRRRRRWWWWWWRRWWWWWWRRRRRRR",
+          "RRRRRRRWWWWWRRRRWWWWWRRRRRRR",
+          "RRRRRRRWWRWWRRRRWWRWWRRRRRRR",
+          "RRRRRRRWWRRRRRRRRRRWWRRRRRRR",
+          "RRRRRRRWRWRRRRRRRRWRWRRRRRRR",
+          "RRRRRRRWRRRRRRRRRRRRWRRRRRRR",
+          "RRRRRRRWWRRRRRRRRRRWWRRRRRRR",
+          "RRRRRRRWWWRRRRRRRRWWWRRRRRRR",
+          "RRRRRRRWWWWRRRRRRWWWWRRRRRRR",
+          "RRRRRRRWWWRRRRRRRRWWWRRRRRRR",
+          "RRRRRRRWWWWWWRRWWWWWWRRRRRRR",
+          "RRRRRRRWWWWWWRRWWWWWWRRRRRRR",
+          "RRRRRRRWWWWWWWWWWWWWWRRRRRRR",
+          "RRRRRRRWWWWWWWWWWWWWWRRRRRRR",
+          "RRRRRRRWWWWWWWWWWWWWWRRRRRRR"
+        ],
+        "legend": {
+          "R": "#D80621",
+          "W": "#f2f2f2"
+        }
+      },
+      {
+        "name": "JORDAN",
+        "image": [
+          "RKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+          "RRKKKKKKKKKKKKKKKKKKKKKKKKKK",
+          "RRRRKKKKKKKKKKKKKKKKKKKKKKKK",
+          "RRRRRKKKKKKKKKKKKKKKKKKKKKKK",
+          "RRRRRRRKKKKKKKKKKKKKKKKKKKKK",
+          "RRRRRRRRRKKKKKKKKKKKKKKKKKKK",
+          "RRRRRRRRRRWWWWWWWWWWWWWWWWWW",
+          "RRRRRRRRRRRRWWWWWWWWWWWWWWWW",
+          "RRRRWWRRRRRRRWWWWWWWWWWWWWWW",
+          "RRRRWWRRRRRRRWWWWWWWWWWWWWWW",
+          "RRRRRRRRRRRRWWWWWWWWWWWWWWWW",
+          "RRRRRRRRRRWWWWWWWWWWWWWWWWWW",
+          "RRRRRRRRRGGGGGGGGGGGGGGGGGGG",
+          "RRRRRRRGGGGGGGGGGGGGGGGGGGGG",
+          "RRRRRRGGGGGGGGGGGGGGGGGGGGGG",
+          "RRRRGGGGGGGGGGGGGGGGGGGGGGGG",
+          "RRGGGGGGGGGGGGGGGGGGGGGGGGGG",
+          "RGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+        ],
+        "legend": {
+          "K": "#3A3A3A",
+          "W": "#F4F4F4",
+          "G": "#007A3D",
+          "R": "#CE1126"
+        }
+      }
+    ],
+    "cell": 32,
+    "every": 56,
+    "speed": 9,
+    "ballR": 18,
+    "winHold": 45,
+    "pull": 0.3
+  },
+  "music": {
+    "bpm": 110,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+      "Am",
+      "F",
+      "C",
+      "G"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "style": "ambient"
+  },
+  "qa": {
+    "winSec": [
+      5,
+      25
+    ]
+  },
+  "episode": 108,
+  "meta": {
+    "title": "Canada or Jordan? Pick one",
+    "description": "Canada and Jordan start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?",
+    "tags": [
+      "flag race",
+      "canada",
+      "jordan",
+      "guess the winner",
+      "simulation"
+    ],
+    "hashtags": [
+      "#flags",
+      "#shorts",
+      "#satisfying"
+    ]
+  }
+}

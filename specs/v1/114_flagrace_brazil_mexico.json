@@ -1,0 +1,126 @@
+{
+  "theme": "loop",
+  "seed": 689541001,
+  "end": "loop",
+  "look": "clean",
+  "colors": {
+    "bg": "#000000",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0"
+    ]
+  },
+  "bg": {
+    "top": "#07080d",
+    "bottom": "#000000"
+  },
+  "title": "Brazil or Mexico: who fills first?",
+  "physics": "flagrace",
+  "duration": 9.95,
+  "params": {
+    "flags": [
+      {
+        "name": "BRAZIL",
+        "image": [
+          "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+          "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+          "GGGGGGGGGGGGYYYYGGGGGGGGGGGG",
+          "GGGGGGGGGGGYYYYYYGGGGGGGGGGG",
+          "GGGGGGGGGYYYYYYYYYYGGGGGGGGG",
+          "GGGGGGGGYYYYBBBBYYYYGGGGGGGG",
+          "GGGGGGYYYYYBBBBBBYYYYYGGGGGG",
+          "GGGGYYYYYYBBBBBBBBYYYYYYGGGG",
+          "GGGYYYYYYYBBBBBBBBYYYYYYYGGG",
+          "GGGYYYYYYYBBBBBBBBYYYYYYYGGG",
+          "GGGGYYYYYYBBBBBBBBYYYYYYGGGG",
+          "GGGGGGYYYYYBBBBBBYYYYYGGGGGG",
+          "GGGGGGGGYYYYBBBBYYYYGGGGGGGG",
+          "GGGGGGGGGYYYYYYYYYYGGGGGGGGG",
+          "GGGGGGGGGGGYYYYYYGGGGGGGGGGG",
+          "GGGGGGGGGGGGYYYYGGGGGGGGGGGG",
+          "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+          "GGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+        ],
+        "legend": {
+          "G": "#009C3B",
+          "Y": "#FFDF00",
+          "B": "#1b4fc0"
+        }
+      },
+      {
+        "name": "MEXICO",
+        "image": [
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWNNWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWNNNNWNWWRRRRRRRRR",
+          "GGGGGGGGGWNNNNNNNWWRRRRRRRRR",
+          "GGGGGGGGGWWNNNNNWWWRRRRRRRRR",
+          "GGGGGGGGGWWWNNNWWWWRRRRRRRRR",
+          "GGGGGGGGGWLWCCCCWLWRRRRRRRRR",
+          "GGGGGGGGGWLLWCCWLLWRRRRRRRRR",
+          "GGGGGGGGGWWLLLLLLWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR",
+          "GGGGGGGGGWWWWWWWWWWRRRRRRRRR"
+        ],
+        "legend": {
+          "G": "#006847",
+          "W": "#f2f2f2",
+          "R": "#CE1126",
+          "N": "#8a5a2b",
+          "C": "#c9a227",
+          "L": "#2f9e57"
+        }
+      }
+    ],
+    "cell": 32,
+    "every": 56,
+    "speed": 9,
+    "ballR": 18,
+    "winHold": 45,
+    "pull": 0.3
+  },
+  "music": {
+    "bpm": 110,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+      "F",
+      "C",
+      "G",
+      "Am"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "style": "ambient"
+  },
+  "qa": {
+    "winSec": [
+      5,
+      25
+    ]
+  },
+  "episode": 114,
+  "meta": {
+    "title": "Brazil or Mexico? Pick one",
+    "description": "Brazil and Mexico start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?",
+    "tags": [
+      "flag race",
+      "brazil",
+      "mexico",
+      "guess the winner",
+      "simulation"
+    ],
+    "hashtags": [
+      "#flags",
+      "#shorts",
+      "#satisfying"
+    ]
+  }
+}

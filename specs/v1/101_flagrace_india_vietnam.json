@@ -1,0 +1,123 @@
+{
+  "theme": "loop",
+  "seed": 689500019,
+  "end": "loop",
+  "look": "clean",
+  "colors": {
+    "bg": "#000000",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0"
+    ]
+  },
+  "bg": {
+    "top": "#07080d",
+    "bottom": "#000000"
+  },
+  "title": "India or Vietnam: who fills first?",
+  "physics": "flagrace",
+  "duration": 9.03,
+  "params": {
+    "flags": [
+      {
+        "name": "INDIA",
+        "image": [
+          "OOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+          "OOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+          "OOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+          "OOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+          "OOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+          "OOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+          "WWWWWWWWWWWWNNNNWWWWWWWWWWWW",
+          "WWWWWWWWWWWNWWWWNWWWWWWWWWWW",
+          "WWWWWWWWWWWNWNNWNWWWWWWWWWWW",
+          "WWWWWWWWWWWNWNNWNWWWWWWWWWWW",
+          "WWWWWWWWWWWNWWWWNWWWWWWWWWWW",
+          "WWWWWWWWWWWWNNNNWWWWWWWWWWWW",
+          "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+          "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+          "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+          "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+          "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+          "GGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+        ],
+        "legend": {
+          "O": "#FF9933",
+          "W": "#F4F4F4",
+          "G": "#138808",
+          "N": "#1A3FAA"
+        }
+      },
+      {
+        "name": "VIETNAM",
+        "image": [
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRYYRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRYYRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRYYRRRRRRRRRRRRR",
+          "RRRRRRRRYYYYYYYYYYYYRRRRRRRR",
+          "RRRRRRRRRYYYYYYYYYYRRRRRRRRR",
+          "RRRRRRRRRRYYYYYYYYRRRRRRRRRR",
+          "RRRRRRRRRRRYYYYYYRRRRRRRRRRR",
+          "RRRRRRRRRRRYYYYYYRRRRRRRRRRR",
+          "RRRRRRRRRRRYYYYYYRRRRRRRRRRR",
+          "RRRRRRRRRRYYRRRRYYRRRRRRRRRR",
+          "RRRRRRRRRRYRRRRRRYRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+        ],
+        "legend": {
+          "R": "#DA251D",
+          "Y": "#FFFF00"
+        }
+      }
+    ],
+    "cell": 32,
+    "every": 56,
+    "speed": 9,
+    "ballR": 18,
+    "winHold": 45,
+    "pull": 0.3
+  },
+  "music": {
+    "bpm": 110,
+    "key": "A",
+    "mode": "minor",
+    "prog": [
+      "C",
+      "G",
+      "Am",
+      "F"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "style": "keys"
+  },
+  "qa": {
+    "winSec": [
+      5,
+      25
+    ]
+  },
+  "episode": 101,
+  "meta": {
+    "title": "India or Vietnam? Pick one",
+    "description": "India and Vietnam start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?",
+    "tags": [
+      "flag race",
+      "india",
+      "vietnam",
+      "guess the winner",
+      "simulation"
+    ],
+    "hashtags": [
+      "#flags",
+      "#shorts",
+      "#satisfying"
+    ]
+  }
+}
