@@ -92,3 +92,5 @@ How: developers.facebook.com → Tools → Graph API Explorer → pick your app 
 paste it into `config/instagram.json` (`access_token`) **and** update the GitHub secret `IG_ACCESS_TOKEN` (the credential check in the workflow prints its length: the old one was 208). The app is in Development mode,
 so these work for you without app review. Tell me when it is done and I run `facebook_publish.py check`.
 
+## Daily rule (2026-12-29)
+One Reel per day at 17:00 IST (set `ig_slot` per video). Reels from a long-video week mention "Full video on YouTube: Code and Gravity (link in bio)" (`caption()` in `tools/instagram_publish.py` adds this when the description has a youtu.be link). The robot posts one video per 15-minute run, so never leave several overdue slots: they would post one after another within the hour. Every file named in an `ig_slot` must be in the `ig-videos` release before its time.

@@ -49,15 +49,29 @@ The first two rows come from your own study of 30 Nov (`docs/archive/COMPETITORS
 
 One video every two days at 17:00 IST. This replaces section 4 of `RELAUNCH_2027-01-01.md`. Videos 88-92 stay as scheduled until 30 Dec.
 
-| Date | Video | Compare it with |
+| Date | YouTube | Instagram (Reel, 17:00 every day) |
 |---|---|---|
-| Fri 1 Jan | 98 Brazil or Mexico (flag race) | Your flag videos, median 1,483 |
-| Sun 3 Jan | 95 dominoes, new look | Old dominoes, median 1,234 |
-| Tue 5 Jan | 99 Philippines or Indonesia (flag race) | Flag videos |
-| Thu 7 Jan | 116 Which flag is it? Flag #10 (Jordan, new look) | Old guess-the-flag videos |
-| Sat 9 Jan | 101 India or Vietnam (flag race) | Flag videos |
-| Mon 11 Jan | 94 red vs blue, new look | Old teams, median 995 |
-| Mon 18 Jan | 100 Germany or Canada (flag race) | Flag videos |
+| Wed 30 Dec | - | 89 Canada flag |
+| Thu 31 Dec | - | 92 Happy 2027 |
+| Fri 1 Jan | Short 98 Brazil or Mexico (scheduled) | 98 |
+| Sat 2 Jan | LONG: 16 Countries cup (scheduled) | 90 planets |
+| Sun 3 Jan | - | 91 basketball |
+| Mon 4 Jan | Short 101 India or Vietnam (cup match 1) | 101 |
+| Tue 5 Jan | - | 104 Philippines or Turkey |
+| Wed 6 Jan | Short 102 Argentina or Germany | 102 |
+| Thu 7 Jan | - | 105 Brazil or Italy |
+| Fri 8 Jan | Short 103 Japan or France | 103 |
+| Sat 9 Jan | LONG: planet race (scheduled) | 106 Indonesia or USA |
+| Sun 10 Jan | - | 107 Mexico or Nigeria |
+| Mon 11 Jan | Short 117 planet Heat 1 | 117 |
+| Tue 12 Jan | - | 108 Canada or Jordan |
+| Wed 13 Jan | Short 118 planet Heat 2 | 118 |
+| Thu 14 Jan | - | 109 Vietnam or Argentina |
+| Fri 15 Jan | Short 119 planet Final | 119 |
+| Sat 16 Jan | LONG: week 3, a new type (to build) | 110 Japan or Turkey |
+| Sun 17 Jan | - | 111 Brazil or USA |
+
+RULE (set 2026-12-29): one long video a week (Saturday 17:00 YouTube); YouTube Shorts on Monday, Wednesday and Friday 17:00 (one, then a day off); Instagram one Reel every day at 17:00. The Shorts and Reels of a week are clips of that week's long video (a match or a heat), and say "Full video" with its link (description on YouTube; the Instagram caption says where to find it, links do not click). On Mon/Wed/Fri YouTube and Instagram show the same Short. The long video itself goes to YouTube only. Slots are in `config/status.v1.json` (`plan_slot` for YouTube, `ig_slot` for Instagram). Not placed yet: 93, 94, 95, 96, 97, 99, 100, 116 and cup Shorts 112-115 (they fill later weeks).
 
 Keep 93 and 96 in reserve. They are ready, but they still have the least on screen.
 

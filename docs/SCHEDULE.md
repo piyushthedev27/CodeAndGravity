@@ -1,26 +1,39 @@
 # Posting schedule — what is posted and what is coming
 
-_Generated Tue 29 Dec 2026, 18:58 IST from `config/status.v1.json` (local working copy). All times are India time (IST)._
+_Generated Tue 29 Dec 2026, 19:26 IST from `config/status.v1.json` (local working copy). All times are India time (IST)._
 _It reads the status file, not the platforms themselves. Refresh it with `python tools/make_schedule.py --origin` after `git fetch`._
 
 ## At a glance
 
 | | Posted / live | Scheduled / queued | Waiting (no time set) |
 |---|---|---|---|
-| **YouTube** (116 videos) | 83 live | 2 scheduled | 31 not uploaded |
-| **Instagram** (116 videos) | 78 posted | 2 queued, 3 late | 33 without a time |
+| **YouTube** (119 videos) | 83 live | 2 scheduled | 34 not uploaded |
+| **Instagram** (119 videos) | 78 posted | 19 queued | 22 without a time |
 
 ## Coming up next (both platforms, in time order)
 
 | When | Platform | # | Video |
 |---|---|---|---|
-| Sun 27 Dec 17:00 | Instagram | 89 | Which flag is it? Flag #09 |
-| Mon 28 Dec 17:00 | Instagram | 90 | 9 planets: wait for the line up |
-| Tue 29 Dec 17:00 | Instagram | 91 | 214 shots. How many miss? |
-| Wed 30 Dec 17:00 | Instagram | 92 | What year is hiding here? |
+| Wed 30 Dec 17:00 | Instagram | 89 | Which flag is it? Flag #09 |
 | Wed 30 Dec 17:00 | YouTube | 92 | What year is hiding here? |
+| Thu 31 Dec 17:00 | Instagram | 92 | What year is hiding here? |
 | Fri 01 Jan 17:00 | Instagram | 98 | Brazil or Mexico? Pick one |
 | Fri 01 Jan 17:00 | YouTube | 98 | Brazil or Mexico? Pick one |
+| Sat 02 Jan 17:00 | Instagram | 90 | 9 planets: wait for the line up |
+| Sun 03 Jan 17:00 | Instagram | 91 | 214 shots. How many miss? |
+| Mon 04 Jan 17:00 | Instagram | 101 | India or Vietnam? Pick one |
+| Tue 05 Jan 17:00 | Instagram | 104 | Philippines or Turkey? Pick one |
+| Wed 06 Jan 17:00 | Instagram | 102 | Argentina or Germany? Pick one |
+| Thu 07 Jan 17:00 | Instagram | 105 | Brazil or Italy? Pick one |
+| Fri 08 Jan 17:00 | Instagram | 103 | Japan or France? Pick one |
+| Sat 09 Jan 17:00 | Instagram | 106 | Indonesia or USA? Pick one |
+| Sun 10 Jan 17:00 | Instagram | 107 | Mexico or Nigeria? Pick one |
+| Mon 11 Jan 17:00 | Instagram | 117 | Comet, Ceres, Europa or Earth? |
+| Tue 12 Jan 17:00 | Instagram | 108 | Canada or Jordan? Pick one |
+| Wed 13 Jan 17:00 | Instagram | 118 | Saturn, Jupiter, Mercury or Titan? |
+| Thu 14 Jan 17:00 | Instagram | 109 | Vietnam or Argentina? Pick one |
+| Fri 15 Jan 17:00 | Instagram | 119 | Europa, Jupiter, Io or Ganymede? |
+| Sat 16 Jan 17:00 | Instagram | 110 | Japan or Turkey? Pick one |
 
 ## YouTube
 
@@ -54,6 +67,9 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 114 | Brazil or Mexico? Pick one | – | **Not uploaded yet** |  |
 | 115 | Japan or Mexico? Pick one | – | **Not uploaded yet** |  |
 | 116 | Which flag is it? Flag #10 | – | **Not uploaded yet** |  |
+| 117 | Comet, Ceres, Europa or Earth? | – | **Not uploaded yet** |  |
+| 118 | Saturn, Jupiter, Mercury or Titan? | – | **Not uploaded yet** |  |
+| 119 | Europa, Jupiter, Io or Ganymede? | – | **Not uploaded yet** |  |
 | 12 | Guess the Christmas Song: Bouncing Ball Music Game | Thu 29 Oct 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/karticwF7y0) |
 | 13 | Ball Escape: Can 1 Ball Beat 6 Spinning Rings? | Thu 29 Oct 12:30 | Live (time has passed) | [open](https://www.youtube.com/shorts/DqHir62T16w) |
 | 14 | Guess the Nursery Rhyme: Bouncing Ball Music Game | Tue 27 Oct 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/4fdkwc1bWY8) |
@@ -158,23 +174,26 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 09 | Ball Escape x3: Every Escape Spawns 3 Balls | Sat 24 Oct 12:30 | **Posted** Sat 24 Oct 12:45 |
 | 10 | Speeding Ball Physics: Faster Every Bounce | Sat 24 Oct 16:00 | **Posted** Sat 24 Oct 22:36 |
 | 100 | Germany or Canada? Pick one | – | No time set (will not post) |
-| 101 | India or Vietnam? Pick one | – | No time set (will not post) |
-| 102 | Argentina or Germany? Pick one | – | No time set (will not post) |
-| 103 | Japan or France? Pick one | – | No time set (will not post) |
-| 104 | Philippines or Turkey? Pick one | – | No time set (will not post) |
-| 105 | Brazil or Italy? Pick one | – | No time set (will not post) |
-| 106 | Indonesia or USA? Pick one | – | No time set (will not post) |
-| 107 | Mexico or Nigeria? Pick one | – | No time set (will not post) |
-| 108 | Canada or Jordan? Pick one | – | No time set (will not post) |
-| 109 | Vietnam or Argentina? Pick one | – | No time set (will not post) |
+| 101 | India or Vietnam? Pick one | Mon 04 Jan 17:00 | Queued |
+| 102 | Argentina or Germany? Pick one | Wed 06 Jan 17:00 | Queued |
+| 103 | Japan or France? Pick one | Fri 08 Jan 17:00 | Queued |
+| 104 | Philippines or Turkey? Pick one | Tue 05 Jan 17:00 | Queued |
+| 105 | Brazil or Italy? Pick one | Thu 07 Jan 17:00 | Queued |
+| 106 | Indonesia or USA? Pick one | Sat 09 Jan 17:00 | Queued |
+| 107 | Mexico or Nigeria? Pick one | Sun 10 Jan 17:00 | Queued |
+| 108 | Canada or Jordan? Pick one | Tue 12 Jan 17:00 | Queued |
+| 109 | Vietnam or Argentina? Pick one | Thu 14 Jan 17:00 | Queued |
 | 11 | Guess the Song in 10 Seconds: Bouncing Ball Game | Wed 28 Oct 12:30 | **Posted** Wed 28 Oct 13:13 |
-| 110 | Japan or Turkey? Pick one | – | No time set (will not post) |
-| 111 | Brazil or USA? Pick one | – | No time set (will not post) |
+| 110 | Japan or Turkey? Pick one | Sat 16 Jan 17:00 | Queued |
+| 111 | Brazil or USA? Pick one | Sun 17 Jan 17:00 | Queued |
 | 112 | Mexico or Jordan? Pick one | – | No time set (will not post) |
 | 113 | Argentina or Japan? Pick one | – | No time set (will not post) |
 | 114 | Brazil or Mexico? Pick one | – | No time set (will not post) |
 | 115 | Japan or Mexico? Pick one | – | No time set (will not post) |
 | 116 | Which flag is it? Flag #10 | – | No time set (will not post) |
+| 117 | Comet, Ceres, Europa or Earth? | Mon 11 Jan 17:00 | Queued |
+| 118 | Saturn, Jupiter, Mercury or Titan? | Wed 13 Jan 17:00 | Queued |
+| 119 | Europa, Jupiter, Io or Ganymede? | Fri 15 Jan 17:00 | Queued |
 | 12 | Guess the Christmas Song: Bouncing Ball Music Game | Thu 29 Oct 17:00 | **Posted** Thu 29 Oct 21:34 |
 | 13 | Ball Escape: Can 1 Ball Beat 6 Spinning Rings? | Thu 29 Oct 12:30 | **Posted** Thu 29 Oct 14:36 |
 | 14 | Guess the Nursery Rhyme: Bouncing Ball Music Game | Tue 27 Oct 17:00 | **Posted** Tue 27 Oct 19:15 |
@@ -252,10 +271,10 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 86 | What is it? Guess before the end | – | No time set (will not post) |
 | 87 | Snow always makes this shape | Fri 25 Dec 17:00 | **Posted** Tue 29 Dec 06:46 |
 | 88 | 1 ball splits into 1,024 | Sat 26 Dec 17:00 | **Posted** Tue 29 Dec 14:04 |
-| 89 | Which flag is it? Flag #09 | Sun 27 Dec 17:00 | **Due now / late** (check the GitHub Actions run) |
-| 90 | 9 planets: wait for the line up | Mon 28 Dec 17:00 | **Due now / late** (check the GitHub Actions run) |
-| 91 | 214 shots. How many miss? | Tue 29 Dec 17:00 | **Due now / late** (check the GitHub Actions run) |
-| 92 | What year is hiding here? | Wed 30 Dec 17:00 | Queued |
+| 89 | Which flag is it? Flag #09 | Wed 30 Dec 17:00 | Queued |
+| 90 | 9 planets: wait for the line up | Sat 02 Jan 17:00 | Queued |
+| 91 | 214 shots. How many miss? | Sun 03 Jan 17:00 | Queued |
+| 92 | What year is hiding here? | Thu 31 Dec 17:00 | Queued |
 | 93 | Will all 100 shots score? | – | No time set (will not post) |
 | 94 | 2 red vs 98 blue | – | No time set (will not post) |
 | 95 | Will the last domino fall? | – | No time set (will not post) |

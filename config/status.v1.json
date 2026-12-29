@@ -2522,7 +2522,7 @@
         "recorded": true,
         "spec": "v1/89_flag_canada",
         "plan_slot": "2026-12-27 17:00",
-        "ig_slot": "2026-12-27 17:00",
+        "ig_slot": "2026-12-30 17:00",
         "scheduled": true,
         "scheduled_at": "2026-12-27 17:00",
         "yt_id": "ywdK3scSRyg",
@@ -2549,7 +2549,7 @@
         "recorded": true,
         "spec": "v1/90_planets",
         "plan_slot": "2026-12-28 17:00",
-        "ig_slot": "2026-12-28 17:00",
+        "ig_slot": "2027-01-02 17:00",
         "scheduled": true,
         "scheduled_at": "2026-12-28 17:00",
         "yt_id": "zzSR2-EDd-A",
@@ -2575,7 +2575,7 @@
         "recorded": true,
         "spec": "v1/91_basket_round2",
         "plan_slot": "2026-12-29 17:00",
-        "ig_slot": "2026-12-29 17:00",
+        "ig_slot": "2027-01-03 17:00",
         "scheduled": true,
         "scheduled_at": "2026-12-29 17:00",
         "yt_id": "qmuAb9IPUtU",
@@ -2602,7 +2602,7 @@
         "recorded": true,
         "spec": "v1/92_paint_2027",
         "plan_slot": "2026-12-30 17:00",
-        "ig_slot": "2026-12-30 17:00",
+        "ig_slot": "2026-12-31 17:00",
         "scheduled": true,
         "scheduled_at": "2026-12-30 17:00",
         "yt_id": "ZzSxw8fopfo",
@@ -2647,7 +2647,7 @@
         "export_path": "exports/short/v1_94_short_underdog.mp4",
         "recorded": true,
         "spec": "v1/94_short_underdog",
-        "plan_slot": "2027-01-11 17:00"
+        "plan_slot": null
     },
     "95": {
         "uploaded": false,
@@ -2668,7 +2668,7 @@
         "export_path": "exports/short/v1_95_short_dominoes.mp4",
         "recorded": true,
         "spec": "v1/95_short_dominoes",
-        "plan_slot": "2027-01-03 17:00"
+        "plan_slot": null
     },
     "96": {
         "uploaded": false,
@@ -2732,7 +2732,7 @@
         "export_path": "exports/short/v1_100_flagrace_germany_canada.mp4",
         "recorded": true,
         "spec": "v1/100_flagrace_germany_canada",
-        "plan_slot": "2027-01-18 17:00"
+        "plan_slot": null
     },
     "98": {
         "uploaded": true,
@@ -2781,13 +2781,13 @@
         "export_path": "exports/short/v1_99_flagrace_philippines_indonesia.mp4",
         "recorded": true,
         "spec": "v1/99_flagrace_philippines_indonesia",
-        "plan_slot": "2027-01-05 17:00"
+        "plan_slot": null
     },
     "101": {
         "uploaded": false,
         "uploaded_at": "",
         "title": "India or Vietnam? Pick one",
-        "description": "India and Vietnam start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "description": "India and Vietnam start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\nFull tournament (3:45): https://youtu.be/sU7mE9hhv78\n\n#flags #shorts #satisfying",
         "tags": [
             "flag race",
             "india",
@@ -2803,13 +2803,14 @@
         "export_path": "exports/short/v1_101_flagrace_india_vietnam.mp4",
         "recorded": true,
         "spec": "v1/101_flagrace_india_vietnam",
-        "plan_slot": "2027-01-09 17:00"
+        "plan_slot": "2027-01-04 17:00",
+        "ig_slot": "2027-01-04 17:00"
     },
     "102": {
         "uploaded": false,
         "uploaded_at": "",
         "title": "Argentina or Germany? Pick one",
-        "description": "Argentina and Germany start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "description": "Argentina and Germany start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\nFull tournament (3:45): https://youtu.be/sU7mE9hhv78\n\n#flags #shorts #satisfying",
         "tags": [
             "flag race",
             "argentina",
@@ -2824,13 +2825,15 @@
         "file": "v1_102_flagrace_argentina_germany.mp4",
         "export_path": "exports/short/v1_102_flagrace_argentina_germany.mp4",
         "recorded": true,
-        "spec": "v1/102_flagrace_argentina_germany"
+        "spec": "v1/102_flagrace_argentina_germany",
+        "plan_slot": "2027-01-06 17:00",
+        "ig_slot": "2027-01-06 17:00"
     },
     "103": {
         "uploaded": false,
         "uploaded_at": "",
         "title": "Japan or France? Pick one",
-        "description": "Japan and France start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "description": "Japan and France start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\nFull tournament (3:45): https://youtu.be/sU7mE9hhv78\n\n#flags #shorts #satisfying",
         "tags": [
             "flag race",
             "japan",
@@ -2845,13 +2848,15 @@
         "file": "v1_103_flagrace_japan_france.mp4",
         "export_path": "exports/short/v1_103_flagrace_japan_france.mp4",
         "recorded": true,
-        "spec": "v1/103_flagrace_japan_france"
+        "spec": "v1/103_flagrace_japan_france",
+        "plan_slot": "2027-01-08 17:00",
+        "ig_slot": "2027-01-08 17:00"
     },
     "104": {
         "uploaded": false,
         "uploaded_at": "",
         "title": "Philippines or Turkey? Pick one",
-        "description": "Philippines and Turkey start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "description": "Philippines and Turkey start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\nFull tournament (3:45): https://youtu.be/sU7mE9hhv78\n\n#flags #shorts #satisfying",
         "tags": [
             "flag race",
             "philippines",
@@ -2866,13 +2871,14 @@
         "file": "v1_104_flagrace_philippines_turkey.mp4",
         "export_path": "exports/short/v1_104_flagrace_philippines_turkey.mp4",
         "recorded": true,
-        "spec": "v1/104_flagrace_philippines_turkey"
+        "spec": "v1/104_flagrace_philippines_turkey",
+        "ig_slot": "2027-01-05 17:00"
     },
     "105": {
         "uploaded": false,
         "uploaded_at": "",
         "title": "Brazil or Italy? Pick one",
-        "description": "Brazil and Italy start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "description": "Brazil and Italy start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\nFull tournament (3:45): https://youtu.be/sU7mE9hhv78\n\n#flags #shorts #satisfying",
         "tags": [
             "flag race",
             "brazil",
@@ -2887,13 +2893,14 @@
         "file": "v1_105_flagrace_brazil_italy.mp4",
         "export_path": "exports/short/v1_105_flagrace_brazil_italy.mp4",
         "recorded": true,
-        "spec": "v1/105_flagrace_brazil_italy"
+        "spec": "v1/105_flagrace_brazil_italy",
+        "ig_slot": "2027-01-07 17:00"
     },
     "106": {
         "uploaded": false,
         "uploaded_at": "",
         "title": "Indonesia or USA? Pick one",
-        "description": "Indonesia and USA start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "description": "Indonesia and USA start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\nFull tournament (3:45): https://youtu.be/sU7mE9hhv78\n\n#flags #shorts #satisfying",
         "tags": [
             "flag race",
             "indonesia",
@@ -2908,13 +2915,14 @@
         "file": "v1_106_flagrace_indonesia_usa.mp4",
         "export_path": "exports/short/v1_106_flagrace_indonesia_usa.mp4",
         "recorded": true,
-        "spec": "v1/106_flagrace_indonesia_usa"
+        "spec": "v1/106_flagrace_indonesia_usa",
+        "ig_slot": "2027-01-09 17:00"
     },
     "107": {
         "uploaded": false,
         "uploaded_at": "",
         "title": "Mexico or Nigeria? Pick one",
-        "description": "Mexico and Nigeria start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "description": "Mexico and Nigeria start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\nFull tournament (3:45): https://youtu.be/sU7mE9hhv78\n\n#flags #shorts #satisfying",
         "tags": [
             "flag race",
             "mexico",
@@ -2929,13 +2937,14 @@
         "file": "v1_107_flagrace_mexico_nigeria.mp4",
         "export_path": "exports/short/v1_107_flagrace_mexico_nigeria.mp4",
         "recorded": true,
-        "spec": "v1/107_flagrace_mexico_nigeria"
+        "spec": "v1/107_flagrace_mexico_nigeria",
+        "ig_slot": "2027-01-10 17:00"
     },
     "108": {
         "uploaded": false,
         "uploaded_at": "",
         "title": "Canada or Jordan? Pick one",
-        "description": "Canada and Jordan start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "description": "Canada and Jordan start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\nFull tournament (3:45): https://youtu.be/sU7mE9hhv78\n\n#flags #shorts #satisfying",
         "tags": [
             "flag race",
             "canada",
@@ -2950,13 +2959,14 @@
         "file": "v1_108_flagrace_canada_jordan.mp4",
         "export_path": "exports/short/v1_108_flagrace_canada_jordan.mp4",
         "recorded": true,
-        "spec": "v1/108_flagrace_canada_jordan"
+        "spec": "v1/108_flagrace_canada_jordan",
+        "ig_slot": "2027-01-12 17:00"
     },
     "109": {
         "uploaded": false,
         "uploaded_at": "",
         "title": "Vietnam or Argentina? Pick one",
-        "description": "Vietnam and Argentina start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "description": "Vietnam and Argentina start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\nFull tournament (3:45): https://youtu.be/sU7mE9hhv78\n\n#flags #shorts #satisfying",
         "tags": [
             "flag race",
             "vietnam",
@@ -2971,13 +2981,14 @@
         "file": "v1_109_flagrace_vietnam_argentina.mp4",
         "export_path": "exports/short/v1_109_flagrace_vietnam_argentina.mp4",
         "recorded": true,
-        "spec": "v1/109_flagrace_vietnam_argentina"
+        "spec": "v1/109_flagrace_vietnam_argentina",
+        "ig_slot": "2027-01-14 17:00"
     },
     "110": {
         "uploaded": false,
         "uploaded_at": "",
         "title": "Japan or Turkey? Pick one",
-        "description": "Japan and Turkey start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "description": "Japan and Turkey start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\nFull tournament (3:45): https://youtu.be/sU7mE9hhv78\n\n#flags #shorts #satisfying",
         "tags": [
             "flag race",
             "japan",
@@ -2992,13 +3003,14 @@
         "file": "v1_110_flagrace_japan_turkey.mp4",
         "export_path": "exports/short/v1_110_flagrace_japan_turkey.mp4",
         "recorded": true,
-        "spec": "v1/110_flagrace_japan_turkey"
+        "spec": "v1/110_flagrace_japan_turkey",
+        "ig_slot": "2027-01-16 17:00"
     },
     "111": {
         "uploaded": false,
         "uploaded_at": "",
         "title": "Brazil or USA? Pick one",
-        "description": "Brazil and USA start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "description": "Brazil and USA start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\nFull tournament (3:45): https://youtu.be/sU7mE9hhv78\n\n#flags #shorts #satisfying",
         "tags": [
             "flag race",
             "brazil",
@@ -3013,13 +3025,14 @@
         "file": "v1_111_flagrace_brazil_usa.mp4",
         "export_path": "exports/short/v1_111_flagrace_brazil_usa.mp4",
         "recorded": true,
-        "spec": "v1/111_flagrace_brazil_usa"
+        "spec": "v1/111_flagrace_brazil_usa",
+        "ig_slot": "2027-01-17 17:00"
     },
     "112": {
         "uploaded": false,
         "uploaded_at": "",
         "title": "Mexico or Jordan? Pick one",
-        "description": "Mexico and Jordan start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "description": "Mexico and Jordan start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\nFull tournament (3:45): https://youtu.be/sU7mE9hhv78\n\n#flags #shorts #satisfying",
         "tags": [
             "flag race",
             "mexico",
@@ -3040,7 +3053,7 @@
         "uploaded": false,
         "uploaded_at": "",
         "title": "Argentina or Japan? Pick one",
-        "description": "Argentina and Japan start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "description": "Argentina and Japan start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\nFull tournament (3:45): https://youtu.be/sU7mE9hhv78\n\n#flags #shorts #satisfying",
         "tags": [
             "flag race",
             "argentina",
@@ -3061,7 +3074,7 @@
         "uploaded": false,
         "uploaded_at": "",
         "title": "Brazil or Mexico? Pick one",
-        "description": "Brazil and Mexico start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "description": "Brazil and Mexico start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\nFull tournament (3:45): https://youtu.be/sU7mE9hhv78\n\n#flags #shorts #satisfying",
         "tags": [
             "flag race",
             "brazil",
@@ -3082,7 +3095,7 @@
         "uploaded": false,
         "uploaded_at": "",
         "title": "Japan or Mexico? Pick one",
-        "description": "Japan and Mexico start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "description": "Japan and Mexico start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\nFull tournament (3:45): https://youtu.be/sU7mE9hhv78\n\n#flags #shorts #satisfying",
         "tags": [
             "flag race",
             "japan",
@@ -3119,6 +3132,72 @@
         "export_path": "exports/short/v1_116_flag_jordan.mp4",
         "recorded": true,
         "spec": "v1/116_flag_jordan",
-        "plan_slot": "2027-01-07 17:00"
+        "plan_slot": null
+    },
+    "117": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Comet, Ceres, Europa or Earth?",
+        "description": "Four worlds race along a lane. They all have the same average speed, but random gusts decide who wins.\n\nWho did you pick?\n\nFull race (2:58): https://youtu.be/7U-3XbbFoy8\n\n#planets #shorts #satisfying",
+        "tags": [
+            "planet race",
+            "space",
+            "guess the winner",
+            "simulation",
+            "shorts",
+            "physics",
+            "satisfying",
+            "codeandgravity"
+        ],
+        "file": "v1_117_planetrace_heat1.mp4",
+        "export_path": "exports/short/v1_117_planetrace_heat1.mp4",
+        "recorded": true,
+        "spec": "v1/117_planetrace_heat1",
+        "plan_slot": "2027-01-11 17:00",
+        "ig_slot": "2027-01-11 17:00"
+    },
+    "118": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Saturn, Jupiter, Mercury or Titan?",
+        "description": "Four worlds race along a lane. They all have the same average speed, but random gusts decide who wins.\n\nWho did you pick?\n\nFull race (2:58): https://youtu.be/7U-3XbbFoy8\n\n#planets #shorts #satisfying",
+        "tags": [
+            "planet race",
+            "space",
+            "guess the winner",
+            "simulation",
+            "shorts",
+            "physics",
+            "satisfying",
+            "codeandgravity"
+        ],
+        "file": "v1_118_planetrace_heat2.mp4",
+        "export_path": "exports/short/v1_118_planetrace_heat2.mp4",
+        "recorded": true,
+        "spec": "v1/118_planetrace_heat2",
+        "plan_slot": "2027-01-13 17:00",
+        "ig_slot": "2027-01-13 17:00"
+    },
+    "119": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Europa, Jupiter, Io or Ganymede?",
+        "description": "Four worlds race along a lane. They all have the same average speed, but random gusts decide who wins.\n\nWho did you pick?\n\nFull race (2:58): https://youtu.be/7U-3XbbFoy8\n\n#planets #shorts #satisfying",
+        "tags": [
+            "planet race",
+            "space",
+            "guess the winner",
+            "simulation",
+            "shorts",
+            "physics",
+            "satisfying",
+            "codeandgravity"
+        ],
+        "file": "v1_119_planetrace_final.mp4",
+        "export_path": "exports/short/v1_119_planetrace_final.mp4",
+        "recorded": true,
+        "spec": "v1/119_planetrace_final",
+        "plan_slot": "2027-01-15 17:00",
+        "ig_slot": "2027-01-15 17:00"
     }
 }

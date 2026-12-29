@@ -1,0 +1,94 @@
+{
+  "theme": "loop",
+  "seed": 460003,
+  "end": "loop",
+  "look": "clean",
+  "colors": {
+    "bg": "#000000",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0"
+    ]
+  },
+  "bg": {
+    "top": "#070a18",
+    "bottom": "#000000"
+  },
+  "title": "Which world wins?",
+  "physics": "planetrace",
+  "duration": 18.23,
+  "params": {
+    "bodies": [
+      {
+        "name": "Halley's Comet",
+        "color": "#9CF0FF",
+        "size": 0.7,
+        "ring": false
+      },
+      {
+        "name": "Ceres",
+        "color": "#8d8478",
+        "size": 0.65,
+        "ring": false
+      },
+      {
+        "name": "Europa",
+        "color": "#e8dcc8",
+        "size": 0.75,
+        "ring": false
+      },
+      {
+        "name": "Earth",
+        "color": "#4C9BE8",
+        "size": 1,
+        "ring": false
+      }
+    ],
+    "adv": 2,
+    "T": 15,
+    "hold": 0,
+    "x0": 140,
+    "x1": 880,
+    "top": 470,
+    "bottom": 1560,
+    "titleY": 330,
+    "ts": 0.78,
+    "labelAbove": 1
+  },
+  "music": {
+    "bpm": 100,
+    "key": "D",
+    "mode": "minor",
+    "prog": [
+      "C",
+      "Dm",
+      "Am",
+      "F"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "style": "keys"
+  },
+  "qa": {
+    "winSec": [
+      5,
+      25
+    ]
+  },
+  "episode": 117,
+  "meta": {
+    "title": "Comet, Ceres, Europa or Earth?",
+    "description": "Four worlds race along a lane. They all have the same average speed, but random gusts decide who wins.\n\nWho did you pick?\n\nFull race (2:58): https://youtu.be/7U-3XbbFoy8",
+    "tags": [
+      "planet race",
+      "space",
+      "guess the winner",
+      "simulation"
+    ],
+    "hashtags": [
+      "#planets",
+      "#shorts",
+      "#satisfying"
+    ]
+  }
+}

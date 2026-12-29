@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 sys.path.insert(0, str(Path(__file__).parent))
 import qa
 ROOT = Path(__file__).resolve().parent.parent; SPECS = ROOT / "specs"; FF = imageio_ffmpeg.get_ffmpeg_exe(); FPS = 60; SR = 44100
-ap = argparse.ArgumentParser(); ap.add_argument("name"); ap.add_argument("--plan", action="store_true"); ap.add_argument("--seeds", type=int, default=40); ap.add_argument("--title")
+ap = argparse.ArgumentParser(); ap.add_argument("name"); ap.add_argument("--plan", action="store_true"); ap.add_argument("--seeds", type=int, default=40); ap.add_argument("--title"); ap.add_argument("--shorts", type=int)
 a = ap.parse_args()
 BODIES = [("Mercury", "#b5b5b5", 0.7), ("Venus", "#e8c27a", 0.95), ("Earth", "#4C9BE8", 1), ("Mars", "#E8603C", 0.8), ("Jupiter", "#d8a878", 1.45), ("Saturn", "#e6cf8a", 1.2, 1), ("Uranus", "#7FE0E8", 1.05),
           ("Neptune", "#4A6CF0", 1.05), ("Pluto", "#c9a58a", 0.65), ("Moon", "#d9d9d9", 0.75), ("Ceres", "#8d8478", 0.65), ("Io", "#F0D84A", 0.75), ("Europa", "#e8dcc8", 0.75), ("Titan", "#E8A040", 0.9),
@@ -19,7 +19,7 @@ BASE = {"theme": "loop", "seed": 1, "end": "loop", "look": "clean", "size": [192
 BPM = 100; BAR = 60 / BPM * 4; PROG = ["Dm", "Am", "F", "C"]; STYLE = ["music-box", "keys", "pulse"]
 OUT = SPECS / "long" / a.name; OUT.mkdir(parents=True, exist_ok=True); [p.unlink() for p in OUT.glob("*.json")]
 (ROOT / "exports" / "long").mkdir(parents=True, exist_ok=True)
-scenes = []; bars = 0
+scenes = []; bars = 0; RACES = []
 def scene(title, params, seconds, rnd, chapter=None, seed=1):
     """seconds is rounded UP to whole bars, so every cut is on the beat"""
     global bars
@@ -45,6 +45,7 @@ def race(ids, adv, title, rnd, n):
     if not got: raise SystemExit("no close race found: use a larger --seeds")
     gap, lc, seed, w, order = min(got); scenes.pop(); bars = keep
     scene(title, par, w + (5 if adv == 1 else 2.5) + BAR, rnd, title, seed)
+    RACES.append({"title": title, "ids": ids, "w": w, "spec": scenes[-1]["spec"]})
     top = [ids[k] for k in order[:adv]]; names = " and ".join(B[i]["name"] for i in top)
     scenes[-1]["chapter"] = f"{title}: " + ", ".join(B[i]["name"] for i in ids) + " race"
     print(f"  {title}: {names} {'win' if adv == 1 else 'go through'} at {w:.1f}s, gap {gap / 60:.2f}s, lead changed {-lc} times", flush=True); return top
@@ -72,6 +73,18 @@ if total - ch[-1][0] < 10: ch.pop()
 desc += "\n".join(f"{stamp(t)} {c}" for t, c in ch) + "\n\nAll worlds follow the same rules. I choose close finishes, so the end is exciting. This is a simulation, not real orbits or real speeds.\n\nPlay the simulations: https://www.codeandgravity.me\n\n#planets #space #simulation"
 (ROOT / "exports" / "long" / f"long_{a.name}.txt").write_text(desc, encoding="utf-8")
 print(f"{title}\n{stamp(total)} long, {len(scenes)} scenes, champion: {B[champ]['name']}")
+LONG_URL = "https://youtu.be/7U-3XbbFoy8"       # the scheduled long video; its link works once it is public
+if a.shorts:                                    # Heat 1, Heat 2 and the Final as vertical Shorts: the same races (same seeds), no wait at the start
+    STY = ["keys", "ambient", "pulse"]
+    for k, r in enumerate([RACES[0], RACES[1], RACES[-1]]):
+        n = a.shorts + k; q = json.loads(json.dumps(r["spec"])); q.pop("size"); par = q["params"]
+        par.update(hold=0, x0=140, x1=880, top=470, bottom=1560, titleY=330, ts=0.78, labelAbove=1)
+        nm = [B[i]["name"].replace("Halley's ", "") for i in r["ids"]]; title = ", ".join(nm[:3]) + f" or {nm[3]}?"
+        q.update(title="Which world wins?", duration=round(r["w"] + 3, 2), qa={"winSec": [5, 25]}, episode=n, music={**q["music"], "style": STY[k]},
+                 meta={"title": title, "description": "Four worlds race along a lane. They all have the same average speed, but random gusts decide who wins.\n\nWho did you pick?\n\nFull race (2:58): " + LONG_URL,
+                       "tags": ["planet race", "space", "guess the winner", "simulation"], "hashtags": ["#planets", "#shorts", "#satisfying"]})
+        (SPECS / "v1" / f"{n}_planetrace_{r['title'].lower().replace(' ', '')}.json").write_text(json.dumps(q, indent=2, ensure_ascii=False), encoding="utf-8")
+        print(f"  Short {n}: {title}")
 if a.plan: br.close(); pw.stop(); raise SystemExit
 import numpy as np
 mix = np.zeros((int(total * SR) + SR * 3, 2), np.float32)

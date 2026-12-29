@@ -5,7 +5,7 @@
   const E = window.Engine, W = E.W, H = E.H, TAU = Math.PI * 2, FONT = "'Arial Black',Arial,sans-serif";
   E.physics.planetrace = {
     create(spec, E) {
-      const P = Object.assign({ adv: 1, T: 15, gust: 0.55, hold: 0, top: 210, bottom: 1010, x0: 470, x1: 1760, board: null }, spec.params), B = P.bodies, n = B.length, rng = E.rng;
+      const P = Object.assign({ adv: 1, T: 15, gust: 0.55, hold: 0, top: 210, bottom: 1010, x0: 470, x1: 1760, board: null, titleY: 100, ts: 1, labelAbove: 0 }, spec.params), B = P.bodies, n = B.length, rng = E.rng;
       const text = (ctx, s, x, y, size, color, max) => { ctx.font = `900 ${size}px ${FONT}`; ctx.lineWidth = size / 5; ctx.lineJoin = 'round'; ctx.strokeStyle = '#000'; ctx.strokeText(s, x, y, max); ctx.fillStyle = color; ctx.fillText(s, x, y, max); };
       const stars = Array.from({ length: 90 }, () => [rng() * W, rng() * H, 0.5 + rng() * 1.6, rng() * TAU]);
       const body = (ctx, b, x, y, r, a = 1) => {
@@ -54,11 +54,11 @@
         draw(ctx) {
           ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; sky(ctx);
           const won = winFrame !== null, ahead = Math.max(...p);
-          text(ctx, won ? (P.adv === 1 ? `${B[order[0]].name} WINS` : `${B[order[0]].name} AND ${B[order[1]].name} GO THROUGH`) : spec.title.toUpperCase(), W / 2, 100, won ? 92 : 82, won ? '#FFD166' : '#fff', W - 120);
+          text(ctx, won ? (P.adv === 1 ? `${B[order[0]].name} WINS` : `${B[order[0]].name} AND ${B[order[1]].name} GO THROUGH`) : spec.title.toUpperCase(), W / 2, P.titleY, (won ? 92 : 82) * P.ts, won ? '#FFD166' : '#fff', W - 120);
           for (let i = 0; i < n; i++) {
             const y = lane(i), pl = place(i), out = won && (pl === 0 || pl > P.adv), on = !won ? p[i] === ahead && ahead > 0 : pl > 0 && pl <= P.adv;
             ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(P.x0 - 40, y); ctx.lineTo(P.x1 + 60, y); ctx.stroke();
-            ctx.textAlign = 'right'; text(ctx, B[i].name, P.x0 - 100, y, 46, on ? '#FFD166' : '#fff', 350); ctx.textAlign = 'center';
+            if (P.labelAbove) { ctx.textAlign = 'left'; text(ctx, B[i].name, P.x0 - 40, y - R(i) - 38, 46, on ? '#FFD166' : '#fff', P.x1 - P.x0); } else { ctx.textAlign = 'right'; text(ctx, B[i].name, P.x0 - 100, y, 46, on ? '#FFD166' : '#fff', 350); } ctx.textAlign = 'center';
             ctx.globalAlpha = out ? 0.35 : 1;
             for (let k = 14; k > 0; k--) { ctx.globalAlpha = (out ? 0.35 : 1) * 0.16 * (1 - k / 15); ctx.fillStyle = B[i].color; ctx.beginPath(); ctx.arc(X(Math.max(0, p[i] - k * 0.004)), y, R(i) * (1 - k / 22), 0, TAU); ctx.fill(); }
             ctx.globalAlpha = out ? 0.35 : 1; body(ctx, B[i], X(p[i]), y, R(i));

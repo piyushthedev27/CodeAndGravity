@@ -39,7 +39,8 @@ def caption(v):
     first = v["description"].split("\n")[0]
     own = [w for w in v["description"].split() if w.startswith("#") and w[1:] not in ("shorts", "viral", "reels") + tuple(IG_TAGS)]
     tags = (["#" + t for t in IG_TAGS] + own[:1])[:5]
-    return f'{v["title"]}\n\n{first}\n\nSend this to someone who would watch it twice. New loop every day: follow @codeandgravity\n\n' + " ".join(tags)
+    full = "Full video on YouTube: Code and Gravity (link in bio)\n\n" if "Full " in v["description"] and "youtu.be" in v["description"] else ""
+    return f'{v["title"]}\n\n{first}\n\n{full}Send this to someone who would watch it twice. New loop every day: follow @codeandgravity\n\n' + " ".join(tags)
 
 def prepare(v):
     """Re-encode to what Instagram wants (constant ~4 Mb/s: the crf 20 file of video 40 was rejected by Instagram with ProcessingFailedError every time, the same clip at constant 4 Mb/s was accepted; exact trigger unknown): H.264 + AAC, yuv420p limited range, 30 fps, faststart. Returns the file path."""

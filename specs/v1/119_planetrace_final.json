@@ -1,0 +1,94 @@
+{
+  "theme": "loop",
+  "seed": 460621,
+  "end": "loop",
+  "look": "clean",
+  "colors": {
+    "bg": "#000000",
+    "rings": [
+      "#7CFFCB",
+      "#4CC9F0"
+    ]
+  },
+  "bg": {
+    "top": "#070a18",
+    "bottom": "#000000"
+  },
+  "title": "Which world wins?",
+  "physics": "planetrace",
+  "duration": 17.35,
+  "params": {
+    "bodies": [
+      {
+        "name": "Europa",
+        "color": "#e8dcc8",
+        "size": 0.75,
+        "ring": false
+      },
+      {
+        "name": "Jupiter",
+        "color": "#d8a878",
+        "size": 1.45,
+        "ring": false
+      },
+      {
+        "name": "Io",
+        "color": "#F0D84A",
+        "size": 0.75,
+        "ring": false
+      },
+      {
+        "name": "Ganymede",
+        "color": "#a89c90",
+        "size": 0.9,
+        "ring": false
+      }
+    ],
+    "adv": 1,
+    "T": 15,
+    "hold": 0,
+    "x0": 140,
+    "x1": 880,
+    "top": 470,
+    "bottom": 1560,
+    "titleY": 330,
+    "ts": 0.78,
+    "labelAbove": 1
+  },
+  "music": {
+    "bpm": 100,
+    "key": "D",
+    "mode": "minor",
+    "prog": [
+      "Am",
+      "F",
+      "C",
+      "Dm"
+    ],
+    "drums": "soft",
+    "arp": false,
+    "style": "pulse"
+  },
+  "qa": {
+    "winSec": [
+      5,
+      25
+    ]
+  },
+  "episode": 119,
+  "meta": {
+    "title": "Europa, Jupiter, Io or Ganymede?",
+    "description": "Four worlds race along a lane. They all have the same average speed, but random gusts decide who wins.\n\nWho did you pick?\n\nFull race (2:58): https://youtu.be/7U-3XbbFoy8",
+    "tags": [
+      "planet race",
+      "space",
+      "guess the winner",
+      "simulation"
+    ],
+    "hashtags": [
+      "#planets",
+      "#shorts",
+      "#satisfying"
+    ]
+  }
+}

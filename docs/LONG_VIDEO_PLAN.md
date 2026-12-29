@@ -50,3 +50,6 @@ If the January flag races do badly, still publish this one but do not build a se
 | Under 100 views and no comments | Stop long videos until a Short breaks out |
 Second long video, only if the first does well: "Guess the Song: 9 Bouncing Ball Melodies" (9 public-domain song Shorts exist; needs a wide design first).
 Warning: YouTube may not pay channels whose videos feel templated, so change something real each time (countries, rules, rounds, theme).
+
+## Weekly rule (2026-12-29)
+One long video per week (Saturday 17:00 IST). Its clips go out as Shorts on Mon/Wed/Fri and as Instagram Reels every day, each saying "Full video" with the link. Full calendar: `RELAUNCH_2027-01-01.md` section 4. Build Shorts from a planet race with `python tools/planet_make.py race1 --plan --shorts 117`; from a flag cup with `tournament_make.py ... --shorts 101`.
