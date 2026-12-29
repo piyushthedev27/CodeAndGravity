@@ -5,10 +5,10 @@
   const E = window.Engine, W = E.W, TAU = Math.PI * 2, PENTA = [0, 2, 4, 7, 9];
   E.physics.flagrace = {
     create(spec, E) {
-      const P = Object.assign({ cell: 34, every: 45, speed: 12, ballR: 19, gravity: 0.16, pull: 0.3, pullAfter: 0.5, top: 330, gap: 44, ghost: 0.14, winHold: 50 }, spec.params);
+      const P = Object.assign({ cell: 34, every: 45, speed: 12, ballR: 19, gravity: 0.16, pull: 0.3, pullAfter: 0.5, top: 330, gap: 44, ghost: 0.14, winHold: 50, hold: 0, wide: 0 }, spec.params);
       const rng = E.rng, theme = E.themes[spec.theme];
       const boards = P.flags.map((F, k) => {
-        const rows = F.image.length, cols = F.image[0].length, w = cols * P.cell, h = rows * P.cell, x0 = (W - w) / 2, y0 = P.top + k * (h + P.gap);
+        const rows = F.image.length, cols = F.image[0].length, w = cols * P.cell, h = rows * P.cell, x0 = P.wide ? W / 2 + (k ? P.gap / 2 : -P.gap / 2 - w) : (W - w) / 2, y0 = P.wide ? P.top : P.top + k * (h + P.gap);
         const cells = []; F.image.forEach((r, j) => [...r].forEach((ch, i) => cells.push({ x: i * P.cell, y: j * P.cell, c: F.legend[ch], on: -1 })));
         const mk = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
         const ghost = mk(), layer = mk(), g = ghost.getContext('2d'); cells.forEach(c => { g.fillStyle = c.c; g.fillRect(c.x, c.y, P.cell, P.cell); });
@@ -38,10 +38,24 @@
           }
         }
       }
+      // 16:9 scene: round name on top, the answer replaces it; under each flag its name and a bar that shows who leads
+      function text(ctx, s, x, y, size, color, max) { ctx.font = `900 ${size}px 'Arial Black',Arial,sans-serif`; ctx.lineWidth = size / 5; ctx.lineJoin = 'round'; ctx.strokeStyle = '#000'; ctx.strokeText(s, x, y, max); ctx.fillStyle = color; ctx.fillText(s, x, y, max); }
+      function drawWide(ctx) {
+        ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        const win = state === 'win'; text(ctx, win ? `${boards[winner].name} WINS` : spec.title.toUpperCase(), W / 2, P.top / 2 + 4, win ? 104 : 76, win ? '#FFD166' : '#fff', W - 120);
+        boards.forEach(b => {
+          const x = b.x0, y = b.y0 + b.h + 34, q = b.lit / b.cells.length, on = win ? winner === b.k : lead === b.k;
+          ctx.globalAlpha = win && winner !== b.k ? 0.35 : 1;
+          ctx.fillStyle = 'rgba(255,255,255,0.14)'; ctx.fillRect(x, y, b.w, 26); ctx.fillStyle = on ? '#FFD166' : '#fff'; ctx.fillRect(x, y, b.w * q, 26);
+          text(ctx, b.name, x + b.w / 2, y + 92, 72, on ? '#FFD166' : '#fff', b.w);
+        });
+        ctx.restore();
+      }
       reset();
       return {
         update() {
           if (state === 'play') {
+            if (P.hold && E.frame < P.hold) return;             // long video: a moment to pick a side before the start
             f++; for (let s = 0; s < 2; s++) boards.forEach(step);
             const l = boards[0].lit === boards[1].lit ? lead : +(boards[1].lit > boards[0].lit);
             if (l !== lead) { if (lead >= 0) leadChanges++; lead = l; }
@@ -65,9 +79,10 @@
             });
             ctx.restore();
           });
+          if (P.wide) return drawWide(ctx);
           if (state === 'win') theme.drawBanner(ctx, E, `${boards[winner].name} WINS`, '', Math.min(stateF / 6, 1));
         },
-        hud: () => ({ title: spec.title.toUpperCase(), accent: '#FFD166', stat1: boards.map(b => `${b.name} ${Math.floor(100 * b.lit / b.cells.length)}%`).join('   '), stat2: 'FIRST FULL FLAG WINS' }),
+        hud: () => P.wide ? { none: true } : ({ title: spec.title.toUpperCase(), accent: '#FFD166', stat1: boards.map(b => `${b.name} ${Math.floor(100 * b.lit / b.cells.length)}%`).join('   '), stat2: 'FIRST FULL FLAG WINS' }),
         debug: () => ({ lit: boards.map(b => b.lit), balls: boards.map(b => b.balls.length), winner, leadChanges, margin, state, winFrame, winSec: winFrame === null ? null : winFrame / 60, outside: 0, nan: boards.some(b => b.balls.some(o => !isFinite(o.x + o.y))) })
       };
     }

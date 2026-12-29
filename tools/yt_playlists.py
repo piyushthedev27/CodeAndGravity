@@ -4,7 +4,7 @@
    python tools/yt_playlists.py --only song early     # only these groups
    python tools/yt_playlists.py --delete song         # delete that group's playlist (permanent; the videos stay), e.g. to rebuild a wrong one
 Groups: escape, song, breaker, growth, plinko (from each spec's physics), popular (the 8 most viewed numbered videos in the latest snapshot of config/analytics_log.json) and early (every Short on the channel that is not one of our numbered videos).
-A video already in a playlist is left as it is (adding twice does not duplicate). Needs the saved upload login (automation_profile/); do not touch the Chrome window.
+Only videos that are missing from the public playlist are added (Studio itself WOULD add a second copy). Needs the saved upload login (automation_profile/); do not touch the Chrome window.
 Undo: Studio -> Content -> Playlists -> delete the playlist (the videos stay)."""
 import argparse, json, re, shutil, subprocess, sys, time
 from pathlib import Path
@@ -27,11 +27,12 @@ GROUPS = {
     "picture": ("Guess the Flag & Picture: Bouncing Balls", "Guess the flag or picture while bouncing balls reveal it one square at a time."),
     "battle": ("Colour Battle Simulations: Which Team Wins?", "Colour battle simulations: balls convert each other until one team owns every ball."),
     "chain": ("Dominoes & Chain Reaction Simulations", "Domino spirals and splitting balls: one small push starts a satisfying chain reaction."),
+    "country": ("Flag Races: Which Country Wins?", "Pick your country. Two flags fill square by square and the first full flag wins. Races and full tournaments."),
     "race": ("Pick a Winner: Marble & Sorting Races", "Pick a marble colour, a door or a sorting method, then watch which one wins."),
     "waves": ("Pendulum Waves & Satisfying Maths", "Pendulum waves, a curved mirror and basketball shots: satisfying physics calculated in code."),
 }
 
-BY_PHYSICS = {"rings": "escape", "swarm": "escape", "breaker": "breaker", "plinko": "plinko", "paint": "picture", "teams": "battle", "flagrace": "battle", "split": "chain",
+BY_PHYSICS = {"rings": "escape", "swarm": "escape", "breaker": "breaker", "plinko": "plinko", "paint": "picture", "teams": "battle", "flagrace": "country", "split": "chain",
               "dominoes": "chain", "pendulum": "waves", "focus": "waves", "basket": "waves", "orbit": "waves", "sort": "race", "doors": "race", "marble": "race"}
 def group_of(spec):
     ph, p = spec["physics"], spec.get("params", {})
@@ -42,12 +43,28 @@ ours, targets = set(), {k: [] for k in GROUPS}
 for num, v in sorted(status.items()):
     ours.add(v.get("old_yt_id"))                                # replaced uploads (Private) must not land in any playlist
     if not v.get("yt_id"): continue
+    if (v.get("scheduled_at") or "") > time.strftime("%Y-%m-%d %H:%M"): ours.add(v["yt_id"]); continue    # not public yet: it cannot be seen in the public list, so it could be added twice
     ours.add(v["yt_id"]); spec = json.loads((ROOT / "specs" / f"{v['spec']}.json").read_text(encoding="utf-8"))
     targets[group_of(spec)].append((num, v["yt_id"]))
 snap = json.loads((ROOT / "config" / "analytics_log.json").read_text(encoding="utf-8"))["snapshots"][-1]["videos"]
 top = sorted((n for n in snap if status.get(n, {}).get("yt_id")), key=lambda n: -snap[n].get("views", 0))[:8]
 targets["popular"] = [(n, status[n]["yt_id"]) for n in top]
 want = a.delete or a.only or list(GROUPS)
+# Studio's bulk "Add to playlist" adds a video AGAIN if it is already there (found 2026-12-29: up to 3 copies), so read the public playlists first and only add what is missing
+def public_ids():
+    yt = shutil.which("yt-dlp")
+    if not yt: raise SystemExit("yt-dlp is needed to see what is already in the playlists (pip install yt-dlp); without it this tool would add duplicates")
+    ls = lambda u: [json.loads(l) for l in subprocess.run([yt, "--flat-playlist", "-j", u], capture_output=True, text=True, encoding="utf-8").stdout.splitlines()]
+    pls = ls("https://www.youtube.com/@codeandgravity/playlists")
+    if not pls: raise SystemExit("could not read the public playlists: stop, or videos would be added twice")
+    return {p["title"]: [v["id"] for v in ls(p["url"])] for p in pls}
+if not a.delete:
+    have = public_ids(); done = {k: set(have.get(GROUPS[k][0], [])) for k in GROUPS}
+    for k in want:
+        ids = have.get(GROUPS[k][0], []); twice = len(ids) - len(set(ids))
+        if twice: print(f"!! {GROUPS[k][0]}: {twice} duplicate entries. Rebuild it: --delete {k}, then --only {k}")
+    targets = {k: [(n, i) for n, i in v if i not in done[k]] for k, v in targets.items()}
+else: done = {k: set() for k in GROUPS}
 for k in want: print(f"{k:8} {GROUPS[k][0]}: {[n for n, _ in targets[k]] if k != 'early' else 'all other Shorts on the channel'}")
 if a.dry: raise SystemExit
 
@@ -185,7 +202,7 @@ try:
         rs = rows(); ids = {row_id(r): r for r in rs}
         print(f"page {page}: {len(rs)} rows")
         for g in want:
-            ids_g = {i for _, i in targets[g]} if g != "early" else {i for i in ids if i not in ours}
+            ids_g = {i for _, i in targets[g]} if g != "early" else {i for i in ids if i not in ours and i not in done["early"]}
             here = [ids[i] for i in ids if i in ids_g]
             if not here: continue
             clear_selection()

@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent; SPECS = ROOT / "specs" / "v1"
 ap = argparse.ArgumentParser(); ap.add_argument("num", type=int); ap.add_argument("a"); ap.add_argument("b"); ap.add_argument("--seeds", type=int, default=100); a = ap.parse_args()
 
 def flag(n):
+    if not n.isdigit(): return json.loads((ROOT / "specs" / "flags" / f"{n.lower()}.json").read_text(encoding="utf-8"))   # a name = specs/flags/<name>.json
     p = json.loads(next(SPECS.glob(f"{n}_*.json")).read_text(encoding="utf-8"))["params"]
     return {"name": p["done"], "image": p["image"], "legend": p["legend"]}
 MUSIC = [("music-box", "A", "minor", ["Am", "F", "C", "G"], 110), ("guitar", "D", "major", ["D", "Bm", "G", "A"], 104), ("keys", "E", "minor", ["Em", "C", "G", "D"], 98),

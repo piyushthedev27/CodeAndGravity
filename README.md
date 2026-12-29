@@ -63,6 +63,7 @@ The website picks up a new spec automatically (page, sitemap entry, quiz round f
 ## Clean look and flag race (added 2026-12-26)
 Optional spec settings, off by default (videos 01-92 are unchanged): `"look": "clean"` (one line of text visible on frame 1; the answer replaces it at the payoff; `"number": true` adds the one moving number), `"view": {"zoom", "x", "y", "toY"}` (enlarges the action), `"bg": {"top": "#07080d", "bottom": "#000000"}`, and in `params` `"winHold": 45` (end 0.8 s after the payoff; `seed_search.py --tail 0.8`). Dominoes: `fill`, `done`; pendulum: `early`. `render.py` now defaults to 60 fps (`--fps 30` still works). Video numbers above 99 work.
 New tool: `python tools/flagrace_make.py <num> <flag video A> <flag video B>` makes a two-flag race ("who fills first?", physics `flagrace`) from two existing flag videos and picks the closest seed; see `docs/NEW_FORMATS.md` section E. Design rules: `docs/ENGINE_AND_DESIGN_GUIDE.md`.
+Long 16:9 flag tournament (8 or 16 countries, bracket, one soundtrack, chapters, thumbnail, matches as Shorts): `python tools/tournament_make.py <name> <flags...> [--plan] [--shorts 101]`; plan in `docs/LONG_VIDEO_PLAN.md`.
 
 ## Posting (how videos reach the platforms)
 
