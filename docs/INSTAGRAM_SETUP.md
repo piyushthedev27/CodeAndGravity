@@ -41,7 +41,7 @@ below), which works with the PC off. The old Windows Task Scheduler timer (`Code
 they post the same video twice (this happened once, on 2026-10-23, video 03). Each run posts at most one video, so a backlog can never flood the account.
 
 ## Limits worth knowing
-- Videos are re-encoded to H.264 + AAC, 1080×1920, 30 fps before upload (`exports/ig_*.mp4`). All current videos are under 45 s.
+- Videos are re-encoded to H.264 + AAC, 1080×1920, 30 fps before upload (`exports/short/ig_*.mp4`). All current videos are under 45 s.
 - Meta's docs give a rate limit of ~100 API posts per 24 h (another page says 50); we post a few per day.
 - A container that is not published within 24 h expires — the tool creates it only at publish time.
 - Instagram captions show ~125 characters before "more": the title and first sentence come first.
@@ -65,7 +65,7 @@ One-time setup (done on 2026-10-23):
 ### Adding a new video to the Instagram queue
 1. Render it, then run `python tools/publish_prep.py v1` (adds it to `config/status.v1.json`).
 2. Create its Instagram file: `python tools/instagram_publish.py plan` does not do it; run
-   `python -c "import sys; sys.path.insert(0,'tools'); import instagram_publish as ig; ig.prepare(ig.load()['NN'])"` → `exports/ig_v1_NN_*.mp4`.
+   `python -c "import sys; sys.path.insert(0,'tools'); import instagram_publish as ig; ig.prepare(ig.load()['NN'])"` → `exports/short/ig_v1_NN_*.mp4`.
 3. Attach that file to the `ig-videos` release (Releases → Edit → dashed box → Update release).
 4. Set `ig_slot` ("YYYY-MM-DD HH:MM", India time) for it in `config/status.v1.json`, commit, and merge to `main`.
 `git pull` before editing the status file: the workflow commits to it after every post.

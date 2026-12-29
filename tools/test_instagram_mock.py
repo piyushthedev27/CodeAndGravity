@@ -24,7 +24,7 @@ r = subprocess.run([sys.executable, str(ROOT / "tools" / "instagram_publish.py")
 print(r.stdout, r.stderr[-400:])
 P = [x for x in seen if x[0] == "POST"]
 create, up, pub = P[0], P[1], P[2]
-size = (ROOT / "exports" / "ig_v1_07_name_happy_birthday.mp4").stat().st_size
+size = (ROOT / "exports" / "short" / "ig_v1_07_name_happy_birthday.mp4").stat().st_size
 checks = {
  "container POST to /v26.0/U1/media": create[1].endswith("/v26.0/U1/media"),
  "container has media_type=REELS + upload_type=resumable + caption": all(k in create[4].decode() for k in ("media_type=REELS", "upload_type=resumable", "caption=")),

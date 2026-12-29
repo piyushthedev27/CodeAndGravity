@@ -1,5 +1,5 @@
 """Upload ONE long video (e.g. a compilation from tools/compile.py --wide) to YouTube Studio, UNLISTED by default, with the saved upload login.
-   python tools/upload_long.py exports/best_of_1_wide.mp4 "Title" exports/best_of_1_chapters.txt [--public]
+   python tools/upload_long.py exports/long/best_of_1_wide.mp4 "Title" exports/long/best_of_1_chapters.txt [--public]
 The third argument is a text file used as the description. Unlisted = only people with the link can watch; make it public in Studio (or re-run with --public for a new upload) after you have watched it.
 Reuses upload_video() from youtube_upload.py (same safety gate: the title must be in the dialog, the button must say Save/Publish)."""
 import sys, time

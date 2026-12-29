@@ -44,7 +44,7 @@ def caption(v):
 def prepare(v):
     """Re-encode to what Instagram wants (constant ~4 Mb/s: the crf 20 file of video 40 was rejected by Instagram with ProcessingFailedError every time, the same clip at constant 4 Mb/s was accepted; exact trigger unknown): H.264 + AAC, yuv420p limited range, 30 fps, faststart. Returns the file path."""
     import imageio_ffmpeg
-    src, dst = ROOT / v["export_path"], ROOT / "exports" / ("ig_" + Path(v["export_path"]).name)
+    src, dst = ROOT / v["export_path"], ROOT / Path(v["export_path"]).parent / ("ig_" + Path(v["export_path"]).name)
     if dst.exists() and not src.exists(): return dst                        # cloud run: only the ready-made ig_ file is downloaded
     if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:
         subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-i", str(src), "-vf", "scale=in_range=pc:out_range=tv,format=yuv420p",

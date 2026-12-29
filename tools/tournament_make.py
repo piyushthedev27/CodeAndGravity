@@ -2,7 +2,7 @@
    python tools/tournament_make.py cup1 62 65 68 74 76 78 84 89            # a number = a flag video that already exists, a name = a file in specs/flags/, in draw order (1st plays 2nd, 3rd plays 4th ...)
    python tools/tournament_make.py cup1 ... --plan                         # only play the matches and print the results, no video
    python tools/tournament_make.py cup1 ... --shorts 101                   # also write each match as a vertical Short spec: 101, 102, ...
-Result: exports/long_<name>.mp4, exports/long_<name>.txt (description with chapters), exports/long_<name>_thumb.png. Scenes are kept in specs/long/<name>/."""
+Result: exports/long/long_<name>.mp4, .txt (description with chapters), _thumb.png. Scenes are kept in specs/long/<name>/."""
 import argparse, base64, json, random, socket, subprocess, sys, wave
 from pathlib import Path
 import imageio_ffmpeg
@@ -24,7 +24,7 @@ STYLE = {8: ["keys", "guitar", "pulse"], 16: ["music-box", "keys", "guitar", "pu
 NAMES = {2: "Final", 4: "Semi-final", 8: "Quarter-final", 16: "Round of 16"}
 BASE = {"theme": "loop", "seed": 1, "end": "loop", "look": "clean", "size": [1920, 1080], "colors": {"bg": "#000000", "rings": ["#7CFFCB", "#4CC9F0"]}, "bg": {"top": "#07080d", "bottom": "#000000"}}
 OUT = SPECS / "long" / a.name; OUT.mkdir(parents=True, exist_ok=True); [p.unlink() for p in OUT.glob("*.json")]
-(ROOT / "exports").mkdir(exist_ok=True)
+(ROOT / "exports" / "long").mkdir(parents=True, exist_ok=True)
 scenes = []; bars = 0; WIN = []
 def scene(kind, title, params, seconds, rnd, chapter=None, seed=1):
     """seconds is rounded UP to whole bars, so every cut is on the beat"""
@@ -83,7 +83,7 @@ for s in scenes:
     else: ch[-1] = (ch[-1][0], ch[-1][1] + ", then " + s["chapter"])
 if total - ch[-1][0] < 10: ch.pop()
 desc += "\n".join(f"{stamp(t)} {c}" for t, c in ch) + "\n\nAll flags follow the same rules. I choose close races, so the end is exciting. The simulation is written in code.\n\nPlay the simulations: https://www.codeandgravity.me\n\n#flags #countries #simulation"
-(ROOT / "exports" / f"long_{a.name}.txt").write_text(desc, encoding="utf-8")
+(ROOT / "exports" / "long" / f"long_{a.name}.txt").write_text(desc, encoding="utf-8")
 print(f"{title}\n{stamp(total)} long, {len(scenes)} scenes, champion: {champ}")
 if a.shorts:
     for k, (x, y, s) in enumerate(matches):
@@ -97,7 +97,7 @@ import numpy as np
 mix = np.zeros((int(total * SR) + SR * 3, 2), np.float32); vids = []
 audio = lambda m: np.frombuffer(base64.b64decode(pg.evaluate(f"Engine.renderAudio('{m}')")), np.int16).reshape(-1, 2).astype(np.float32) / 32768
 frame = 0
-silent = ROOT / "exports" / f"long_{a.name}.video.mp4"
+silent = ROOT / "exports" / "long" / f"long_{a.name}.video.mp4"
 enc = subprocess.Popen([FF, "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", str(silent)], stdin=subprocess.PIPE)
 for s in scenes:
     open_spec(s["i"]); end = round((s["bar"] + s["bars"]) * BAR * FPS)
@@ -112,9 +112,9 @@ for r in range(R):
         if st: pg.evaluate(f"Engine.spec.music.style = '{st}'")
         m = audio("music") * vol; o = round(b0 * BAR * SR); mix[o:o + len(m)] += m[:len(mix) - o]
 mix = mix[:int(total * SR)]; k = int(1.5 * SR); mix[-k:] *= np.linspace(1, 0, k)[:, None]; mix *= min(1, 0.9 / max(np.abs(mix).max(), 1e-6))
-wav = ROOT / "exports" / f"long_{a.name}.wav"
+wav = ROOT / "exports" / "long" / f"long_{a.name}.wav"
 with wave.open(str(wav), "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
-out = ROOT / "exports" / f"long_{a.name}.mp4"
+out = ROOT / "exports" / "long" / f"long_{a.name}.mp4"
 subprocess.run([FF, "-y", "-loglevel", "error", "-i", str(silent), "-i", str(wav), "-c:v", "copy", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out)], check=True)
 silent.unlink(); wav.unlink()
 # thumbnail: six half-filled flags with a text band between them. Readable at phone size, and it must not give away the winner
@@ -124,5 +124,5 @@ pg.evaluate("""([fl, n]) => { const x = document.getElementById('c').getContext(
  fl.forEach((F, k) => { const u = 420 / 28, v = 262 / 18, x0 = (k % 3) * 430, y0 = (k > 2) * 458; F.image.forEach((r, j) => [...r].forEach((ch, i) => { const lit = i + j * 0.8 + rnd() * 7 < 27 || k % 2; x.globalAlpha = lit ? 1 : 0.2; x.fillStyle = F.legend[ch]; x.fillRect(x0 + i * u, y0 + j * v, u - 0.8, v - 0.8); })); });
  x.globalAlpha = 1; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = "900 118px 'Arial Black',Arial,sans-serif"; x.lineWidth = 30; x.lineJoin = 'round'; x.strokeStyle = '#000';
  [[`${n} COUNTRIES`, 310, '#fff'], ['1 CHAMPION', 414, '#FFD166']].forEach(([t, y, c]) => { x.strokeText(t, 640, y, 1240); x.fillStyle = c; x.fillText(t, 640, y, 1240); }); }""", [[F[i] for i in range(6)], N])
-pg.screenshot(path=str(ROOT / "exports" / f"long_{a.name}_thumb.png")); br.close(); pw.stop()
+pg.screenshot(path=str(ROOT / "exports" / "long" / f"long_{a.name}_thumb.png")); br.close(); pw.stop()
 print(f"done: {out}  ({out.stat().st_size / 1e6:.0f} MB)")

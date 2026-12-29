@@ -12,7 +12,7 @@ formats we already have. Always change at least two "dials" between videos of th
 | **Translated titles** for India (hi), Indonesia (id), Vietnam (vi), Philippines (fil) | built, applied to videos 01-16 | `python tools/yt_translate.py v1 all` (texts in `config/translations.json`; see section 4) |
 | **Calendar videos** | Halloween batch made | `batches/done/halloween.json`; next: Diwali, Christmas, New Year (section 2) |
 | **Viewer-suggested videos** | process | every pinned comment asks for a guess; read the replies weekly, turn the best requests into a batch item, answer the comment with the video |
-| **Compilations** | tool built | `python tools/compile.py exports/best_of_1.mp4 02 03 08 09 [--wide]` — vertical Short (up to 3 min) or 16:9 long-form for the "Related video" link |
+| **Compilations** | tool built | `python tools/compile.py exports/long/best_of_1.mp4 02 03 08 09 [--wide]` — vertical Short (up to 3 min) or 16:9 long-form for the "Related video" link |
 | **Website pages** | built | every new spec becomes a page automatically; more pages = more search entries |
 | **Idea generation** | I write ideas as ready batch items each session | ask for "20 new batch items for format X" |
 

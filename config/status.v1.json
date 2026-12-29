@@ -17,7 +17,7 @@
             "codeandgravity"
         ],
         "file": "v1_01_escape_five_rings.mp4",
-        "export_path": "exports/v1_01_escape_five_rings.mp4",
+        "export_path": "exports/short/v1_01_escape_five_rings.mp4",
         "recorded": true,
         "spec": "v1/01_escape_five_rings",
         "scheduled": true,
@@ -46,7 +46,7 @@
             "codeandgravity"
         ],
         "file": "v1_02_escape_spawns_two.mp4",
-        "export_path": "exports/v1_02_escape_spawns_two.mp4",
+        "export_path": "exports/short/v1_02_escape_spawns_two.mp4",
         "recorded": true,
         "spec": "v1/02_escape_spawns_two",
         "scheduled": true,
@@ -76,7 +76,7 @@
             "codeandgravity"
         ],
         "file": "v1_03_every_bounce_bigger.mp4",
-        "export_path": "exports/v1_03_every_bounce_bigger.mp4",
+        "export_path": "exports/short/v1_03_every_bounce_bigger.mp4",
         "recorded": true,
         "spec": "v1/03_every_bounce_bigger",
         "scheduled": true,
@@ -106,7 +106,7 @@
             "codeandgravity"
         ],
         "file": "v1_04_plinko_bell_curve.mp4",
-        "export_path": "exports/v1_04_plinko_bell_curve.mp4",
+        "export_path": "exports/short/v1_04_plinko_bell_curve.mp4",
         "recorded": true,
         "spec": "v1/04_plinko_bell_curve",
         "scheduled": true,
@@ -136,7 +136,7 @@
             "codeandgravity"
         ],
         "file": "v1_05_name_the_song.mp4",
-        "export_path": "exports/v1_05_name_the_song.mp4",
+        "export_path": "exports/short/v1_05_name_the_song.mp4",
         "recorded": true,
         "spec": "v1/05_name_the_song",
         "scheduled": true,
@@ -164,7 +164,7 @@
             "codeandgravity"
         ],
         "file": "v1_06_name_canon.mp4",
-        "export_path": "exports/v1_06_name_canon.mp4",
+        "export_path": "exports/short/v1_06_name_canon.mp4",
         "recorded": true,
         "spec": "v1/06_name_canon",
         "plan_slot": "2026-10-25 10:00",
@@ -194,7 +194,7 @@
             "codeandgravity"
         ],
         "file": "v1_07_name_happy_birthday.mp4",
-        "export_path": "exports/v1_07_name_happy_birthday.mp4",
+        "export_path": "exports/short/v1_07_name_happy_birthday.mp4",
         "recorded": true,
         "spec": "v1/07_name_happy_birthday",
         "plan_slot": "2026-10-25 20:00",
@@ -225,7 +225,7 @@
             "codeandgravity"
         ],
         "file": "v1_08_escape_eight_rings.mp4",
-        "export_path": "exports/v1_08_escape_eight_rings.mp4",
+        "export_path": "exports/short/v1_08_escape_eight_rings.mp4",
         "recorded": true,
         "spec": "v1/08_escape_eight_rings",
         "plan_slot": "2026-10-22 19:00",
@@ -255,7 +255,7 @@
             "codeandgravity"
         ],
         "file": "v1_09_escape_spawns_three.mp4",
-        "export_path": "exports/v1_09_escape_spawns_three.mp4",
+        "export_path": "exports/short/v1_09_escape_spawns_three.mp4",
         "recorded": true,
         "spec": "v1/09_escape_spawns_three",
         "plan_slot": "2026-10-24 12:30",
@@ -286,7 +286,7 @@
             "codeandgravity"
         ],
         "file": "v1_10_ball_speeds_up.mp4",
-        "export_path": "exports/v1_10_ball_speeds_up.mp4",
+        "export_path": "exports/short/v1_10_ball_speeds_up.mp4",
         "recorded": true,
         "spec": "v1/10_ball_speeds_up",
         "plan_slot": "2026-10-24 16:00",
@@ -317,7 +317,7 @@
             "codeandgravity"
         ],
         "file": "v1_11_name_twinkle.mp4",
-        "export_path": "exports/v1_11_name_twinkle.mp4",
+        "export_path": "exports/short/v1_11_name_twinkle.mp4",
         "recorded": true,
         "spec": "v1/11_name_twinkle",
         "ig_slot": "2026-10-28 12:30",
@@ -347,7 +347,7 @@
             "codeandgravity"
         ],
         "file": "v1_12_name_jingle_bells.mp4",
-        "export_path": "exports/v1_12_name_jingle_bells.mp4",
+        "export_path": "exports/short/v1_12_name_jingle_bells.mp4",
         "recorded": true,
         "spec": "v1/12_name_jingle_bells",
         "ig_slot": "2026-10-29 17:00",
@@ -376,7 +376,7 @@
             "codeandgravity"
         ],
         "file": "v1_13_escape_six_rings.mp4",
-        "export_path": "exports/v1_13_escape_six_rings.mp4",
+        "export_path": "exports/short/v1_13_escape_six_rings.mp4",
         "recorded": true,
         "spec": "v1/13_escape_six_rings",
         "ig_slot": "2026-10-29 12:30",
@@ -406,7 +406,7 @@
             "codeandgravity"
         ],
         "file": "v1_14_name_nursery_song.mp4",
-        "export_path": "exports/v1_14_name_nursery_song.mp4",
+        "export_path": "exports/short/v1_14_name_nursery_song.mp4",
         "recorded": true,
         "spec": "v1/14_name_nursery_song",
         "ig_slot": "2026-10-27 17:00",
@@ -436,7 +436,7 @@
             "codeandgravity"
         ],
         "file": "v1_15_name_row_boat.mp4",
-        "export_path": "exports/v1_15_name_row_boat.mp4",
+        "export_path": "exports/short/v1_15_name_row_boat.mp4",
         "recorded": true,
         "spec": "v1/15_name_row_boat",
         "ig_slot": "2026-10-28 17:00",
@@ -466,7 +466,7 @@
             "codeandgravity"
         ],
         "file": "v1_16_multiplier_plinko.mp4",
-        "export_path": "exports/v1_16_multiplier_plinko.mp4",
+        "export_path": "exports/short/v1_16_multiplier_plinko.mp4",
         "recorded": true,
         "spec": "v1/16_multiplier_plinko",
         "ig_slot": "2026-10-27 12:30",
@@ -496,7 +496,7 @@
             "codeandgravity"
         ],
         "file": "v1_17_breaker_core.mp4",
-        "export_path": "exports/v1_17_breaker_core.mp4",
+        "export_path": "exports/short/v1_17_breaker_core.mp4",
         "recorded": true,
         "spec": "v1/17_breaker_core",
         "ig_slot": "2026-10-30 12:30",
@@ -526,7 +526,7 @@
             "codeandgravity"
         ],
         "file": "v1_18_breaker_spinning.mp4",
-        "export_path": "exports/v1_18_breaker_spinning.mp4",
+        "export_path": "exports/short/v1_18_breaker_spinning.mp4",
         "recorded": true,
         "spec": "v1/18_breaker_spinning",
         "ig_slot": "2026-10-30 17:00",
@@ -556,7 +556,7 @@
             "codeandgravity"
         ],
         "file": "v1_19_breaker_speed_test.mp4",
-        "export_path": "exports/v1_19_breaker_speed_test.mp4",
+        "export_path": "exports/short/v1_19_breaker_speed_test.mp4",
         "recorded": true,
         "spec": "v1/19_breaker_speed_test",
         "ig_slot": "2026-11-01 12:30",
@@ -586,7 +586,7 @@
             "codeandgravity"
         ],
         "file": "v1_20_halloween_breaker.mp4",
-        "export_path": "exports/v1_20_halloween_breaker.mp4",
+        "export_path": "exports/short/v1_20_halloween_breaker.mp4",
         "recorded": true,
         "spec": "v1/20_halloween_breaker",
         "ig_slot": "2026-10-31 12:30",
@@ -616,7 +616,7 @@
             "codeandgravity"
         ],
         "file": "v1_21_halloween_toccata.mp4",
-        "export_path": "exports/v1_21_halloween_toccata.mp4",
+        "export_path": "exports/short/v1_21_halloween_toccata.mp4",
         "recorded": true,
         "spec": "v1/21_halloween_toccata",
         "ig_slot": "2026-10-31 17:00",
@@ -645,7 +645,7 @@
             "codeandgravity"
         ],
         "file": "v1_22_diwali_breaker.mp4",
-        "export_path": "exports/v1_22_diwali_breaker.mp4",
+        "export_path": "exports/short/v1_22_diwali_breaker.mp4",
         "recorded": true,
         "spec": "v1/22_diwali_breaker",
         "ig_slot": "2026-11-08 12:30",
@@ -674,7 +674,7 @@
             "codeandgravity"
         ],
         "file": "v1_23_multiplier_four_gates.mp4",
-        "export_path": "exports/v1_23_multiplier_four_gates.mp4",
+        "export_path": "exports/short/v1_23_multiplier_four_gates.mp4",
         "recorded": true,
         "spec": "v1/23_multiplier_four_gates",
         "ig_slot": "2026-11-01 17:00",
@@ -703,7 +703,7 @@
             "codeandgravity"
         ],
         "file": "v1_24_growing_hexagon.mp4",
-        "export_path": "exports/v1_24_growing_hexagon.mp4",
+        "export_path": "exports/short/v1_24_growing_hexagon.mp4",
         "recorded": true,
         "spec": "v1/24_growing_hexagon",
         "ig_slot": "2026-11-02 12:30",
@@ -732,7 +732,7 @@
             "codeandgravity"
         ],
         "file": "v1_25_speeding_triangle.mp4",
-        "export_path": "exports/v1_25_speeding_triangle.mp4",
+        "export_path": "exports/short/v1_25_speeding_triangle.mp4",
         "recorded": true,
         "spec": "v1/25_speeding_triangle",
         "ig_slot": "2026-11-02 17:00",
@@ -762,7 +762,7 @@
             "codeandgravity"
         ],
         "file": "v1_26_silent_night.mp4",
-        "export_path": "exports/v1_26_silent_night.mp4",
+        "export_path": "exports/short/v1_26_silent_night.mp4",
         "recorded": true,
         "spec": "v1/26_silent_night"
     },
@@ -784,7 +784,7 @@
             "codeandgravity"
         ],
         "file": "v1_27_london_bridge.mp4",
-        "export_path": "exports/v1_27_london_bridge.mp4",
+        "export_path": "exports/short/v1_27_london_bridge.mp4",
         "recorded": true,
         "spec": "v1/27_london_bridge",
         "plan_slot": "2026-11-04 17:00",
@@ -813,7 +813,7 @@
             "codeandgravity"
         ],
         "file": "v1_28_breaker_blue_14.mp4",
-        "export_path": "exports/v1_28_breaker_blue_14.mp4",
+        "export_path": "exports/short/v1_28_breaker_blue_14.mp4",
         "recorded": true,
         "spec": "v1/28_breaker_blue_14",
         "plan_slot": "2026-11-03 17:00",
@@ -843,7 +843,7 @@
             "codeandgravity"
         ],
         "file": "v1_29_oh_susanna.mp4",
-        "export_path": "exports/v1_29_oh_susanna.mp4",
+        "export_path": "exports/short/v1_29_oh_susanna.mp4",
         "recorded": true,
         "spec": "v1/29_oh_susanna"
     },
@@ -864,7 +864,7 @@
             "codeandgravity"
         ],
         "file": "v1_30_multiplier_1000.mp4",
-        "export_path": "exports/v1_30_multiplier_1000.mp4",
+        "export_path": "exports/short/v1_30_multiplier_1000.mp4",
         "recorded": true,
         "spec": "v1/30_multiplier_1000"
     },
@@ -885,7 +885,7 @@
             "codeandgravity"
         ],
         "file": "v1_31_breaker_giant_3.mp4",
-        "export_path": "exports/v1_31_breaker_giant_3.mp4",
+        "export_path": "exports/short/v1_31_breaker_giant_3.mp4",
         "recorded": true,
         "spec": "v1/31_breaker_giant_3",
         "plan_slot": "2026-11-06 12:30",
@@ -914,7 +914,7 @@
             "codeandgravity"
         ],
         "file": "v1_32_escape_three_fast.mp4",
-        "export_path": "exports/v1_32_escape_three_fast.mp4",
+        "export_path": "exports/short/v1_32_escape_three_fast.mp4",
         "recorded": true,
         "spec": "v1/32_escape_three_fast",
         "plan_slot": "2026-11-03 12:30",
@@ -944,7 +944,7 @@
             "codeandgravity"
         ],
         "file": "v1_33_greensleeves.mp4",
-        "export_path": "exports/v1_33_greensleeves.mp4",
+        "export_path": "exports/short/v1_33_greensleeves.mp4",
         "recorded": true,
         "spec": "v1/33_greensleeves"
     },
@@ -965,7 +965,7 @@
             "codeandgravity"
         ],
         "file": "v1_34_growing_octagon.mp4",
-        "export_path": "exports/v1_34_growing_octagon.mp4",
+        "export_path": "exports/short/v1_34_growing_octagon.mp4",
         "recorded": true,
         "spec": "v1/34_growing_octagon",
         "plan_slot": "2026-11-05 17:00",
@@ -994,7 +994,7 @@
             "codeandgravity"
         ],
         "file": "v1_35_breaker_gold_spin.mp4",
-        "export_path": "exports/v1_35_breaker_gold_spin.mp4",
+        "export_path": "exports/short/v1_35_breaker_gold_spin.mp4",
         "recorded": true,
         "spec": "v1/35_breaker_gold_spin"
     },
@@ -1015,7 +1015,7 @@
             "codeandgravity"
         ],
         "file": "v1_36_multiplier_one_gate.mp4",
-        "export_path": "exports/v1_36_multiplier_one_gate.mp4",
+        "export_path": "exports/short/v1_36_multiplier_one_gate.mp4",
         "recorded": true,
         "spec": "v1/36_multiplier_one_gate"
     },
@@ -1036,7 +1036,7 @@
             "codeandgravity"
         ],
         "file": "v1_37_swarm_to_100.mp4",
-        "export_path": "exports/v1_37_swarm_to_100.mp4",
+        "export_path": "exports/short/v1_37_swarm_to_100.mp4",
         "recorded": true,
         "spec": "v1/37_swarm_to_100",
         "plan_slot": "2026-11-04 12:30",
@@ -1066,7 +1066,7 @@
             "codeandgravity"
         ],
         "file": "v1_38_amazing_grace.mp4",
-        "export_path": "exports/v1_38_amazing_grace.mp4",
+        "export_path": "exports/short/v1_38_amazing_grace.mp4",
         "recorded": true,
         "spec": "v1/38_amazing_grace"
     },
@@ -1087,7 +1087,7 @@
             "codeandgravity"
         ],
         "file": "v1_39_speeding_pentagon.mp4",
-        "export_path": "exports/v1_39_speeding_pentagon.mp4",
+        "export_path": "exports/short/v1_39_speeding_pentagon.mp4",
         "recorded": true,
         "spec": "v1/39_speeding_pentagon"
     },
@@ -1108,7 +1108,7 @@
             "codeandgravity"
         ],
         "file": "v1_40_escape_ten_rings.mp4",
-        "export_path": "exports/v1_40_escape_ten_rings.mp4",
+        "export_path": "exports/short/v1_40_escape_ten_rings.mp4",
         "recorded": true,
         "spec": "v1/40_escape_ten_rings",
         "plan_slot": "2026-11-05 12:30",
@@ -1137,7 +1137,7 @@
             "codeandgravity"
         ],
         "file": "v1_41_breaker_glass_12.mp4",
-        "export_path": "exports/v1_41_breaker_glass_12.mp4",
+        "export_path": "exports/short/v1_41_breaker_glass_12.mp4",
         "recorded": true,
         "spec": "v1/41_breaker_glass_12",
         "plan_slot": "2026-11-09 12:30",
@@ -1166,7 +1166,7 @@
             "codeandgravity"
         ],
         "file": "v1_42_swarm_to_200.mp4",
-        "export_path": "exports/v1_42_swarm_to_200.mp4",
+        "export_path": "exports/short/v1_42_swarm_to_200.mp4",
         "recorded": true,
         "spec": "v1/42_swarm_to_200",
         "plan_slot": "2026-11-08 17:00",
@@ -1195,7 +1195,7 @@
             "codeandgravity"
         ],
         "file": "v1_43_growing_triangle.mp4",
-        "export_path": "exports/v1_43_growing_triangle.mp4",
+        "export_path": "exports/short/v1_43_growing_triangle.mp4",
         "recorded": true,
         "spec": "v1/43_growing_triangle",
         "plan_slot": "2026-11-09 17:00",
@@ -1224,7 +1224,7 @@
             "codeandgravity"
         ],
         "file": "v1_44_split_on_touch.mp4",
-        "export_path": "exports/v1_44_split_on_touch.mp4",
+        "export_path": "exports/short/v1_44_split_on_touch.mp4",
         "recorded": true,
         "spec": "v1/44_split_on_touch",
         "plan_slot": "2026-11-07 17:00",
@@ -1253,7 +1253,7 @@
             "codeandgravity"
         ],
         "file": "v1_45_race_four_balls.mp4",
-        "export_path": "exports/v1_45_race_four_balls.mp4",
+        "export_path": "exports/short/v1_45_race_four_balls.mp4",
         "recorded": true,
         "spec": "v1/45_race_four_balls",
         "plan_slot": "2026-11-07 12:30",
@@ -1282,7 +1282,7 @@
             "codeandgravity"
         ],
         "file": "v1_46_escape_tiny_gap.mp4",
-        "export_path": "exports/v1_46_escape_tiny_gap.mp4",
+        "export_path": "exports/short/v1_46_escape_tiny_gap.mp4",
         "recorded": true,
         "spec": "v1/46_escape_tiny_gap",
         "ig_slot": "2026-11-18 17:00",
@@ -1311,7 +1311,7 @@
             "codeandgravity"
         ],
         "file": "v1_47_breaker_twenty_layers.mp4",
-        "export_path": "exports/v1_47_breaker_twenty_layers.mp4",
+        "export_path": "exports/short/v1_47_breaker_twenty_layers.mp4",
         "recorded": true,
         "spec": "v1/47_breaker_twenty_layers",
         "ig_slot": "2026-11-19 12:30",
@@ -1340,7 +1340,7 @@
             "codeandgravity"
         ],
         "file": "v1_48_race_five_balls.mp4",
-        "export_path": "exports/v1_48_race_five_balls.mp4",
+        "export_path": "exports/short/v1_48_race_five_balls.mp4",
         "recorded": true,
         "spec": "v1/48_race_five_balls",
         "ig_slot": "2026-11-19 17:00",
@@ -1369,7 +1369,7 @@
             "codeandgravity"
         ],
         "file": "v1_49_swarm_five_per_escape.mp4",
-        "export_path": "exports/v1_49_swarm_five_per_escape.mp4",
+        "export_path": "exports/short/v1_49_swarm_five_per_escape.mp4",
         "recorded": true,
         "spec": "v1/49_swarm_five_per_escape",
         "ig_slot": "2026-11-20 12:30",
@@ -1398,7 +1398,7 @@
             "codeandgravity"
         ],
         "file": "v1_50_gravity_flip_hexagon.mp4",
-        "export_path": "exports/v1_50_gravity_flip_hexagon.mp4",
+        "export_path": "exports/short/v1_50_gravity_flip_hexagon.mp4",
         "recorded": true,
         "spec": "v1/50_gravity_flip_hexagon",
         "plan_slot": "2026-11-17 17:00",
@@ -1427,7 +1427,7 @@
             "codeandgravity"
         ],
         "file": "v1_51_every_hit_adds_a_ball.mp4",
-        "export_path": "exports/v1_51_every_hit_adds_a_ball.mp4",
+        "export_path": "exports/short/v1_51_every_hit_adds_a_ball.mp4",
         "recorded": true,
         "spec": "v1/51_every_hit_adds_a_ball",
         "plan_slot": "2026-11-18 12:30",
@@ -1456,7 +1456,7 @@
             "codeandgravity"
         ],
         "file": "v1_52_paint_heart.mp4",
-        "export_path": "exports/v1_52_paint_heart.mp4",
+        "export_path": "exports/short/v1_52_paint_heart.mp4",
         "recorded": true,
         "spec": "v1/52_paint_heart",
         "plan_slot": "2026-11-20 17:00",
@@ -1485,7 +1485,7 @@
             "codeandgravity"
         ],
         "file": "v1_53_paint_cat.mp4",
-        "export_path": "exports/v1_53_paint_cat.mp4",
+        "export_path": "exports/short/v1_53_paint_cat.mp4",
         "recorded": true,
         "spec": "v1/53_paint_cat",
         "plan_slot": "2026-11-25 17:00",
@@ -1514,7 +1514,7 @@
             "codeandgravity"
         ],
         "file": "v1_54_paint_flag.mp4",
-        "export_path": "exports/v1_54_paint_flag.mp4",
+        "export_path": "exports/short/v1_54_paint_flag.mp4",
         "recorded": true,
         "spec": "v1/54_paint_flag",
         "plan_slot": "2026-11-24 17:00",
@@ -1543,7 +1543,7 @@
             "codeandgravity"
         ],
         "file": "v1_55_paint_smiley.mp4",
-        "export_path": "exports/v1_55_paint_smiley.mp4",
+        "export_path": "exports/short/v1_55_paint_smiley.mp4",
         "recorded": true,
         "spec": "v1/55_paint_smiley",
         "plan_slot": "2026-11-26 17:00",
@@ -1572,7 +1572,7 @@
             "codeandgravity"
         ],
         "file": "v1_56_paint_earth.mp4",
-        "export_path": "exports/v1_56_paint_earth.mp4",
+        "export_path": "exports/short/v1_56_paint_earth.mp4",
         "recorded": true,
         "spec": "v1/56_paint_earth",
         "plan_slot": "2026-11-27 17:00",
@@ -1600,7 +1600,7 @@
             "codeandgravity"
         ],
         "file": "v1_57_infect_one_red.mp4",
-        "export_path": "exports/v1_57_infect_one_red.mp4",
+        "export_path": "exports/short/v1_57_infect_one_red.mp4",
         "recorded": true,
         "spec": "v1/57_infect_one_red",
         "plan_slot": "2026-11-22 17:00",
@@ -1628,7 +1628,7 @@
             "codeandgravity"
         ],
         "file": "v1_58_red_vs_blue.mp4",
-        "export_path": "exports/v1_58_red_vs_blue.mp4",
+        "export_path": "exports/short/v1_58_red_vs_blue.mp4",
         "recorded": true,
         "spec": "v1/58_red_vs_blue",
         "plan_slot": "2026-11-21 17:00",
@@ -1656,7 +1656,7 @@
             "codeandgravity"
         ],
         "file": "v1_59_split_to_dust.mp4",
-        "export_path": "exports/v1_59_split_to_dust.mp4",
+        "export_path": "exports/short/v1_59_split_to_dust.mp4",
         "recorded": true,
         "spec": "v1/59_split_to_dust",
         "plan_slot": "2026-11-23 17:00",
@@ -1685,7 +1685,7 @@
             "codeandgravity"
         ],
         "file": "v1_60_dominoes_one_to_hundred.mp4",
-        "export_path": "exports/v1_60_dominoes_one_to_hundred.mp4",
+        "export_path": "exports/short/v1_60_dominoes_one_to_hundred.mp4",
         "recorded": true,
         "spec": "v1/60_dominoes_one_to_hundred",
         "plan_slot": "2026-11-28 17:00",
@@ -1713,7 +1713,7 @@
             "codeandgravity"
         ],
         "file": "v1_61_pendulum_wave.mp4",
-        "export_path": "exports/v1_61_pendulum_wave.mp4",
+        "export_path": "exports/short/v1_61_pendulum_wave.mp4",
         "recorded": true,
         "spec": "v1/61_pendulum_wave",
         "plan_slot": "2026-11-29 17:00",
@@ -1741,7 +1741,7 @@
             "codeandgravity"
         ],
         "file": "v1_62_flag_japan.mp4",
-        "export_path": "exports/v1_62_flag_japan.mp4",
+        "export_path": "exports/short/v1_62_flag_japan.mp4",
         "recorded": true,
         "spec": "v1/62_flag_japan",
         "plan_slot": "2026-11-30 17:00",
@@ -1769,7 +1769,7 @@
             "codeandgravity"
         ],
         "file": "v1_63_one_vs_199.mp4",
-        "export_path": "exports/v1_63_one_vs_199.mp4",
+        "export_path": "exports/short/v1_63_one_vs_199.mp4",
         "recorded": true,
         "spec": "v1/63_one_vs_199",
         "plan_slot": "2026-12-01 17:00",
@@ -1799,7 +1799,7 @@
             "codeandgravity"
         ],
         "file": "v1_64_dominoes_200.mp4",
-        "export_path": "exports/v1_64_dominoes_200.mp4",
+        "export_path": "exports/short/v1_64_dominoes_200.mp4",
         "recorded": true,
         "spec": "v1/64_dominoes_200",
         "plan_slot": "2026-12-02 17:00",
@@ -1828,7 +1828,7 @@
             "codeandgravity"
         ],
         "file": "v1_65_flag_brazil.mp4",
-        "export_path": "exports/v1_65_flag_brazil.mp4",
+        "export_path": "exports/short/v1_65_flag_brazil.mp4",
         "recorded": true,
         "spec": "v1/65_flag_brazil",
         "plan_slot": "2026-12-03 17:00",
@@ -1857,7 +1857,7 @@
             "codeandgravity"
         ],
         "file": "v1_66_pendulum_15.mp4",
-        "export_path": "exports/v1_66_pendulum_15.mp4",
+        "export_path": "exports/short/v1_66_pendulum_15.mp4",
         "recorded": true,
         "spec": "v1/66_pendulum_15",
         "plan_slot": "2026-12-04 17:00",
@@ -1886,7 +1886,7 @@
             "codeandgravity"
         ],
         "file": "v1_67_three_teams.mp4",
-        "export_path": "exports/v1_67_three_teams.mp4",
+        "export_path": "exports/short/v1_67_three_teams.mp4",
         "recorded": true,
         "spec": "v1/67_three_teams",
         "plan_slot": "2026-12-05 17:00",
@@ -1915,7 +1915,7 @@
             "codeandgravity"
         ],
         "file": "v1_68_flag_vietnam.mp4",
-        "export_path": "exports/v1_68_flag_vietnam.mp4",
+        "export_path": "exports/short/v1_68_flag_vietnam.mp4",
         "recorded": true,
         "spec": "v1/68_flag_vietnam",
         "plan_slot": "2026-12-06 17:00",
@@ -1945,7 +1945,7 @@
             "codeandgravity"
         ],
         "file": "v1_69_dominoes_giant.mp4",
-        "export_path": "exports/v1_69_dominoes_giant.mp4",
+        "export_path": "exports/short/v1_69_dominoes_giant.mp4",
         "recorded": true,
         "spec": "v1/69_dominoes_giant",
         "plan_slot": "2026-12-07 17:00",
@@ -1974,7 +1974,7 @@
             "codeandgravity"
         ],
         "file": "v1_70_four_teams.mp4",
-        "export_path": "exports/v1_70_four_teams.mp4",
+        "export_path": "exports/short/v1_70_four_teams.mp4",
         "recorded": true,
         "spec": "v1/70_four_teams",
         "plan_slot": "2026-12-08 17:00",
@@ -2003,7 +2003,7 @@
             "codeandgravity"
         ],
         "file": "v1_71_pendulum_31.mp4",
-        "export_path": "exports/v1_71_pendulum_31.mp4",
+        "export_path": "exports/short/v1_71_pendulum_31.mp4",
         "recorded": true,
         "spec": "v1/71_pendulum_31",
         "plan_slot": "2026-12-09 17:00",
@@ -2033,7 +2033,7 @@
             "codeandgravity"
         ],
         "file": "v1_72_basket_147.mp4",
-        "export_path": "exports/v1_72_basket_147.mp4",
+        "export_path": "exports/short/v1_72_basket_147.mp4",
         "recorded": true,
         "spec": "v1/72_basket_147",
         "plan_slot": "2026-12-10 17:00",
@@ -2062,7 +2062,7 @@
             "codeandgravity"
         ],
         "file": "v1_73_focus_127.mp4",
-        "export_path": "exports/v1_73_focus_127.mp4",
+        "export_path": "exports/short/v1_73_focus_127.mp4",
         "recorded": true,
         "spec": "v1/73_focus_127",
         "plan_slot": "2026-12-11 17:00",
@@ -2091,7 +2091,7 @@
             "codeandgravity"
         ],
         "file": "v1_74_flag_mexico.mp4",
-        "export_path": "exports/v1_74_flag_mexico.mp4",
+        "export_path": "exports/short/v1_74_flag_mexico.mp4",
         "recorded": true,
         "spec": "v1/74_flag_mexico",
         "ig_slot": "2026-12-12 17:00",
@@ -2119,7 +2119,7 @@
             "codeandgravity"
         ],
         "file": "v1_75_pendulum_24.mp4",
-        "export_path": "exports/v1_75_pendulum_24.mp4",
+        "export_path": "exports/short/v1_75_pendulum_24.mp4",
         "recorded": true,
         "spec": "v1/75_pendulum_24",
         "ig_slot": "2026-12-13 17:00",
@@ -2148,7 +2148,7 @@
             "codeandgravity"
         ],
         "file": "v1_76_flag_philippines.mp4",
-        "export_path": "exports/v1_76_flag_philippines.mp4",
+        "export_path": "exports/short/v1_76_flag_philippines.mp4",
         "recorded": true,
         "spec": "v1/76_flag_philippines",
         "ig_slot": "2026-12-14 17:00",
@@ -2177,7 +2177,7 @@
             "codeandgravity"
         ],
         "file": "v1_77_dominoes_square.mp4",
-        "export_path": "exports/v1_77_dominoes_square.mp4",
+        "export_path": "exports/short/v1_77_dominoes_square.mp4",
         "recorded": true,
         "spec": "v1/77_dominoes_square",
         "ig_slot": "2026-12-15 17:00",
@@ -2206,7 +2206,7 @@
             "codeandgravity"
         ],
         "file": "v1_78_flag_indonesia.mp4",
-        "export_path": "exports/v1_78_flag_indonesia.mp4",
+        "export_path": "exports/short/v1_78_flag_indonesia.mp4",
         "recorded": true,
         "spec": "v1/78_flag_indonesia",
         "plan_slot": "2026-12-16 17:00",
@@ -2235,7 +2235,7 @@
             "codeandgravity"
         ],
         "file": "v1_79_sort_race.mp4",
-        "export_path": "exports/v1_79_sort_race.mp4",
+        "export_path": "exports/short/v1_79_sort_race.mp4",
         "recorded": true,
         "spec": "v1/79_sort_race",
         "plan_slot": "2026-12-17 17:00",
@@ -2264,7 +2264,7 @@
             "codeandgravity"
         ],
         "file": "v1_80_pendulum_christmas.mp4",
-        "export_path": "exports/v1_80_pendulum_christmas.mp4",
+        "export_path": "exports/short/v1_80_pendulum_christmas.mp4",
         "recorded": true,
         "spec": "v1/80_pendulum_christmas",
         "plan_slot": "2026-12-18 17:00",
@@ -2290,7 +2290,7 @@
             "codeandgravity"
         ],
         "file": "v1_81_five_teams.mp4",
-        "export_path": "exports/v1_81_five_teams.mp4",
+        "export_path": "exports/short/v1_81_five_teams.mp4",
         "recorded": true,
         "spec": "v1/81_five_teams",
         "plan_slot": "2026-12-19 17:00",
@@ -2319,7 +2319,7 @@
             "codeandgravity"
         ],
         "file": "v1_82_which_door.mp4",
-        "export_path": "exports/v1_82_which_door.mp4",
+        "export_path": "exports/short/v1_82_which_door.mp4",
         "recorded": true,
         "spec": "v1/82_which_door",
         "plan_slot": "2026-12-20 17:00",
@@ -2348,7 +2348,7 @@
             "codeandgravity"
         ],
         "file": "v1_83_dominoes_triangle.mp4",
-        "export_path": "exports/v1_83_dominoes_triangle.mp4",
+        "export_path": "exports/short/v1_83_dominoes_triangle.mp4",
         "recorded": true,
         "spec": "v1/83_dominoes_triangle",
         "plan_slot": "2026-12-21 17:00",
@@ -2377,7 +2377,7 @@
             "codeandgravity"
         ],
         "file": "v1_84_flag_germany.mp4",
-        "export_path": "exports/v1_84_flag_germany.mp4",
+        "export_path": "exports/short/v1_84_flag_germany.mp4",
         "recorded": true,
         "spec": "v1/84_flag_germany",
         "plan_slot": "2026-12-22 17:00",
@@ -2406,7 +2406,7 @@
             "codeandgravity"
         ],
         "file": "v1_85_marble_race.mp4",
-        "export_path": "exports/v1_85_marble_race.mp4",
+        "export_path": "exports/short/v1_85_marble_race.mp4",
         "recorded": true,
         "spec": "v1/85_marble_race",
         "plan_slot": "2026-12-23 17:00",
@@ -2435,7 +2435,7 @@
             "codeandgravity"
         ],
         "file": "v1_86_paint_tree.mp4",
-        "export_path": "exports/v1_86_paint_tree.mp4",
+        "export_path": "exports/short/v1_86_paint_tree.mp4",
         "recorded": true,
         "spec": "v1/86_paint_tree",
         "plan_slot": "2026-12-24 17:00",
@@ -2461,7 +2461,7 @@
             "codeandgravity"
         ],
         "file": "v1_87_snow_hill.mp4",
-        "export_path": "exports/v1_87_snow_hill.mp4",
+        "export_path": "exports/short/v1_87_snow_hill.mp4",
         "recorded": true,
         "spec": "v1/87_snow_hill",
         "plan_slot": "2026-12-25 17:00",
@@ -2489,7 +2489,7 @@
             "codeandgravity"
         ],
         "file": "v1_88_split_1024.mp4",
-        "export_path": "exports/v1_88_split_1024.mp4",
+        "export_path": "exports/short/v1_88_split_1024.mp4",
         "recorded": true,
         "spec": "v1/88_split_1024",
         "plan_slot": "2026-12-26 17:00",
@@ -2518,7 +2518,7 @@
             "codeandgravity"
         ],
         "file": "v1_89_flag_canada.mp4",
-        "export_path": "exports/v1_89_flag_canada.mp4",
+        "export_path": "exports/short/v1_89_flag_canada.mp4",
         "recorded": true,
         "spec": "v1/89_flag_canada",
         "plan_slot": "2026-12-27 17:00",
@@ -2545,7 +2545,7 @@
             "codeandgravity"
         ],
         "file": "v1_90_planets.mp4",
-        "export_path": "exports/v1_90_planets.mp4",
+        "export_path": "exports/short/v1_90_planets.mp4",
         "recorded": true,
         "spec": "v1/90_planets",
         "plan_slot": "2026-12-28 17:00",
@@ -2571,7 +2571,7 @@
             "codeandgravity"
         ],
         "file": "v1_91_basket_round2.mp4",
-        "export_path": "exports/v1_91_basket_round2.mp4",
+        "export_path": "exports/short/v1_91_basket_round2.mp4",
         "recorded": true,
         "spec": "v1/91_basket_round2",
         "plan_slot": "2026-12-29 17:00",
@@ -2598,7 +2598,7 @@
             "codeandgravity"
         ],
         "file": "v1_92_paint_2027.mp4",
-        "export_path": "exports/v1_92_paint_2027.mp4",
+        "export_path": "exports/short/v1_92_paint_2027.mp4",
         "recorded": true,
         "spec": "v1/92_paint_2027",
         "plan_slot": "2026-12-30 17:00",
@@ -2624,7 +2624,7 @@
             "codeandgravity"
         ],
         "file": "v1_93_short_basket.mp4",
-        "export_path": "exports/v1_93_short_basket.mp4",
+        "export_path": "exports/short/v1_93_short_basket.mp4",
         "recorded": true,
         "spec": "v1/93_short_basket"
     },
@@ -2644,7 +2644,7 @@
             "codeandgravity"
         ],
         "file": "v1_94_short_underdog.mp4",
-        "export_path": "exports/v1_94_short_underdog.mp4",
+        "export_path": "exports/short/v1_94_short_underdog.mp4",
         "recorded": true,
         "spec": "v1/94_short_underdog",
         "plan_slot": "2027-01-11 17:00"
@@ -2665,7 +2665,7 @@
             "codeandgravity"
         ],
         "file": "v1_95_short_dominoes.mp4",
-        "export_path": "exports/v1_95_short_dominoes.mp4",
+        "export_path": "exports/short/v1_95_short_dominoes.mp4",
         "recorded": true,
         "spec": "v1/95_short_dominoes",
         "plan_slot": "2027-01-03 17:00"
@@ -2687,7 +2687,7 @@
             "codeandgravity"
         ],
         "file": "v1_96_short_doors.mp4",
-        "export_path": "exports/v1_96_short_doors.mp4",
+        "export_path": "exports/short/v1_96_short_doors.mp4",
         "recorded": true,
         "spec": "v1/96_short_doors"
     },
@@ -2707,7 +2707,7 @@
             "codeandgravity"
         ],
         "file": "v1_97_short_pendulum.mp4",
-        "export_path": "exports/v1_97_short_pendulum.mp4",
+        "export_path": "exports/short/v1_97_short_pendulum.mp4",
         "recorded": true,
         "spec": "v1/97_short_pendulum",
         "plan_slot": "2027-01-07 17:00"
@@ -2729,7 +2729,7 @@
             "codeandgravity"
         ],
         "file": "v1_100_flagrace_germany_canada.mp4",
-        "export_path": "exports/v1_100_flagrace_germany_canada.mp4",
+        "export_path": "exports/short/v1_100_flagrace_germany_canada.mp4",
         "recorded": true,
         "spec": "v1/100_flagrace_germany_canada",
         "plan_slot": "2027-01-09 17:00"
@@ -2751,7 +2751,7 @@
             "codeandgravity"
         ],
         "file": "v1_98_flagrace_brazil_mexico.mp4",
-        "export_path": "exports/v1_98_flagrace_brazil_mexico.mp4",
+        "export_path": "exports/short/v1_98_flagrace_brazil_mexico.mp4",
         "recorded": true,
         "spec": "v1/98_flagrace_brazil_mexico",
         "plan_slot": "2027-01-01 17:00",
@@ -2778,9 +2778,324 @@
             "codeandgravity"
         ],
         "file": "v1_99_flagrace_philippines_indonesia.mp4",
-        "export_path": "exports/v1_99_flagrace_philippines_indonesia.mp4",
+        "export_path": "exports/short/v1_99_flagrace_philippines_indonesia.mp4",
         "recorded": true,
         "spec": "v1/99_flagrace_philippines_indonesia",
         "plan_slot": "2027-01-05 17:00"
+    },
+    "101": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "India or Vietnam? Pick one",
+        "description": "India and Vietnam start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "tags": [
+            "flag race",
+            "india",
+            "vietnam",
+            "guess the winner",
+            "simulation",
+            "shorts",
+            "physics",
+            "satisfying",
+            "codeandgravity"
+        ],
+        "file": "v1_101_flagrace_india_vietnam.mp4",
+        "export_path": "exports/short/v1_101_flagrace_india_vietnam.mp4",
+        "recorded": true,
+        "spec": "v1/101_flagrace_india_vietnam"
+    },
+    "102": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Argentina or Germany? Pick one",
+        "description": "Argentina and Germany start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "tags": [
+            "flag race",
+            "argentina",
+            "germany",
+            "guess the winner",
+            "simulation",
+            "shorts",
+            "physics",
+            "satisfying",
+            "codeandgravity"
+        ],
+        "file": "v1_102_flagrace_argentina_germany.mp4",
+        "export_path": "exports/short/v1_102_flagrace_argentina_germany.mp4",
+        "recorded": true,
+        "spec": "v1/102_flagrace_argentina_germany"
+    },
+    "103": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Japan or France? Pick one",
+        "description": "Japan and France start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "tags": [
+            "flag race",
+            "japan",
+            "france",
+            "guess the winner",
+            "simulation",
+            "shorts",
+            "physics",
+            "satisfying",
+            "codeandgravity"
+        ],
+        "file": "v1_103_flagrace_japan_france.mp4",
+        "export_path": "exports/short/v1_103_flagrace_japan_france.mp4",
+        "recorded": true,
+        "spec": "v1/103_flagrace_japan_france"
+    },
+    "104": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Philippines or Turkey? Pick one",
+        "description": "Philippines and Turkey start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "tags": [
+            "flag race",
+            "philippines",
+            "turkey",
+            "guess the winner",
+            "simulation",
+            "shorts",
+            "physics",
+            "satisfying",
+            "codeandgravity"
+        ],
+        "file": "v1_104_flagrace_philippines_turkey.mp4",
+        "export_path": "exports/short/v1_104_flagrace_philippines_turkey.mp4",
+        "recorded": true,
+        "spec": "v1/104_flagrace_philippines_turkey"
+    },
+    "105": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Brazil or Italy? Pick one",
+        "description": "Brazil and Italy start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "tags": [
+            "flag race",
+            "brazil",
+            "italy",
+            "guess the winner",
+            "simulation",
+            "shorts",
+            "physics",
+            "satisfying",
+            "codeandgravity"
+        ],
+        "file": "v1_105_flagrace_brazil_italy.mp4",
+        "export_path": "exports/short/v1_105_flagrace_brazil_italy.mp4",
+        "recorded": true,
+        "spec": "v1/105_flagrace_brazil_italy"
+    },
+    "106": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Indonesia or USA? Pick one",
+        "description": "Indonesia and USA start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "tags": [
+            "flag race",
+            "indonesia",
+            "usa",
+            "guess the winner",
+            "simulation",
+            "shorts",
+            "physics",
+            "satisfying",
+            "codeandgravity"
+        ],
+        "file": "v1_106_flagrace_indonesia_usa.mp4",
+        "export_path": "exports/short/v1_106_flagrace_indonesia_usa.mp4",
+        "recorded": true,
+        "spec": "v1/106_flagrace_indonesia_usa"
+    },
+    "107": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Mexico or Nigeria? Pick one",
+        "description": "Mexico and Nigeria start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "tags": [
+            "flag race",
+            "mexico",
+            "nigeria",
+            "guess the winner",
+            "simulation",
+            "shorts",
+            "physics",
+            "satisfying",
+            "codeandgravity"
+        ],
+        "file": "v1_107_flagrace_mexico_nigeria.mp4",
+        "export_path": "exports/short/v1_107_flagrace_mexico_nigeria.mp4",
+        "recorded": true,
+        "spec": "v1/107_flagrace_mexico_nigeria"
+    },
+    "108": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Canada or Jordan? Pick one",
+        "description": "Canada and Jordan start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "tags": [
+            "flag race",
+            "canada",
+            "jordan",
+            "guess the winner",
+            "simulation",
+            "shorts",
+            "physics",
+            "satisfying",
+            "codeandgravity"
+        ],
+        "file": "v1_108_flagrace_canada_jordan.mp4",
+        "export_path": "exports/short/v1_108_flagrace_canada_jordan.mp4",
+        "recorded": true,
+        "spec": "v1/108_flagrace_canada_jordan"
+    },
+    "109": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Vietnam or Argentina? Pick one",
+        "description": "Vietnam and Argentina start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "tags": [
+            "flag race",
+            "vietnam",
+            "argentina",
+            "guess the winner",
+            "simulation",
+            "shorts",
+            "physics",
+            "satisfying",
+            "codeandgravity"
+        ],
+        "file": "v1_109_flagrace_vietnam_argentina.mp4",
+        "export_path": "exports/short/v1_109_flagrace_vietnam_argentina.mp4",
+        "recorded": true,
+        "spec": "v1/109_flagrace_vietnam_argentina"
+    },
+    "110": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Japan or Turkey? Pick one",
+        "description": "Japan and Turkey start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "tags": [
+            "flag race",
+            "japan",
+            "turkey",
+            "guess the winner",
+            "simulation",
+            "shorts",
+            "physics",
+            "satisfying",
+            "codeandgravity"
+        ],
+        "file": "v1_110_flagrace_japan_turkey.mp4",
+        "export_path": "exports/short/v1_110_flagrace_japan_turkey.mp4",
+        "recorded": true,
+        "spec": "v1/110_flagrace_japan_turkey"
+    },
+    "111": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Brazil or USA? Pick one",
+        "description": "Brazil and USA start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "tags": [
+            "flag race",
+            "brazil",
+            "usa",
+            "guess the winner",
+            "simulation",
+            "shorts",
+            "physics",
+            "satisfying",
+            "codeandgravity"
+        ],
+        "file": "v1_111_flagrace_brazil_usa.mp4",
+        "export_path": "exports/short/v1_111_flagrace_brazil_usa.mp4",
+        "recorded": true,
+        "spec": "v1/111_flagrace_brazil_usa"
+    },
+    "112": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Mexico or Jordan? Pick one",
+        "description": "Mexico and Jordan start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "tags": [
+            "flag race",
+            "mexico",
+            "jordan",
+            "guess the winner",
+            "simulation",
+            "shorts",
+            "physics",
+            "satisfying",
+            "codeandgravity"
+        ],
+        "file": "v1_112_flagrace_mexico_jordan.mp4",
+        "export_path": "exports/short/v1_112_flagrace_mexico_jordan.mp4",
+        "recorded": true,
+        "spec": "v1/112_flagrace_mexico_jordan"
+    },
+    "113": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Argentina or Japan? Pick one",
+        "description": "Argentina and Japan start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "tags": [
+            "flag race",
+            "argentina",
+            "japan",
+            "guess the winner",
+            "simulation",
+            "shorts",
+            "physics",
+            "satisfying",
+            "codeandgravity"
+        ],
+        "file": "v1_113_flagrace_argentina_japan.mp4",
+        "export_path": "exports/short/v1_113_flagrace_argentina_japan.mp4",
+        "recorded": true,
+        "spec": "v1/113_flagrace_argentina_japan"
+    },
+    "114": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Brazil or Mexico? Pick one",
+        "description": "Brazil and Mexico start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "tags": [
+            "flag race",
+            "brazil",
+            "mexico",
+            "guess the winner",
+            "simulation",
+            "shorts",
+            "physics",
+            "satisfying",
+            "codeandgravity"
+        ],
+        "file": "v1_114_flagrace_brazil_mexico.mp4",
+        "export_path": "exports/short/v1_114_flagrace_brazil_mexico.mp4",
+        "recorded": true,
+        "spec": "v1/114_flagrace_brazil_mexico"
+    },
+    "115": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Japan or Mexico? Pick one",
+        "description": "Japan and Mexico start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\n#flags #shorts #satisfying",
+        "tags": [
+            "flag race",
+            "japan",
+            "mexico",
+            "guess the winner",
+            "simulation",
+            "shorts",
+            "physics",
+            "satisfying",
+            "codeandgravity"
+        ],
+        "file": "v1_115_flagrace_japan_mexico.mp4",
+        "export_path": "exports/short/v1_115_flagrace_japan_mexico.mp4",
+        "recorded": true,
+        "spec": "v1/115_flagrace_japan_mexico"
     }
 }

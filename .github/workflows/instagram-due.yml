@@ -43,12 +43,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download ig-videos --pattern "${{ steps.next.outputs.file }}" --dir exports || {
+          gh release download ig-videos --pattern "${{ steps.next.outputs.file }}" --dir exports/short || {
             echo "::error::not found in the ig-videos release. Files that ARE attached:"
             gh release view ig-videos --json assets -q '.assets[].name'
             exit 1
           }
-          ls -l exports
+          ls -l exports/short
 
       - name: Check Instagram credentials (read-only)
         if: steps.next.outputs.file != ''

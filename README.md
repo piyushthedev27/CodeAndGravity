@@ -31,15 +31,15 @@ Videos 01–10 were uploaded before this and have no `hook`, so re-rendering the
 |---|---|
 | Check specs (errors, ball escaping, blank frames, payoff timing) | `python tools/qa.py v1` (`--frames N` to run longer) |
 | Pick a seed so the payoff lands at the right second | `python tools/seed_search.py v1/01_escape_five_rings --target 28 --write` |
-| Render one video to mp4 (video + music, loudness-normalised) | `python tools/render.py v1/01_escape_five_rings` → `exports/v1_*.mp4` |
+| Render one video to mp4 (video + music, loudness-normalised) | `python tools/render.py v1/01_escape_five_rings` → `exports/short/v1_*.mp4` |
 | Make upload entries (titles, descriptions, hashtags) | `python tools/publish_prep.py v1` → `config/status.v1.json` |
 | Schedule on YouTube (Chrome, saved login) | `python tools/youtube_upload.py v1 08 09` |
 | Change title/description of videos already on YouTube | `python tools/yt_update_meta.py v1` |
 | Instagram: check token / see plan / next due | `python tools/instagram_publish.py check` / `plan` / `next` |
 | Run the website locally | `cd web && npm run dev` → http://localhost:3000 (`npm run build` to test a production build) |
 | Make a batch of videos (spec, seed, QA, render, upload entries, Instagram file) | `python tools/bulk_make.py batches/<file>.json [--slots auto]` (see `docs/IDEAS.md`) |
-| Join videos into a compilation (vertical or 16:9) | `python tools/compile.py exports/best_of.mp4 02 03 08 [--wide]` (long-video plan: `docs/archive/LONGFORM.md`) |
-| Upload one long video (unlisted by default) | `python tools/upload_long.py exports/best_of_1_wide.mp4 "Title" description.txt [--public]` |
+| Join videos into a compilation (vertical or 16:9) | `python tools/compile.py exports/long/best_of.mp4 02 03 08 [--wide]` (long-video plan: `docs/archive/LONGFORM.md`) |
+| Upload one long video (unlisted by default) | `python tools/upload_long.py exports/long/best_of_1_wide.mp4 "Title" description.txt [--public]` |
 | Set the YouTube channel description from `assets/youtube_channel_description.txt` (`--dry` to preview) | `python tools/yt_channel_description.py [--dry]` |
 | Check that no backing track repeats within 3 videos (rule in `docs/MUSIC.md`) | `python tools/music_check.py [first_number]` |
 | Offline self-check of the Instagram analytics tools | `python tools/test_ig_snapshot.py` |
@@ -119,6 +119,7 @@ cd web && npm install
 - **YouTube upload** opens Chrome once for you to sign in; the login is kept in `automation_profile/`.
 - **Instagram**: credentials in `config/instagram.json` (local) and as GitHub secrets (cloud). Keep tokens and secrets out of git and out of chat.
   `config/instagram*.json`, `automation_profile/`, `exports/` and `logs/` are gitignored.
+- **exports/** (gitignored): `exports/short/` = vertical Shorts (`v1_NN_*.mp4` and the Instagram copies `ig_v1_NN_*.mp4`); `exports/long/` = long 16:9 videos (`long_<name>.mp4/.txt/_thumb.png`, `best_of_*`, samples).
 - **Branches**: work on `main` (short-lived branches such as `clean-look` or `cleanup` are merged into `main` and then deleted). `main` is what the cloud and Vercel use. The Instagram workflow commits
   `config/status.v1.json` to `main` after each post, so **`git pull` before editing that file**.
 

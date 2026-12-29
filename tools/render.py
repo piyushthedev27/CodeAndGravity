@@ -1,5 +1,5 @@
 """Deterministic offline render: spec -> mp4 (h264 + aac). No real-time recording, no dropped frames, identical every run.
-   python tools/render.py v1/01_escape_five_rings            # -> exports/v1_01_escape_five_rings.mp4
+   python tools/render.py v1/01_escape_five_rings            # -> exports/short/v1_01_escape_five_rings.mp4
    python tools/render.py v4/07_pentagon_refract_v4 --fps 60 --seconds 10
 Frames: the page is stepped at a fixed 60 Hz (Engine.advance) and the canvas grabbed as JPEG -> piped to ffmpeg.
 Audio: Engine.renderAudio() replays the theme bed + logged sfx events into an OfflineAudioContext."""
@@ -16,7 +16,7 @@ FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 def render(name, fps=60, seconds=None, out=None, crf=18):
     spec = json.loads((ROOT / "specs" / f"{name}.json").read_text(encoding="utf-8"))
     dur = seconds or spec["duration"]; step = 60 // fps; n = int(round(dur * 60 / step))
-    out = Path(out or ROOT / "exports" / f"{name.replace('/', '_')}.mp4"); out.parent.mkdir(exist_ok=True)
+    out = Path(out or ROOT / "exports" / "short" / f"{name.replace('/', '_')}.mp4"); out.parent.mkdir(exist_ok=True)
     silent, wav = out.with_suffix(".video.mp4"), out.with_suffix(".wav")
     qa.serve(8797)
     enc = subprocess.Popen([FFMPEG, "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(fps), "-c:v", "mjpeg", "-i", "-",

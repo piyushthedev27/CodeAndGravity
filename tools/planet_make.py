@@ -1,6 +1,6 @@
 """Build one long 16:9 planet race: 16 worlds, 4 heats of 4 (top 2 go on), 2 semi-finals (top 2 go on), 1 final of 4. One soundtrack, chapters, thumbnail.
    python tools/planet_make.py race1 --plan        # only play the races and print the results, no video
-   python tools/planet_make.py race1               # + render exports/long_race1.mp4 / .txt / _thumb.png
+   python tools/planet_make.py race1               # + render exports/long/long_race1.mp4 / .txt / _thumb.png
 Each world has the same average speed; only its random gusts differ, so any world can win. For every race the closest finish out of --seeds tries is used."""
 import argparse, base64, json, random, socket, subprocess, sys, wave
 from pathlib import Path
@@ -18,7 +18,7 @@ B = [{"name": b[0], "color": b[1], "size": b[2], "ring": len(b) > 3} for b in BO
 BASE = {"theme": "loop", "seed": 1, "end": "loop", "look": "clean", "size": [1920, 1080], "colors": {"bg": "#000000", "rings": ["#7CFFCB", "#4CC9F0"]}, "bg": {"top": "#070a18", "bottom": "#000000"}}
 BPM = 100; BAR = 60 / BPM * 4; PROG = ["Dm", "Am", "F", "C"]; STYLE = ["music-box", "keys", "pulse"]
 OUT = SPECS / "long" / a.name; OUT.mkdir(parents=True, exist_ok=True); [p.unlink() for p in OUT.glob("*.json")]
-(ROOT / "exports").mkdir(exist_ok=True)
+(ROOT / "exports" / "long").mkdir(parents=True, exist_ok=True)
 scenes = []; bars = 0
 def scene(title, params, seconds, rnd, chapter=None, seed=1):
     """seconds is rounded UP to whole bars, so every cut is on the beat"""
@@ -70,13 +70,13 @@ for s in scenes:
     else: ch[-1] = (ch[-1][0], ch[-1][1] + ", then " + s["chapter"])
 if total - ch[-1][0] < 10: ch.pop()
 desc += "\n".join(f"{stamp(t)} {c}" for t, c in ch) + "\n\nAll worlds follow the same rules. I choose close finishes, so the end is exciting. This is a simulation, not real orbits or real speeds.\n\nPlay the simulations: https://www.codeandgravity.me\n\n#planets #space #simulation"
-(ROOT / "exports" / f"long_{a.name}.txt").write_text(desc, encoding="utf-8")
+(ROOT / "exports" / "long" / f"long_{a.name}.txt").write_text(desc, encoding="utf-8")
 print(f"{title}\n{stamp(total)} long, {len(scenes)} scenes, champion: {B[champ]['name']}")
 if a.plan: br.close(); pw.stop(); raise SystemExit
 import numpy as np
 mix = np.zeros((int(total * SR) + SR * 3, 2), np.float32)
 audio = lambda m: np.frombuffer(base64.b64decode(pg.evaluate(f"Engine.renderAudio('{m}')")), np.int16).reshape(-1, 2).astype(np.float32) / 32768
-frame = 0; silent = ROOT / "exports" / f"long_{a.name}.video.mp4"
+frame = 0; silent = ROOT / "exports" / "long" / f"long_{a.name}.video.mp4"
 enc = subprocess.Popen([FF, "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", str(silent)], stdin=subprocess.PIPE)
 for s in scenes:
     open_spec(s["i"]); end = round((s["bar"] + s["bars"]) * BAR * FPS)
@@ -91,9 +91,9 @@ for r in range(3):
         if st: pg.evaluate(f"Engine.spec.music.style = '{st}'")
         m = audio("music") * vol; o = round(b0 * BAR * SR); mix[o:o + len(m)] += m[:len(mix) - o]
 mix = mix[:int(total * SR)]; k = int(1.5 * SR); mix[-k:] *= np.linspace(1, 0, k)[:, None]; mix *= min(1, 0.9 / max(np.abs(mix).max(), 1e-6))
-wav = ROOT / "exports" / f"long_{a.name}.wav"
+wav = ROOT / "exports" / "long" / f"long_{a.name}.wav"
 with wave.open(str(wav), "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
-out = ROOT / "exports" / f"long_{a.name}.mp4"
+out = ROOT / "exports" / "long" / f"long_{a.name}.mp4"
 subprocess.run([FF, "-y", "-loglevel", "error", "-i", str(silent), "-i", str(wav), "-c:v", "copy", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out)], check=True)
 silent.unlink(); wav.unlink()
 # thumbnail: eight worlds in two rows with a text band between them; it must not give away the winner
@@ -105,5 +105,5 @@ pg.evaluate("""(bs) => { const x = document.getElementById('c').getContext('2d')
    if (b.ring) { x.strokeStyle = 'rgba(240,220,170,0.9)'; x.lineWidth = r * 0.16; x.beginPath(); x.ellipse(cx, cy, r * 1.85, r * 0.5, -0.35, 0, 6.2832); x.stroke(); } });
  x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = "900 118px 'Arial Black',Arial,sans-serif"; x.lineWidth = 30; x.lineJoin = 'round'; x.strokeStyle = '#000';
  [['16 WORLDS', 300, '#fff'], ['1 WINNER', 420, '#FFD166']].forEach(([t, y, c]) => { x.strokeText(t, 640, y, 1240); x.fillStyle = c; x.fillText(t, 640, y, 1240); }); }""", [B[i] for i in (2, 4, 5, 6, 3, 7, 9, 13)])
-pg.screenshot(path=str(ROOT / "exports" / f"long_{a.name}_thumb.png")); br.close(); pw.stop()
+pg.screenshot(path=str(ROOT / "exports" / "long" / f"long_{a.name}_thumb.png")); br.close(); pw.stop()
 print(f"done: {out}  ({out.stat().st_size / 1e6:.0f} MB)")
