@@ -43,6 +43,7 @@
     // spec.look = "clean": one line of text at the top, readable on frame 1. At the payoff the answer REPLACES it (nothing covers the picture).
     // spec.number = true also shows the one moving number under it. No progress bar, no series line, no second counter.
     drawCleanHUD(ctx, E, info) {
+      if (info.none) return;                                  // wide tournament scenes draw their own text
       const W = E.W, a = E._answer && E.frame - E._answer.frame <= 2 && E.frame >= E._answer.frame ? E._answer : null; ctx.save();
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
       let fs = a ? 104 : 84, lines; do { ctx.font = `900 ${fs}px ${FONT}`; lines = wrap(ctx, a ? a.text : info.title, W - 120); fs -= 4; } while (fs > 48 && (lines.length > 2 || lines.some(l => ctx.measureText(l).width > W - 120)));

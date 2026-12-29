@@ -21,3 +21,6 @@ logs/
 assets/youtube_banner_safe_area.png
 
 format_samples/
+
+# scenes of long videos, made again by tools/tournament_make.py
+specs/long/

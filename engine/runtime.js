@@ -4,7 +4,7 @@
 // URL: player.html?spec=v4/07_pentagon_refract[&manual=1]   manual=1 -> no rAF, QA/renderer drives Engine.advance(n).
 (function () {
   'use strict';
-  const W = 1080, H = 1920, DT = 1000 / 60;
+  let W = 1080, H = 1920; const DT = 1000 / 60;
   const E = window.Engine = { W, H, DT, themes: {}, physics: {}, frame: 0, events: [], ready: false, error: null };
 
   const q = new URLSearchParams(location.search);
@@ -223,6 +223,7 @@
     try { const o = JSON.parse(q.get('params') || '{}'); spec.params = spec.params || {};           // website sandbox: numeric param overrides only
       Object.keys(o).forEach(k => { if (typeof o[k] === 'number' && isFinite(o[k])) spec.params[k] = o[k]; }); } catch (e) { /* ignore bad params */ }
     E.spec = spec; window.SIM_DURATION_SEC = spec.duration; window.SIM_END_BEHAVIOR = spec.end || 'loop';
+    if (spec.size) { [W, H] = spec.size; E.W = W; E.H = H; }       // long videos: "size": [1920, 1080] (must be set before theme and physics load)
     await load(`engine/themes/${spec.theme}.js`);
     await load(`engine/physics/${spec.physics}.js`);
     if (spec.music) await load('engine/music.js');
