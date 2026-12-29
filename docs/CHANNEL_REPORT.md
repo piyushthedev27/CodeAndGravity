@@ -23,11 +23,11 @@ From your two Studio screenshots (26 Dec 2026), `docs/PERFORMANCE.md` and the pu
 
 ## Why views stop at 1,000-1,500
 
-I must correct my earlier answer. I said the main problem was people swiping away. Your notes from 23 Dec show that is too simple: dominoes keep 74% of viewers and the sort race kept 88%, yet they did not get more views.
+Correction (2026-12-29): the 23 Dec notes had the numbers the wrong way round. They were the share who swiped away, not the share who stayed. Studio shows dominoes (video 77) kept 32% of viewers, the sort race 13%, five teams 19% and the triangle dominoes 19%. So my first answer was right: the main problem is people swiping away in the first seconds.
 
 What the evidence supports now:
 
-1. **YouTube tries every video on a small group, and none gives it a strong reason to continue.** People half-watch, but they rarely like, comment, subscribe or come back.
+1. **YouTube tries every video on a small group, and most of that group swipes away (about 57% on a typical video, 70-87% on dominoes, teams and sorting).** The few who stay rarely like, comment, subscribe or come back.
 2. **The videos end weakly.** The answer is often visible early, and then the video keeps going.
 3. **The picture is small** compared with similar channels that get more views.
 4. **There is no reason to return.** The channel has 16 formats and only flags bring people who care about the subject.
@@ -54,9 +54,10 @@ One video every two days at 17:00 IST. This replaces section 4 of `RELAUNCH_2027
 | Fri 1 Jan | 98 Brazil or Mexico (flag race) | Your flag videos, median 1,483 |
 | Sun 3 Jan | 95 dominoes, new look | Old dominoes, median 1,234 |
 | Tue 5 Jan | 99 Philippines or Indonesia (flag race) | Flag videos |
-| Thu 7 Jan | 97 pendulum, new look | Old pendulums, median 1,236 |
-| Sat 9 Jan | 100 Germany or Canada (flag race) | Flag videos |
+| Thu 7 Jan | 116 Which flag is it? Flag #10 (Jordan, new look) | Old guess-the-flag videos |
+| Sat 9 Jan | 101 India or Vietnam (flag race) | Flag videos |
 | Mon 11 Jan | 94 red vs blue, new look | Old teams, median 995 |
+| Mon 18 Jan | 100 Germany or Canada (flag race) | Flag videos |
 
 Keep 93 and 96 in reserve. They are ready, but they still have the least on screen.
 

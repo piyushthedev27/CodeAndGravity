@@ -1,37 +1,26 @@
 # Posting schedule — what is posted and what is coming
 
-_Generated Sat 26 Dec 2026, 16:33 IST from `config/status.v1.json` (local working copy). All times are India time (IST)._
+_Generated Tue 29 Dec 2026, 18:58 IST from `config/status.v1.json` (local working copy). All times are India time (IST)._
 _It reads the status file, not the platforms themselves. Refresh it with `python tools/make_schedule.py --origin` after `git fetch`._
 
 ## At a glance
 
 | | Posted / live | Scheduled / queued | Waiting (no time set) |
 |---|---|---|---|
-| **YouTube** (100 videos) | 79 live | 5 scheduled | 16 not uploaded |
-| **Instagram** (100 videos) | 71 posted | 5 queued, 8 late | 16 without a time |
+| **YouTube** (116 videos) | 83 live | 2 scheduled | 31 not uploaded |
+| **Instagram** (116 videos) | 78 posted | 2 queued, 3 late | 33 without a time |
 
 ## Coming up next (both platforms, in time order)
 
 | When | Platform | # | Video |
 |---|---|---|---|
-| Fri 18 Dec 17:00 | Instagram | 80 | A Christmas pendulum wave |
-| Sat 19 Dec 17:00 | Instagram | 81 | 5 teams, only 1 survives. Pick yours |
-| Sun 20 Dec 17:00 | Instagram | 82 | Which door wins: A, B or C? |
-| Mon 21 Dec 17:00 | Instagram | 83 | Dominoes in a triangle spiral |
-| Tue 22 Dec 17:00 | Instagram | 84 | Which flag is it? Flag #08 |
-| Wed 23 Dec 17:00 | Instagram | 85 | Marble race: which colour wins? |
-| Thu 24 Dec 17:00 | Instagram | 86 | What is it? Guess before the end |
-| Fri 25 Dec 17:00 | Instagram | 87 | Snow always makes this shape |
-| Sat 26 Dec 17:00 | Instagram | 88 | 1 ball splits into 1,024 |
-| Sat 26 Dec 17:00 | YouTube | 88 | 1 ball splits into 1,024 |
 | Sun 27 Dec 17:00 | Instagram | 89 | Which flag is it? Flag #09 |
-| Sun 27 Dec 17:00 | YouTube | 89 | Which flag is it? Flag #09 |
 | Mon 28 Dec 17:00 | Instagram | 90 | 9 planets: wait for the line up |
-| Mon 28 Dec 17:00 | YouTube | 90 | 9 planets: wait for the line up |
 | Tue 29 Dec 17:00 | Instagram | 91 | 214 shots. How many miss? |
-| Tue 29 Dec 17:00 | YouTube | 91 | 214 shots. How many miss? |
 | Wed 30 Dec 17:00 | Instagram | 92 | What year is hiding here? |
 | Wed 30 Dec 17:00 | YouTube | 92 | What year is hiding here? |
+| Fri 01 Jan 17:00 | Instagram | 98 | Brazil or Mexico? Pick one |
+| Fri 01 Jan 17:00 | YouTube | 98 | Brazil or Mexico? Pick one |
 
 ## YouTube
 
@@ -48,7 +37,23 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 09 | Ball Escape x3: Every Escape Spawns 3 Balls | Sat 24 Oct 12:30 | Live (time has passed) | [open](https://www.youtube.com/shorts/Mwt1HvKuFas) |
 | 10 | Speeding Ball Physics: Faster Every Bounce | Sat 24 Oct 16:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/QgK1h-A73EY) |
 | 100 | Germany or Canada? Pick one | – | **Not uploaded yet** |  |
+| 101 | India or Vietnam? Pick one | – | **Not uploaded yet** |  |
+| 102 | Argentina or Germany? Pick one | – | **Not uploaded yet** |  |
+| 103 | Japan or France? Pick one | – | **Not uploaded yet** |  |
+| 104 | Philippines or Turkey? Pick one | – | **Not uploaded yet** |  |
+| 105 | Brazil or Italy? Pick one | – | **Not uploaded yet** |  |
+| 106 | Indonesia or USA? Pick one | – | **Not uploaded yet** |  |
+| 107 | Mexico or Nigeria? Pick one | – | **Not uploaded yet** |  |
+| 108 | Canada or Jordan? Pick one | – | **Not uploaded yet** |  |
+| 109 | Vietnam or Argentina? Pick one | – | **Not uploaded yet** |  |
 | 11 | Guess the Song in 10 Seconds: Bouncing Ball Game | Wed 28 Oct 12:30 | Live (time has passed) | [open](https://www.youtube.com/shorts/V0Sq4Fs19Fw) |
+| 110 | Japan or Turkey? Pick one | – | **Not uploaded yet** |  |
+| 111 | Brazil or USA? Pick one | – | **Not uploaded yet** |  |
+| 112 | Mexico or Jordan? Pick one | – | **Not uploaded yet** |  |
+| 113 | Argentina or Japan? Pick one | – | **Not uploaded yet** |  |
+| 114 | Brazil or Mexico? Pick one | – | **Not uploaded yet** |  |
+| 115 | Japan or Mexico? Pick one | – | **Not uploaded yet** |  |
+| 116 | Which flag is it? Flag #10 | – | **Not uploaded yet** |  |
 | 12 | Guess the Christmas Song: Bouncing Ball Music Game | Thu 29 Oct 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/karticwF7y0) |
 | 13 | Ball Escape: Can 1 Ball Beat 6 Spinning Rings? | Thu 29 Oct 12:30 | Live (time has passed) | [open](https://www.youtube.com/shorts/DqHir62T16w) |
 | 14 | Guess the Nursery Rhyme: Bouncing Ball Music Game | Tue 27 Oct 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/4fdkwc1bWY8) |
@@ -125,17 +130,17 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 85 | Marble race: which colour wins? | Wed 23 Dec 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/81Gbz0QDJ44) |
 | 86 | What is it? Guess before the end | Thu 24 Dec 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/Z6mhVt3zJCU) |
 | 87 | Snow always makes this shape | Fri 25 Dec 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/e2mOb_ECSS0) |
-| 88 | 1 ball splits into 1,024 | Sat 26 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/Y7P7BcaIdW8) |
-| 89 | Which flag is it? Flag #09 | Sun 27 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/ywdK3scSRyg) |
-| 90 | 9 planets: wait for the line up | Mon 28 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/zzSR2-EDd-A) |
-| 91 | 214 shots. How many miss? | Tue 29 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/qmuAb9IPUtU) |
+| 88 | 1 ball splits into 1,024 | Sat 26 Dec 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/Y7P7BcaIdW8) |
+| 89 | Which flag is it? Flag #09 | Sun 27 Dec 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/ywdK3scSRyg) |
+| 90 | 9 planets: wait for the line up | Mon 28 Dec 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/zzSR2-EDd-A) |
+| 91 | 214 shots. How many miss? | Tue 29 Dec 17:00 | Live (time has passed) | [open](https://www.youtube.com/shorts/qmuAb9IPUtU) |
 | 92 | What year is hiding here? | Wed 30 Dec 17:00 | Scheduled | [open](https://www.youtube.com/shorts/ZzSxw8fopfo) |
 | 93 | Will all 100 shots score? | – | **Not uploaded yet** |  |
 | 94 | 2 red vs 98 blue | – | **Not uploaded yet** |  |
 | 95 | Will the last domino fall? | – | **Not uploaded yet** |  |
 | 96 | Which door wins? | – | **Not uploaded yet** |  |
 | 97 | 9 pendulums, will they line up? | – | **Not uploaded yet** |  |
-| 98 | Brazil or Mexico? Pick one | – | **Not uploaded yet** |  |
+| 98 | Brazil or Mexico? Pick one | Fri 01 Jan 17:00 | Scheduled | [open](https://www.youtube.com/shorts/8UmV_-CrcUQ) |
 | 99 | Philippines or Indonesia? Pick one | – | **Not uploaded yet** |  |
 
 ## Instagram (posted automatically by GitHub Actions at each time below)
@@ -153,7 +158,23 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 09 | Ball Escape x3: Every Escape Spawns 3 Balls | Sat 24 Oct 12:30 | **Posted** Sat 24 Oct 12:45 |
 | 10 | Speeding Ball Physics: Faster Every Bounce | Sat 24 Oct 16:00 | **Posted** Sat 24 Oct 22:36 |
 | 100 | Germany or Canada? Pick one | – | No time set (will not post) |
+| 101 | India or Vietnam? Pick one | – | No time set (will not post) |
+| 102 | Argentina or Germany? Pick one | – | No time set (will not post) |
+| 103 | Japan or France? Pick one | – | No time set (will not post) |
+| 104 | Philippines or Turkey? Pick one | – | No time set (will not post) |
+| 105 | Brazil or Italy? Pick one | – | No time set (will not post) |
+| 106 | Indonesia or USA? Pick one | – | No time set (will not post) |
+| 107 | Mexico or Nigeria? Pick one | – | No time set (will not post) |
+| 108 | Canada or Jordan? Pick one | – | No time set (will not post) |
+| 109 | Vietnam or Argentina? Pick one | – | No time set (will not post) |
 | 11 | Guess the Song in 10 Seconds: Bouncing Ball Game | Wed 28 Oct 12:30 | **Posted** Wed 28 Oct 13:13 |
+| 110 | Japan or Turkey? Pick one | – | No time set (will not post) |
+| 111 | Brazil or USA? Pick one | – | No time set (will not post) |
+| 112 | Mexico or Jordan? Pick one | – | No time set (will not post) |
+| 113 | Argentina or Japan? Pick one | – | No time set (will not post) |
+| 114 | Brazil or Mexico? Pick one | – | No time set (will not post) |
+| 115 | Japan or Mexico? Pick one | – | No time set (will not post) |
+| 116 | Which flag is it? Flag #10 | – | No time set (will not post) |
 | 12 | Guess the Christmas Song: Bouncing Ball Music Game | Thu 29 Oct 17:00 | **Posted** Thu 29 Oct 21:34 |
 | 13 | Ball Escape: Can 1 Ball Beat 6 Spinning Rings? | Thu 29 Oct 12:30 | **Posted** Thu 29 Oct 14:36 |
 | 14 | Guess the Nursery Rhyme: Bouncing Ball Music Game | Tue 27 Oct 17:00 | **Posted** Tue 27 Oct 19:15 |
@@ -222,25 +243,25 @@ _It reads the status file, not the platforms themselves. Refresh it with `python
 | 77 | Dominoes in a square spiral | Tue 15 Dec 17:00 | **Posted** Tue 15 Dec 18:54 |
 | 78 | Which flag is it? Flag #07 | Wed 16 Dec 17:00 | **Posted** Thu 24 Dec 19:54 |
 | 79 | Which sorting method wins? | Thu 17 Dec 17:00 | **Posted** Fri 25 Dec 05:39 |
-| 80 | A Christmas pendulum wave | Fri 18 Dec 17:00 | **Due now / late** (check the GitHub Actions run) |
-| 81 | 5 teams, only 1 survives. Pick yours | Sat 19 Dec 17:00 | **Due now / late** (check the GitHub Actions run) |
-| 82 | Which door wins: A, B or C? | Sun 20 Dec 17:00 | **Due now / late** (check the GitHub Actions run) |
-| 83 | Dominoes in a triangle spiral | Mon 21 Dec 17:00 | **Due now / late** (check the GitHub Actions run) |
-| 84 | Which flag is it? Flag #08 | Tue 22 Dec 17:00 | **Due now / late** (check the GitHub Actions run) |
-| 85 | Marble race: which colour wins? | Wed 23 Dec 17:00 | **Due now / late** (check the GitHub Actions run) |
-| 86 | What is it? Guess before the end | Thu 24 Dec 17:00 | **Due now / late** (check the GitHub Actions run) |
-| 87 | Snow always makes this shape | Fri 25 Dec 17:00 | **Due now / late** (check the GitHub Actions run) |
-| 88 | 1 ball splits into 1,024 | Sat 26 Dec 17:00 | Queued |
-| 89 | Which flag is it? Flag #09 | Sun 27 Dec 17:00 | Queued |
-| 90 | 9 planets: wait for the line up | Mon 28 Dec 17:00 | Queued |
-| 91 | 214 shots. How many miss? | Tue 29 Dec 17:00 | Queued |
+| 80 | A Christmas pendulum wave | – | No time set (will not post) |
+| 81 | 5 teams, only 1 survives. Pick yours | Sat 19 Dec 17:00 | **Posted** Sun 27 Dec 04:43 |
+| 82 | Which door wins: A, B or C? | Sun 20 Dec 17:00 | **Posted** Sun 27 Dec 08:04 |
+| 83 | Dominoes in a triangle spiral | Mon 21 Dec 17:00 | **Posted** Sun 27 Dec 21:56 |
+| 84 | Which flag is it? Flag #08 | Tue 22 Dec 17:00 | **Posted** Mon 28 Dec 02:21 |
+| 85 | Marble race: which colour wins? | Wed 23 Dec 17:00 | **Posted** Mon 28 Dec 05:55 |
+| 86 | What is it? Guess before the end | – | No time set (will not post) |
+| 87 | Snow always makes this shape | Fri 25 Dec 17:00 | **Posted** Tue 29 Dec 06:46 |
+| 88 | 1 ball splits into 1,024 | Sat 26 Dec 17:00 | **Posted** Tue 29 Dec 14:04 |
+| 89 | Which flag is it? Flag #09 | Sun 27 Dec 17:00 | **Due now / late** (check the GitHub Actions run) |
+| 90 | 9 planets: wait for the line up | Mon 28 Dec 17:00 | **Due now / late** (check the GitHub Actions run) |
+| 91 | 214 shots. How many miss? | Tue 29 Dec 17:00 | **Due now / late** (check the GitHub Actions run) |
 | 92 | What year is hiding here? | Wed 30 Dec 17:00 | Queued |
 | 93 | Will all 100 shots score? | – | No time set (will not post) |
 | 94 | 2 red vs 98 blue | – | No time set (will not post) |
 | 95 | Will the last domino fall? | – | No time set (will not post) |
 | 96 | Which door wins? | – | No time set (will not post) |
 | 97 | 9 pendulums, will they line up? | – | No time set (will not post) |
-| 98 | Brazil or Mexico? Pick one | – | No time set (will not post) |
+| 98 | Brazil or Mexico? Pick one | Fri 01 Jan 17:00 | Queued |
 | 99 | Philippines or Indonesia? Pick one | – | No time set (will not post) |
 
 ## How to read this

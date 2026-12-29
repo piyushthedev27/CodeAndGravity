@@ -2710,7 +2710,7 @@
         "export_path": "exports/short/v1_97_short_pendulum.mp4",
         "recorded": true,
         "spec": "v1/97_short_pendulum",
-        "plan_slot": "2027-01-07 17:00"
+        "plan_slot": null
     },
     "100": {
         "uploaded": false,
@@ -2732,7 +2732,7 @@
         "export_path": "exports/short/v1_100_flagrace_germany_canada.mp4",
         "recorded": true,
         "spec": "v1/100_flagrace_germany_canada",
-        "plan_slot": "2027-01-09 17:00"
+        "plan_slot": "2027-01-18 17:00"
     },
     "98": {
         "uploaded": true,
@@ -2802,7 +2802,8 @@
         "file": "v1_101_flagrace_india_vietnam.mp4",
         "export_path": "exports/short/v1_101_flagrace_india_vietnam.mp4",
         "recorded": true,
-        "spec": "v1/101_flagrace_india_vietnam"
+        "spec": "v1/101_flagrace_india_vietnam",
+        "plan_slot": "2027-01-09 17:00"
     },
     "102": {
         "uploaded": false,
@@ -3097,5 +3098,27 @@
         "export_path": "exports/short/v1_115_flagrace_japan_mexico.mp4",
         "recorded": true,
         "spec": "v1/115_flagrace_japan_mexico"
+    },
+    "116": {
+        "uploaded": false,
+        "uploaded_at": "",
+        "title": "Which flag is it? Flag #10 🎌",
+        "description": "Seven bouncing balls paint a hidden flag. Which country is it? Comment your guess before the end!\n\nNew satisfying physics loops on CodeAndGravity.\n\n#satisfying #simulation #shorts",
+        "tags": [
+            "guess the flag",
+            "flag quiz",
+            "satisfying",
+            "ball physics",
+            "asmr",
+            "shorts",
+            "physics",
+            "simulation",
+            "codeandgravity"
+        ],
+        "file": "v1_116_flag_jordan.mp4",
+        "export_path": "exports/short/v1_116_flag_jordan.mp4",
+        "recorded": true,
+        "spec": "v1/116_flag_jordan",
+        "plan_slot": "2027-01-07 17:00"
     }
 }
