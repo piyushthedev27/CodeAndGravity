@@ -2784,7 +2784,7 @@
         "plan_slot": null
     },
     "101": {
-        "uploaded": false,
+        "uploaded": true,
         "uploaded_at": "",
         "title": "India or Vietnam? Pick one",
         "description": "India and Vietnam start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\nFull tournament (3:45): https://youtu.be/sU7mE9hhv78\n\n#flags #shorts #satisfying",
@@ -2804,7 +2804,11 @@
         "recorded": true,
         "spec": "v1/101_flagrace_india_vietnam",
         "plan_slot": "2027-01-04 17:00",
-        "ig_slot": "2027-01-04 17:00"
+        "ig_slot": "2027-01-04 17:00",
+        "scheduled": true,
+        "scheduled_at": "2027-01-04 17:00",
+        "yt_id": "h5KRBHLJFKc",
+        "yt_title": "India or Vietnam? Pick one"
     },
     "102": {
         "uploaded": false,
@@ -2826,8 +2830,8 @@
         "export_path": "exports/short/v1_102_flagrace_argentina_germany.mp4",
         "recorded": true,
         "spec": "v1/102_flagrace_argentina_germany",
-        "plan_slot": "2027-01-06 17:00",
-        "ig_slot": "2027-01-06 17:00"
+        "plan_slot": null,
+        "ig_slot": null
     },
     "103": {
         "uploaded": false,
@@ -2849,8 +2853,8 @@
         "export_path": "exports/short/v1_103_flagrace_japan_france.mp4",
         "recorded": true,
         "spec": "v1/103_flagrace_japan_france",
-        "plan_slot": "2027-01-08 17:00",
-        "ig_slot": "2027-01-08 17:00"
+        "plan_slot": null,
+        "ig_slot": "2027-01-09 17:00"
     },
     "104": {
         "uploaded": false,
@@ -2897,7 +2901,7 @@
         "ig_slot": "2027-01-07 17:00"
     },
     "106": {
-        "uploaded": false,
+        "uploaded": true,
         "uploaded_at": "",
         "title": "Indonesia or USA? Pick one",
         "description": "Indonesia and USA start with one ball each. More lit squares means more balls. The first full flag wins.\n\nWho did you pick?\n\nFull tournament (3:45): https://youtu.be/sU7mE9hhv78\n\n#flags #shorts #satisfying",
@@ -2916,7 +2920,12 @@
         "export_path": "exports/short/v1_106_flagrace_indonesia_usa.mp4",
         "recorded": true,
         "spec": "v1/106_flagrace_indonesia_usa",
-        "ig_slot": "2027-01-09 17:00"
+        "ig_slot": "2027-01-08 17:00",
+        "plan_slot": "2027-01-08 17:00",
+        "scheduled": true,
+        "scheduled_at": "2027-01-08 17:00",
+        "yt_id": "9HgiuXcE5Cs",
+        "yt_title": "Indonesia or USA? Pick one"
     },
     "107": {
         "uploaded": false,
@@ -3113,7 +3122,7 @@
         "spec": "v1/115_flagrace_japan_mexico"
     },
     "116": {
-        "uploaded": false,
+        "uploaded": true,
         "uploaded_at": "",
         "title": "Which flag is it? Flag #10 🎌",
         "description": "Seven bouncing balls paint a hidden flag. Which country is it? Comment your guess before the end!\n\nNew satisfying physics loops on CodeAndGravity.\n\n#satisfying #simulation #shorts",
@@ -3132,7 +3141,12 @@
         "export_path": "exports/short/v1_116_flag_jordan.mp4",
         "recorded": true,
         "spec": "v1/116_flag_jordan",
-        "plan_slot": null
+        "plan_slot": "2027-01-06 17:00",
+        "ig_slot": "2027-01-06 17:00",
+        "scheduled": true,
+        "scheduled_at": "2027-01-06 17:00",
+        "yt_id": "BU_vJGBSjEA",
+        "yt_title": "Which flag is it? Flag #10 🎌"
     },
     "117": {
         "uploaded": false,
@@ -3153,8 +3167,8 @@
         "export_path": "exports/short/v1_117_planetrace_heat1.mp4",
         "recorded": true,
         "spec": "v1/117_planetrace_heat1",
-        "plan_slot": "2027-01-11 17:00",
-        "ig_slot": "2027-01-11 17:00"
+        "plan_slot": null,
+        "ig_slot": null
     },
     "118": {
         "uploaded": false,
@@ -3175,8 +3189,8 @@
         "export_path": "exports/short/v1_118_planetrace_heat2.mp4",
         "recorded": true,
         "spec": "v1/118_planetrace_heat2",
-        "plan_slot": "2027-01-13 17:00",
-        "ig_slot": "2027-01-13 17:00"
+        "plan_slot": null,
+        "ig_slot": null
     },
     "119": {
         "uploaded": false,
@@ -3197,7 +3211,7 @@
         "export_path": "exports/short/v1_119_planetrace_final.mp4",
         "recorded": true,
         "spec": "v1/119_planetrace_final",
-        "plan_slot": "2027-01-15 17:00",
-        "ig_slot": "2027-01-15 17:00"
+        "plan_slot": null,
+        "ig_slot": null
     }
 }

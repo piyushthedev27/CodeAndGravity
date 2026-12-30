@@ -87,8 +87,8 @@ def main():
             print(k, "POSTED" if v.get("ig_media_id") else ("due " + v.get("ig_slot", "not set")), "|", v["title"].encode("ascii", "replace").decode()[:58])
         return
     def due_list():                                                           # slot passed, not posted yet; max ONE per run (never dumps a backlog)
-        return [k for k, v in sorted(d.items()) if v.get("ig_slot") and not v.get("ig_media_id")
-                and datetime.strptime(v["ig_slot"], "%Y-%m-%d %H:%M") <= datetime.now()][:1]
+        return [k for k, v in sorted(d.items(), key=lambda kv: (kv[1].get("ig_slot") or "", int(kv[0]))) if v.get("ig_slot") and not v.get("ig_media_id")
+                and datetime.strptime(v["ig_slot"], "%Y-%m-%d %H:%M") <= datetime.now()][:1]   # oldest slot first (was: by number as text, so "100" came before "89")
     if cmd == "next":
         for k in due_list(): print("ig_" + Path(d[k]["export_path"]).name)
         return

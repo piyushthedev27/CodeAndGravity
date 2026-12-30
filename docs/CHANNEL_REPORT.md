@@ -58,20 +58,20 @@ One video every two days at 17:00 IST. This replaces section 4 of `RELAUNCH_2027
 | Sun 3 Jan | - | 91 basketball |
 | Mon 4 Jan | Short 101 India or Vietnam (cup match 1) | 101 |
 | Tue 5 Jan | - | 104 Philippines or Turkey |
-| Wed 6 Jan | Short 102 Argentina or Germany | 102 |
+| Wed 6 Jan | Short 116 Which flag is it? Flag #10 (Jordan) | 116 |
 | Thu 7 Jan | - | 105 Brazil or Italy |
-| Fri 8 Jan | Short 103 Japan or France | 103 |
-| Sat 9 Jan | LONG: planet race (scheduled) | 106 Indonesia or USA |
+| Fri 8 Jan | Short 106 Indonesia or USA (cup match 6) | 106 |
+| Sat 9 Jan | LONG: planet race (scheduled) | 103 Japan or France |
 | Sun 10 Jan | - | 107 Mexico or Nigeria |
-| Mon 11 Jan | Short 117 planet Heat 1 | 117 |
+| Mon 11 Jan | - (open) | - (open) |
 | Tue 12 Jan | - | 108 Canada or Jordan |
-| Wed 13 Jan | Short 118 planet Heat 2 | 118 |
+| Wed 13 Jan | - (open) | - (open) |
 | Thu 14 Jan | - | 109 Vietnam or Argentina |
-| Fri 15 Jan | Short 119 planet Final | 119 |
+| Fri 15 Jan | - (open) | - (open) |
 | Sat 16 Jan | LONG: week 3, a new type (to build) | 110 Japan or Turkey |
 | Sun 17 Jan | - | 111 Brazil or USA |
 
-RULE (set 2026-12-29): one long video a week (Saturday 17:00 YouTube); YouTube Shorts on Monday, Wednesday and Friday 17:00 (one, then a day off); Instagram one Reel every day at 17:00. The Shorts and Reels of a week are clips of that week's long video (a match or a heat), and say "Full video" with its link (description on YouTube; the Instagram caption says where to find it, links do not click). On Mon/Wed/Fri YouTube and Instagram show the same Short. The long video itself goes to YouTube only. Slots are in `config/status.v1.json` (`plan_slot` for YouTube, `ig_slot` for Instagram). Not placed yet: 93, 94, 95, 96, 97, 99, 100, 116 and cup Shorts 112-115 (they fill later weeks).
+RULE (set 2026-12-29): one long video a week (Saturday 17:00 YouTube); YouTube Shorts on Monday, Wednesday and Friday 17:00 (one, then a day off); Instagram one Reel every day at 17:00. The Shorts and Reels of a week are clips of that week's long video (a match or a heat), and say "Full video" with its link (description on YouTube; the Instagram caption says where to find it, links do not click). On Mon/Wed/Fri YouTube and Instagram show the same Short. The long video itself goes to YouTube only. Slots are in `config/status.v1.json` (`plan_slot` for YouTube, `ig_slot` for Instagram). Not placed yet: 93, 94, 95, 96, 97, 99, 100, 102, 103 (YouTube), 112-115 and planet Shorts 117-119 (made, waiting for a slot). Changed 2026-12-30: Shorts 101, 116 and 106 are the three scheduled on YouTube for Jan 4, 6 and 8.
 
 Keep 93 and 96 in reserve. They are ready, but they still have the least on screen.
 
